@@ -1,3 +1,7 @@
+chmod 777 ./autorun.sh
+./autorun.sh
+
+
 PcapPlusPlus Example Application
 ================================
 

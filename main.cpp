@@ -4,10 +4,16 @@
 #include <PcapFileDevice.h>
 
 int main(int argc, char* argv[])
-{
+{	
+	// 输入一个pcap的path
+	if (argc!=2)
+	{
+		std::cerr <<"params count wrong"<<std::endl;
+	}
+	std::cout << argv[1]<< std::endl;
 	
 	// open a pcap file for reading
-	pcpp::PcapFileReaderDevice reader("1_packet.pcap");
+	pcpp::PcapFileReaderDevice reader(argv[1]);
 	if (!reader.open())
 	{
 		std::cerr << "Error opening the pcap file" << std::endl;
