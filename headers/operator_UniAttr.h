@@ -14,21 +14,30 @@
 
 // 每条会话最多包数
 #define MAX_SIZE_PAC_LEN 50
-#define MAX_SIZE_FLAG_TCP 200
-#define MAX_SIZE_FLAG_UDP 200
-#define MAX_SIZE_LOAD 50
+#define MAX_SIZE_LEN_UDP 50
 
 // 提取出来的属性
 struct attr_UniAttri
 {
+    uint32_t hashVal;
+
     // xx first_time;//首包时间
     // std::vector<xx> time_seq;//时延序列
     std::vector<int> pac_len_seq;//包长序列
     std::vector<size_t> len_load_seq;//负载长度序列,bytes 
 
     //tcp标识序列
-    std::vector<uint16_t> flag_tcp_seq;
-    std::vector<uint16_t> flag_udp_seq;//udp标识序列
+    std::vector<uint16_t> flag_fin_seq;
+    std::vector<uint16_t> flag_syn_seq;
+    std::vector<uint16_t> flag_rst_seq;
+    std::vector<uint16_t> flag_psh_seq;
+    std::vector<uint16_t> flag_ack_seq;
+    std::vector<uint16_t> flag_urg_seq;
+    std::vector<uint16_t> flag_ece_seq;
+    std::vector<uint16_t> flag_cwr_seq;
+
+    //udp标识序列
+    std::vector<uint16_t> len_udp_seq;
     void clear()
 		{   
             // first_time=0;
@@ -37,13 +46,27 @@ struct attr_UniAttri
     void fullfill()
     {//调整并填充
         pac_len_seq.resize(MAX_SIZE_PAC_LEN,0);
-        flag_tcp_seq.resize(MAX_SIZE_FLAG_TCP,0);
-        flag_udp_seq.resize(MAX_SIZE_FLAG_UDP,0);
-        len_load_seq.resize(MAX_SIZE_LOAD,0);
+        len_load_seq.resize(MAX_SIZE_PAC_LEN,0);
+
+        // 下列的值本来应该比总包小
+        flag_fin_seq.resize(MAX_SIZE_PAC_LEN,0);
+        flag_syn_seq.resize(MAX_SIZE_PAC_LEN,0);
+        flag_rst_seq.resize(MAX_SIZE_PAC_LEN,0);
+        flag_psh_seq.resize(MAX_SIZE_PAC_LEN,0);
+        flag_ack_seq.resize(MAX_SIZE_PAC_LEN,0);
+        flag_urg_seq.resize(MAX_SIZE_PAC_LEN,0);
+        flag_ece_seq.resize(MAX_SIZE_PAC_LEN,0);
+        flag_cwr_seq.resize(MAX_SIZE_PAC_LEN,0);
+        len_udp_seq.resize(MAX_SIZE_PAC_LEN,0);
     }
 };
 
-
+template<typename T>
+void printSequence(const std::vector<T>& seq, std::ofstream& outputF) {
+    for (const auto& val : seq) {
+        outputF << val << ',';
+    }
+}
 
 class operator_UniAttr
 {   
@@ -63,31 +86,30 @@ class operator_UniAttr
                 // 清空表
                 m_FlowTable[hashVal].clear();
             }
-
+            m_FlowTable[hashVal].hashVal = hashVal;
             // 如果是TCP包
             if (packet->isPacketOfType(pcpp::TCP))
             {
                 pcpp::TcpLayer* tcpLayer = packet->getLayerOfType<pcpp::TcpLayer>();
                 pcpp::tcphdr* tcpHeader = tcpLayer->getTcpHeader();
-                m_FlowTable[hashVal].flag_tcp_seq.assign({tcpHeader->finFlag,
-                                                        tcpHeader->synFlag,
-                                                        tcpHeader->rstFlag,
-                                                        tcpHeader->pshFlag,
-                                                        tcpHeader->ackFlag,
-                                                        tcpHeader->urgFlag,
-                                                        tcpHeader->eceFlag,
-                                                        tcpHeader->cwrFlag});
-                                                        // 另一种可能是加入所有头作为表征
+                // tcp标识
+                m_FlowTable[hashVal].flag_fin_seq.push_back(tcpHeader->finFlag);
+                m_FlowTable[hashVal].flag_syn_seq.push_back(tcpHeader->synFlag);
+                m_FlowTable[hashVal].flag_rst_seq.push_back(tcpHeader->rstFlag);
+                m_FlowTable[hashVal].flag_psh_seq.push_back(tcpHeader->pshFlag);
+                m_FlowTable[hashVal].flag_ack_seq.push_back(tcpHeader->ackFlag);
+                m_FlowTable[hashVal].flag_urg_seq.push_back(tcpHeader->urgFlag);
+                m_FlowTable[hashVal].flag_ece_seq.push_back(tcpHeader->eceFlag);
+                m_FlowTable[hashVal].flag_cwr_seq.push_back(tcpHeader->cwrFlag);
+                // 另一种可能是加入所有头作为表征
+
                 m_FlowTable[hashVal].len_load_seq.push_back(tcpLayer->getLayerPayloadSize()); //放入负载长度
             }// 如果是UDP包
             else if(packet->isPacketOfType(pcpp::UDP))
             {
                 pcpp::UdpLayer* udpLayer = packet->getLayerOfType<pcpp::UdpLayer>();
                 pcpp::udphdr* udpHeader = udpLayer->getUdpHeader();
-                m_FlowTable[hashVal].flag_udp_seq.assign({udpHeader->portSrc,
-                                                        udpHeader->portDst,
-                                                        udpHeader->length});
-
+                m_FlowTable[hashVal].len_udp_seq.push_back(udpHeader->length);
                 m_FlowTable[hashVal].len_load_seq.push_back(udpLayer->getLayerPayloadSize()); //放入负载长度
             }
             else{
@@ -100,6 +122,9 @@ class operator_UniAttr
             m_FlowTable[hashVal].pac_len_seq.push_back(packet_length);
 
         }
+        
+        
+        
         void get_repr(){
             /*  get_repr：将map转换为list */
             for (auto& pair : m_FlowTable) {
@@ -107,6 +132,8 @@ class operator_UniAttr
                 attr_l.push_back(pair.second);
             }
         }
+
+
         void to_csv(std::string filename = "output.csv")
         {   //写入文件
 
@@ -122,9 +149,23 @@ class operator_UniAttr
                 // 遍历unordered_map并写入每个值
                 for (const auto& item : attr_l) {
                     // 写vector
+                    outputFile << item.hashVal << ',';
                     for (const auto& len : item.pac_len_seq) {
                         outputFile << len << ',';
                     }
+                    // printSequence(item.pac_len_seq,outputFile);
+                    // flag-tcp
+                    printSequence(item.flag_fin_seq,outputFile);
+                    printSequence(item.flag_syn_seq,outputFile);
+                    printSequence(item.flag_rst_seq,outputFile);
+                    printSequence(item.flag_psh_seq,outputFile);
+                    printSequence(item.flag_ack_seq,outputFile);
+                    printSequence(item.flag_urg_seq,outputFile);
+                    printSequence(item.flag_ece_seq,outputFile);
+                    printSequence(item.flag_cwr_seq,outputFile);
+                    // 
+                    printSequence(item.len_udp_seq,outputFile);
+                    printSequence(item.len_load_seq,outputFile);
                     outputFile << '\n';
                 }
 
@@ -135,4 +176,8 @@ class operator_UniAttr
         }
 };
     
+
+
+
+
 
