@@ -30,21 +30,22 @@ int main(int argc, char* argv[])
 		return 1;
 	}
 // =======================================================
-	Operator_flow_len_seq op_flow_len_seq;
+	operator_UniAttr op_uni_attr;
 
 	while(reader.getNextPacket(rawPacket))
 	{
+		// 解析数据包
 		pcpp::Packet parsedPacket(&rawPacket);
 
 		// verify the packet is IPv4
 		if (parsedPacket.isPacketOfType(pcpp::IPv4))
 		{	
 			// 准备搜集算子
-			op_flow_len_seq.haddle_packet(parsedPacket);
+			op_uni_attr.haddle_packet(&parsedPacket);
 		}
 		
 	}
-	op_flow_len_seq.to_csv();
+	op_uni_attr.to_csv();
 // =======================================================
 
 	return 0;

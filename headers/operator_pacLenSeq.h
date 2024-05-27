@@ -21,11 +21,11 @@ typedef int packet_len;
 // 提取出来的属性：全包长序列，为了以后添加更多属性写成结构体
 struct attr_UniAttri
 {
-    std::vector<packet_len> len_seq;
+    std::vector<packet_len> pac_len_seq;
     
     void clear()
 		{
-			len_seq.clear();
+			pac_len_seq.clear();
 		}
 };
 
@@ -52,11 +52,11 @@ class Operator_flow_len_seq
                 // 添加空信息
                 m_FlowTable[hashVal].clear();
                 // 加入包长
-                m_FlowTable[hashVal].len_seq.push_back(packet_length);
+                m_FlowTable[hashVal].pac_len_seq.push_back(packet_length);
             }
             else
             {
-                m_FlowTable[hashVal].len_seq.push_back(packet_length);
+                m_FlowTable[hashVal].pac_len_seq.push_back(packet_length);
             }
         }
         void get_repr(){
@@ -80,7 +80,7 @@ class Operator_flow_len_seq
                 // 遍历unordered_map并写入每个值
                 for (const auto& item : attr_l) {
                     // 写vector
-                    for (const auto& len : item.len_seq) {
+                    for (const auto& len : item.pac_len_seq) {
                         outputFile << len << ',';
                     }
                     outputFile << '\n';
