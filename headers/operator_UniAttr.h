@@ -11,7 +11,7 @@
 #include "PayloadLayer.h"
 #include "PacketUtils.h"
 #include "SystemUtils.h"
-
+#include <ctime>
 // 每条会话最多包数
 #define MAX_SIZE_PAC_LEN 50
 #define MAX_SIZE_LEN_UDP 50
@@ -21,8 +21,10 @@ struct attr_UniAttri
 {
     uint32_t hashVal;
 
-    // xx first_time;//首包时间
-    // std::vector<xx> time_seq;//时延序列
+    // timespec first_time;//首包时间:时间更大
+    long first_time;//首包时间:68年 max
+
+    std::vector<long long> time_seq;//时延序列
     std::vector<int> pac_len_seq;//包长序列
     std::vector<size_t> len_load_seq;//负载长度序列,bytes 
 
@@ -38,6 +40,9 @@ struct attr_UniAttri
 
     //udp标识序列
     std::vector<uint16_t> len_udp_seq;
+
+    // 计算时间用的一个流的上个包时间
+    timespec last_timestmap;
     void clear()
 		{   
             // first_time=0;
@@ -68,6 +73,22 @@ void printSequence(const std::vector<T>& seq, std::ofstream& outputF) {
     }
 }
 
+// timesepc结构体-差值-绝对值
+long long millisecondsDifference(const timespec& t1, const timespec& t2) {
+    // 大小比较，交换(不需要，因为接收包都是先后顺序的)
+
+    const timespec* later = &t1;
+    const timespec* earlier = &t2;
+    // if (t1.tv_sec < t2.tv_sec || (t1.tv_sec == t2.tv_sec && t1.tv_nsec < t2.tv_nsec)) {
+        // later = &t2;
+        // earlier = &t1;
+    // }
+
+    // 做差
+    long long diffInNs = static_cast<long long>(later->tv_sec - earlier->tv_sec) * 1000000000LL + (later->tv_nsec - earlier->tv_nsec);
+    return diffInNs / 1000000;  // 将纳秒转换为毫秒
+}
+
 class operator_UniAttr
 {   
     private:
@@ -79,14 +100,26 @@ class operator_UniAttr
         {
             // 根据一个包的五元组计算 会话ID
             uint32_t hashVal = pcpp::hash5Tuple(packet);
-
+            timespec new_timestmap = packet->getRawPacket()->getPacketTimeStamp();
             // 如果是新会话
             if (m_FlowTable.find(hashVal) == m_FlowTable.end())
             {   
                 // 清空表
                 m_FlowTable[hashVal].clear();
+
+                // 设定首包时间：
+                m_FlowTable[hashVal].first_time = new_timestmap.tv_sec;
+                // 更精确
+                // m_FlowTable[hashVal].first_time = new_timestmap;
             }
+            else{
+                long long delta_time = millisecondsDifference(new_timestmap,m_FlowTable[hashVal].last_timestmap);
+                m_FlowTable[hashVal].time_seq.push_back(delta_time);
+            }
+            m_FlowTable[hashVal].last_timestmap = new_timestmap;
+
             m_FlowTable[hashVal].hashVal = hashVal;
+
             // 如果是TCP包
             if (packet->isPacketOfType(pcpp::TCP))
             {
