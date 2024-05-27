@@ -12,6 +12,7 @@
 #include "PacketUtils.h"
 #include "SystemUtils.h"
 #include <ctime>
+#include<fstream> 
 // 每条会话最多包数
 #define MAX_SIZE_PAC_LEN 50
 #define MAX_SIZE_LEN_UDP 50
@@ -67,7 +68,7 @@ struct attr_UniAttri
 };
 
 template<typename T>
-void printSequence(const std::vector<T>& seq, std::ofstream& outputF) {
+void sequence_to_csv(const std::vector<T>& seq, std::ofstream& outputF) {
     for (const auto& val : seq) {
         outputF << val << ',';
     }
@@ -186,19 +187,19 @@ class operator_UniAttr
                     for (const auto& len : item.pac_len_seq) {
                         outputFile << len << ',';
                     }
-                    // printSequence(item.pac_len_seq,outputFile);
+                    // sequence_to_csv(item.pac_len_seq,outputFile);
                     // flag-tcp
-                    printSequence(item.flag_fin_seq,outputFile);
-                    printSequence(item.flag_syn_seq,outputFile);
-                    printSequence(item.flag_rst_seq,outputFile);
-                    printSequence(item.flag_psh_seq,outputFile);
-                    printSequence(item.flag_ack_seq,outputFile);
-                    printSequence(item.flag_urg_seq,outputFile);
-                    printSequence(item.flag_ece_seq,outputFile);
-                    printSequence(item.flag_cwr_seq,outputFile);
+                    sequence_to_csv(item.flag_fin_seq,outputFile);
+                    sequence_to_csv(item.flag_syn_seq,outputFile);
+                    sequence_to_csv(item.flag_rst_seq,outputFile);
+                    sequence_to_csv(item.flag_psh_seq,outputFile);
+                    sequence_to_csv(item.flag_ack_seq,outputFile);
+                    sequence_to_csv(item.flag_urg_seq,outputFile);
+                    sequence_to_csv(item.flag_ece_seq,outputFile);
+                    sequence_to_csv(item.flag_cwr_seq,outputFile);
                     // 
-                    printSequence(item.len_udp_seq,outputFile);
-                    printSequence(item.len_load_seq,outputFile);
+                    sequence_to_csv(item.len_udp_seq,outputFile);
+                    sequence_to_csv(item.len_load_seq,outputFile);
                     outputFile << '\n';
                 }
 
