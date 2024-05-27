@@ -1,0 +1,15 @@
+这个文件夹用来存放处理的脚本
+```
+locate .pcap>pcap_assets.txt
+
+
+find . -name "*.pcap" -exec ls -l {} \; >> pcap_assets.txt
+
+
+chmod +x get_size.sh
+./get_size.sh pcap_assets.txt pcap_assets_size.txt
+```
+
+
+
+测试：/home/njust/数据集/数据集调研/pcap/synthetic_attack/dataset/anonymized/full_anonymized/Saturday_2021-04-17_0357.pcap  615M

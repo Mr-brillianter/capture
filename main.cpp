@@ -2,17 +2,19 @@
 #include <IPv4Layer.h>
 #include <Packet.h>
 #include <PcapFileDevice.h>
+#include "headers/operator_UniAttr.h"
+#include <chrono>
+
 
 int main(int argc, char* argv[])
 {	
-	// 输入一个pcap的path
+	// 输入一个pcap的path, TODO:输入2：算子类型
 	if (argc!=2)
 	{
 		std::cerr <<"params count wrong"<<std::endl;
 	}
-	std::cout << argv[1]<< std::endl;
 	
-	// open a pcap file for reading
+	// 打开pcap文件，获得reader
 	pcpp::PcapFileReaderDevice reader(argv[1]);
 	if (!reader.open())
 	{
@@ -20,33 +22,30 @@ int main(int argc, char* argv[])
 		return 1;
 	}
 
-	// read the first (and only) packet from the file
+	// 判断能否读包
 	pcpp::RawPacket rawPacket;
 	if (!reader.getNextPacket(rawPacket))
 	{
 		std::cerr << "Couldn't read the first packet in the file" << std::endl;
 		return 1;
 	}
+// =======================================================
+	Operator_flow_len_seq op_flow_len_seq;
 
-	// parse the raw packet into a parsed packet
-	pcpp::Packet parsedPacket(&rawPacket);
-
-	// verify the packet is IPv4
-	if (parsedPacket.isPacketOfType(pcpp::IPv4))
+	while(reader.getNextPacket(rawPacket))
 	{
-		// extract source and dest IPs
-		pcpp::IPv4Address srcIP = parsedPacket.getLayerOfType<pcpp::IPv4Layer>()->getSrcIPv4Address();
-		pcpp::IPv4Address destIP = parsedPacket.getLayerOfType<pcpp::IPv4Layer>()->getDstIPv4Address();
+		pcpp::Packet parsedPacket(&rawPacket);
 
-		// print source and dest IPs
-		std::cout
-			<< "Source IP is '" << srcIP << "'; "
-			<< "Dest IP is '" << destIP << "'"
-			<< std::endl;
+		// verify the packet is IPv4
+		if (parsedPacket.isPacketOfType(pcpp::IPv4))
+		{	
+			// 准备搜集算子
+			op_flow_len_seq.haddle_packet(parsedPacket);
+		}
+		
 	}
-
-	// close the file
-	reader.close();
+	op_flow_len_seq.to_csv();
+// =======================================================
 
 	return 0;
 }
