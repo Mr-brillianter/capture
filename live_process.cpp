@@ -52,6 +52,7 @@ void startCapture(pcpp::PcapLiveDevice *device, operator_UniAttr *_op_uni_attr)
 }
 void stopCapture(pcpp::PcapLiveDevice *device, operator_UniAttr *_op_uni_attr)
 {
+	std::cout<<"包个数："<<_op_uni_attr->packet_count<<std::endl;
 	// 停止捕获
 	device->stopCapture();
 
@@ -70,9 +71,7 @@ int main(int argc, char *argv[])
 	pcpp::PcapLiveDevice *dev = init("enp7s0");
 
 	startCapture(dev, op_uni_attr);
-	//=====================================================捕获一段时间的数据包，例如10秒===============================================
-	std::this_thread::sleep_for(std::chrono::seconds(10));
-
+	std::this_thread::sleep_for(std::chrono::seconds(20));	//捕获一段时间的数据包，例如10秒
 	stopCapture(dev, op_uni_attr);
 	
 	delete op_uni_attr;

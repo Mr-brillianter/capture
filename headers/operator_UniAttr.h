@@ -17,11 +17,20 @@
 #define MAX_SIZE_PAC_LEN 50
 #define MAX_SIZE_UDP_LEN 50
 
+enum protocol_trans{
+    tcp,
+    udp,
+    icmp
+};
 // 提取出来的统一属性
 struct attr_UniAttri
 {
     uint32_t hashVal;
-
+    pcpp::IPAddress SrcIP;
+    pcpp::IPAddress DstIP;
+    uint16_t  SrcPort;
+    uint16_t  DstPort;
+    protocol_trans Protocol;
     // timespec first_time;//首包时间:时间更大
     long first_time;//首包时间:68年 max
 
@@ -46,7 +55,10 @@ struct attr_UniAttri
     timespec last_timestmap;
     void clear()
 		{   
-            // first_time=0;
+            first_time=0;
+            SrcPort=0;
+            DstPort = 0;
+
             // vec.clear();
 		}
     void fullfill()
@@ -75,7 +87,7 @@ void sequence_to_csv(const std::vector<T>& seq, std::ofstream& outputF) {
     }
 }
 
-// timesepc结构体-差值-绝对值
+// timesepc结构体-差的绝对值
 long long millisecondsDifference(const timespec& t1, const timespec& t2) {
     // 大小比较，交换(不需要，因为接收包都是先后顺序的)
 
@@ -97,10 +109,13 @@ class operator_UniAttr
         //给定ID，查找 
         std::unordered_map<uint32_t, attr_UniAttri> m_FlowTable;
         std::vector<attr_UniAttri> attr_l;
+       
     public:
+        long long  packet_count =0;
         void haddle_packet(pcpp::Packet* packet)
         {
             // 根据一个包的五元组计算 会话ID
+            packet_count++;
             uint32_t hashVal = pcpp::hash5Tuple(packet);
             timespec new_timestmap = packet->getRawPacket()->getPacketTimeStamp();
             // 如果是新会话
@@ -109,8 +124,26 @@ class operator_UniAttr
                 // 清空表
                 m_FlowTable[hashVal].clear();
 
-                // 设定首包时间：
+                // 设定首包时间和五元组：
                 m_FlowTable[hashVal].first_time = new_timestmap.tv_sec;
+                m_FlowTable[hashVal].SrcIP = packet->getLayerOfType<pcpp::IPv4Layer>()->getSrcIPAddress() ;
+                m_FlowTable[hashVal].DstIP = packet->getLayerOfType<pcpp::IPv4Layer>()->getDstIPAddress() ;
+                if (packet->isPacketOfType(pcpp::TCP))
+                {
+                    m_FlowTable[hashVal].SrcPort = packet->getLayerOfType<pcpp::TcpLayer>()-> getSrcPort() ;
+                    m_FlowTable[hashVal].DstPort = packet->getLayerOfType<pcpp::TcpLayer>()-> getDstPort() ;
+                    m_FlowTable[hashVal].Protocol = tcp;
+                }
+                else if(packet->isPacketOfType(pcpp::UDP))
+                {
+                    m_FlowTable[hashVal].SrcPort = packet->getLayerOfType<pcpp::UdpLayer>()-> getSrcPort() ;
+                    m_FlowTable[hashVal].DstPort = packet->getLayerOfType<pcpp::UdpLayer>()-> getDstPort() ;
+                    m_FlowTable[hashVal].Protocol = udp;
+                }
+                else{
+                    m_FlowTable[hashVal].Protocol = icmp;
+                }
+
                 // 更精确
                 // m_FlowTable[hashVal].first_time = new_timestmap;
             }
@@ -183,8 +216,14 @@ class operator_UniAttr
             else{
                 // 遍历unordered_map并写入每个值
                 for (const auto& item : attr_l) {
-                    // 写vector
+                    // 写入hash和五元组
                     outputFile << item.hashVal << ',';
+                    outputFile << item.SrcIP.toString() << ',';
+                    outputFile << item.DstIP.toString() << ',';
+                    outputFile << item.SrcPort << ',';
+                    outputFile << item.DstPort << ',';
+                    outputFile << item.Protocol << ',';
+                    
                     for (const auto& len : item.pac_len_seq) {
                         outputFile << len << ',';
                     }
@@ -202,7 +241,7 @@ class operator_UniAttr
                     sequence_to_csv(item.len_udp_seq,outputFile);
                     sequence_to_csv(item.len_load_seq,outputFile);
                     outputFile << '\n';
-                }
+                    }
 
             // 关闭文件
             outputFile.close();
