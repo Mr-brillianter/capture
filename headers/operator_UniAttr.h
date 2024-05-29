@@ -17,7 +17,7 @@
 #define MAX_SIZE_PAC_LEN 50
 #define MAX_SIZE_UDP_LEN 50
 
-enum protocol_trans{
+enum ProtocolTrans{
     tcp,
     udp,
     icmp
@@ -30,7 +30,7 @@ struct attr_UniAttri
     pcpp::IPAddress DstIP;
     uint16_t  SrcPort;
     uint16_t  DstPort;
-    protocol_trans Protocol;
+    ProtocolTrans Protocol;
     // timespec first_time;//首包时间:时间更大
     long first_time;//首包时间:68年 max
 
