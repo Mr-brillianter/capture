@@ -1,4 +1,4 @@
-// TODO：移除不用的头文件
+// TODO：移除不用的头文件 2.输出增加IP和端口
 #pragma once
 
 #include <vector>
@@ -15,9 +15,9 @@
 #include<fstream> 
 // 每条会话最多包数
 #define MAX_SIZE_PAC_LEN 50
-#define MAX_SIZE_LEN_UDP 50
+#define MAX_SIZE_UDP_LEN 50
 
-// 提取出来的属性
+// 提取出来的统一属性
 struct attr_UniAttri
 {
     uint32_t hashVal;
@@ -67,6 +67,7 @@ struct attr_UniAttri
     }
 };
 
+// 泛型
 template<typename T>
 void sequence_to_csv(const std::vector<T>& seq, std::ofstream& outputF) {
     for (const auto& val : seq) {
