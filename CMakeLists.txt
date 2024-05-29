@@ -6,6 +6,11 @@ set(CMAKE_CXX_STANDARD 11)
 # popen()/pclose() are not C++ standards
 set(CMAKE_CXX_EXTENSIONS ON)
 
+# 确保CMake的模块路径包含可以找到MyLibConfig.cmake的路径
+# list(APPEND CMAKE_MODULE_PATH "/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/lib/cmake/pcapplusplus")
+
+set(PcapPlusPlus_ROOT "/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/lib/cmake")
+
 find_package(PcapPlusPlus REQUIRED)
 
 add_executable("${PROJECT_NAME}" live_process.cpp)
