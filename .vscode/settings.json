@@ -50,6 +50,9 @@
         "ratio": "cpp",
         "iomanip": "cpp",
         "map": "cpp",
-        "thread": "cpp"
+        "thread": "cpp",
+        "cinttypes": "cpp",
+        "forward_list": "cpp",
+        "valarray": "cpp"
     }
 }
