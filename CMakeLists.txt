@@ -15,7 +15,7 @@ set(PcapPlusPlus_ROOT "/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9
 
 find_package(PcapPlusPlus REQUIRED)
 
-add_executable("${PROJECT_NAME}" pcap_process.cpp)
+add_executable("${PROJECT_NAME}" live_process_pac.cpp)
 # We want to have the binary compiled in the same folder as the .cpp to be near the PCAP file
 set_target_properties("${PROJECT_NAME}" PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
 # Link with Pcap++ libraries

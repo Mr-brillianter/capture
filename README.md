@@ -46,3 +46,8 @@ In order to build the application please use the following parameters in CMake c
  - `-DPcapPlusPlus_ROOT=<PACKAGE_DIR>` - where `PACKAGE_DIR` is PcapPlusPlus package path
  - `-DPCAP_ROOT=<WinPcap_OR_Npcap_DIR>` - ONLY REQUIRED ON WINDOWS, `WinPcap_OR_Npcap_DIR` is WinPcap/Npcap SDK path
  - `-DPacket_ROOT=<WinPcap_OR_Npcap_DIR>` - ONLY REQUIRED ON WINDOWS, `WinPcap_OR_Npcap_DIR` is WinPcap/Npcap SDK path
+# error: ‘icmphdr’ is not a member of ‘pcpp’; did you mean ‘iphdr’?:忘记包含头文件了
+#include <IcmpLayer.h>
+# error:tcp_attribute(&parsedPacket); ‘parsedPacket’ declared as reference but not initialized:实例语法错了
+tcp_attribute TcpAttr(&parsedPacket);
+

@@ -55,7 +55,7 @@ struct attr_UniAttri
     std::vector<uint16_t> len_udp_seq;
 
     // 计算时间用的一个流的上个包时间
-    timespec last_timestmap;
+    timespec last_timestamp;
     void clear()
 		{   
             first_time=0;
@@ -120,7 +120,7 @@ class operator_UniAttr
             // 根据一个包的五元组计算 会话ID
             packet_count++;
             uint32_t hashVal = pcpp::hash5Tuple(packet);
-            timespec new_timestmap = packet->getRawPacket()->getPacketTimeStamp();
+            timespec new_timestamp = packet->getRawPacket()->getPacketTimeStamp();
             // 如果是新会话
             if (m_FlowTable.find(hashVal) == m_FlowTable.end())
             {   
@@ -128,7 +128,7 @@ class operator_UniAttr
                 m_FlowTable[hashVal].clear();
 
                 // 设定首包时间和五元组：
-                m_FlowTable[hashVal].first_time = new_timestmap.tv_sec;
+                m_FlowTable[hashVal].first_time = new_timestamp.tv_sec;
                 m_FlowTable[hashVal].SrcIP = packet->getLayerOfType<pcpp::IPv4Layer>()->getSrcIPAddress() ;
                 m_FlowTable[hashVal].DstIP = packet->getLayerOfType<pcpp::IPv4Layer>()->getDstIPAddress() ;
                 if (packet->isPacketOfType(pcpp::TCP))
@@ -148,13 +148,13 @@ class operator_UniAttr
                 }
 
                 // 更精确
-                // m_FlowTable[hashVal].first_time = new_timestmap;
+                // m_FlowTable[hashVal].first_time = new_timestamp;
             }
             else{
-                long long delta_time = millisecondsDifference(new_timestmap,m_FlowTable[hashVal].last_timestmap);
+                long long delta_time = millisecondsDifference(new_timestamp,m_FlowTable[hashVal].last_timestamp);
                 m_FlowTable[hashVal].time_seq.push_back(delta_time);
             }
-            m_FlowTable[hashVal].last_timestmap = new_timestmap;
+            m_FlowTable[hashVal].last_timestamp = new_timestamp;
 
             m_FlowTable[hashVal].hashVal = hashVal;
 
@@ -336,7 +336,7 @@ std::string uploadJsonToElasticsearch(const std::string& url, const std::string&
                     j["rst"] = item.flag_rst_seq;
                     j["psh"] = item.flag_psh_seq;
                     j["ack"] = item.flag_ack_seq;
-                    j["yrg"] = item.flag_urg_seq;
+                    j["urg"] = item.flag_urg_seq;
                     j["ece"] = item.flag_ece_seq;
                     j["cwr"] = item.flag_cwr_seq;
                     //
@@ -347,7 +347,7 @@ std::string uploadJsonToElasticsearch(const std::string& url, const std::string&
                 std::string json_data = j.dump();
                 std::cout << "asaa 响应: "  << std::endl;
                 //发送 JSON-Sring 到 Elasticsearch
-                std::string esResponse = uploadJsonToElasticsearch("http://localhost:9200/exampleanalyzer/_doc", json_data);
+                std::string esResponse = uploadJsonToElasticsearch("http://localhost:9200/example_analyzer/_doc", json_data);
                 std::cout << "Elasticsearch 响应: " << esResponse << std::endl;
                 }
             }
