@@ -19,16 +19,24 @@ void onPacketArrives(pcpp::RawPacket* packet, pcpp::PcapLiveDevice *dev, void *c
 	{
 		if (parsedPacket.isPacketOfType(pcpp::TCP))
 		{
-			tcp_attribute TcpAttr(&parsedPacket);
+			tcp_attribute PacAttr(&parsedPacket);
+			PacAttr.attr2json();
+			PacAttr.json2db();
 		}
 		else if(parsedPacket.isPacketOfType(pcpp::UDP))
 		{
-			udp_attribute UdpAttr(&parsedPacket);
+			udp_attribute PacAttr(&parsedPacket);
+			PacAttr.attr2json();
+			PacAttr.json2db();
 		}
 		else if (parsedPacket.isPacketOfType(pcpp::ICMP))
 		{
-			icmp_attribute IcmpAttr(&parsedPacket);
+			icmp_attribute PacAttr(&parsedPacket);
+			PacAttr.attr2json();
+			PacAttr.json2db();
 		}
+		
+
 	}
 }
 

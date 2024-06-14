@@ -26,35 +26,52 @@ enum ProtocolTrans
     icmp
 };
 
-// 数据包基类，一般不直接调用
-class packet_attribute
+// ipv4基类，一般不直接调用
+class ipv4_attribute
 {
 private:
-    uint32_t hashVal;   // 五元组计算的流ID
-    int packet_length;  // 包长度
+    uint32_t hash_val;   // 五元组计算的流ID
+    int packet_len;  // 包长度
     timespec timestamp; // 时间戳
     std::string src_ip; // 源ip
     std::string dst_ip; // 目的ip
+    
+    // ipv4 属性
+    uint8_t ttl;// 生存时间
+    uint8_t tos;// 服务类型
+    uint16_t id;// 标识
+    uint16_t offset;// 偏移
+    uint8_t protocol_ip; //ip包类型
 public:
     uint16_t src_port;      // 源端口,icmp没有
     uint16_t dst_port;      // 目的端口,icmp没有
     ProtocolTrans protocol; // 传输层协议类型
-    packet_attribute(pcpp::Packet *packet);
-    ~packet_attribute(){};
+    uint16_t len_load;      // 负载长度
 
-    nlohmann::json j;
+    
+    ipv4_attribute(pcpp::Packet *packet);// 构造函数
+    ~ipv4_attribute(){};// 析构函数
+
+    nlohmann::json j;//属性json
     virtual void attr2json()
     { // 转到json
-        j["name"] = "example";
-        j["hashVal"] = hashVal;
-        j["SrcIP"] = src_ip;
-        j["DstIP"] = dst_ip;
-        j["SrcPort"] = src_port;
-        j["DstPort"] = dst_port;
-        j["Protocol"] = protocol;
-        j["packet_length"] = packet_length;
+
+        j["hash_val"] = hash_val;
+        j["src_ip"] = src_ip;
+        j["dst_ip"] = dst_ip;
+        j["src_port"] = src_port;
+        j["dst_port"] = dst_port;
+        j["protocol"] = protocol;
+        j["packet_len"] = packet_len;
         j["tv_nsec"] = timestamp.tv_nsec;
         j["tv_sec"] = timestamp.tv_sec;
+        j["len_load"] = len_load;
+
+        j["ip"]["ttl"]=ttl;
+        j["ip"]["tos"]=tos;
+        j["ip"]["id"]=id;
+        j["ip"]["offset"]=offset;
+        j["ip"]["protocol_ip"]=protocol_ip;
     };
     void json2db()
     { // 送到数据库
@@ -65,12 +82,12 @@ public:
 };
 
 // 构造函数
-packet_attribute::packet_attribute(pcpp::Packet *packet)
+ipv4_attribute::ipv4_attribute(pcpp::Packet *packet)
 {
     // 根据一个包的五元组，计算流ID
-    hashVal = pcpp::hash5Tuple(packet);
+    hash_val = pcpp::hash5Tuple(packet);
     // 获取包长度
-    packet_length = packet->getRawPacket()->getRawDataLen();
+    packet_len = packet->getRawPacket()->getRawDataLen();
     // 获取时间戳
     timestamp = packet->getRawPacket()->getPacketTimeStamp();
     // 获取包的五元组，存起来便于检索
@@ -79,64 +96,55 @@ packet_attribute::packet_attribute(pcpp::Packet *packet)
 }
 
 // 构造一个tcp包属性类
-class tcp_attribute : public packet_attribute
+class tcp_attribute : public ipv4_attribute
 {
 private:
-    uint16_t flag_fin;
-    uint16_t flag_syn;
-    uint16_t flag_rst;
-    uint16_t flag_psh;
-    uint16_t flag_ack;
-    uint16_t flag_urg;
-    uint16_t flag_ece;
-    uint16_t flag_cwr;
-    uint16_t len_load;
-
+    uint16_t flag;
+    // flag_fin,flag_syn,flag_rst,flag_psh,flag_ack,flag_urg,flag_ece,flag_cwr;
+    uint32_t sequence_num;
+    uint32_t ack_num;
+    uint16_t window_size;
 public:
     // 构造函数
-    tcp_attribute(pcpp::Packet *packet) : packet_attribute(packet)
+    tcp_attribute(pcpp::Packet *packet) : ipv4_attribute(packet)
     {
         protocol = tcp;
         pcpp::TcpLayer *tcpLayer = packet->getLayerOfType<pcpp::TcpLayer>();
         pcpp::tcphdr *tcpHeader = tcpLayer->getTcpHeader();
         src_port = packet->getLayerOfType<pcpp::TcpLayer>()->getSrcPort();
         dst_port = packet->getLayerOfType<pcpp::TcpLayer>()->getDstPort();
-        flag_fin = tcpHeader->finFlag;
-        flag_syn = tcpHeader->synFlag;
-        flag_rst = tcpHeader->rstFlag;
-        flag_psh = tcpHeader->pshFlag;
-        flag_ack = tcpHeader->ackFlag;
-        flag_urg = tcpHeader->urgFlag;
-        flag_ece = tcpHeader->eceFlag;
-        flag_cwr = tcpHeader->cwrFlag;
+        flag = 0x00;
+        flag = (tcpHeader->finFlag << 7)
+            | (tcpHeader->synFlag << 6)
+            | (tcpHeader->rstFlag << 5)
+            | (tcpHeader->pshFlag << 4)
+            | (tcpHeader->ackFlag << 3)
+            | (tcpHeader->urgFlag << 2)
+            | (tcpHeader->eceFlag << 1)
+            | (tcpHeader->cwrFlag << 0);
+        sequence_num = tcpHeader->sequenceNumber;
+        ack_num = tcpHeader->ackNumber;
         len_load = tcpLayer->getLayerPayloadSize();
+        window_size = tcpHeader->windowSize;
     }
     void attr2json() override
     { // 重载虚函数，实现额外字段转json
-        packet_attribute::attr2json();
-        j["fin"] = flag_fin;
-        j["syn"] = flag_syn;
-        j["rst"] = flag_rst;
-        j["psh"] = flag_psh;
-        j["ack"] = flag_ack;
-        j["urg"] = flag_urg;
-        j["ece"] = flag_ece;
-        j["cwr"] = flag_cwr;
-        j["len_load"] = len_load;
-        json2db();
+        ipv4_attribute::attr2json();
+        j["tcp"]["flag"] = flag;
+        j["tcp"]["sequence_num"] = sequence_num;
+        j["tcp"]["ack_num"] = ack_num;
+        j["tcp"]["window_size"] = window_size;
     }
 };
 
 // 构造一个udp包属性类
-class udp_attribute : public packet_attribute
+class udp_attribute : public ipv4_attribute
 {
 private:
     uint16_t len_udp;
-    uint16_t len_load;
-
 public:
     // 构造函数
-    udp_attribute(pcpp::Packet *packet) : packet_attribute(packet)
+    udp_attribute(pcpp::Packet *packet) : ipv4_attribute(packet)
     {
         // assert(packet->isPacketOfType(pcpp::UDP)); //DEBUG,RELEASE REMOVE!
         src_port = packet->getLayerOfType<pcpp::UdpLayer>()->getSrcPort();
@@ -150,23 +158,20 @@ public:
     }
     void attr2json() override
     { // 重载虚函数，实现额外字段转json
-        packet_attribute::attr2json();
-        j["len_udp"] = len_udp;
-        j["len_load"] = len_load;
-        json2db();
+        ipv4_attribute::attr2json();
+        j["udp"]["len_udp"] = len_udp;
     }
 };
 
 // 构造一个icmp包属性类
-class icmp_attribute : public packet_attribute
+class icmp_attribute : public ipv4_attribute
 {
 private:
     uint8_t icmp_code;
     uint8_t icmp_type;
-
 public:
     // 构造函数
-    icmp_attribute(pcpp::Packet *packet) : packet_attribute(packet)
+    icmp_attribute(pcpp::Packet *packet) : ipv4_attribute(packet)
     {
         // assert(packet->isPacketOfType(pcpp::ICMP)); //DEBUG,RELEASE REMOVE!
         src_port = 0; // no use
@@ -181,10 +186,9 @@ public:
     }
     void attr2json() override
     { // 重载虚函数，实现额外字段转json
-        packet_attribute::attr2json();
-        j["icmp_code"] = icmp_code;
-        j["icmp_type"] = icmp_type;
-        json2db();
+        ipv4_attribute::attr2json();
+        j["icmp"]["code"] = icmp_code;
+        j["icmp"]["type"] = icmp_type;
     }
 };
 
