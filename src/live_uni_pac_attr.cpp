@@ -67,7 +67,7 @@ int main(int argc, char *argv[])
 	pcpp::PcapLiveDevice *dev = init("enp7s0");
 
 	startCapture(dev, op_uni_attr);
-	std::this_thread::sleep_for(std::chrono::seconds(4));	//捕获一段时间的数据包，例如4秒
+	std::this_thread::sleep_for(std::chrono::seconds(20));	//捕获一段时间的数据包，例如4秒
 	stopCapture(dev);
 	
 	delete op_uni_attr;
