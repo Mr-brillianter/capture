@@ -13,6 +13,9 @@
 #include "SystemUtils.h"
 #include <ctime>
 #include<fstream> 
+#include<curl/curl.h>
+#include <nlohmann/json.hpp>
+
 // 每条会话最多包数
 #define MAX_SIZE_PAC_LEN 50
 #define MAX_SIZE_UDP_LEN 50
@@ -52,7 +55,7 @@ struct attr_UniAttri
     std::vector<uint16_t> len_udp_seq;
 
     // 计算时间用的一个流的上个包时间
-    timespec last_timestmap;
+    timespec last_timestamp;
     void clear()
 		{   
             first_time=0;
@@ -117,7 +120,7 @@ class operator_UniAttr
             // 根据一个包的五元组计算 会话ID
             packet_count++;
             uint32_t hashVal = pcpp::hash5Tuple(packet);
-            timespec new_timestmap = packet->getRawPacket()->getPacketTimeStamp();
+            timespec new_timestamp = packet->getRawPacket()->getPacketTimeStamp();
             // 如果是新会话
             if (m_FlowTable.find(hashVal) == m_FlowTable.end())
             {   
@@ -125,7 +128,7 @@ class operator_UniAttr
                 m_FlowTable[hashVal].clear();
 
                 // 设定首包时间和五元组：
-                m_FlowTable[hashVal].first_time = new_timestmap.tv_sec;
+                m_FlowTable[hashVal].first_time = new_timestamp.tv_sec;
                 m_FlowTable[hashVal].SrcIP = packet->getLayerOfType<pcpp::IPv4Layer>()->getSrcIPAddress() ;
                 m_FlowTable[hashVal].DstIP = packet->getLayerOfType<pcpp::IPv4Layer>()->getDstIPAddress() ;
                 if (packet->isPacketOfType(pcpp::TCP))
@@ -145,13 +148,13 @@ class operator_UniAttr
                 }
 
                 // 更精确
-                // m_FlowTable[hashVal].first_time = new_timestmap;
+                // m_FlowTable[hashVal].first_time = new_timestamp;
             }
             else{
-                long long delta_time = millisecondsDifference(new_timestmap,m_FlowTable[hashVal].last_timestmap);
+                long long delta_time = millisecondsDifference(new_timestamp,m_FlowTable[hashVal].last_timestamp);
                 m_FlowTable[hashVal].time_seq.push_back(delta_time);
             }
-            m_FlowTable[hashVal].last_timestmap = new_timestmap;
+            m_FlowTable[hashVal].last_timestamp = new_timestamp;
 
             m_FlowTable[hashVal].hashVal = hashVal;
 
@@ -191,7 +194,73 @@ class operator_UniAttr
 
         }
         
-        
+        struct MemoryStruct {
+    char* memory;
+    size_t size;
+};
+
+static size_t WriteCallback(void* contents, size_t size, size_t nmemb, void* userp) {
+    size_t realsize = size * nmemb;
+    struct MemoryStruct* mem = (struct MemoryStruct*)userp;
+
+    char* ptr = (char*)realloc(mem->memory, mem->size + realsize + 1);
+    if (ptr == NULL) {
+        std::cerr << "Not enough memory (realloc returned NULL)\n";
+        return 0;
+    }
+
+    mem->memory = ptr;
+    memcpy(&(mem->memory[mem->size]), contents, realsize);
+    mem->size += realsize;
+    mem->memory[mem->size] = 0;
+
+    return realsize;
+}
+
+std::string uploadJsonToElasticsearch(const std::string& url, const std::string& jsonData) {
+    CURL* curl;
+    CURLcode res;
+    struct curl_slist* headers = NULL;
+    struct MemoryStruct chunk;
+
+    chunk.memory = (char*)malloc(1);  // will be grown as needed by the realloc above
+    chunk.size = 0;
+
+    curl = curl_easy_init();
+    if (!curl) {
+        return "Error initializing CURL";
+    }
+
+    curl_easy_setopt(curl, CURLOPT_VERBOSE, 1L);
+    curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
+
+    headers = curl_slist_append(headers, "Content-Type: application/json");
+    curl_easy_setopt(curl, CURLOPT_HTTPHEADER, headers);
+
+    curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, WriteCallback);
+    curl_easy_setopt(curl, CURLOPT_WRITEDATA, (void*)&chunk);
+
+    curl_easy_setopt(curl, CURLOPT_POSTFIELDS, jsonData.c_str());
+    curl_easy_setopt(curl, CURLOPT_POSTFIELDSIZE, jsonData.length());
+
+    res = curl_easy_perform(curl);
+
+    long responseCode;
+    curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &responseCode);
+
+    std::cout << "Response Code: " << responseCode << std::endl;
+
+    std::string response(chunk.memory, chunk.size);
+
+    // Clean up
+    free(chunk.memory);
+    curl_easy_cleanup(curl);
+    curl_slist_free_all(headers);
+
+    return response;
+}
+
+
         
         void get_repr(){
             /*  get_repr：将map转换为list */
@@ -202,52 +271,87 @@ class operator_UniAttr
         }
 
 
-        void to_csv(std::string filename = "output.csv")
-        {   //写入文件
+        // void to_csv(std::string filename = "output.csv")
+        // {   //写入文件
 
-            get_repr();
+        //     get_repr();
             
-            // CSV文件操作
-            std::ofstream outputFile(filename);
-            if (!outputFile.is_open()) {
-                std::cerr << "Failed to open output file." << std::endl;
-                return;
-            }
-            else{
-                // 遍历unordered_map并写入每个值
-                for (const auto& item : attr_l) {
-                    // 写入hash和五元组
-                    outputFile << item.hashVal << ',';
-                    outputFile << item.SrcIP.toString() << ',';
-                    outputFile << item.DstIP.toString() << ',';
-                    outputFile << item.SrcPort << ',';
-                    outputFile << item.DstPort << ',';
-                    outputFile << item.Protocol << ',';
+        //     // CSV文件操作
+        //     std::ofstream outputFile(filename);
+        //     if (!outputFile.is_open()) {
+        //         std::cerr << "Failed to open output file." << std::endl;
+        //         return;
+        //     }
+        //     else{
+        //         // 遍历unordered_map并写入每个值
+        //         for (const auto& item : attr_l) {
+        //             // 写入hash和五元组
+        //             outputFile << item.hashVal << ',';
+        //             outputFile << item.SrcIP.toString() << ',';
+        //             outputFile << item.DstIP.toString() << ',';
+        //             outputFile << item.SrcPort << ',';
+        //             outputFile << item.DstPort << ',';
+        //             outputFile << item.Protocol << ',';
                     
-                    for (const auto& len : item.pac_len_seq) {
-                        outputFile << len << ',';
-                    }
-                    // sequence_to_csv(item.pac_len_seq,outputFile);
-                    // flag-tcp
-                    sequence_to_csv(item.flag_fin_seq,outputFile);
-                    sequence_to_csv(item.flag_syn_seq,outputFile);
-                    sequence_to_csv(item.flag_rst_seq,outputFile);
-                    sequence_to_csv(item.flag_psh_seq,outputFile);
-                    sequence_to_csv(item.flag_ack_seq,outputFile);
-                    sequence_to_csv(item.flag_urg_seq,outputFile);
-                    sequence_to_csv(item.flag_ece_seq,outputFile);
-                    sequence_to_csv(item.flag_cwr_seq,outputFile);
-                    // 
-                    sequence_to_csv(item.len_udp_seq,outputFile);
-                    sequence_to_csv(item.len_load_seq,outputFile);
-                    outputFile << '\n';
-                    }
+        //             for (const auto& len : item.pac_len_seq) {
+        //                 outputFile << len << ',';
+        //             }
+        //             // sequence_to_csv(item.pac_len_seq,outputFile);
+        //             // flag-tcp
+        //             sequence_to_csv(item.flag_fin_seq,outputFile);
+        //             sequence_to_csv(item.flag_syn_seq,outputFile);
+        //             sequence_to_csv(item.flag_rst_seq,outputFile);
+        //             sequence_to_csv(item.flag_psh_seq,outputFile);
+        //             sequence_to_csv(item.flag_ack_seq,outputFile);
+        //             sequence_to_csv(item.flag_urg_seq,outputFile);
+        //             sequence_to_csv(item.flag_ece_seq,outputFile);
+        //             sequence_to_csv(item.flag_cwr_seq,outputFile);
+        //             // 
+        //             sequence_to_csv(item.len_udp_seq,outputFile);
+        //             sequence_to_csv(item.len_load_seq,outputFile);
+        //             outputFile << '\n';
+        //             }
 
-            // 关闭文件
-            outputFile.close();
+        //     // 关闭文件
+        //     outputFile.close();
+        //     }
+
+        // }
+        void to_csv(){
+             std::cout << " 响应: "  << std::endl;
+             get_repr();
+                for (const auto& item : attr_l) {
+                nlohmann::json j;
+                    j["name"] = "example";
+                    j["hashVal"] = item.hashVal;
+                    j["SrcIP"] = item.SrcIP.toString();
+                    j["DstIP"] = item.DstIP.toString();
+                    j["SrcPort"] = item.SrcPort;
+                    j["DstPort"] = item.DstPort;
+                    j["Protocol"] = item.Protocol;
+                    //
+                    j["len_seq"] = item.pac_len_seq;
+                    j["fin"] = item.flag_fin_seq;
+                    j["syn"] = item.flag_syn_seq;
+                    j["rst"] = item.flag_rst_seq;
+                    j["psh"] = item.flag_psh_seq;
+                    j["ack"] = item.flag_ack_seq;
+                    j["urg"] = item.flag_urg_seq;
+                    j["ece"] = item.flag_ece_seq;
+                    j["cwr"] = item.flag_cwr_seq;
+                    //
+                    j["udp_seq"] = item.len_udp_seq;
+                    j["load_seq"] = item.len_load_seq;
+                
+                // 将构建好的 JSON 对象转换为字符串
+                std::string json_data = j.dump();
+                std::cout << "asaa 响应: "  << std::endl;
+                //发送 JSON-Sring 到 Elasticsearch
+                std::string esResponse = uploadJsonToElasticsearch("http://localhost:9200/example_analyzer/_doc", json_data);
+                std::cout << "Elasticsearch 响应: " << esResponse << std::endl;
+                }
             }
 
-        }
 };
     
 
