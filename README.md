@@ -38,11 +38,16 @@ Statistics for network device: enp7s0
 # 头文件说明：封装了几种可能的实现
         headers/
         ├── es.h ES数据库存放json
-        ├── LinkedQueueFlow.h 
+        ├── LinkedQueueFlow.h 未使用
         ├── operator_pacLenSeq.h 只存流长度序列
         ├── operator_UniAttr.h   只存流统一表征
-        ├── packet_attribute.h   存包的统一表征，但是使用多个类
+        ├── packet_attribute.h   存包的统一表征，但是三种传输层使用三个类
         └── uniReprPacket.h       存包的统一表征，使用一个类
+        src/
+        ├── pcap_process.cpp 类似live_process.cpp，输入pcap文件，输出流属性csv
+        ├── live_process.cpp 从在线捕获到流属性放入csv（被注释）或ES数据库
+        ├── live_process_pac.cpp 包级别进行处理，与packet_attribute.h中的抽象配合
+        ├── live_uni_pac_attr.cpp 包级别进行处理，从在线抓包到包的统一属性放入ES
 # ES：
 在 Elasticsearch 的 _bulk API 中，update 操作可以与 doc 和 script 参数一起使用，但它们并不是一一对应的。
 

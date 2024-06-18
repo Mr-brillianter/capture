@@ -35,8 +35,6 @@ void onPacketArrives(pcpp::RawPacket* packet, pcpp::PcapLiveDevice *dev, void *c
 			PacAttr.attr2json();
 			PacAttr.json2db();
 		}
-		
-
 	}
 }
 
@@ -52,25 +50,6 @@ pcpp::PcapLiveDevice* init(std::string interfaceNameOrIP = "enp7s0")
 	}
 	return device;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 void startCapture(pcpp::PcapLiveDevice *device,int* ptr_null)
 {
