@@ -39,9 +39,11 @@ std::string uploadJsonToElasticsearch(const std::string& url, const std::string&
         return "Error initializing CURL";
     }
 
-    curl_easy_setopt(curl, CURLOPT_VERBOSE, 1L);
-    curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
+    curl_easy_setopt(curl, CURLOPT_VERBOSE, 0L);
+    // curl_easy_setopt(curl, CURLOPT_NOPROGRESS, 0L);
 
+    curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
+    curl_easy_setopt(curl, CURLOPT_STDERR, NULL);
     headers = curl_slist_append(headers, "Content-Type: application/json");
     curl_easy_setopt(curl, CURLOPT_HTTPHEADER, headers);
 
@@ -56,7 +58,10 @@ std::string uploadJsonToElasticsearch(const std::string& url, const std::string&
     long responseCode;
     curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &responseCode);
 
-    std::cout << "Response Code: " << responseCode << std::endl;
+    if (responseCode!=200)
+    {
+        std::cout << "Response Code: " << responseCode << std::endl;
+    }
 
     std::string response(chunk.memory, chunk.size);
 

@@ -18,7 +18,7 @@
 #include "es.h"
 
 // 最大队列长度（调整以获得最佳速度）
-#define MAX_QUEUE_LENGTH 100
+#define MAX_QUEUE_LENGTH 1000
 // 传输协议枚举
 enum ProtocolTrans
 {
@@ -186,32 +186,22 @@ public:
         packet_count++;
         queue_len++;
         // json_queue.push_back(packet_attr.getjson());
-        // json_data += "{ \"index\" : {} }\n"+ packet_attr.getjson() + '\n';
-        std::string json_pac = packet_attr.getjson();
-        size_t json_length = strlen("{ \"index\" : {} }\n") + json_pac.size() + 1;
-        std::string json_tmp(json_length, '\0');
-        sprintf(strdup(json_tmp.data()), "{ \"index\" : {} }\n%s\n", json_pac);//字符串格式化
-        json_data+=json_tmp; //字符串拼接
-
+        json_data += "{ \"index\" : {} }\n"+ packet_attr.getjson() + '\n';
         if (queue_len >= MAX_QUEUE_LENGTH)
         {
             // 如果达到一定数量，就批量存入ES
             send2db();
-            // json_queue.clear();
+            json_data = "";
             queue_len = 0;
         }
     };
     void send2db()
     { // 送到数据库
-        std::string esResponse = uploadJsonToElasticsearch("http://localhost:9200/unifiedPacketAttr/_bulk", json_data);
+        uploadJsonToElasticsearch("http://localhost:9200/unifiedPacketAttr/_bulk", json_data);
     };
     // 获取包个数
     long long get_packet_num()
     {
-        {
-            /* code */
-        }
-
         std::cout << "存放包数： " << packet_count << std::endl;
     };
 };

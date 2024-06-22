@@ -47,7 +47,7 @@ void startCapture(pcpp::PcapLiveDevice *device, packet_handler *_op_uni_attr)
 
 	// 开始捕获数据包，onPacketArrives处理包,op_uni_attr为传递的指针
 	device->startCapture(onPacketArrives, _op_uni_attr);
-
+	std::cout<<"开始捕获流量..."<<std::endl;
 	return;
 }
 void stopCapture(pcpp::PcapLiveDevice *device)
@@ -57,6 +57,8 @@ void stopCapture(pcpp::PcapLiveDevice *device)
 
 	// 关闭设备
 	device->close();
+	std::cout<<"停止捕获流量..."<<std::endl;
+
 }
 
 int main(int argc, char *argv[])
@@ -67,9 +69,9 @@ int main(int argc, char *argv[])
 	pcpp::PcapLiveDevice *dev = init("enp7s0");
 
 	startCapture(dev, op_uni_attr);
-	std::this_thread::sleep_for(std::chrono::seconds(4));	//捕获一段时间的数据包，例如4秒
+	std::this_thread::sleep_for(std::chrono::seconds(20));	//捕获一段时间的数据包，例如4秒
 	stopCapture(dev);
-	
+	op_uni_attr->get_packet_num();
 	delete op_uni_attr;
 
 	return 0;
