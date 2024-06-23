@@ -1,6 +1,7 @@
 cmake_minimum_required(VERSION 3.12)
 project(example-app)
-
+# 设置debug标志, #define DEBUG
+# add_definitions(-DDEBUG)
 # 设置标准为 C++11
 set(CMAKE_CXX_STANDARD 11)
 # popen()/pclose() are not C++ standards

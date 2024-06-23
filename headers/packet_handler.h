@@ -1,6 +1,7 @@
 #pragma once
 
 #include <vector>
+#include <queue>
 #include <unordered_map>
 #include <functional>
 #include <sstream>
@@ -19,6 +20,8 @@
 
 // 最大队列长度（调整以获得最佳速度）
 #define MAX_QUEUE_LENGTH 1000
+// 包统一属性的长度，用于预分配模板字符串长度
+#define PAC_UNI_ATTR_LEN 44
 // 传输协议枚举
 enum ProtocolTrans
 {
@@ -68,7 +71,7 @@ public:
     ~unifiedPacketAttr(){};                  // 析构函数
 
     nlohmann::json j; // 属性json
-    virtual void attr2json()
+    void attr2json()
     { // 转到json
 
         j["hash_val"] = hash_val;
@@ -107,6 +110,7 @@ public:
     };
     std::string getjson()
     { // 获取json
+        attr2json();
         return j.dump();
     };
 };
@@ -169,14 +173,17 @@ class packet_handler
 {
 private:
     // 包的json队列
-    // std::vector<std::string> json_queue;
-    std::string json_data;
-    int queue_len;        // 当前包队列长度
+    std::queue<std::string> strings;
+    int queue_len; // 当前包队列长度
+    std::string template_str;
+    bool is_first;
+
 public:
     long long packet_count; // 已处理的包个数
     packet_handler()
     {
-        json_data = "";
+        template_str = "";
+        is_first = true;
     };
     ~packet_handler(){};
     // 处理函数
@@ -185,19 +192,38 @@ public:
         unifiedPacketAttr packet_attr(packet);
         packet_count++;
         queue_len++;
-        // json_queue.push_back(packet_attr.getjson());
-        json_data += "{ \"index\" : {} }\n"+ packet_attr.getjson() + '\n';
-        if (queue_len >= MAX_QUEUE_LENGTH)
+        strings.push(packet_attr.getjson());
+        if (queue_len >= MAX_QUEUE_LENGTH) // 如果达到一定数量，就批量存入ES
         {
-            // 如果达到一定数量，就批量存入ES
             send2db();
-            json_data = "";
-            queue_len = 0;
         }
     };
     void send2db()
     { // 送到数据库
-        uploadJsonToElasticsearch("http://localhost:9200/unifiedPacketAttr/_bulk", json_data);
+        if (is_first)
+        {
+            for (size_t i = 0; i < strings.size(); ++i)
+            {
+                template_str += "{\"index\":{}}\n" + strings.front() + '\n';
+                strings.pop();
+            }
+            // is_first=false;
+        }
+        else
+        {
+            for (size_t i = 0; i < strings.size(); ++i)
+            {
+                // 使用strings[i]替换当前位置的"%s"
+                template_str.replace((14+PAC_UNI_ATTR_LEN+1)*i+14, 2, strings.front());
+                strings.pop();
+            }
+        }
+        #ifdef DEBUG
+        std::cout<<template_str<<std::endl;
+        #endif
+        // 发送构建好的字符串
+        uploadJsonToElasticsearch("http://localhost:9200/unifiedPacketAttr/_bulk", template_str);
+        queue_len = 0;
     };
     // 获取包个数
     long long get_packet_num()

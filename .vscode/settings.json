@@ -54,6 +54,8 @@
         "cinttypes": "cpp",
         "forward_list": "cpp",
         "valarray": "cpp",
-        "csignal": "cpp"
+        "csignal": "cpp",
+        "queue": "cpp",
+        "list": "cpp"
     }
 }
