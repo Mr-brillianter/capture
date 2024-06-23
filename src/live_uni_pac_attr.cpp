@@ -6,6 +6,7 @@
 #include <IPv4Layer.h>
 #include <PcapFileDevice.h>
 #include <chrono>
+#include <signal.h>
 
 void onPacketArrives(pcpp::RawPacket *packet, pcpp::PcapLiveDevice *dev, void *cookie)
 {
@@ -61,18 +62,27 @@ void stopCapture(pcpp::PcapLiveDevice *device)
 
 }
 
-int main(int argc, char *argv[])
-{
-	
-	// 初始化
-	packet_handler *op_uni_attr = new packet_handler();
-	pcpp::PcapLiveDevice *dev = init("enp7s0");
+// 全局变量注册
+pcpp::PcapLiveDevice *dev ;
+packet_handler *op_uni_attr;
+volatile sig_atomic_t is_stop = 0;
 
-	startCapture(dev, op_uni_attr);
-	std::this_thread::sleep_for(std::chrono::seconds(20));	//捕获一段时间的数据包，例如20秒
-	stopCapture(dev);
+void signal_handler(int signum) {
+    stopCapture(dev);
 	op_uni_attr->get_packet_num();
 	delete op_uni_attr;
+	is_stop=1;
+}
 
+int main(int argc, char *argv[])
+{
+	signal(SIGINT, signal_handler);
+	// 初始化
+	op_uni_attr = new packet_handler();
+	dev = init("enp7s0");
+
+	startCapture(dev, op_uni_attr);
+	// std::this_thread::sleep_for(std::chrono::seconds(20));	//捕获一段时间的数据包，例如20秒
+	while(!is_stop){std::this_thread::sleep_for(std::chrono::seconds(1));};
 	return 0;
 }

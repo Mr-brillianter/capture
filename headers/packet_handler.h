@@ -223,11 +223,13 @@ public:
         #endif
         // 发送构建好的字符串
         uploadJsonToElasticsearch("http://localhost:9200/unifiedPacketAttr/_bulk", template_str);
+        get_packet_num();
         queue_len = 0;
     };
     // 获取包个数
     long long get_packet_num()
     {
-        std::cout << "存放包数： " << packet_count << std::endl;
+        std::cout << "\r存放包数： " << packet_count;
+        std::cout.flush(); 
     };
 };
