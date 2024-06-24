@@ -177,6 +177,8 @@ private:
     int queue_len; // 当前包队列长度
     std::string template_str;
     bool is_first;
+    bool is_second;
+
 
 public:
     long long packet_count; // 已处理的包个数
@@ -184,6 +186,7 @@ public:
     {
         template_str = "";
         is_first = true;
+        is_second = true;
     };
     ~packet_handler(){};
     // 处理函数
@@ -204,32 +207,51 @@ public:
         {
             for (size_t i = 0; i < strings.size(); ++i)
             {
-                template_str += "{\"index\":{}}\n" + strings.front() + '\n';
+                template_str += "{\"index\":{\"_index\":\"live\"}}\n" + strings.front() + '\n';
+                std::cout<<"length "<<strings.front().length()<<std::endl;
                 strings.pop();
             }
             // is_first=false;
         }
         else
         {
-            for (size_t i = 0; i < strings.size(); ++i)
+            if (is_second)
             {
-                // 使用strings[i]替换当前位置的"%s"
-                template_str.replace((14+PAC_UNI_ATTR_LEN+1)*i+14, 2, strings.front());
-                strings.pop();
+                for (size_t i = 0; i < strings.size(); ++i)
+                {
+                    // 使用strings[i]替换当前位置的"%s"
+                    template_str.replace((29+PAC_UNI_ATTR_LEN+1)*i+14, 2, strings.front());
+                    strings.pop();
+                }
+                is_second = false;
             }
+            else{
+                for (size_t i = 0; i < strings.size(); ++i)
+                {
+                    // 使用strings[i]替换当前位置的"%s"
+                    template_str.replace((29+PAC_UNI_ATTR_LEN+1)*i+14, 44, strings.front());
+                    strings.pop();
+                }  
+            }
+            
         }
         #ifdef DEBUG
         std::cout<<template_str<<std::endl;
         #endif
         // 发送构建好的字符串
-        uploadJsonToElasticsearch("http://localhost:9200/unifiedPacketAttr/_bulk", template_str);
-        get_packet_num();
+        // uploadJsonToElasticsearch("http://localhost:9200/unifiedPacketAttr/_bulk", template_str);
+        if (packet_count%20000==0)
+        {
+            get_packet_num();
+            std::cout<<template_str.length()<<std::endl;
+        }
         queue_len = 0;
     };
     // 获取包个数
     long long get_packet_num()
     {
-        std::cout << "\r存放包数： " << packet_count;
+        // std::cout << "\r存放包数： " << packet_count;
+        std::cout << "存放包数： " << packet_count<<std::endl;
         std::cout.flush(); 
     };
 };

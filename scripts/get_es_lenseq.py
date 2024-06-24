@@ -7,7 +7,7 @@ es = Elasticsearch(hosts=["http://localhost:9200"])
 
 
 # 查询特定索引和 key
-index_name = 'example_analyzer' # 索引名称
+index_name = 'unifiedPacketAttr' # 索引名称
 key = 'packet_length'           # 字段名称
 sort_key = 'hashVal'            # 排序字段名称
 
@@ -28,15 +28,15 @@ query = {
 response = es.search(index=index_name, body=query)
 with open('tmp.json','w') as f:
     json.dump(response,f)
-# print(response)
+print(response)
 
-# 提取结果,从_source结果中，
-values = [hit["_source"][key] for hit in response["hits"]["hits"]]
+# # 提取结果,从_source结果中，
+# values = [hit["_source"][key] for hit in response["hits"]["hits"]]
 
-# 转换为 numpy 数组
-values_array = np.array(values)
+# # 转换为 numpy 数组
+# values_array = np.array(values)
 
 
-# 打印前10行
+# # 打印前10行
 # print(values_array[:100])
 
