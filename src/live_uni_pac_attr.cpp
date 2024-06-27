@@ -7,21 +7,27 @@
 #include <PcapFileDevice.h>
 #include <chrono>
 #include <signal.h>
+#include "headers/ThreadPool.h"
+
+std::mutex cout_mutex;
+ThreadPool pool(4); 
 
 void onPacketArrives(pcpp::RawPacket *packet, pcpp::PcapLiveDevice *dev, void *cookie)
 {
-	// 创建Packet对象
-	pcpp::Packet parsedPacket(packet);
+	pool.enqueue([packet, dev, cookie] {
+        // 创建Packet对象
+        pcpp::Packet parsedPacket(packet);
 
-	// 将void*转换成packet_handler*，防止编译器报错
-	packet_handler *operator_p = (packet_handler *)cookie;
+        // 将void*转换成packet_handler*，防止编译器报错
+        packet_handler* operator_p = (packet_handler*)cookie;
 
-	// 只处理IPv4地址
-	if (parsedPacket.isPacketOfType(pcpp::IPv4))
-	{
-		// 准备处理包
-		operator_p->haddle_packet(&parsedPacket);
-	}
+		//std::cout << " (Thread ID: " << std::this_thread::get_id() << ")" << std::endl;
+        // 只处理IPv4地址
+        if (parsedPacket.isPacketOfType(pcpp::IPv4)) {
+            // 准备处理包
+            operator_p->haddle_packet(&parsedPacket);
+        }
+    });
 }
 
 pcpp::PcapLiveDevice* init(std::string interfaceNameOrIP = "enp7s0")
@@ -45,10 +51,12 @@ void startCapture(pcpp::PcapLiveDevice *device, packet_handler *_op_uni_attr)
 		std::cerr << "Cannot open device" << std::endl;
 		return;
 	}
-
+    ThreadPool pool(4);
+    std::vector< std::future<int> > results;
+	
 	// 开始捕获数据包，onPacketArrives处理包,op_uni_attr为传递的指针
 	device->startCapture(onPacketArrives, _op_uni_attr);
-	std::cout<<"开始捕获流量..."<<std::endl;
+	std::cout<<"开始捕获流量.."<<std::endl;
 	return;
 }
 void stopCapture(pcpp::PcapLiveDevice *device)

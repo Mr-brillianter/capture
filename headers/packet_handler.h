@@ -196,15 +196,19 @@ public:
         packet_count++;
         queue_len++;
         strings.push(packet_attr.getjson());
+        //std::cout << "queue_len: " << queue_len << std::endl;
         if (queue_len >= MAX_QUEUE_LENGTH) // 如果达到一定数量，就批量存入ES
         {
+            std::cout<<"fffff.."<<std::endl;
             send2db();
         }
     };
     void send2db()
     { // 送到数据库
+        std::cout<<"dd.."<<std::endl;
             for (size_t i = 0; i < strings.size(); ++i)
         {
+            std::cout<<"ee.."<<std::endl;
             template_str += "{\"index\":{\"_index\":\"live\"}}\n" + strings.front() + '\n';
             strings.pop();
         }
@@ -238,7 +242,7 @@ public:
         std::cout<<template_str<<std::endl;
         #endif
         // 发送构建好的字符串
-        // uploadJsonToElasticsearch("http://localhost:9200/unifiedPacketAttr/_bulk", template_str);
+        //uploadJsonToElasticsearch("http://localhost:9200/unifiedPacketAttr/_bulk", template_str);
         template_str="";
         if (packet_count%20000==0)
         {
