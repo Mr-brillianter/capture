@@ -19,7 +19,7 @@
 #include "es.h"
 
 // 最大队列长度（调整以获得最佳速度）
-#define MAX_QUEUE_LENGTH 20000
+#define MAX_QUEUE_LENGTH 200
 // 包统一属性的长度，用于预分配模板字符串长度
 #define PAC_UNI_ATTR_LEN 44
 // 传输协议枚举
@@ -178,6 +178,7 @@ private:
     std::string template_str;
     bool is_first;
     bool is_second;
+    ElasticsearchUploader es;
 
 
 public:
@@ -188,8 +189,17 @@ public:
         is_first = true;
         is_second = true;
     };
-    ~packet_handler(){};
-    // 处理函数
+    ~packet_handler() {
+        flush();  // 线程池销毁时执行
+    }
+    // 处理剩余数据的方法
+    void flush() {
+        if (!strings.empty()) {
+            send2db();
+        }
+
+    }
+    //处理函数
     void haddle_packet(pcpp::Packet *packet)
     {
         unifiedPacketAttr packet_attr(packet);
@@ -199,54 +209,27 @@ public:
         //std::cout << "queue_len: " << queue_len << std::endl;
         if (queue_len >= MAX_QUEUE_LENGTH) // 如果达到一定数量，就批量存入ES
         {
-            std::cout<<"fffff.."<<std::endl;
             send2db();
         }
     };
     void send2db()
     { // 送到数据库
-        std::cout<<"dd.."<<std::endl;
             for (size_t i = 0; i < strings.size(); ++i)
         {
-            std::cout<<"ee.."<<std::endl;
-            template_str += "{\"index\":{\"_index\":\"live\"}}\n" + strings.front() + '\n';
+            template_str += "{\"index\":{\"_index\":\"livetest\"}}\n" + strings.front() + '\n';
             strings.pop();
         }
-        // if (is_first)
-        // {
-
-        //     // is_first=false;
-        // }
-        // else
-        // {
-        //     // if (is_second)
-        //     // {
-        //     //     for (size_t i = 0; i < strings.size(); ++i)
-        //     //     {
-        //     //         // 使用strings[i]替换当前位置的"%s"
-        //     //         template_str.replace((29+PAC_UNI_ATTR_LEN+1)*i+14, 2, strings.front());
-        //     //         strings.pop();
-        //     //     }
-        //     //     is_second = false;
-        //     // }
-        //     // else{
-        //     //     for (size_t i = 0; i < strings.size(); ++i)
-        //     //     {
-        //     //         // 使用strings[i]替换当前位置的"%s"
-        //     //         template_str.replace((29+PAC_UNI_ATTR_LEN+1)*i+14, 44, strings.front());
-        //     //         strings.pop();
-        //     //     }  
-        //     // }
-        // }
         #ifdef DEBUG
         std::cout<<template_str<<std::endl;
         #endif
         // 发送构建好的字符串
-        //uploadJsonToElasticsearch("http://localhost:9200/unifiedPacketAttr/_bulk", template_str);
-        template_str="";
+        std::cout << " (Thread ID: " << std::this_thread::get_id() << ") start" << std::endl;
+        es.uploadJsonToElasticsearch("http://localhost:9200/unifiedPacketAttr/_bulk", template_str);
+        std::cout << " (Thread ID: " << std::this_thread::get_id() << ") finish" << std::endl;
+        template_str.clear(); 
         if (packet_count%20000==0)
         {
-            get_packet_num();
+            //get_packet_num();
             // std::cout<<template_str.length()<<std::endl;
         }
         queue_len = 0;
@@ -255,7 +238,7 @@ public:
     long long get_packet_num()
     {
         // std::cout << "\r存放包数： " << packet_count;
-        std::cout << "存放包数： " << packet_count<<std::endl;
+        std::cout << "存放包数： " << packet_count<< std::this_thread::get_id()<<std::endl;
         std::cout.flush(); 
     };
 };

@@ -17,7 +17,21 @@ public:
     template<class F, class... Args>
     auto enqueue(F&& f, Args&&... args) 
         -> std::future<typename std::result_of<F(Args...)>::type>;
-    ~ThreadPool();
+    ~ThreadPool() {
+        shutdown();  // 调用 shutdown 在析构时
+    }
+
+    void shutdown() {
+        {
+            std::unique_lock<std::mutex> lock(queue_mutex);
+            stop = true;
+        }
+        condition.notify_all();  // 通知所有等待线程
+        for (std::thread &worker : workers) {
+            if (worker.joinable())
+                worker.join();  // 等待线程结束
+        }
+    }
 private:
     // need to keep track of threads so we can join them
     std::vector< std::thread > workers;
@@ -84,15 +98,15 @@ auto ThreadPool::enqueue(F&& f, Args&&... args)
 }
 
 // the destructor joins all threads
-inline ThreadPool::~ThreadPool()
-{
-    {
-        std::unique_lock<std::mutex> lock(queue_mutex);
-        stop = true;
-    }
-    condition.notify_all();
-    for(std::thread &worker: workers)
-        worker.join();
-}
+// inline ThreadPool::~ThreadPool()
+// {
+//     {
+//         std::unique_lock<std::mutex> lock(queue_mutex);
+//         stop = true;
+//     }
+//     condition.notify_all();
+//     for(std::thread &worker: workers)
+//         worker.join();
+// }
 
 #endif

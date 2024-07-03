@@ -9,23 +9,29 @@
 #include <signal.h>
 #include "headers/ThreadPool.h"
 
-std::mutex cout_mutex;
-ThreadPool pool(4); 
+ThreadPool pool(16); 
+long long packet_count1;
+long long packet_count2;
 
 void onPacketArrives(pcpp::RawPacket *packet, pcpp::PcapLiveDevice *dev, void *cookie)
 {
+		packet_count1++;
+		if (packet_count1%20000==0)
+    	{
+			//std::cout<<"包数量"<<packet_count1<<std::endl;
+    	}
 	pool.enqueue([packet, dev, cookie] {
         // 创建Packet对象
         pcpp::Packet parsedPacket(packet);
 
         // 将void*转换成packet_handler*，防止编译器报错
-        packet_handler* operator_p = (packet_handler*)cookie;
+        static thread_local packet_handler local_handler; // thread-local instance
 
 		//std::cout << " (Thread ID: " << std::this_thread::get_id() << ")" << std::endl;
         // 只处理IPv4地址
         if (parsedPacket.isPacketOfType(pcpp::IPv4)) {
             // 准备处理包
-            operator_p->haddle_packet(&parsedPacket);
+            local_handler.haddle_packet(&parsedPacket);
         }
     });
 }
@@ -51,11 +57,10 @@ void startCapture(pcpp::PcapLiveDevice *device, packet_handler *_op_uni_attr)
 		std::cerr << "Cannot open device" << std::endl;
 		return;
 	}
-    ThreadPool pool(4);
     std::vector< std::future<int> > results;
-	
+
 	// 开始捕获数据包，onPacketArrives处理包,op_uni_attr为传递的指针
-	device->startCapture(onPacketArrives, _op_uni_attr);
+	device->startCapture(onPacketArrives, nullptr);
 	std::cout<<"开始捕获流量.."<<std::endl;
 	return;
 }
@@ -72,13 +77,14 @@ void stopCapture(pcpp::PcapLiveDevice *device)
 
 // 全局变量注册
 pcpp::PcapLiveDevice *dev ;
-packet_handler *op_uni_attr;
+//packet_handler *op_uni_attr;
 volatile sig_atomic_t is_stop = 0;
 
 void signal_handler(int signum) {
     stopCapture(dev);
-	op_uni_attr->get_packet_num();
-	delete op_uni_attr;
+	pool.shutdown();
+	std::cout<<"捕获总包数量"<<packet_count1<<std::endl;
+	// std::cout<<"处理包数量"<<packet_count2<<std::endl;
 	is_stop=1;
 }
 
@@ -86,10 +92,10 @@ int main(int argc, char *argv[])
 {
 	signal(SIGINT, signal_handler);
 	// 初始化
-	op_uni_attr = new packet_handler();
+	//op_uni_attr = new packet_handler();
 	dev = init("enp7s0");
 
-	startCapture(dev, op_uni_attr);
+	startCapture(dev, nullptr);
 	// std::this_thread::sleep_for(std::chrono::seconds(20));	//捕获一段时间的数据包，例如20秒
 	while(!is_stop){std::this_thread::sleep_for(std::chrono::seconds(1));};
 	return 0;
