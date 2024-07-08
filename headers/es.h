@@ -75,48 +75,7 @@ public:
 
     void uploadJsonToElasticsearchAsync1(const std::string& url, const std::string& jsonStr) {
     std::thread([](const std::string& url, const std::string& jsonStr) {
-        CURL* curl = curl_easy_init();
-        if (curl) {
-            CURLcode res;
-            struct curl_slist* headers = nullptr;
-            headers = curl_slist_append(headers, "Content-Type: application/json");
-            
-            // 设置CURL选项
-            curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
-            curl_easy_setopt(curl, CURLOPT_POSTFIELDS, jsonStr.c_str());
-            curl_easy_setopt(curl, CURLOPT_POSTFIELDSIZE, jsonStr.size());
-            curl_easy_setopt(curl, CURLOPT_HTTPHEADER, headers); // 设置HTTP头部
-            curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, curlWriteCallback); // 设置响应处理函数，忽略响应内容
-
-            // 重试机制
-            int retries = 0;
-            const int MAX_RETRIES = 10;
-            int retryDelay = 200;  
-            do {
-                // 执行CURL请求
-                res = curl_easy_perform(curl);
-                if (res == CURLE_OK) {
-                    long response_code;
-                    curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &response_code);
-                    // 检查HTTP状态码
-                    if (response_code == 429 && retries < MAX_RETRIES) { // 如果是HTTP 429，等待后重试
-                        int waitTime = retryDelay * std::pow(2, retries); // Exponential backoff
-                        std::this_thread::sleep_for(std::chrono::milliseconds(waitTime));
-                        retries++;
-                    } else {
-                        break; // 成功或其他错误，退出循环
-                    }
-                }
-            } while (retries < MAX_RETRIES);
-
-            if (res != CURLE_OK || retries == MAX_RETRIES) {
-                std::cerr << "CURL error code: " << res << std::endl; // 输出错误码
-            }
-            curl_slist_free_all(headers); // 释放HTTP头部列表
-            curl_easy_cleanup(curl); // 清理CURL
-        } else {
-            std::cerr << "Failed to initialize CURL." << std::endl;
-        }
+        std::this_thread::sleep_for(std::chrono::seconds(3));
     }, url, jsonStr).detach();    
 }
 
