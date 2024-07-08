@@ -10,6 +10,7 @@
 #include <signal.h>
 #include "headers/ThreadPool.h"
 
-void main(){
+int main(){
 	std::cout<<pcpp::getNumOfCores()<<std::endl;
+	return 0;
 }

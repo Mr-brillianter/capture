@@ -55,7 +55,8 @@ pcpp::PfRingDevice* init(std::string interfaceNameOrIP = "enp7s0")
 	// 获取网卡设备
 	pcpp::PfRingDevice* device = pcpp::PfRingDeviceList::getInstance().getPfRingDeviceByName(interfaceNameOrIP);
 
-	if (!device->openMultiRxChannels(numOfCaptureThreads, pcpp::PfRingDevice::PerFlow))
+	// if (!device->openMultiRxChannels(numOfCaptureThreads, pcpp::PfRingDevice::PerFlow))
+	if (!device->openSingleRxChannel(0))
 			EXIT_WITH_ERROR("Couldn't open " << numOfCaptureThreads << " RX channels on interface '" << device->getDeviceName() << "'");
 
 	return device;
@@ -81,7 +82,11 @@ void startCapture(pcpp::PfRingDevice *device, packet_handler *_op_uni_attr)
 
 	std::cout<<"开始捕获流量.."<<std::endl;
 
-	if (!device->startCaptureMultiThread(onPacketArrives,nullptr,coreMask))
+	// if (!device->startCaptureMultiThread(onPacketArrives,nullptr,coreMask))
+	// {
+	// 	EXIT_WITH_ERROR("Couldn't start capturing on core mask 0x" << std::hex << coreMask << " on interface '" << device->getDeviceName() << "'");
+	// }
+		if (!device->startCaptureSingleThread(onPacketArrives,nullptr))
 	{
 		EXIT_WITH_ERROR("Couldn't start capturing on core mask 0x" << std::hex << coreMask << " on interface '" << device->getDeviceName() << "'");
 	}
