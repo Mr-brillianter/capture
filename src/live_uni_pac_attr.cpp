@@ -1,4 +1,5 @@
-#include <PcapLiveDeviceList.h>
+// #include <PcapLiveDeviceList.h>
+#include <PfRingDeviceList.h>
 #include <Packet.h>
 #include <iostream>
 #include <getopt.h>
@@ -8,13 +9,19 @@
 #include <chrono>
 #include <signal.h>
 #include "headers/ThreadPool.h"
+#define EXIT_WITH_ERROR(reason) do { \
+	std::cout << std::endl << "ERROR: " << reason << std::endl << std::endl; \
+	exit(1); \
+	} while(0)
+
+#define numOfCaptureThreads 4
 
 ThreadPool pool(16); 
 long long packet_count1;
 long long packet_count2; 
 std::atomic<long long> packet_count3;
 
-void onPacketArrives(pcpp::RawPacket *packet, pcpp::PcapLiveDevice *dev, void *cookie)
+void onPacketArrives(pcpp::RawPacket *packet, uint32_t numOfPackets, uint8_t threadId,pcpp::PfRingDevice *dev, void *cookie)
 {
 				packet_count1++;
 			// if (packet_count1%20000==0)
@@ -43,35 +50,44 @@ void onPacketArrives(pcpp::RawPacket *packet, pcpp::PcapLiveDevice *dev, void *c
     });
 }
 
-pcpp::PcapLiveDevice* init(std::string interfaceNameOrIP = "enp7s0")
+pcpp::PfRingDevice* init(std::string interfaceNameOrIP = "enp7s0")
 {
 	// 获取网卡设备
-	pcpp::PcapLiveDevice* device = pcpp::PcapLiveDeviceList::getInstance().getPcapLiveDeviceByIpOrName(interfaceNameOrIP);
+	pcpp::PfRingDevice* device = pcpp::PfRingDeviceList::getInstance().getPfRingDeviceByName(interfaceNameOrIP);
 
-	// 检查设备是否存在
-	if (device == nullptr)
-	{
-		std::cerr << "Cannot find device" << std::endl;
-	}
+	if (!device->openMultiRxChannels(numOfCaptureThreads, pcpp::PfRingDevice::PerFlow))
+			EXIT_WITH_ERROR("Couldn't open " << numOfCaptureThreads << " RX channels on interface '" << device->getDeviceName() << "'");
+
 	return device;
 }
 
-void startCapture(pcpp::PcapLiveDevice *device, packet_handler *_op_uni_attr)
+void startCapture(pcpp::PfRingDevice *device, packet_handler *_op_uni_attr)
 {
-	// 打开设备
-	if (!device->open())
+	pcpp::CoreMask coreMask = 0;
+	int threadId = 0;
+	int threadCount = 0;
+	// coreMask update
+	while (threadCount < numOfCaptureThreads)
 	{
-		std::cerr << "Cannot open device" << std::endl;
-		return;
-	}
-    std::vector< std::future<int> > results;
+		// 当前的线程ID是否与设备当前核心ID相同
+		if (pcpp::SystemCores::IdToSystemCore[threadId].Id != device->getCurrentCoreId().Id)
+		{
+			coreMask |= pcpp::SystemCores::IdToSystemCore[threadId].Mask;			// 如果不同，则使用该核心，从而提高使用效率
+			threadCount++;
+		}
 
-	// 开始捕获数据包，onPacketArrives处理包,op_uni_attr为传递的指针
-	device->startCapture(onPacketArrives, nullptr);
+		threadId++;
+	}
+
 	std::cout<<"开始捕获流量.."<<std::endl;
+
+	if (!device->startCaptureMultiThread(onPacketArrives,nullptr,coreMask))
+	{
+		EXIT_WITH_ERROR("Couldn't start capturing on core mask 0x" << std::hex << coreMask << " on interface '" << device->getDeviceName() << "'");
+	}
 	return;
 }
-void stopCapture(pcpp::PcapLiveDevice *device)
+void stopCapture(pcpp::PfRingDevice *device)
 {
 	// 停止捕获
 	device->stopCapture();
@@ -83,9 +99,11 @@ void stopCapture(pcpp::PcapLiveDevice *device)
 }
 
 // 全局变量注册
-pcpp::PcapLiveDevice *dev ;
+pcpp::PfRingDevice *dev ;
 //packet_handler *op_uni_attr;
 volatile sig_atomic_t is_stop = 0;
+// int totalNumOfCores = pcpp::getNumOfCores();
+// int numOfCaptureThreads = totalNumOfCores-4;
 
 void signal_handler(int signum) {
     stopCapture(dev);
@@ -104,7 +122,6 @@ int main(int argc, char *argv[])
 	dev = init("enp7s0");
 
 	startCapture(dev, nullptr);
-	// std::this_thread::sleep_for(std::chrono::seconds(20));	//捕获一段时间的数据包，例如20秒
 	while(!is_stop){std::this_thread::sleep_for(std::chrono::seconds(1));};
 	return 0;
 }
