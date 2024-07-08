@@ -19,7 +19,7 @@
 #include "es.h"
 
 // 最大队列长度（调整以获得最佳速度）
-#define MAX_QUEUE_LENGTH 200
+#define MAX_QUEUE_LENGTH 20000
 // 包统一属性的长度，用于预分配模板字符串长度
 #define PAC_UNI_ATTR_LEN 44
 // 传输协议枚举
@@ -223,9 +223,9 @@ public:
         std::cout<<template_str<<std::endl;
         #endif
         // 发送构建好的字符串
-        std::cout << " (Thread ID: " << std::this_thread::get_id() << ") start" << std::endl;
+        //std::cout << " (Thread ID: " << std::this_thread::get_id() << ") start" << std::endl;
         es.uploadJsonToElasticsearch("http://localhost:9200/unifiedPacketAttr/_bulk", template_str);
-        std::cout << " (Thread ID: " << std::this_thread::get_id() << ") finish" << std::endl;
+        //std::cout << " (Thread ID: " << std::this_thread::get_id() << ") finish" << std::endl;
         template_str.clear(); 
         if (packet_count%20000==0)
         {

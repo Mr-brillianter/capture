@@ -89,3 +89,16 @@ In order to build the application please use the following parameters in CMake c
 # error:tcp_attribute(&parsedPacket); ‘parsedPacket’ declared as reference but not initialized:实例语法错了
 tcp_attribute TcpAttr(&parsedPacket);
 
+
+# 列出pfring网卡
+/home/njust/program/pfringPcapPlusPlus/PcapPlusPlus/build/examples_bin# ./PfRingTrafficFilter --list
+    -> Name: enp7s0   Index: 3     MAC address: 14:d8:64:92:f0:cb   Available RX channels: 8   MTU: 1518
+    -> Name: any      Index: N/A   MAC address: N/A                 Available RX channels: 0   MTU: 18
+    -> Name: lo       Index: 1     MAC address: N/A                 Available RX channels: 1   MTU: 65554
+    -> Name: eno1     Index: 2     MAC address: e8:9c:25:98:aa:2a   Available RX channels: 1   MTU: 1518
+    -> Name: docker0  Index: 4     MAC address: 02:42:3a:d5:a3:68   Available RX channels: 1   MTU: 1518
+    -> Name: br-e5358eb32785 Index: 5     MAC address: 02:42:a1:26:60:29   Available RX channels: 1   MTU: 1518
+
+
+# test pfring
+./PfRingTrafficFilter -n enp7s0

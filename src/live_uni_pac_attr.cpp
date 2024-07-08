@@ -11,25 +11,32 @@
 
 ThreadPool pool(16); 
 long long packet_count1;
-long long packet_count2;
+long long packet_count2; 
+std::atomic<long long> packet_count3;
 
 void onPacketArrives(pcpp::RawPacket *packet, pcpp::PcapLiveDevice *dev, void *cookie)
 {
-		packet_count1++;
-		if (packet_count1%20000==0)
-    	{
-			//std::cout<<"包数量"<<packet_count1<<std::endl;
-    	}
+				packet_count1++;
+			// if (packet_count1%20000==0)
+			// {
+			// 	std::cout<<"包数量"<<packet_count1<<std::endl;
+			// }
 	pool.enqueue([packet, dev, cookie] {
         // 创建Packet对象
         pcpp::Packet parsedPacket(packet);
-
         // 将void*转换成packet_handler*，防止编译器报错
         static thread_local packet_handler local_handler; // thread-local instance
+		// static thread_local long long packet_count3;
 
 		//std::cout << " (Thread ID: " << std::this_thread::get_id() << ")" << std::endl;
         // 只处理IPv4地址
         if (parsedPacket.isPacketOfType(pcpp::IPv4)) {
+			packet_count2++;
+			packet_count3++;
+			// if (packet_count3%20000==0)
+			// {
+			// 	std::cout<< std::this_thread::get_id()<<packet_count1<<std::endl;
+			// }
             // 准备处理包
             local_handler.haddle_packet(&parsedPacket);
         }
@@ -84,7 +91,8 @@ void signal_handler(int signum) {
     stopCapture(dev);
 	pool.shutdown();
 	std::cout<<"捕获总包数量"<<packet_count1<<std::endl;
-	// std::cout<<"处理包数量"<<packet_count2<<std::endl;
+	std::cout<<"处理包数量"<<packet_count2<<std::endl;
+	std::cout<<"count3数量"<<packet_count3<<std::endl;
 	is_stop=1;
 }
 

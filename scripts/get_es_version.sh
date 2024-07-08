@@ -11,8 +11,8 @@ tcpreplay --topspeed -i enp7s0 "/home/njust/数据集/数据集调研/pcap/synth
 
 tcpreplay --mbps=1200 -i enp7s0 --loop 0 "/home/njust/数据集/数据集调研/pcap/synthetic_attack/dataset/anonymized/full_anonymized/Sunday_2021-05-02_1206_adjusted.pcap"
 
-只处理不存占用 229512
-
+只处理不存占用  20000长度:229512  2000长度:27600
+top -b  | grep live_uni_pac_at
 
 /*
     long responseCode;
