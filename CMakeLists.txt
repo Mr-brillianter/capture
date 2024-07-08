@@ -7,6 +7,9 @@ set(CMAKE_CXX_STANDARD 11)
 # popen()/pclose() are not C++ standards
 set(CMAKE_CXX_EXTENSIONS ON)
 
+# 设置C++编译器的优化级别
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3")
+
 # 找到PcapPlusPlus库
 find_package(PcapPlusPlus REQUIRED)
 
