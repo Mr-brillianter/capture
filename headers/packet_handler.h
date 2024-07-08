@@ -16,6 +16,7 @@
 #include <fstream>
 #include <curl/curl.h>
 #include <nlohmann/json.hpp>
+#include <headers/ThreadPool.h>
 #include "es.h"
 
 // 最大队列长度（调整以获得最佳速度）
@@ -188,6 +189,7 @@ public:
         template_str = "";
         is_first = true;
         is_second = true;
+        ThreadPool pool(4); 
     };
     ~packet_handler() {
         flush();  // 线程池销毁时执行
@@ -216,16 +218,14 @@ public:
     { // 送到数据库
             for (size_t i = 0; i < strings.size(); ++i)
         {
-            template_str += "{\"index\":{\"_index\":\"livetest\"}}\n" + strings.front() + '\n';
+            template_str += "{\"index\":{\"_index\":\"live\"}}\n" + strings.front() + '\n';
             strings.pop();
         }
         #ifdef DEBUG
         std::cout<<template_str<<std::endl;
         #endif
         // 发送构建好的字符串
-        //std::cout << " (Thread ID: " << std::this_thread::get_id() << ") start" << std::endl;
-        es.uploadJsonToElasticsearch("http://localhost:9200/unifiedPacketAttr/_bulk", template_str);
-        //std::cout << " (Thread ID: " << std::this_thread::get_id() << ") finish" << std::endl;
+        es.uploadJsonToElasticsearchAsync("http://localhost:9200/unifiedPacketAttr/_bulk", template_str);
         template_str.clear(); 
         if (packet_count%20000==0)
         {

@@ -15,7 +15,7 @@
 		exit(1); \
 		} while(0)
 
-	#define numOfCaptureThreads 24
+	#define numOfCaptureThreads 12
 
 	std::atomic<long long> packet_count;
 
