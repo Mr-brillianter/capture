@@ -59,6 +59,10 @@
         "list": "cpp",
         "condition_variable": "cpp",
         "future": "cpp",
-        "mutex": "cpp"
+        "mutex": "cpp",
+        "unordered_set": "cpp",
+        "any": "cpp",
+        "set": "cpp",
+        "variant": "cpp"
     }
 }

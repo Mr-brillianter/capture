@@ -3,7 +3,9 @@ project(example-app)
 # 设置debug标志, #define DEBUG
 # add_definitions(-DDEBUG)
 # 设置标准为 C++11
-set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
+add_subdirectory(contribs/clickhouse-cpp)
+
 # popen()/pclose() are not C++ standards
 set(CMAKE_CXX_EXTENSIONS ON)
 
@@ -31,6 +33,10 @@ foreach(SRC_FILE ${SRC_FILES})
     # # 设置单个文件的 可执行文件和.dll等运行时的输出目录
     # set_target_properties(${EXE_NAME} PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/bin")
 
+    target_include_directories(${EXE_NAME} PRIVATE contribs/clickhouse-cpp/ contribs/clickhouse-cpp/contrib/absl)
+
     # 链接Pcap++库（已经通过find_package找到并添加了PcapPlusPlus）
     target_link_libraries(${EXE_NAME} PUBLIC PcapPlusPlus::Pcap++ curl)
+    target_link_libraries(${EXE_NAME} PRIVATE clickhouse-cpp-lib)
+
 endforeach()

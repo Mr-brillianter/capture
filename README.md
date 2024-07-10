@@ -102,3 +102,19 @@ tcp_attribute TcpAttr(&parsedPacket);
 
 # test pfring
 ./PfRingTrafficFilter -n enp7s0
+
+# clickhouse
+```
+clickhouse-server
+```
+
+```
+git clone https://github.com/ClickHouse/clickhouse-cpp.git
+cd clickhouse-cpp
+git submodule update --init --recursive
+cmake . -B build
+cmake --build build
+cd build 
+make install
+```
+<!-- sudo apt install  liblz4-dev -->
