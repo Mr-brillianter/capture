@@ -11,3 +11,10 @@ cmake --build build
 # tcpreplay --topspeed -i enp7s0 "/home/njust/数据集/数据集调研/pcap/synthetic_attack/dataset/anonymized/full_anonymized/Sunday_2021-05-02_1206_adjusted.pcap"
 
 sudo cmake -S . -B build -DPcapPlusPlus_ROOT=/home/njust/program/pfringPcapPlusPlus/LibPcapPlusPlus
+
+
+# # 查看一个表有多少行
+# SELECT count() FROM your_table
+
+# # 删除表
+# DROP TABLE default.numbers

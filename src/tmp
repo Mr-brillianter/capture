@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS default.numbers (hashVal Uint32,packetLen Uint64,tvSec Uint32,tvNsec Uint32,srcIp String,dstIp String,ttl Uint8,tos Uint8,id Uint16,offset Uint16,protocolIP  Uint8,protocol Uint8,lenLoad Uint16,srcPort Uint16,dstPort Uint16,ackNum Uint32,seqNum Uint32,flag Uint16,window Uint16,lenUdp Uint16,icmpType Uint8,icmpCode Uint8,) 
+ENGINE = MergeTree()
+ORDER BY (hashVal,tvSec,tvNsec)

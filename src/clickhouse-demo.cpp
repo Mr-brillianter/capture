@@ -13,7 +13,13 @@ int main()
     Client client(ClientOptions().SetHost("localhost"));
 
     /// Create a table.
-    client.Execute("CREATE TABLE IF NOT EXISTS default.numbers (id1 UInt64, id2 UInt64,id3 UInt64,id4 UInt64, id5 UInt64,id6 UInt64,id7 UInt64, id8 UInt64,id9 UInt64,id10 UInt64, id11 UInt64,id12 UInt64,id13 UInt64,id14 UInt64,id15 UInt64,id16 UInt64,id17 UInt64,id18 UInt64,id19 UInt64,id20 UInt64) ENGINE = Memory");
+    client.Execute(R"(CREATE TABLE IF NOT EXISTS default.numbers (id1 UInt64, id2 
+    UInt64,id3 UInt64,id4 UInt64, id5 UInt64,id6 UInt64,id7 UInt64, id8 UInt64,id9 UInt64,id10 UInt64, id11 UInt64,id12 UInt64,id13 UInt64
+    ,id14 UInt64,id15 UInt64,id16 UInt64,id17 UInt64,id18 UInt64,id19 UInt64,id20 UInt64) 
+    ENGINE = MergeTree()
+    ORDER BY (id1,id2)
+    )");
+
     auto initial_values = std::vector<uint64_t>(20000,200);//20000 (200,200,...)
 
     const int iterations = 40;
@@ -33,7 +39,6 @@ int main()
 
             // 创建 ColumnUInt64 的 shared_ptr ,
             auto column = std::make_shared<ColumnUInt64>(initial_values);
-
             // 将列添加到 block
             block.AppendColumn(column_name, column);
         }

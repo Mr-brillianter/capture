@@ -1,114 +1,116 @@
-	// #include <PcapLiveDeviceList.h>
-	#include <PfRingDeviceList.h>
-	#include <Packet.h>
-	#include <iostream>
-	#include <getopt.h>
-	#include "headers/packet_handler.h"
-	#include <IPv4Layer.h>
-	#include <PcapFileDevice.h>
-	#include <chrono>
-	#include <signal.h>
-	#include <atomic> 
+// #include <PcapLiveDeviceList.h>
+#include <PfRingDeviceList.h>
+#include <Packet.h>
+#include <iostream>
+#include <getopt.h>
+#include "headers/packet_handler.h"
+#include <IPv4Layer.h>
+#include <PcapFileDevice.h>
+#include <chrono>
+#include <signal.h>
+#include <atomic> 
 
-	#define EXIT_WITH_ERROR(reason) do { \
-		std::cout << std::endl << "ERROR: " << reason << std::endl << std::endl; \
-		exit(1); \
-		} while(0)
+#define EXIT_WITH_ERROR(reason) do { \
+	std::cout << std::endl << "ERROR: " << reason << std::endl << std::endl; \
+	exit(1); \
+	} while(0)
 
-	#define numOfCaptureThreads 12
+#define numOfCaptureThreads 12
 
-	std::atomic<long long> packet_count;
+std::atomic<long long> packet_count;
 
-	void onPacketArrives(pcpp::RawPacket *packet, uint32_t numOfPackets, uint8_t threadId,pcpp::PfRingDevice *dev, void *cookie)
-	{
-		// if (packet_count%200000==0)
-		// {
-		// 	std::cout<<"包数量"<<packet_count<<std::endl;
-		// 	// std::cout << " (Thread ID: " << std::this_thread::get_id() << ")" << std::endl;
-		// }
-		pcpp::Packet parsedPacket(packet);
-		static thread_local packet_handler local_handler; // thread-local instance
-		if (parsedPacket.isPacketOfType(pcpp::IPv4)) {
-			packet_count++;
-			local_handler.haddle_packet(&parsedPacket);
-		}
+void onPacketArrives(pcpp::RawPacket *packet, uint32_t numOfPackets, uint8_t threadId,pcpp::PfRingDevice *dev, void *cookie)
+{
+	// if (packet_count%200000==0)
+	// {
+	// 	std::cout<<"包数量"<<packet_count<<std::endl;
+	// 	// std::cout << " (Thread ID: " << std::this_thread::get_id() << ")" << std::endl;
+	// }
+	pcpp::Packet parsedPacket(packet);
+	static thread_local packet_handler local_handler; // thread-local instance
+	if (parsedPacket.isPacketOfType(pcpp::IPv4)) {
+		packet_count++;
+		local_handler.haddle_packet(&parsedPacket);
 	}
+}
 
-	pcpp::PfRingDevice* init(std::string interfaceNameOrIP = "enp7s0")
+pcpp::PfRingDevice* init(std::string interfaceNameOrIP = "enp7s0")
+{
+	// 获取网卡设备
+	pcpp::PfRingDevice* device = pcpp::PfRingDeviceList::getInstance().getPfRingDeviceByName(interfaceNameOrIP);
+
+	if (!device->openMultiRxChannels(numOfCaptureThreads, pcpp::PfRingDevice::RoundRobin))
+			EXIT_WITH_ERROR("Couldn't open " << numOfCaptureThreads << " RX channels on interface '" << device->getDeviceName() << "'");
+
+	int totalNumOfCores = pcpp::getNumOfCores();
+	std::cout<<"当前设备总核心数:"<<totalNumOfCores<<std::endl;
+	std::cout<<"设置的捕获线程数:"<<numOfCaptureThreads<<std::endl;
+
+	/// 如果不存在表,就创建表
+    Client client(ClientOptions().SetHost("localhost"));
+    client.Execute(R"(CREATE TABLE IF NOT EXISTS default.numbers (hashVal UInt32,packetLen Int64,tvSec UInt32,tvNsec UInt32,srcIp String,
+						dstIp String,ttl UInt8,tos UInt8,id UInt16,offset UInt16,protocolIP  UInt8,protocol UInt8,lenLoad UInt16,srcPort UInt16,
+						dstPort UInt16,ackNum UInt32,seqNum UInt32,flag UInt16,window UInt16,lenUdp UInt16,icmpType UInt8,icmpCode UInt8,) 
+					ENGINE = MergeTree()
+					ORDER BY (hashVal,tvSec,tvNsec)
+    )");
+	return device;
+}
+
+void startCapture(pcpp::PfRingDevice *device, packet_handler *_op_uni_attr)
+{
+	pcpp::CoreMask coreMask = 0;
+	int threadId = 0;
+	int threadCount = 0;
+	// coreMask update
+	while (threadCount < numOfCaptureThreads)
 	{
-		// 获取网卡设备
-		pcpp::PfRingDevice* device = pcpp::PfRingDeviceList::getInstance().getPfRingDeviceByName(interfaceNameOrIP);
-
-		if (!device->openMultiRxChannels(numOfCaptureThreads, pcpp::PfRingDevice::PerFlow))
-		// if (!device->openMultiRxChannels(numOfCaptureThreads, pcpp::PfRingDevice::RoundRobin))
-		// if (!device->openSingleRxChannel(0))
-				EXIT_WITH_ERROR("Couldn't open " << numOfCaptureThreads << " RX channels on interface '" << device->getDeviceName() << "'");
-
-		return device;
-	}
-
-	void startCapture(pcpp::PfRingDevice *device, packet_handler *_op_uni_attr)
-	{
-		pcpp::CoreMask coreMask = 0;
-		int threadId = 0;
-		int threadCount = 0;
-		// coreMask update
-		while (threadCount < numOfCaptureThreads)
+		// 当前的线程ID是否与设备当前核心ID相同
+		if (pcpp::SystemCores::IdToSystemCore[threadId].Id != device->getCurrentCoreId().Id)
 		{
-			// 当前的线程ID是否与设备当前核心ID相同
-			if (pcpp::SystemCores::IdToSystemCore[threadId].Id != device->getCurrentCoreId().Id)
-			{
-				coreMask |= pcpp::SystemCores::IdToSystemCore[threadId].Mask;			// 如果不同，则使用该核心，从而提高使用效率
-				threadCount++;
-			}
-
-			threadId++;
+			coreMask |= pcpp::SystemCores::IdToSystemCore[threadId].Mask;			// 如果不同，则使用该核心，从而提高使用效率
+			threadCount++;
 		}
 
-		std::cout<<"开始捕获流量.."<<std::endl;
-
-		if (!device->startCaptureMultiThread(onPacketArrives,nullptr,coreMask))
-		{
-			EXIT_WITH_ERROR("Couldn't start capturing on core mask 0x" << std::hex << coreMask << " on interface '" << device->getDeviceName() << "'");
-		}
-		// 	if (!device->startCaptureSingleThread(onPacketArrives,nullptr))
-		// {
-		// 	EXIT_WITH_ERROR("Couldn't start capturing on core mask 0x" << std::hex << coreMask << " on interface '" << device->getDeviceName() << "'");
-		// }
-		return;
+		threadId++;
 	}
-	void stopCapture(pcpp::PfRingDevice *device)
+
+	std::cout<<"开始捕获流量.."<<std::endl;
+
+	if (!device->startCaptureMultiThread(onPacketArrives,nullptr,coreMask))
 	{
-		// 停止捕获
-		device->stopCapture();
-
-		// 关闭设备
-		device->close();
-		std::cout<<"停止捕获流量..."<<std::endl;
-
+		EXIT_WITH_ERROR("Couldn't start capturing on core mask 0x" << std::hex << coreMask << " on interface '" << device->getDeviceName() << "'");
 	}
+	return;
+}
+void stopCapture(pcpp::PfRingDevice *device)
+{
+	// 停止捕获
+	device->stopCapture();
 
-	// 全局变量注册
-	pcpp::PfRingDevice *dev ;
-	//packet_handler *op_uni_attr;
-	volatile sig_atomic_t is_stop = 0;
-	// int totalNumOfCores = pcpp::getNumOfCores();
-	// int numOfCaptureThreads = totalNumOfCores-4;
+	// 关闭设备
+	device->close();
+	std::cout<<"停止捕获流量..."<<std::endl;
 
-	void signal_handler(int signum) {
-		stopCapture(dev);
-		std::cout<<"count数量"<<packet_count<<std::endl;
-		is_stop=1;
-	}
+}
 
-	int main(int argc, char *argv[])
-	{
-		signal(SIGINT, signal_handler);
-		// 初始化
-		//op_uni_attr = new packet_handler();
-		dev = init("enp7s0");
+// 全局变量注册
+pcpp::PfRingDevice *dev ;
+volatile sig_atomic_t is_stop = 0;
 
-		startCapture(dev, nullptr);
-		while(!is_stop){std::this_thread::sleep_for(std::chrono::seconds(1));};
-		return 0;
-	}
+void signal_handler(int signum) {
+	stopCapture(dev);
+	std::cout<<"count数量"<<packet_count<<std::endl;
+	is_stop=1;
+}
+
+int main(int argc, char *argv[])
+{
+	signal(SIGINT, signal_handler);
+	// 初始化
+	dev = init("enp7s0");
+
+	startCapture(dev, nullptr);
+	while(!is_stop){std::this_thread::sleep_for(std::chrono::seconds(1));};
+	return 0;
+}

@@ -15,29 +15,24 @@
 #include <ctime>
 #include <fstream>
 #include <curl/curl.h>
-#include <nlohmann/json.hpp>
-#include <headers/ThreadPool.h>
-#include "es.h"
+#include <clickhouse/client.h>
 
 // 最大队列长度（调整以获得最佳速度）
 #define MAX_QUEUE_LENGTH 20000
 // 包统一属性的长度，用于预分配模板字符串长度
 #define PAC_UNI_ATTR_LEN 44
-// 传输协议枚举
-enum ProtocolTrans
-{
-    tcp,
-    udp,
-    icmp
-};
+
+using namespace clickhouse;
 
 // 包统一属性基类,表征了ipv4的IP到传输层大多好用的属性
 class unifiedPacketAttr
 {
-private:
+public:
     uint32_t hash_val;  // 五元组计算的流ID
     int packet_len;     // 包长度
     timespec timestamp; // 时间戳
+    uint32_t tv_sec;
+    uint32_t tv_nsec;
     std::string src_ip; // 源ip
     std::string dst_ip; // 目的ip
 
@@ -49,71 +44,26 @@ private:
     uint8_t protocol_ip; // ip包类型
 
     // 传输层通用属性
-    ProtocolTrans protocol; // 传输层协议类型
+    uint8_t protocol;       // 传输层协议类型tcp,udp,icmp,0,1,2
     uint16_t len_load;      // 负载长度
     uint16_t src_port;      // 源端口,icmp没有
     uint16_t dst_port;      // 目的端口,icmp没有
     uint32_t ack_num;       // 确认号，udp没有
-    uint32_t sequence_num;  // 序列号，udp没有
+    uint32_t seq_num;  // 序列号，udp没有
 
     // tcp属性
     uint16_t flag;        // 标志位
-    uint16_t window_size; // 窗口大小
+    uint16_t window; // 窗口大小
 
     // udp属性
-    uint16_t len_udp;
-    ; // udp长度
+    uint16_t len_udp;// udp长度
 
     // icmp属性
     uint8_t icmp_type; // icmp类型
     uint8_t icmp_code; // icmp代码
-public:
+
     unifiedPacketAttr(pcpp::Packet *packet); // 构造函数
     ~unifiedPacketAttr(){};                  // 析构函数
-
-    nlohmann::json j; // 属性json
-    void attr2json()
-    { // 转到json
-
-        j["hash_val"] = hash_val;
-        j["src_ip"] = src_ip;
-        j["dst_ip"] = dst_ip;
-        j["src_port"] = src_port;
-        j["dst_port"] = dst_port;
-        j["protocol"] = protocol;
-        j["packet_len"] = packet_len;
-        j["tv_nsec"] = timestamp.tv_nsec;
-        j["tv_sec"] = timestamp.tv_sec;
-        j["len_load"] = len_load;
-
-        j["ip"]["ttl"] = ttl;
-        j["ip"]["tos"] = tos;
-        j["ip"]["id"] = id;
-        j["ip"]["offset"] = offset;
-        j["ip"]["protocol_ip"] = protocol_ip;
-
-        if (protocol == tcp)
-        {
-            j["tcp"]["flag"] = flag;
-            j["tcp"]["sequence_num"] = sequence_num;
-            j["tcp"]["ack_num"] = ack_num;
-            j["tcp"]["window_size"] = window_size;
-        }
-        else if (protocol == udp)
-        {
-            j["udp"]["len_udp"] = len_udp;
-        }
-        else if (protocol == icmp)
-        {
-            j["icmp"]["code"] = icmp_code;
-            j["icmp"]["type"] = icmp_type;
-        }
-    };
-    std::string getjson()
-    { // 获取json
-        attr2json();
-        return j.dump();
-    };
 };
 
 // 构造函数
@@ -125,29 +75,32 @@ unifiedPacketAttr::unifiedPacketAttr(pcpp::Packet *packet)
     packet_len = packet->getRawPacket()->getRawDataLen();
     // 获取时间戳
     timestamp = packet->getRawPacket()->getPacketTimeStamp();
+    tv_sec = timestamp.tv_sec;
+    tv_nsec = timestamp.tv_nsec;
+
     // 获取包的五元组，存起来便于检索
     src_ip = packet->getLayerOfType<pcpp::IPv4Layer>()->getSrcIPAddress().toString();
     dst_ip = packet->getLayerOfType<pcpp::IPv4Layer>()->getDstIPAddress().toString();
 
     if (packet->isPacketOfType(pcpp::TCP))
     {
-        protocol = tcp;
+        protocol = 0;
         pcpp::TcpLayer *tcpLayer = packet->getLayerOfType<pcpp::TcpLayer>();
         pcpp::tcphdr *tcpHeader = tcpLayer->getTcpHeader();
         src_port = packet->getLayerOfType<pcpp::TcpLayer>()->getSrcPort();
         dst_port = packet->getLayerOfType<pcpp::TcpLayer>()->getDstPort();
         flag = 0x00;
         flag = (tcpHeader->finFlag << 7) | (tcpHeader->synFlag << 6) | (tcpHeader->rstFlag << 5) | (tcpHeader->pshFlag << 4) | (tcpHeader->ackFlag << 3) | (tcpHeader->urgFlag << 2) | (tcpHeader->eceFlag << 1) | (tcpHeader->cwrFlag << 0);
-        sequence_num = tcpHeader->sequenceNumber;
+        seq_num = tcpHeader->sequenceNumber;
         ack_num = tcpHeader->ackNumber;
         len_load = tcpLayer->getLayerPayloadSize();
-        window_size = tcpHeader->windowSize;
+        window = tcpHeader->windowSize;
     }
     else if (packet->isPacketOfType(pcpp::UDP))
     {
         src_port = packet->getLayerOfType<pcpp::UdpLayer>()->getSrcPort();
         dst_port = packet->getLayerOfType<pcpp::UdpLayer>()->getDstPort();
-        protocol = udp;
+        protocol = 1;
 
         pcpp::UdpLayer *udpLayer = packet->getLayerOfType<pcpp::UdpLayer>();
         pcpp::udphdr *udpHeader = udpLayer->getUdpHeader();
@@ -156,9 +109,9 @@ unifiedPacketAttr::unifiedPacketAttr(pcpp::Packet *packet)
     }
     else if (packet->isPacketOfType(pcpp::ICMP))
     {
-        src_port = 0; // no use
-        dst_port = 0;
-        protocol = icmp;
+        // src_port = 0; // no use
+        // dst_port = 0;
+        protocol = 2;
 
         pcpp::IcmpLayer *icmpLayer = packet->getLayerOfType<pcpp::IcmpLayer>();
         pcpp::icmphdr *icmpHeader = icmpLayer->getIcmpHeader();
@@ -169,76 +122,176 @@ unifiedPacketAttr::unifiedPacketAttr(pcpp::Packet *packet)
 }
 // http\dns\ssl
 
-// 包处理类回调：统计、批量存入ES
+// 包处理类回调：统计、批量存入
 class packet_handler
 {
 private:
-    // 包的json队列
-    std::queue<std::string> strings;
-    int queue_len; // 当前包队列长度
-    std::string template_str;
-    bool is_first;
-    bool is_second;
-    ElasticsearchUploader es;
-
-
+    int queue_len; 
+    Client client;
+    
+    std::shared_ptr<ColumnUInt32> col_hash_val;
+    std::shared_ptr<ColumnInt64> col_packet_len;//type to be confirmed
+    std::shared_ptr<ColumnUInt32> col_tv_sec;       //type to be confirmed
+    std::shared_ptr<ColumnUInt32> col_tv_nsec;
+    std::shared_ptr<ColumnString> col_src_ip;
+    std::shared_ptr<ColumnString> col_dst_ip;
+    std::shared_ptr<ColumnUInt8> col_ttl;
+    std::shared_ptr<ColumnUInt8> col_tos;
+    std::shared_ptr<ColumnUInt16> col_id;
+    std::shared_ptr<ColumnUInt16> col_offset;
+    std::shared_ptr<ColumnUInt8> col_protocol_ip;
+    std::shared_ptr<ColumnUInt8> col_protocol;
+    std::shared_ptr<ColumnUInt16> col_len_load;
+    std::shared_ptr<ColumnUInt16> col_src_port;
+    std::shared_ptr<ColumnUInt16> col_dst_port;
+    std::shared_ptr<ColumnUInt32> col_ack_num;
+    std::shared_ptr<ColumnUInt32> col_seq_num;
+    std::shared_ptr<ColumnUInt16> col_flag;
+    std::shared_ptr<ColumnUInt16> col_window;
+    std::shared_ptr<ColumnUInt16> col_len_udp;
+    std::shared_ptr<ColumnUInt8> col_icmp_type;
+    std::shared_ptr<ColumnUInt8> col_icmp_code;
 public:
     long long packet_count; // 已处理的包个数
-    packet_handler()
+    packet_handler():client((ClientOptions().SetHost("localhost")))//构造函数
     {
-        template_str = "";
-        is_first = true;
-        is_second = true;
-        ThreadPool pool(4); 
+        col_hash_val    = std::make_shared<ColumnUInt32>();
+        col_packet_len  =std::make_shared<ColumnInt64>();
+        col_tv_sec      = std::make_shared<ColumnUInt32>();
+        col_tv_nsec     =std::make_shared<ColumnUInt32>();
+        col_src_ip      =std::make_shared<ColumnString>();
+        col_dst_ip      =std::make_shared<ColumnString>();
+        col_ttl         =std::make_shared<ColumnUInt8>();
+        col_tos         =std::make_shared<ColumnUInt8>();
+        col_id          =std::make_shared<ColumnUInt16>();
+        col_offset      =std::make_shared<ColumnUInt16>();
+        col_protocol_ip =std::make_shared<ColumnUInt8>();
+        col_protocol     =std::make_shared<ColumnUInt8>();
+        col_len_load     =std::make_shared<ColumnUInt16>();
+        col_src_port     =std::make_shared<ColumnUInt16>();
+        col_dst_port     =std::make_shared<ColumnUInt16>();
+        col_ack_num     =std::make_shared<ColumnUInt32>();
+        col_seq_num     =std::make_shared<ColumnUInt32>();
+        col_flag       =std::make_shared<ColumnUInt16>();
+        col_window     =std::make_shared<ColumnUInt16>();
+        col_len_udp    =std::make_shared<ColumnUInt16>();
+        col_icmp_type  =std::make_shared<ColumnUInt8>();
+        col_icmp_code  =std::make_shared<ColumnUInt8>();
     };
     ~packet_handler() {
-        flush();  // 线程池销毁时执行
-    }
-    // 处理剩余数据的方法
-    void flush() {
-        if (!strings.empty()) {
-            send2db();
-        }
-
+        if(queue_len!=0) send2db();  // 线程池销毁时执行
     }
     //处理函数
     void haddle_packet(pcpp::Packet *packet)
     {
-        unifiedPacketAttr packet_attr(packet);
         packet_count++;
         queue_len++;
-        strings.push(packet_attr.getjson());
-        //std::cout << "queue_len: " << queue_len << std::endl;
-        if (queue_len >= MAX_QUEUE_LENGTH) // 如果达到一定数量，就批量存入ES
+
+        unifiedPacketAttr packet_attr(packet);
+        col_hash_val->Append(packet_attr.hash_val);
+        col_packet_len->Append(packet_attr.packet_len);
+        col_tv_sec->Append(packet_attr.tv_sec);
+        col_tv_nsec->Append(packet_attr.tv_nsec);
+        col_src_ip->Append(packet_attr.src_ip);
+        col_dst_ip->Append(packet_attr.dst_ip);
+        col_ttl->Append(packet_attr.ttl);
+        col_tos->Append(packet_attr.tos);
+        col_id->Append(packet_attr.id);
+        col_offset->Append(packet_attr.offset);
+        col_protocol_ip->Append(packet_attr.protocol_ip);
+        col_protocol->Append(packet_attr.protocol);
+        col_len_load->Append(packet_attr.len_load);
+        col_src_port->Append(packet_attr.src_port);
+        col_dst_port->Append(packet_attr.dst_port);
+        col_ack_num->Append(packet_attr.ack_num);
+        col_seq_num->Append(packet_attr.seq_num);
+        col_flag->Append(packet_attr.flag);
+        col_window->Append(packet_attr.window);
+        col_len_udp->Append(packet_attr.len_udp);
+        col_icmp_type->Append(packet_attr.icmp_type);
+        col_icmp_code->Append(packet_attr.icmp_code);
+        
+        if (queue_len >= MAX_QUEUE_LENGTH) // 如果达到一定数量，就批量存入db
         {
             send2db();
+            flush();
+            queue_len = 0;
         }
+    }
+    void flush()
+    {
+        col_hash_val   ->Clear();
+        col_packet_len ->Clear();
+        col_tv_sec     ->Clear();
+        col_tv_nsec    ->Clear();
+        col_src_ip     ->Clear();
+        col_dst_ip     ->Clear();
+        col_ttl        ->Clear();
+        col_tos        ->Clear();
+        col_id         ->Clear();
+        col_offset     ->Clear();
+        col_protocol_ip->Clear();
+        col_protocol   ->Clear();
+        col_len_load   ->Clear();
+        col_src_port   ->Clear();
+        col_dst_port   ->Clear();
+        col_ack_num    ->Clear();
+        col_seq_num    ->Clear();
+        col_flag       ->Clear();
+        col_window     ->Clear();
+        col_len_udp    ->Clear();
+        col_icmp_type  ->Clear();
+        col_icmp_code  ->Clear();
     };
     void send2db()
     { // 送到数据库
-            for (size_t i = 0; i < strings.size(); ++i)
+        Block block;
+        block.AppendColumn("hashVal",       col_hash_val   );
+        block.AppendColumn("packetLen",     col_packet_len );
+        block.AppendColumn("tvSec",         col_tv_sec     );
+        block.AppendColumn("tvNsec",        col_tv_nsec    );
+        block.AppendColumn("srcIp",         col_src_ip     );
+        block.AppendColumn("dstIp",         col_dst_ip     );
+        block.AppendColumn("ttl",           col_ttl        );
+        block.AppendColumn("tos",           col_tos        );
+        block.AppendColumn("id",            col_id         );
+        block.AppendColumn("offset",        col_offset     );
+        block.AppendColumn("protocolIP",    col_protocol_ip);
+        block.AppendColumn("protocol",      col_protocol   );
+        block.AppendColumn("lenLoad",       col_len_load   );
+        block.AppendColumn("srcPort",       col_src_port   );
+        block.AppendColumn("dstPort",       col_dst_port   );
+        block.AppendColumn("ackNum",        col_ack_num    );
+        block.AppendColumn("seqNum",        col_seq_num    );
+        block.AppendColumn("flag",          col_flag       );
+        block.AppendColumn("window",        col_window     );
+        block.AppendColumn("lenUdp",        col_len_udp    );
+        block.AppendColumn("icmpType",      col_icmp_type  );
+        block.AppendColumn("icmpCode",      col_icmp_code  );
+        try
         {
-            template_str += "{\"index\":{\"_index\":\"live\"}}\n" + strings.front() + '\n';
-            strings.pop();
+            client.Insert("default.numbers", block);
         }
-        #ifdef DEBUG
-        std::cout<<template_str<<std::endl;
-        #endif
-        // 发送构建好的字符串
-        es.uploadJsonToElasticsearchAsync("http://localhost:9200/unifiedPacketAttr/_bulk", template_str);
-        template_str.clear(); 
-        if (packet_count%20000==0)
+        catch(const std::exception& e)
         {
-            //get_packet_num();
-            // std::cout<<template_str.length()<<std::endl;
+            std::cerr <<"Insert failue.retrying... error msg:" <<e.what() << '\n';
+            try
+            {
+                client.ResetConnection();
+                client.Insert("default.numbers", block);
+            }
+            catch(const std::exception& e)
+            {
+                // std::this_thread::sleep_for(std::chrono::milliseconds(5));
+                std::cerr <<"Insert failue and drop .error msg:" <<e.what() << '\n';
+            }
         }
-        queue_len = 0;
     };
-    // 获取包个数
-    long long get_packet_num()
-    {
-        // std::cout << "\r存放包数： " << packet_count;
-        std::cout << "存放包数： " << packet_count<< std::this_thread::get_id()<<std::endl;
-        std::cout.flush(); 
-    };
+    // 获取包个数:多线程计数不准确
+    // void get_packet_num()
+    // {
+    //     std::cout << "\r存放包数： " << packet_count;
+    //     // std::cout << "存放包数： " << packet_count<< std::this_thread::get_id()<<std::endl;
+    //     std::cout.flush(); 
+    // };
 };
