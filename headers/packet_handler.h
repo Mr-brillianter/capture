@@ -29,7 +29,7 @@ class unifiedPacketAttr
 {
 public:
     uint32_t hash_val;  // 五元组计算的流ID
-    int packet_len;     // 包长度
+    uint32_t packet_len;     // 包长度
     timespec timestamp; // 时间戳
     uint32_t tv_sec;
     uint32_t tv_nsec;
@@ -71,8 +71,8 @@ unifiedPacketAttr::unifiedPacketAttr(pcpp::Packet *packet)
 {
     // 根据一个包的五元组，计算流ID
     hash_val = pcpp::hash5Tuple(packet);
-    // 获取包长度
-    packet_len = packet->getRawPacket()->getRawDataLen();
+    // 获取包长度int->uint32_t
+    packet_len = static_cast<uint32_t>(packet->getRawPacket()->getRawDataLen());
     // 获取时间戳
     timestamp = packet->getRawPacket()->getPacketTimeStamp();
     tv_sec = timestamp.tv_sec;
@@ -130,7 +130,7 @@ private:
     Client client;
     
     std::shared_ptr<ColumnUInt32> col_hash_val;
-    std::shared_ptr<ColumnInt64> col_packet_len;//type to be confirmed
+    std::shared_ptr<ColumnInt32> col_packet_len;//type to be confirmed
     std::shared_ptr<ColumnUInt32> col_tv_sec;       //type to be confirmed
     std::shared_ptr<ColumnUInt32> col_tv_nsec;
     std::shared_ptr<ColumnString> col_src_ip;
@@ -156,7 +156,7 @@ public:
     packet_handler():client((ClientOptions().SetHost("localhost")))//构造函数
     {
         col_hash_val    = std::make_shared<ColumnUInt32>();
-        col_packet_len  =std::make_shared<ColumnInt64>();
+        col_packet_len  =std::make_shared<ColumnInt32>();
         col_tv_sec      = std::make_shared<ColumnUInt32>();
         col_tv_nsec     =std::make_shared<ColumnUInt32>();
         col_src_ip      =std::make_shared<ColumnString>();
@@ -268,6 +268,16 @@ public:
         block.AppendColumn("lenUdp",        col_len_udp    );
         block.AppendColumn("icmpType",      col_icmp_type  );
         block.AppendColumn("icmpCode",      col_icmp_code  );
+
+        //其他表
+        Block block_ip;
+        block_ip.AppendColumn("srcIp",col_src_ip);
+        // //block_ip.AppendColumn("Ip",col_dst_ip);
+        block_ip.AppendColumn("hashVal",col_hash_val);
+
+        Block block_protocol;
+        block_protocol.AppendColumn("protocol",col_protocol);
+        block_protocol.AppendColumn("hashVal",col_hash_val);
         try
         {
             client.Insert("default.numbers", block);
@@ -279,6 +289,41 @@ public:
             {
                 client.ResetConnection();
                 client.Insert("default.numbers", block);
+            }
+            catch(const std::exception& e) {
+                std::cerr<<"insert block failed!"<<std::endl;
+            }
+        }
+        try
+        {
+            client.Insert("src_ip_hash_table", block_ip);
+        }
+        catch(const std::exception& e)
+        {
+            std::cerr <<"Insert failue.retrying... error msg:" <<e.what() << '\n';
+            try
+            {
+                client.ResetConnection();
+                client.Insert("src_ip_hash_table", block_ip);
+            }
+            catch(const std::exception& e)
+            {
+                // std::this_thread::sleep_for(std::chrono::milliseconds(5));
+                std::cerr <<"Insert failue and drop .error msg:" <<e.what() << '\n';
+            }
+        }
+
+        try
+        {
+            client.Insert("protocol_hash_table", block_protocol);
+        }
+        catch(const std::exception& e)
+        {
+            std::cerr <<"Insert failue.retrying... error msg:" <<e.what() << '\n';
+            try
+            {
+                client.ResetConnection();
+                client.Insert("protocol_hash_table", block_protocol);
             }
             catch(const std::exception& e)
             {

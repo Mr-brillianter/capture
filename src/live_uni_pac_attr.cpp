@@ -48,12 +48,28 @@ pcpp::PfRingDevice* init(std::string interfaceNameOrIP = "enp7s0")
 
 	/// 如果不存在表,就创建表
     Client client(ClientOptions().SetHost("localhost"));
-    client.Execute(R"(CREATE TABLE IF NOT EXISTS default.numbers (hashVal UInt32,packetLen Int64,tvSec UInt32,tvNsec UInt32,srcIp String,
+    client.Execute(R"(CREATE TABLE IF NOT EXISTS default.numbers (insertTime DateTime64(3) DEFAULT now(),hashVal UInt32,packetLen Int32,tvSec UInt32,tvNsec UInt32,srcIp String,
 						dstIp String,ttl UInt8,tos UInt8,id UInt16,offset UInt16,protocolIP  UInt8,protocol UInt8,lenLoad UInt16,srcPort UInt16,
 						dstPort UInt16,ackNum UInt32,seqNum UInt32,flag UInt16,window UInt16,lenUdp UInt16,icmpType UInt8,icmpCode UInt8,) 
 					ENGINE = MergeTree()
-					ORDER BY (hashVal,tvSec,tvNsec)
+					ORDER BY (hashVal,insertTime)
     )");
+	client.Execute(R"(
+		CREATE TABLE IF NOT EXISTS default.protocol_hash_table (
+			protocol UInt8,
+			hashVal UInt32
+		)
+		ENGINE = MergeTree()
+		ORDER BY (protocol)
+	)");
+	client.Execute(R"(
+		CREATE TABLE IF NOT EXISTS default.src_ip_hash_table (
+			srcIp String,
+			hashVal UInt32
+		)
+		ENGINE = MergeTree()
+		ORDER BY (srcIp)
+	)");
 	return device;
 }
 
