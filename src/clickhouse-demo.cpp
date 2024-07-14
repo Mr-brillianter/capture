@@ -13,7 +13,7 @@ int main()
     Client client(ClientOptions().SetHost("localhost"));
 
     /// Create a table.
-    client.Execute(R"(CREATE TABLE IF NOT EXISTS default.numbers (id1 UInt64, id2 
+    client.Execute(R"(CREATE TABLE IF NOT EXISTS default.packets (id1 UInt64, id2 
     UInt64,id3 UInt64,id4 UInt64, id5 UInt64,id6 UInt64,id7 UInt64, id8 UInt64,id9 UInt64,id10 UInt64, id11 UInt64,id12 UInt64,id13 UInt64
     ,id14 UInt64,id15 UInt64,id16 UInt64,id17 UInt64,id18 UInt64,id19 UInt64,id20 UInt64) 
     ENGINE = MergeTree()
@@ -43,7 +43,7 @@ int main()
             block.AppendColumn(column_name, column);
         }
 
-        client.Insert("default.numbers", block);
+        client.Insert("default.packets", block);
 
         auto iteration_end = std::chrono::high_resolution_clock::now();
         auto elapsed_time = std::chrono::duration_cast<std::chrono::duration<double>>(iteration_end - iteration_start).count();
@@ -56,14 +56,14 @@ int main()
     }
 
     /// Select values inserted in the previous step.
-    client.Select("SELECT * FROM default.numbers", [] (const Block& block)
+    client.Select("SELECT * FROM default.packets", [] (const Block& block)
         {
                 std::cout <<"GetRowCount  "<< block.GetRowCount()<< "\n";
         }
     );
 
     /// Delete table.
-    client.Execute("DROP TABLE default.numbers");
+    client.Execute("DROP TABLE default.packets");
 
     return 0;
 }

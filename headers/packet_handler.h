@@ -270,17 +270,17 @@ public:
         block.AppendColumn("icmpCode",      col_icmp_code  );
 
         //其他表
-        Block block_ip;
-        block_ip.AppendColumn("srcIp",col_src_ip);
+        Block block_src_ip;
+        block_src_ip.AppendColumn("srcIp",col_src_ip);
         // //block_ip.AppendColumn("Ip",col_dst_ip);
-        block_ip.AppendColumn("hashVal",col_hash_val);
+        block_src_ip.AppendColumn("hashVal",col_hash_val);
 
         Block block_protocol;
         block_protocol.AppendColumn("protocol",col_protocol);
         block_protocol.AppendColumn("hashVal",col_hash_val);
         try
         {
-            client.Insert("default.numbers", block);
+            client.Insert("default.packets", block);
         }
         catch(const std::exception& e)
         {
@@ -288,7 +288,7 @@ public:
             try
             {
                 client.ResetConnection();
-                client.Insert("default.numbers", block);
+                client.Insert("default.packets", block);
             }
             catch(const std::exception& e) {
                 std::cerr<<"insert block failed!"<<std::endl;
@@ -296,7 +296,7 @@ public:
         }
         try
         {
-            client.Insert("src_ip_hash_table", block_ip);
+            client.Insert("src_ip_hash_table", block_src_ip);
         }
         catch(const std::exception& e)
         {
@@ -304,7 +304,7 @@ public:
             try
             {
                 client.ResetConnection();
-                client.Insert("src_ip_hash_table", block_ip);
+                client.Insert("src_ip_hash_table", block_src_ip);
             }
             catch(const std::exception& e)
             {
