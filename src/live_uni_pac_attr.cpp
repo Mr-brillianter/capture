@@ -48,12 +48,12 @@ pcpp::PfRingDevice* init(std::string interfaceNameOrIP = "enp7s0")
 
 	/// 如果不存在表,就创建表
     Client client(ClientOptions().SetHost("localhost"));
-    client.Execute(R"(CREATE TABLE IF NOT EXISTS default.packets (insertTime DateTime64(3) DEFAULT now(),hashVal UInt32,packetLen Int32,tvSec UInt32,tvNsec UInt32,srcIp String,
+    client.Execute(R"(CREATE TABLE IF NOT EXISTS default.packets (insertTime DateTime DEFAULT now(),hashVal UInt32,packetLen Int32,tvSec UInt32,tvNsec UInt32,srcIp String,
 						dstIp String,ttl UInt8,tos UInt8,id UInt16,offset UInt16,protocolIP  UInt8,protocol UInt8,lenLoad UInt16,srcPort UInt16,
 						dstPort UInt16,ackNum UInt32,seqNum UInt32,flag UInt16,window UInt16,lenUdp UInt16,icmpType UInt8,icmpCode UInt8,) 
 					ENGINE = MergeTree()
 					ORDER BY (hashVal,insertTime)
-					TTL timestamp + INTERVAL 2 HOUR DELETE
+					TTL insertTime + INTERVAL 2 HOUR DELETE
     )");
 	client.Execute(R"(
 		CREATE TABLE IF NOT EXISTS default.protocol_hash_table (
@@ -72,18 +72,33 @@ pcpp::PfRingDevice* init(std::string interfaceNameOrIP = "enp7s0")
 		ORDER BY (srcIp)
 	)");
 
-	// 创建一个物化视图，存储default.packets表中每个hashVal的最近更新时间，并统计每个hashVal的行数(packet_count)
+	// 创建一个物化视图，存储default.packets表中每个hashVal的最近更新时间，并统计每个hashVal的行数(packet_count),
 	client.Execute(R"(
-		CREATE MATERIALIZED VIEW hashVal_summary
+		CREATE MATERIALIZED VIEW IF NOT EXISTS hashVal_summary
 		ENGINE = AggregatingMergeTree()
 		ORDER BY hashVal AS
 		SELECT
 			hashVal,
 			max(insertTime) as latest_insertTime,
-			count() as packet_count
+			count() as packet_count,
+			toUInt64(0) as calculated_packet_count
 		FROM default.packets
 		GROUP BY hashVal;
 	)");
+
+	// // below has wrong data content,
+	// client.Execute(R"(
+	// 	CREATE MATERIALIZED VIEW default.flow_view
+	// 	ENGINE = AggregatingMergeTree()
+	// 	ORDER BY (hashVal, batch_num)
+	// 	AS
+	// 	SELECT
+	// 		hashVal,
+	// 		intDiv(rowNumberInAllBlocks() - 1, 50) AS batch_num,
+	// 		groupArray(packetLen) AS packetLenArr
+	// 	FROM default.packets
+	// 	GROUP BY hashVal, batch_num;
+	// )");
 	return device;
 }
 

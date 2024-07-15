@@ -17,18 +17,20 @@ cmake --build build
 # tcpreplay --topspeed -i enp7s0 "/home/njust/数据集/数据集调研/pcap/synthetic_attack/dataset/anonymized/full_anonymized/Sunday_2021-05-02_1206_adjusted.pcap"
 
 # create tables
-CREATE TABLE IF NOT EXISTS default.packets (insertTime DateTime64(3) DEFAULT now(),hashVal UInt32,packetLen Int32,tvSec UInt32,tvNsec UInt32,srcIp String,
+CREATE TABLE IF NOT EXISTS default.packets (insertTime DateTime DEFAULT now(),hashVal UInt32,packetLen Int32,tvSec UInt32,tvNsec UInt32,srcIp String,
 dstIp String,ttl UInt8,tos UInt8,id UInt16,offset UInt16,protocolIP  UInt8,protocol UInt8,lenLoad UInt16,srcPort UInt16,
 dstPort UInt16,ackNum UInt32,seqNum UInt32,flag UInt16,window UInt16,lenUdp UInt16,icmpType UInt8,icmpCode UInt8,) 
 ENGINE = MergeTree()
 ORDER BY (insertTime,hashVal)
 
 # # 查看一个表有多少行
-# SELECT count() FROM default.packets
+SELECT count() FROM default.packets
 
 # # 删除表
-# DROP TABLE default.packets
-
+DROP TABLE default.packets
+DROP TABLE default.hashVal_summary
+DROP TABLE default.protocol_hash_table
+DROP TABLE default.src_ip_hash_table
 # 查看表大小:
 # SELECT formatReadableSize(sum(data_compressed_bytes)) AS table_size
 FROM system.parts
@@ -55,3 +57,34 @@ FROM default.packets;
 # 列出所有的表和数据库
 # SHOW DATABASES;
 # SHOW TABLES;
+
+# query clickhouse version
+# SELECT version();
+
+
+WITH filtered_hashVals AS (
+    SELECT hashVal 
+    FROM hashVal_summary 
+    WHERE packet_count > 50 
+          AND latest_insertTime < now() - INTERVAL 5 SECOND 
+          AND packet_count - calculated_packet_count > 50
+)
+SELECT 
+    hashVal,
+    groupArray(ttl),
+    groupArray(tos),
+    groupArray(id),
+    groupArray(offset),
+    groupArray(packetLen),
+    groupArray(tvNsec),
+    groupArray(lenLoad),
+    groupArray(ackNum),
+    groupArray(seqNum),
+    groupArray(flag),
+    groupArray(window),
+    groupArray(lenUdp),
+    groupArray(icmpType),
+    groupArray(icmpCode)
+FROM packets
+WHERE hashVal IN filtered_hashVals
+GROUP BY hashVal;
