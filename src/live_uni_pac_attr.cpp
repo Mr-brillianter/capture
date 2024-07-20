@@ -72,33 +72,30 @@ pcpp::PfRingDevice* init(std::string interfaceNameOrIP = "enp7s0")
 		ORDER BY (srcIp)
 	)");
 
-	// 创建一个物化视图，存储default.packets表中每个hashVal的最近更新时间，并统计每个hashVal的行数(packet_count),
+	// 创建一个表,用来对结果进行聚合，存储default.packets表中每个hashVal的最近更新时间，并统计每个hashVal的行数(packet_count),
 	client.Execute(R"(
-		CREATE MATERIALIZED VIEW IF NOT EXISTS hashVal_summary
+		CREATE TABLE IF NOT EXISTS hashVal_summary(
+			hashVal UInt32,
+			latest_insertTime AggregateFunction(max, DateTime),
+			packet_count AggregateFunction(count, Nullable(Int32)),
+			is_infered Bool
+		)
 		ENGINE = AggregatingMergeTree()
-		ORDER BY hashVal AS
-		SELECT
+		ORDER BY hashVal;
+	)");
+
+	// 创建一个物化视图hashVal_mv，存储default.packets表中每个hashVal的最近更新时间，并统计每个hashVal的行数(packet_count),
+	client.Execute(R"(
+		CREATE MATERIALIZED VIEW IF NOT EXISTS hashVal_mv TO hashVal_summary
+		AS SELECT
 			hashVal,
-			max(insertTime) as latest_insertTime,
-			count() as packet_count,
-			toUInt64(0) as calculated_packet_count
+			maxState(insertTime) as latest_insertTime,
+			countState() as packet_count,
+			false as is_infered
 		FROM default.packets
 		GROUP BY hashVal;
 	)");
 
-	// // below has wrong data content,
-	// client.Execute(R"(
-	// 	CREATE MATERIALIZED VIEW default.flow_view
-	// 	ENGINE = AggregatingMergeTree()
-	// 	ORDER BY (hashVal, batch_num)
-	// 	AS
-	// 	SELECT
-	// 		hashVal,
-	// 		intDiv(rowNumberInAllBlocks() - 1, 50) AS batch_num,
-	// 		groupArray(packetLen) AS packetLenArr
-	// 	FROM default.packets
-	// 	GROUP BY hashVal, batch_num;
-	// )");
 	return device;
 }
 

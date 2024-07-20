@@ -33,6 +33,13 @@
             "presentation": {
                 "hidden": true
             }
+        },
+        {
+            "name": "CMake: CMake Script",
+            "type": "cmake",
+            "request": "launch",
+            "cmakeDebugType": "script",
+            "scriptPath": "${file}"
         }
     ],
     "compounds": [
