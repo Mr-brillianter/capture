@@ -12,6 +12,20 @@
 /home/njust/数据集/数据集调研/pcap/synthetic_attack/dataset/anonymized/full_anonymized/Sunday_2021-05-02_1206.pcap  2.2G
 /home/njust/数据集/数据集调研/pcap/synthetic_attack/dataset/anonymized/full_anonymized/Tuesday_2021-03-30.anonymized.pcap  52M
 /home/njust/数据集/数据集调研/pcap/synthetic_attack/dataset/anonymized/full_anonymized/Wednesday_2021-04-07.anonymized.pcap  52M
+/home/njust/数据集/zy/CTU-13-Dataset /CTU-13-Dataset/1/botnet-capture-20110810-neris.pcap  56M
+/home/njust/数据集/zy/CTU-13-Dataset /CTU-13-Dataset/10/botnet-capture-20110818-bot.pcap  66G
+/home/njust/数据集/zy/CTU-13-Dataset /CTU-13-Dataset/11/botnet-capture-20110818-bot-2.pcap  4.0G
+/home/njust/数据集/zy/CTU-13-Dataset /CTU-13-Dataset/12/botnet-capture-20110819-bot.pcap  282M
+/home/njust/数据集/zy/CTU-13-Dataset /CTU-13-Dataset/13/botnet-capture-20110815-fast-flux-2.pcap  110M
+/home/njust/数据集/zy/CTU-13-Dataset /CTU-13-Dataset/2/botnet-capture-20110811-neris.pcap  35M
+/home/njust/数据集/zy/CTU-13-Dataset /CTU-13-Dataset/3/botnet-capture-20110812-rbot.pcap  123M
+/home/njust/数据集/zy/CTU-13-Dataset /CTU-13-Dataset/4/botnet-capture-20110815-rbot-dos.pcap  213M
+/home/njust/数据集/zy/CTU-13-Dataset /CTU-13-Dataset/5/botnet-capture-20110815-fast-flux.pcap  30M
+/home/njust/数据集/zy/CTU-13-Dataset /CTU-13-Dataset/6/botnet-capture-20110816-donbot.pcap  5.1M
+/home/njust/数据集/zy/CTU-13-Dataset /CTU-13-Dataset/7/botnet-capture-20110816-sogou.pcap  18M
+/home/njust/数据集/zy/CTU-13-Dataset /CTU-13-Dataset/8/botnet-capture-20110816-qvod.pcap  21M
+
+---arkime
 /home/njust/arkime/tests/pcap/6-4-gre-ppp-udp-4-dns.pcap  4.0K
 /home/njust/arkime/tests/pcap/80211http.pcap  12K
 /home/njust/arkime/tests/pcap/CVE-2018-6794.pcap  8.0K
@@ -319,20 +333,14 @@
 /home/njust/arkime_pigz/root/arkime/tests/pcap/wireshark-retrans.pcap  32K
 /home/njust/arkime_pigz/root/arkime/thirdparty/libpcap-1.10.1/tests/shb-option-too-long.pcapng  4.0K
 /home/njust/下载/sessions.pcap  4.0K
-/home/njust/数据集/zy/CTU-13-Dataset /CTU-13-Dataset/1/botnet-capture-20110810-neris.pcap  56M
-/home/njust/数据集/zy/CTU-13-Dataset /CTU-13-Dataset/10/botnet-capture-20110818-bot.pcap  66G
-/home/njust/数据集/zy/CTU-13-Dataset /CTU-13-Dataset/11/botnet-capture-20110818-bot-2.pcap  4.0G
-/home/njust/数据集/zy/CTU-13-Dataset /CTU-13-Dataset/12/botnet-capture-20110819-bot.pcap  282M
-/home/njust/数据集/zy/CTU-13-Dataset /CTU-13-Dataset/13/botnet-capture-20110815-fast-flux-2.pcap  110M
-/home/njust/数据集/zy/CTU-13-Dataset /CTU-13-Dataset/2/botnet-capture-20110811-neris.pcap  35M
-/home/njust/数据集/zy/CTU-13-Dataset /CTU-13-Dataset/3/botnet-capture-20110812-rbot.pcap  123M
-/home/njust/数据集/zy/CTU-13-Dataset /CTU-13-Dataset/4/botnet-capture-20110815-rbot-dos.pcap  213M
-/home/njust/数据集/zy/CTU-13-Dataset /CTU-13-Dataset/5/botnet-capture-20110815-fast-flux.pcap  30M
-/home/njust/数据集/zy/CTU-13-Dataset /CTU-13-Dataset/6/botnet-capture-20110816-donbot.pcap  5.1M
-/home/njust/数据集/zy/CTU-13-Dataset /CTU-13-Dataset/7/botnet-capture-20110816-sogou.pcap  18M
-/home/njust/数据集/zy/CTU-13-Dataset /CTU-13-Dataset/8/botnet-capture-20110816-qvod.pcap  21M
+
 /snap/gnome-3-38-2004/119/usr/share/mime/application/vnd.tcpdump.pcap.xml  1.5K
 /snap/gnome-3-38-2004/143/usr/share/mime/application/vnd.tcpdump.pcap.xml  1.5K
 /snap/gnome-42-2204/172/usr/share/mime/application/vnd.tcpdump.pcap.xml  2.0K
 /snap/gnome-42-2204/176/usr/share/mime/application/vnd.tcpdump.pcap.xml  2.0K
 /usr/share/mime/application/vnd.tcpdump.pcap.xml  4.0K
+
+./bin/pcap_uni_pac_attr "/home/njust/数据集/zy/CTU-13-Dataset /CTU-13-Dataset/1/botnet-capture-20110810-neris.pcap" botnet-capture-20110810-neris
+
+344106
+tcpreplay -i enp7s0 --mbps=1200 ./pcap/synthetic_attack/dataset/anonymized/full_anonymized/Monday_2021-03-29.anonymized.pcap 

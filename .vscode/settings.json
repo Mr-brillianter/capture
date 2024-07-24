@@ -63,6 +63,7 @@
         "unordered_set": "cpp",
         "any": "cpp",
         "set": "cpp",
-        "variant": "cpp"
+        "variant": "cpp",
+        "codecvt": "cpp"
     }
 }

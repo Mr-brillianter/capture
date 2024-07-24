@@ -127,6 +127,7 @@ class packet_handler
 {
 private:
     int queue_len; 
+    std::string table_prefix;
     Client client;
     
     std::shared_ptr<ColumnUInt32> col_hash_val;
@@ -152,8 +153,8 @@ private:
     std::shared_ptr<ColumnUInt8> col_icmp_type;
     std::shared_ptr<ColumnUInt8> col_icmp_code;
 public:
-    long long packet_count; // 已处理的包个数
-    packet_handler():client((ClientOptions().SetHost("localhost")))//构造函数
+    // long long packet_count; // 已处理的包个数
+    packet_handler(std::string tb_prefix = ""):table_prefix(tb_prefix),client((ClientOptions().SetHost("localhost")))//构造函数
     {
         col_hash_val    = std::make_shared<ColumnUInt32>();
         col_packet_len  =std::make_shared<ColumnInt32>();
@@ -184,7 +185,7 @@ public:
     //处理函数
     void haddle_packet(pcpp::Packet *packet)
     {
-        packet_count++;
+        // packet_count++;
         queue_len++;
 
         unifiedPacketAttr packet_attr(packet);
@@ -210,7 +211,6 @@ public:
         col_len_udp->Append(packet_attr.len_udp);
         col_icmp_type->Append(packet_attr.icmp_type);
         col_icmp_code->Append(packet_attr.icmp_code);
-        
         if (queue_len >= MAX_QUEUE_LENGTH) // 如果达到一定数量，就批量存入db
         {
             send2db();
@@ -280,7 +280,7 @@ public:
         block_protocol.AppendColumn("hashVal",col_hash_val);
         try
         {
-            client.Insert("default.packets", block);
+            client.Insert("default."+table_prefix+"_packets", block);
         }
         catch(const std::exception& e)
         {
@@ -288,7 +288,7 @@ public:
             try
             {
                 client.ResetConnection();
-                client.Insert("default.packets", block);
+                client.Insert("default."+table_prefix+"_packets", block);
             }
             catch(const std::exception& e) {
                 std::cerr<<"insert block failed!"<<std::endl;

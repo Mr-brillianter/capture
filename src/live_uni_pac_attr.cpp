@@ -48,7 +48,7 @@ pcpp::PfRingDevice* init(std::string interfaceNameOrIP = "enp7s0")
 
 	/// 如果不存在表,就创建表
     Client client(ClientOptions().SetHost("localhost"));
-    client.Execute(R"(CREATE TABLE IF NOT EXISTS default.packets (insertTime DateTime DEFAULT now(),hashVal UInt32,packetLen Int32,tvSec UInt32,tvNsec UInt32,srcIp String,
+    client.Execute(R"(CREATE TABLE IF NOT EXISTS default._packets (insertTime DateTime DEFAULT now(),hashVal UInt32,packetLen Int32,tvSec UInt32,tvNsec UInt32,srcIp String,
 						dstIp String,ttl UInt8,tos UInt8,id UInt16,offset UInt16,protocolIP  UInt8,protocol UInt8,lenLoad UInt16,srcPort UInt16,
 						dstPort UInt16,ackNum UInt32,seqNum UInt32,flag UInt16,window UInt16,lenUdp UInt16,icmpType UInt8,icmpCode UInt8,) 
 					ENGINE = MergeTree()
@@ -56,7 +56,7 @@ pcpp::PfRingDevice* init(std::string interfaceNameOrIP = "enp7s0")
 					TTL insertTime + INTERVAL 2 HOUR DELETE
     )");
 	client.Execute(R"(
-		CREATE TABLE IF NOT EXISTS default.protocol_hash_table (
+		CREATE TABLE IF NOT EXISTS default._protocol_hash_table (
 			protocol UInt8,
 			hashVal UInt32
 		)
@@ -64,7 +64,7 @@ pcpp::PfRingDevice* init(std::string interfaceNameOrIP = "enp7s0")
 		ORDER BY (protocol)
 	)");
 	client.Execute(R"(
-		CREATE TABLE IF NOT EXISTS default.src_ip_hash_table (
+		CREATE TABLE IF NOT EXISTS default._src_ip_hash_table (
 			srcIp String,
 			hashVal UInt32
 		)
@@ -72,9 +72,9 @@ pcpp::PfRingDevice* init(std::string interfaceNameOrIP = "enp7s0")
 		ORDER BY (srcIp)
 	)");
 
-	// 创建一个表,用来对结果进行聚合，存储default.packets表中每个hashVal的最近更新时间，并统计每个hashVal的行数(packet_count),
+	// 创建一个表,用来对结果进行聚合，存储default._packets表中每个hashVal的最近更新时间，并统计每个hashVal的行数(packet_count),
 	client.Execute(R"(
-		CREATE TABLE IF NOT EXISTS hashVal_summary(
+		CREATE TABLE IF NOT EXISTS default._hashVal_summary(
 			hashVal UInt32,
 			latest_insertTime AggregateFunction(max, DateTime),
 			packet_count AggregateFunction(count, Nullable(Int32)),
@@ -84,15 +84,15 @@ pcpp::PfRingDevice* init(std::string interfaceNameOrIP = "enp7s0")
 		ORDER BY hashVal;
 	)");
 
-	// 创建一个物化视图hashVal_mv，存储default.packets表中每个hashVal的最近更新时间，并统计每个hashVal的行数(packet_count),
+	// 创建一个物化视图hashVal_mv，存储default._packets表中每个hashVal的最近更新时间，并统计每个hashVal的行数(packet_count),
 	client.Execute(R"(
-		CREATE MATERIALIZED VIEW IF NOT EXISTS hashVal_mv TO hashVal_summary
+		CREATE MATERIALIZED VIEW IF NOT EXISTS default._hashVal_mv TO default._hashVal_summary
 		AS SELECT
 			hashVal,
 			maxState(insertTime) as latest_insertTime,
 			countState() as packet_count,
 			false as is_infered
-		FROM default.packets
+		FROM default._packets
 		GROUP BY hashVal;
 	)");
 

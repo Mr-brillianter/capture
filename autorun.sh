@@ -88,3 +88,5 @@ SELECT
 FROM packets
 WHERE hashVal IN filtered_hashVals
 GROUP BY hashVal;
+
+# ./bin/pcap_uni_pac_attr "/home/njust/数据集/数据集调研/pcap/synthetic_attack/dataset/anonymized/full_anonymized/Monday_2021-03-29.anonymized.pcap" "pcap_demo"
