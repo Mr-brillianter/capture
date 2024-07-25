@@ -2,7 +2,7 @@
 #include <PfRingDeviceList.h>
 #include <Packet.h>
 #include <iostream>
-#include "headers/packet_handler.h"
+#include "headers/flowUniAttr.h"
 #include <IPv4Layer.h>
 #include <PcapFileDevice.h>
 #include <chrono>
@@ -21,6 +21,7 @@ void processPcapFileToCsv(const std::string& pcapPath, const std::string& tag, c
 	if (!reader.open())
 	{
 		std::cerr << "Error opening the pcap file" << std::endl;
+		return;
 	}
 
     // 判断能否读包
@@ -28,11 +29,11 @@ void processPcapFileToCsv(const std::string& pcapPath, const std::string& tag, c
 	if (!reader.getNextPacket(rawPacket))
 	{
 		std::cerr << "Couldn't read the first packet in the file" << std::endl;
-		return -1;
+		return;
 	}
 
 
-	// packet_handler* packetHandler = new ;
+	operator_UniAttr* packetHandler = new operator_UniAttr();
 
 	long long pac_count=0;
 	while(reader.getNextPacket(rawPacket))
