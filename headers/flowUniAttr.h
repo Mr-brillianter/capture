@@ -20,11 +20,11 @@
 
 struct flowUniAttr
 {
-    // vector type is sequence by default.
+    // vector type is sequence by default. 把所有的uint8都转成uint16，防止出现类型问题，比如写入查看csv为NULL
     uint32_t hash_val;
     std::string src_ip;
     std::string dst_ip;
-    uint8_t protocol;                   // 传输层协议类型tcp,udp,icmp,0,1,2
+    uint16_t protocol;                   // 传输层协议类型tcp,udp,icmp,0,1,2
     uint16_t  src_port;                 // 源端口,icmp没有
     uint16_t  dst_port;                 // 目的端口,icmp没有
     size_t packet_count =0;                // 一条流的包个数
@@ -33,11 +33,11 @@ struct flowUniAttr
     std::vector<uint32_t> tv_sec;
     std::vector<uint32_t> tv_nsec;
     // ipv4 属性
-    std::vector<uint8_t> ttl;
-    std::vector<uint8_t> tos;
+    std::vector<uint16_t> ttl;
+    std::vector<uint16_t> tos;
     std::vector<uint16_t> id;
     std::vector<uint16_t> offset;
-    std::vector<uint8_t> protocol_ip;
+    std::vector<uint16_t> protocol_ip;
     // 传输层通用属性
     std::vector<uint16_t> len_load;      // 负载长度
     std::vector<uint32_t> ack_num;       // 确认号，udp没有
@@ -48,8 +48,8 @@ struct flowUniAttr
     // udp属性
     std::vector<uint16_t> len_udp;// udp长度
     // icmp属性
-    std::vector<uint8_t> icmp_type; // icmp类型
-    std::vector<uint8_t> icmp_code; // icmp代码
+    std::vector<uint16_t> icmp_type; // icmp类型
+    std::vector<uint16_t> icmp_code; // icmp代码
 
     void clear()
 		{   ;
@@ -94,7 +94,7 @@ class operator_UniAttr
                 m_FlowTable[hashVal].dst_port = packet_attr.dst_port;
                 m_FlowTable[hashVal].protocol = packet_attr.protocol;
             }
-            if (m_FlowTable[hashVal].packet_count>MAX_SIZE_PAC_LEN) //一条流超过了需要的个数，就不处理了
+            if (m_FlowTable[hashVal].packet_count>=MAX_SIZE_PAC_LEN) //一条流超过了需要的个数，就不处理了
             {
                 return;
             }
@@ -119,7 +119,7 @@ class operator_UniAttr
             m_FlowTable[hashVal].icmp_code          .push_back(packet_attr.icmp_code);
         }
 
-        void to_csv(std::string filename = "output.csv")
+        void to_csv(std::ofstream& outputFile, const std::string& tag)
         {   //写入文件
             std::vector<flowUniAttr> attr_l;
 
@@ -131,44 +131,35 @@ class operator_UniAttr
                 }
             }
             
-            // CSV文件操作
-            std::ofstream outputFile(filename);
-            if (!outputFile.is_open()) {
-                std::cerr << "Failed to open output file." << std::endl;
-                return;
-            }
-            else{
-                // 遍历unordered_map并写入每个值
-                for (const auto& item : attr_l) {
-                    // 写入hash和五元组
-                    outputFile << item.hash_val << ',';
-                    outputFile << item.src_ip << ',';
-                    outputFile << item.dst_ip << ',';
-                    outputFile << item.src_port << ',';
-                    outputFile << item.dst_port << ',';
-                    outputFile << item.protocol << ',';
-                    
-                    sequence_to_csv(item.packet_len ,outputFile);
-                    sequence_to_csv(item.tv_sec     ,outputFile);
-                    sequence_to_csv(item.tv_nsec    ,outputFile);
-                    sequence_to_csv(item.ttl        ,outputFile);
-                    sequence_to_csv(item.tos        ,outputFile);
-                    sequence_to_csv(item.id         ,outputFile);
-                    sequence_to_csv(item.offset     ,outputFile);
-                    sequence_to_csv(item.protocol_ip,outputFile);
-                    sequence_to_csv(item.len_load   ,outputFile);
-                    sequence_to_csv(item.ack_num    ,outputFile);
-                    sequence_to_csv(item.seq_num    ,outputFile);
-                    sequence_to_csv(item.flag       ,outputFile);
-                    sequence_to_csv(item.window     ,outputFile);
-                    sequence_to_csv(item.len_udp    ,outputFile);
-                    sequence_to_csv(item.icmp_type  ,outputFile);
-                    sequence_to_csv(item.icmp_code  ,outputFile);
-                    outputFile << '\n';
-                    }
-
-            // 关闭文件
-            outputFile.close();
+          
+            // 遍历unordered_map并写入每个值
+            for (const auto& item : attr_l) {
+                // 写入hash和五元组
+                outputFile << item.hash_val << ',';
+                outputFile << item.src_ip << ',';
+                outputFile << item.dst_ip << ',';
+                outputFile << item.src_port << ',';
+                outputFile << item.dst_port << ',';
+                outputFile << item.protocol << ',';
+                
+                sequence_to_csv(item.packet_len ,outputFile);
+                sequence_to_csv(item.tv_sec     ,outputFile);
+                sequence_to_csv(item.tv_nsec    ,outputFile);
+                sequence_to_csv(item.ttl        ,outputFile);
+                sequence_to_csv(item.tos        ,outputFile);
+                sequence_to_csv(item.id         ,outputFile);
+                sequence_to_csv(item.offset     ,outputFile);
+                sequence_to_csv(item.protocol_ip,outputFile);
+                sequence_to_csv(item.len_load   ,outputFile);
+                sequence_to_csv(item.ack_num    ,outputFile);
+                sequence_to_csv(item.seq_num    ,outputFile);
+                sequence_to_csv(item.flag       ,outputFile);
+                sequence_to_csv(item.window     ,outputFile);
+                sequence_to_csv(item.len_udp    ,outputFile);
+                sequence_to_csv(item.icmp_type  ,outputFile);
+                sequence_to_csv(item.icmp_code  ,outputFile);
+                outputFile << tag << ',';
+                outputFile << '\n';
             }
         }
 };

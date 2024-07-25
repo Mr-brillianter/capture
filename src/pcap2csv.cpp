@@ -14,7 +14,7 @@ namespace fs = std::filesystem;
 using namespace std;
 
 // 假设你有这样一个函数来处理PCAP文件并输出CSV
-void processPcapFileToCsv(const std::string& pcapPath, const std::string& tag, const std::string& csvOutputPath) {
+void processPcapFileToCsv(const std::string& pcapPath, const std::string& tag,std::ofstream& outputFile) {
 
     // 打开pcap文件，获得reader
 	pcpp::PcapFileReaderDevice reader(pcapPath);
@@ -49,14 +49,18 @@ void processPcapFileToCsv(const std::string& pcapPath, const std::string& tag, c
 			pac_count++;
 		}
 	}
-	std::cout<<"pcap finished.Totol packet counts:"<<pac_count<<std::endl;
+	
+	std::cout<<"Pcap parsing finished. Totol packet counts:"<<pac_count<<std::endl;
 	reader.close();
-	// delete packetHandler;
+
+	packetHandler->to_csv(outputFile,tag); //write to files
+	delete packetHandler;
     }
 
 int main(int argc, char *argv[]) {
     if (argc != 3) {
         std::cerr << "Usage: pcap2csv <input_txt_file> <output_csv_path>" << std::endl;
+		std::cerr<<"Example: ./bin/pcap2csv /home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/data/traffic/数据集1/TrafficSets.txt /home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/data/traffic/数据集1/FlowAttr.csv"<<std::endl;
         return 1;
     }
 
@@ -70,22 +74,24 @@ int main(int argc, char *argv[]) {
     }
 
     std::string line;
-    while (std::getline(inputFile, line)) {
+	// CSV文件操作
+	std::ofstream outputFile(outputCsvPath);
+	if (!outputFile.is_open()) {
+		std::cerr << "Failed to open output file." << std::endl;
+		return -1;
+	}
+	
+    while (std::getline(inputFile, line)) {  //逐行遍历path和tag
         std::istringstream iss(line);
         std::string pcapPath, tag;
         if (!(iss >> pcapPath >> tag)) {
             std::cerr << "Invalid line format: " << line << std::endl;
             continue;
         }
-
-        processPcapFileToCsv(pcapPath, tag, outputCsvPath);
+        processPcapFileToCsv(pcapPath, tag, outputFile);
     }
-
+	// 关闭文件
+	outputFile.close();
     inputFile.close();
-    
-
-
-
-
 	return 0;
 }
