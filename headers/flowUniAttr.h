@@ -158,8 +158,7 @@ class operator_UniAttr
                 sequence_to_csv(item.len_udp    ,outputFile);
                 sequence_to_csv(item.icmp_type  ,outputFile);
                 sequence_to_csv(item.icmp_code  ,outputFile);
-                outputFile << tag << ',';
-                outputFile << '\n';
+                outputFile << tag << '\n'; //every row ends with no common.
             }
         }
 };
