@@ -47,7 +47,7 @@ pcpp::PfRingDevice* init(std::string interfaceNameOrIP = "enp7s0")
 	std::cout<<"设置的捕获线程数:"<<numOfCaptureThreads<<std::endl;
 
 	/// 如果不存在表,就创建表
-    Client client(ClientOptions().SetHost("localhost"));
+    Client client(ClientOptions().SetHost("localhost").SetPassword("1007-403").SetUser("default").SetPort(8123));
     client.Execute(R"(CREATE TABLE IF NOT EXISTS default._packets (insertTime DateTime DEFAULT now(),hashVal UInt32,packetLen Int32,tvSec UInt32,tvNsec UInt32,srcIp String,
 						dstIp String,ttl UInt8,tos UInt8,id UInt16,offset UInt16,protocolIP  UInt8,protocol UInt8,lenLoad UInt16,srcPort UInt16,
 						dstPort UInt16,ackNum UInt32,seqNum UInt32,flag UInt16,window UInt16,lenUdp UInt16,icmpType UInt8,icmpCode UInt8,) 
