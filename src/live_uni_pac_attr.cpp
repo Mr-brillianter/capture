@@ -16,8 +16,8 @@
 	} while(0)
 
 #define numOfCaptureThreads 12
-
-std::atomic<long long> packet_count;
+using namespace clickhouse;
+// std::atomic<long long> packet_count;
 
 void onPacketArrives(pcpp::RawPacket *packet, uint32_t numOfPackets, uint8_t threadId,pcpp::PfRingDevice *dev, void *cookie)
 {
