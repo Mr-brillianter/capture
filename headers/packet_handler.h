@@ -198,7 +198,7 @@ public:
         }
         try
         {
-            client.Insert("src_ip_hash_table", block_src_ip);
+            client.Insert("_src_ip_hash_table", block_src_ip);
         }
         catch(const std::exception& e)
         {
@@ -206,7 +206,7 @@ public:
             try
             {
                 client.ResetConnection();
-                client.Insert("src_ip_hash_table", block_src_ip);
+                client.Insert("_src_ip_hash_table", block_src_ip);
             }
             catch(const std::exception& e)
             {
@@ -217,7 +217,7 @@ public:
 
         try
         {
-            client.Insert("protocol_hash_table", block_protocol);
+            client.Insert("_protocol_hash_table", block_protocol);
         }
         catch(const std::exception& e)
         {
@@ -225,7 +225,7 @@ public:
             try
             {
                 client.ResetConnection();
-                client.Insert("protocol_hash_table", block_protocol);
+                client.Insert("_protocol_hash_table", block_protocol);
             }
             catch(const std::exception& e)
             {

@@ -344,3 +344,4 @@
 
 344106
 tcpreplay -i enp7s0 --mbps=1200 ./pcap/synthetic_attack/dataset/anonymized/full_anonymized/Monday_2021-03-29.anonymized.pcap 
+tcpreplay -i enp7s0 --mbps=1200 -l 0 "/home/njust/数据集/数据集调研/pcap/synthetic_attack/dataset/anonymized/full_anonymized/Monday_2021-03-29.anonymized.pcap"

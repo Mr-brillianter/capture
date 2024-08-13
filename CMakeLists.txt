@@ -9,8 +9,6 @@ add_subdirectory(contribs/clickhouse-cpp)
 # popen()/pclose() are not C++ standards
 set(CMAKE_CXX_EXTENSIONS ON)
 
-# 设置C++编译器的优化级别
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3")
 
 # 找到PcapPlusPlus库
 find_package(PcapPlusPlus REQUIRED)
@@ -37,6 +35,6 @@ foreach(SRC_FILE ${SRC_FILES})
 
     # 链接Pcap++库（已经通过find_package找到并添加了PcapPlusPlus）
     target_link_libraries(${EXE_NAME} PUBLIC PcapPlusPlus::Pcap++ curl)
-    target_link_libraries(${EXE_NAME} PRIVATE clickhouse-cpp-lib)
+    target_link_libraries(${EXE_NAME} PRIVATE clickhouse-cpp-lib pthread)
 
 endforeach()
