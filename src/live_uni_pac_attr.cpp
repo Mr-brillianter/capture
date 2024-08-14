@@ -88,13 +88,13 @@ pcpp::PfRingDevice* init(std::string interfaceNameOrIP = "enp7s0")
 
 	// 创建一个物化视图hashVal_mv，存储default.packets表中每个hashVal的最近更新时间，并统计每个hashVal的行数(packet_count),
 	client.Execute(R"(
-		CREATE MATERIALIZED VIEW IF NOT EXISTS default._hashVal_mv TO default.hashVal_summary
+		CREATE MATERIALIZED VIEW IF NOT EXISTS default._hashVal_mv TO default._hashVal_summary
 		AS SELECT
 			hashVal,
 			maxState(insertTime) as latest_insertTime,
 			countState() as packet_count,
 			false as is_infered
-		FROM default.packets
+		FROM default._packets
 		GROUP BY hashVal;
 	)");
 	return device;

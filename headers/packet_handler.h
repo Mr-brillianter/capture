@@ -15,13 +15,56 @@
 #include <ctime>
 #include <fstream>
 #include <curl/curl.h>
+#include<string>
 #include <clickhouse/client.h>
 #include <headers/unifiedPacketAttr.h>
-
+#include <headers/HttpStatsCollector.h>
 // 最大队列长度（调整以获得最佳速度）
 #define MAX_QUEUE_LENGTH 20000
+#define WRITE_STAT_LINE(description, counter, measurement) \
+		file<< description \
+            << ','\
+			<< counter \
+            << ','\
+			<<measurement<< std::endl;
 
 using namespace clickhouse;
+
+void StatsSummary2File(HttpStatsCollector& collector,std::string filename)
+	{
+        std::ofstream file(filename);
+        if (!file.is_open()) {
+            std::cerr << "Failed to open file: " << filename << std::endl;
+            exit ;
+        }
+		WRITE_STAT_LINE("Sample time", collector.getGeneralStats().sampleTime, "Seconds");
+		WRITE_STAT_LINE("Number of HTTP packets", collector.getGeneralStats().numOfHttpPackets, "Packets");
+		WRITE_STAT_LINE("Rate of HTTP packets", collector.getGeneralStats().httpPacketRate.totalRate, "Packets/sec");
+		WRITE_STAT_LINE("Number of HTTP flows", collector.getGeneralStats().numOfHttpFlows, "Flows");
+		WRITE_STAT_LINE("Rate of HTTP flows", collector.getGeneralStats().httpFlowRate.totalRate, "Flows/sec");
+		WRITE_STAT_LINE("Number of HTTP pipelining flows", collector.getGeneralStats().numOfHttpPipeliningFlows, "Flows");
+		WRITE_STAT_LINE("Number of HTTP transactions", collector.getGeneralStats().numOfHttpTransactions, "Transactions");
+		WRITE_STAT_LINE("Rate of HTTP transactions", collector.getGeneralStats().httpTransactionsRate.totalRate, "Transactions/sec");
+		WRITE_STAT_LINE("Total HTTP data", collector.getGeneralStats().amountOfHttpTraffic, "Bytes");
+		WRITE_STAT_LINE("Rate of HTTP data", collector.getGeneralStats().httpTrafficRate.totalRate, "Bytes/sec");
+		WRITE_STAT_LINE("Average packets per flow", collector.getGeneralStats().averageNumOfPacketsPerFlow, "Packets");
+		WRITE_STAT_LINE("Average transactions per flow", collector.getGeneralStats().averageNumOfHttpTransactionsPerFlow, "Transactions");
+		WRITE_STAT_LINE("Average data per flow", collector.getGeneralStats().averageAmountOfDataPerFlow, "Bytes");
+
+		WRITE_STAT_LINE("Number of HTTP requests", collector.getRequestStats().numOfMessages, "Requests");
+		WRITE_STAT_LINE("Rate of HTTP requests", collector.getRequestStats().messageRate.totalRate, "Requests/sec");
+		WRITE_STAT_LINE("Total data in headers", collector.getRequestStats().totalMessageHeaderSize, "Bytes");
+		WRITE_STAT_LINE("Average header size", collector.getRequestStats().averageMessageHeaderSize, "Bytes");
+
+		WRITE_STAT_LINE("Number of HTTP responses", collector.getResponseStats().numOfMessages, "Responses");
+		WRITE_STAT_LINE("Rate of HTTP responses", collector.getResponseStats().messageRate.totalRate, "Responses/sec");
+		WRITE_STAT_LINE("Total data in headers", collector.getResponseStats().totalMessageHeaderSize, "Bytes");
+		WRITE_STAT_LINE("Average header size", collector.getResponseStats().averageMessageHeaderSize, "Bytes");
+		WRITE_STAT_LINE("Num of responses with content-length", collector.getResponseStats().numOfMessagesWithContentLength, "Responses");
+		WRITE_STAT_LINE("Total body size (may be compressed)", collector.getResponseStats().totalContentLengthSize, "Bytes");
+		WRITE_STAT_LINE("Average body size", collector.getResponseStats().averageContentLengthSize, "Bytes");
+        file.close();
+	}
 
 
 // 包处理类回调：统计、批量存入
@@ -31,7 +74,6 @@ private:
     int queue_len; 
     std::string table_prefix;
     Client client;
-    
     std::shared_ptr<ColumnUInt32> col_hash_val;
     std::shared_ptr<ColumnInt32> col_packet_len;//type to be confirmed
     std::shared_ptr<ColumnUInt32> col_tv_sec;       //type to be confirmed
@@ -54,6 +96,8 @@ private:
     std::shared_ptr<ColumnUInt16> col_len_udp;
     std::shared_ptr<ColumnUInt8> col_icmp_type;
     std::shared_ptr<ColumnUInt8> col_icmp_code;
+    HttpStatsCollector collector;
+
 public:
     // long long packet_count; // 已处理的包个数
     packet_handler(std::string tb_prefix = ""):table_prefix(tb_prefix),client((ClientOptions().SetHost("localhost")))//构造函数
@@ -80,6 +124,7 @@ public:
         col_len_udp    =std::make_shared<ColumnUInt16>();
         col_icmp_type  =std::make_shared<ColumnUInt8>();
         col_icmp_code  =std::make_shared<ColumnUInt8>();
+        HttpStatsCollector collector();
     };
     ~packet_handler() {
         if(queue_len!=0) send2db();  // 线程池销毁时执行
@@ -113,11 +158,14 @@ public:
         col_len_udp->Append(packet_attr.len_udp);
         col_icmp_type->Append(packet_attr.icmp_type);
         col_icmp_code->Append(packet_attr.icmp_code);
+        collector.collectStats(packet);
         if (queue_len >= MAX_QUEUE_LENGTH) // 如果达到一定数量，就批量存入db
         {
             send2db();
             flush();
             queue_len = 0;
+            StatsSummary2File(collector,"./stats.txt");
+            collector.clear();
         }
     }
     void flush()
