@@ -38,7 +38,9 @@ public:
     uint8_t tos;         // 服务类型
     uint16_t id;         // 标识
     uint16_t offset;     // 偏移
-    uint8_t protocol_ip; // ip包类型
+    uint16_t len_ip;      // ip段总长度
+    bool ip_version; // ip版本号,0:ipv4,1:ipv6
+    uint8_t protocol_ip; // ip数据类型
 
     // 传输层通用属性
     uint8_t protocol;       // 传输层协议类型tcp,udp,icmp,0,1,2
@@ -75,9 +77,28 @@ unifiedPacketAttr::unifiedPacketAttr(pcpp::Packet *packet)
     tv_sec = timestamp.tv_sec;
     tv_nsec = timestamp.tv_nsec;
 
+    pcpp::IPv4Layer* ipv4layer = packet->getLayerOfType<pcpp::IPv4Layer>();
     // 获取包的五元组，存起来便于检索
-    src_ip = packet->getLayerOfType<pcpp::IPv4Layer>()->getSrcIPAddress().toString();
-    dst_ip = packet->getLayerOfType<pcpp::IPv4Layer>()->getDstIPAddress().toString();
+    src_ip = ipv4layer->getSrcIPAddress().toString();
+    dst_ip = ipv4layer->getDstIPAddress().toString();
+    
+    // 获取ipv4层属性
+    pcpp::iphdr* ipv4hdr = ipv4layer->getIPv4Header();
+    tos    = ipv4hdr->typeOfService;
+    id     = ipv4hdr->ipId;
+    offset = ipv4hdr->fragmentOffset;
+    len_ip = ipv4hdr->totalLength;
+    ttl    = ipv4hdr->timeToLive;
+    protocol_ip = ipv4hdr->protocol;
+
+    if(ipv4hdr->ipVersion==4)
+    {
+        ip_version = 0;
+    }
+    else if(ipv4hdr->ipVersion==6)
+    {
+        ip_version = 1;//其实传入已经判断过了
+    }
 
     if (packet->isPacketOfType(pcpp::TCP))
     {
