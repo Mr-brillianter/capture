@@ -4,6 +4,7 @@
 #include <iostream>
 #include <getopt.h>
 #include "headers/packet_handler.h"
+#include "headers/packetCounter.h" 
 #include <IPv4Layer.h>
 #include <PcapFileDevice.h>
 #include <chrono>
@@ -18,6 +19,8 @@
 
 #define numOfCaptureThreads 12
 using namespace clickhouse;
+
+
 std::atomic<long long> packet_count;
 
 void onPacketArrives(pcpp::RawPacket *packet, uint32_t numOfPackets, uint8_t threadId,pcpp::PfRingDevice *dev, void *cookie)
@@ -27,11 +30,16 @@ void onPacketArrives(pcpp::RawPacket *packet, uint32_t numOfPackets, uint8_t thr
 	// 	std::cout<<"包数量"<<packet_count<<std::endl;
 	// 	// std::cout << " (Thread ID: " << std::this_thread::get_id() << ")" << std::endl;
 	// }
+	auto* stats = static_cast<PacketStats*>(cookie);
+
 	pcpp::Packet parsedPacket(packet);
 	static thread_local packet_handler local_handler; // thread-local instance
 	if (parsedPacket.isPacketOfType(pcpp::IPv4)) {
 		packet_count++;
 		local_handler.haddle_packet(&parsedPacket);
+
+		stats->consumePacket(parsedPacket);
+		stats->consumePacketProtocol(parsedPacket);
 	}
 }
 
@@ -100,11 +108,12 @@ pcpp::PfRingDevice* init(std::string interfaceNameOrIP = "enp7s0")
 	return device;
 }
 
-void startCapture(pcpp::PfRingDevice *device, packet_handler *_op_uni_attr)
+void startCapture(pcpp::PfRingDevice *device, PacketStats *stats)
 {
 	pcpp::CoreMask coreMask = 0;
 	int threadId = 0;
 	int threadCount = 0;
+
 	// coreMask update
 	while (threadCount < numOfCaptureThreads)
 	{
@@ -120,7 +129,7 @@ void startCapture(pcpp::PfRingDevice *device, packet_handler *_op_uni_attr)
 
 	std::cout<<"开始捕获流量.."<<std::endl;
 
-	if (!device->startCaptureMultiThread(onPacketArrives,nullptr,coreMask))
+	if (!device->startCaptureMultiThread(onPacketArrives,stats,coreMask))
 	{
 		EXIT_WITH_ERROR("Couldn't start capturing on core mask 0x" << std::hex << coreMask << " on interface '" << device->getDeviceName() << "'");
 	}
@@ -150,10 +159,31 @@ void signal_handler(int signum) {
 int main(int argc, char *argv[])
 {
 	signal(SIGINT, signal_handler);
+	
 	// 初始化
 	dev = init("enp7s0");
+    PacketStats stats;
 
-	startCapture(dev, nullptr);
-	while(!is_stop){std::this_thread::sleep_for(std::chrono::seconds(1));};
+	startCapture(dev, &stats);
+    std::thread statsPrinter([&]() {
+        while (!is_stop)
+        {
+            std::this_thread::sleep_for(std::chrono::seconds(30)); // 每60秒打印一次统计信息
+			// stats.printToConsole();
+			//调用函数历史记录文件写入
+            stats.outfile();
+            stats.outfile_size();
+        }
+    });
+	while(!is_stop){std::this_thread::sleep_for(std::chrono::seconds(30));};
+
+    statsPrinter.join(); // 等待统计打印线程结束
+
+    //调用函数历史记录文件写入
+    // stats.outfile();
+
+    // Clear stats
+    stats.clear();   
+    
 	return 0;
 }
