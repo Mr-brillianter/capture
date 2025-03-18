@@ -89,3 +89,37 @@ In order to build the application please use the following parameters in CMake c
 # error:tcp_attribute(&parsedPacket); ‘parsedPacket’ declared as reference but not initialized:实例语法错了
 tcp_attribute TcpAttr(&parsedPacket);
 
+# PFRing
+### install  
+[源码安装PFRing](https://www.ntop.org/guides/pf_ring/get_started/git_installation.html#kernel-module-installation)
+1.
+
+Skipping BTF generation for /root/drivers/rtl8812au/88XXau.ko due to unavailability of vmlinux
+make[1]: Leaving directory '/usr/src/kernels/5.12.15-300.fc34.x86_64'
+
+可以忽略
+
+2. 
+insmod: ERROR: could not insert module ./pf_ring.ko: File exists
+0]：未找到命令
+0]：未找到命令
+
+说明已经加载过了
+
+
+3.not install ZC(zero copy)  and run 
+```
+sudo ./pfcount -i enp7s0  (i guess command like this)
+```
+
+sudo insmod <PF_RING_LOCATION>/kernel/pf_ring.ko
+
+### pcap++ build cmake 
+
+-DPCAPPP_USE_PF_RING=ON
+
+-- Generating done
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    PCAPPP_USE_PF_RING
