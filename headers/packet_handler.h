@@ -205,7 +205,7 @@ public:
     { // 送到数据库
             for (size_t i = 0; i < strings.size(); ++i)
         {
-            template_str += "{\"index\":{\"_index\":\"live\"}}\n" + strings.front() + '\n';
+            template_str += "{\"index\":{\"_index\":\"livetest\"}}\n" + strings.front() + '\n';
             strings.pop();
         }
         // if (is_first)
@@ -238,11 +238,12 @@ public:
         std::cout<<template_str<<std::endl;
         #endif
         // 发送构建好的字符串
-        // uploadJsonToElasticsearch("http://localhost:9200/unifiedPacketAttr/_bulk", template_str);
+        std::cout << "aaaa " << std::endl;
+        uploadJsonToElasticsearch("http://localhost:9200/unifiedPacketAttr/_bulk", template_str);
         template_str="";
         if (packet_count%20000==0)
         {
-            get_packet_num();
+            //get_packet_num();
             // std::cout<<template_str.length()<<std::endl;
         }
         queue_len = 0;

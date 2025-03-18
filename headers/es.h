@@ -56,11 +56,23 @@ std::string uploadJsonToElasticsearch(const std::string& url, const std::string&
     res = curl_easy_perform(curl);
 
     long responseCode;
-    curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &responseCode);
-
-    if (responseCode!=200)
-    {
-        std::cout << "Response Code: " << responseCode << std::endl;
+    int maxRetries = 5;
+    int retryDelay = 200;  
+    int retries = 0;
+    while (true) {
+        curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &responseCode);
+        if (res == CURLE_OK && responseCode == 200) {
+            break;  // Success, break out of the loop
+        }
+        else if (retries < maxRetries && (res != CURLE_OK || responseCode == 429)) {
+            int waitTime = retryDelay * std::pow(2, retries); // Exponential backoff
+            std::this_thread::sleep_for(std::chrono::milliseconds(waitTime));
+            retries++;
+        } else {
+            // Max retries hit or other errors, log and/or handle appropriately
+            std::cout << "Failed after retries, last response code: " << responseCode << std::endl;
+            break;
+        }
     }
 
     std::string response(chunk.memory, chunk.size);

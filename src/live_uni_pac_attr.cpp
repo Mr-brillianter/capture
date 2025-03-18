@@ -8,6 +8,7 @@
 #include <chrono>
 #include <signal.h>
 
+long long packet_count1; 
 void onPacketArrives(pcpp::RawPacket *packet, pcpp::PcapLiveDevice *dev, void *cookie)
 {
 	// 创建Packet对象

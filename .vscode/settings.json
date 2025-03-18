@@ -56,6 +56,8 @@
         "valarray": "cpp",
         "csignal": "cpp",
         "queue": "cpp",
-        "list": "cpp"
+        "list": "cpp",
+        "condition_variable": "cpp",
+        "mutex": "cpp"
     }
 }

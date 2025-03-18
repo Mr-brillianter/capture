@@ -1,0 +1,1573 @@
+{
+    "took": 94,
+    "timed_out": false,
+    "_shards": {
+        "total": 1,
+        "successful": 1,
+        "skipped": 0,
+        "failed": 0
+    },
+    "hits": {
+        "total": {
+            "value": 10000,
+            "relation": "gte"
+        },
+        "max_score": 1.0,
+        "hits": [
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "iFDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "iVDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "ilDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "i1DnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "jFDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "jVDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "jlDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "j1DnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "kFDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "kVDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "klDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "k1DnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "lFDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "lVDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "llDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "l1DnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "mFDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "mVDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "mlDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "m1DnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "nFDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "nVDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "nlDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "n1DnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "oFDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "oVDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "olDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "o1DnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "pFDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "pVDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "plDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "p1DnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "qFDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 248,
+                    "packet_len": 314,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 2940033421,
+                        "flag": 24,
+                        "sequence_num": 3295508816,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182121000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "qVDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 631654784,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 254,
+                    "packet_len": 320,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58772,
+                    "tcp": {
+                        "ack_num": 83566068,
+                        "flag": 24,
+                        "sequence_num": 1394376242,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182129000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "qlDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 247,
+                    "packet_len": 555,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 1397053837,
+                        "flag": 24,
+                        "sequence_num": 2557573456,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182169000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "q1DnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "103.255.15.150",
+                    "dst_port": 58778,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 489,
+                    "packet_len": 555,
+                    "protocol": 0,
+                    "src_ip": "128.199.242.104",
+                    "src_port": 443,
+                    "tcp": {
+                        "ack_num": 2138339664,
+                        "flag": 24,
+                        "sequence_num": 625564045,
+                        "window_size": 62721
+                    },
+                    "tv_nsec": 182506000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "rFDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 631654784,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 246,
+                    "packet_len": 312,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58772,
+                    "tcp": {
+                        "ack_num": 1275731700,
+                        "flag": 24,
+                        "sequence_num": 639925810,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 182532000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "rVDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "103.255.15.150",
+                    "dst_port": 58778,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 489,
+                    "packet_len": 310,
+                    "protocol": 0,
+                    "src_ip": "128.199.242.104",
+                    "src_port": 443,
+                    "tcp": {
+                        "ack_num": 1266186576,
+                        "flag": 24,
+                        "sequence_num": 3377486221,
+                        "window_size": 62721
+                    },
+                    "tv_nsec": 182566000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "rlDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "103.255.15.150",
+                    "dst_port": 58772,
+                    "hash_val": 631654784,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 489,
+                    "packet_len": 555,
+                    "protocol": 0,
+                    "src_ip": "128.199.242.104",
+                    "src_port": 443,
+                    "tcp": {
+                        "ack_num": 4012408370,
+                        "flag": 24,
+                        "sequence_num": 4027653876,
+                        "window_size": 62721
+                    },
+                    "tv_nsec": 182592000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "r1DnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "103.255.15.150",
+                    "dst_port": 58772,
+                    "hash_val": 631654784,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 489,
+                    "packet_len": 555,
+                    "protocol": 0,
+                    "src_ip": "128.199.242.104",
+                    "src_port": 443,
+                    "tcp": {
+                        "ack_num": 3391847986,
+                        "flag": 24,
+                        "sequence_num": 2870419188,
+                        "window_size": 62721
+                    },
+                    "tv_nsec": 182687000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "sFDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "103.255.15.150",
+                    "dst_port": 58798,
+                    "hash_val": 2415696394,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 489,
+                    "packet_len": 555,
+                    "protocol": 0,
+                    "src_ip": "128.199.242.104",
+                    "src_port": 443,
+                    "tcp": {
+                        "ack_num": 2666487277,
+                        "flag": 24,
+                        "sequence_num": 3209892320,
+                        "window_size": 62721
+                    },
+                    "tv_nsec": 182716000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "sVDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "103.255.15.150",
+                    "dst_port": 58780,
+                    "hash_val": 1178293736,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 489,
+                    "packet_len": 555,
+                    "protocol": 0,
+                    "src_ip": "128.199.242.104",
+                    "src_port": 443,
+                    "tcp": {
+                        "ack_num": 44486901,
+                        "flag": 24,
+                        "sequence_num": 3658042517,
+                        "window_size": 62721
+                    },
+                    "tv_nsec": 182764000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "slDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "103.255.15.150",
+                    "dst_port": 58780,
+                    "hash_val": 1178293736,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 489,
+                    "packet_len": 555,
+                    "protocol": 0,
+                    "src_ip": "128.199.242.104",
+                    "src_port": 443,
+                    "tcp": {
+                        "ack_num": 4020752629,
+                        "flag": 24,
+                        "sequence_num": 2886552725,
+                        "window_size": 62721
+                    },
+                    "tv_nsec": 182794000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "s1DnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 3887047526,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 245,
+                    "packet_len": 311,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58778,
+                    "tcp": {
+                        "ack_num": 1500469645,
+                        "flag": 24,
+                        "sequence_num": 3230038352,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 183181000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "tFDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 2415696394,
+                    "ip": {
+                        "id": 0,
+                        "offset": 0,
+                        "protocol_ip": 0,
+                        "tos": 2,
+                        "ttl": 135
+                    },
+                    "len_load": 242,
+                    "packet_len": 555,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58798,
+                    "tcp": {
+                        "ack_num": 2490110432,
+                        "flag": 24,
+                        "sequence_num": 1425759725,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 183223000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "tVDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "42.112.27.177",
+                    "dst_port": 443,
+                    "hash_val": 1890508013,
+                    "ip": {
+                        "id": 0,
+                        "offset": 0,
+                        "protocol_ip": 0,
+                        "tos": 2,
+                        "ttl": 136
+                    },
+                    "len_load": 297,
+                    "packet_len": 313,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 48227,
+                    "tcp": {
+                        "ack_num": 3214520251,
+                        "flag": 24,
+                        "sequence_num": 2322277742,
+                        "window_size": 58624
+                    },
+                    "tv_nsec": 183261000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "tlDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "103.255.15.150",
+                    "dst_port": 53680,
+                    "hash_val": 3162028499,
+                    "ip": {
+                        "id": 38912,
+                        "offset": 32551,
+                        "protocol_ip": 0,
+                        "tos": 25,
+                        "ttl": 240
+                    },
+                    "len_load": 95,
+                    "packet_len": 137,
+                    "protocol": 1,
+                    "src_ip": "8.8.4.4",
+                    "src_port": 53,
+                    "tv_nsec": 183517000,
+                    "tv_sec": 1719495261,
+                    "udp": {
+                        "len_udp": 26368
+                    }
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "t1DnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "103.255.15.150",
+                    "dst_port": 58800,
+                    "hash_val": 1844422348,
+                    "ip": {
+                        "id": 0,
+                        "offset": 0,
+                        "protocol_ip": 0,
+                        "tos": 0,
+                        "ttl": 0
+                    },
+                    "len_load": 800,
+                    "packet_len": 866,
+                    "protocol": 0,
+                    "src_ip": "128.199.242.104",
+                    "src_port": 443,
+                    "tcp": {
+                        "ack_num": 2375277237,
+                        "flag": 24,
+                        "sequence_num": 3021639551,
+                        "window_size": 64001
+                    },
+                    "tv_nsec": 183562000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "uFDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "128.199.242.104",
+                    "dst_port": 443,
+                    "hash_val": 631654784,
+                    "ip": {
+                        "id": 0,
+                        "offset": 0,
+                        "protocol_ip": 0,
+                        "tos": 1,
+                        "ttl": 150
+                    },
+                    "len_load": 244,
+                    "packet_len": 316,
+                    "protocol": 0,
+                    "src_ip": "103.255.15.150",
+                    "src_port": 58772,
+                    "tcp": {
+                        "ack_num": 1816600308,
+                        "flag": 24,
+                        "sequence_num": 4423218,
+                        "window_size": 36869
+                    },
+                    "tv_nsec": 183597000,
+                    "tv_sec": 1719495261
+                }
+            },
+            {
+                "_index": "live",
+                "_type": "_doc",
+                "_id": "uVDnWZABWWW5HqtWgKKJ",
+                "_score": 1.0,
+                "_source": {
+                    "dst_ip": "103.255.15.150",
+                    "dst_port": 58772,
+                    "hash_val": 631654784,
+                    "ip": {
+                        "id": 46438,
+                        "offset": 32418,
+                        "protocol_ip": 41,
+                        "tos": 250,
+                        "ttl": 0
+                    },
+                    "len_load": 489,
+                    "packet_len": 555,
+                    "protocol": 0,
+                    "src_ip": "128.199.242.104",
+                    "src_port": 443,
+                    "tcp": {
+                        "ack_num": 3594878514,
+                        "flag": 24,
+                        "sequence_num": 1045110516,
+                        "window_size": 62721
+                    },
+                    "tv_nsec": 183638000,
+                    "tv_sec": 1719495261
+                }
+            }
+        ]
+    },
+    "aggregations": {
+        "group_by_state": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": []
+        }
+    }
+}
