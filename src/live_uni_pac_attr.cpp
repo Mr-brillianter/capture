@@ -47,14 +47,14 @@ void onPacketArrives(pcpp::RawPacket *packet, uint32_t numOfPackets, uint8_t thr
 		packet_count++;
 		local_handler.haddle_packet(&parsedPacket);
 
-		stats->consumePacket(parsedPacket);
-		stats->consumePacketProtocol(parsedPacket);
-		stats->updateIpValueTuple(parsedPacket);
-		stats->consumePacket5minute(parsedPacket);
+		// stats->consumePacket(parsedPacket);
+		// stats->consumePacketProtocol(parsedPacket);
+		// stats->updateIpValueTuple(parsedPacket);
+		// stats->consumePacket5minute(parsedPacket);
 	}
 }
 
-pcpp::PfRingDevice *init(std::string interfaceNameOrIP = "enp7s0")
+pcpp::PfRingDevice *init(std::string interfaceNameOrIP = "eno1")
 {
 	// 获取网卡设备
 	pcpp::PfRingDevice *device = pcpp::PfRingDeviceList::getInstance().getPfRingDeviceByName(interfaceNameOrIP);
@@ -182,7 +182,7 @@ int main(int argc, char *argv[])
 	signal(SIGINT, signal_handler);
 
 	// 初始化
-	dev = init("enp7s0");
+	dev = init("eno1");
 	PacketStats stats;
 	
 	startCapture(dev, &stats);
@@ -204,7 +204,7 @@ int main(int argc, char *argv[])
     {
         while (!is_stop)
         {
-            startHeartbeatCapture("enp7s0"); // 启动心跳包捕获
+            startHeartbeatCapture("eno1"); // 启动心跳包捕获
             std::this_thread::sleep_for(std::chrono::seconds(1)); // 防止 CPU 占用过高
         }
     });
