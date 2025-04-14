@@ -1,6 +1,8 @@
 chmod 777 ./autorun.sh
 ./autorun.sh
 
+sudo cmake --build build/
+sudo ./bin/live_uni_pac_attr
 
 PcapPlusPlus Example Application
 ================================
@@ -112,7 +114,7 @@ clickhouse-server
 git clone https://github.com/ClickHouse/clickhouse-cpp.git
 cd clickhouse-cpp
 git submodule update --init --recursive
-cmake . -B build
+cmake . -B build -DCMAKE_BUILD_TYPE=Debug
 cmake --build build
 cd build 
 make install

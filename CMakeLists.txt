@@ -9,6 +9,10 @@ add_subdirectory(contribs/clickhouse-cpp)
 # popen()/pclose() are not C++ standards
 set(CMAKE_CXX_EXTENSIONS ON)
 
+# 设置构建类型为 Debug
+set(CMAKE_BUILD_TYPE Debug)
+# 确保启用调试符号
+set(CMAKE_CXX_FLAGS_DEBUG "-g")
 
 # 找到PcapPlusPlus库
 find_package(PcapPlusPlus REQUIRED)

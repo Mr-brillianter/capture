@@ -4,3 +4,10 @@ output.csv
 /usr-data
 /bin
 stats.txt
+/store
+*.csv
+*.sql
+data/
+metadata/*
+uuid
+preprocessed_configs/*
