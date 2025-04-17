@@ -19,6 +19,9 @@
 #include <clickhouse/client.h>
 #include <headers/unifiedPacketAttr.h>
 #include <headers/HttpStatsCollector.h>
+#include <headers/SocketServer.h>
+#include <headers/HashTableManager.h>
+
 // 最大队列长度（调整以获得最佳速度）
 #define MAX_QUEUE_LENGTH 20000
 #define WRITE_STAT_LINE(description, counter, measurement) \
@@ -98,6 +101,9 @@ private:
     std::shared_ptr<ColumnUInt8> col_icmp_code;
     HttpStatsCollector collector;
 
+    // 连接python服务器进行通信
+    SocketServer server;
+    HashTableManager manager;
 public:
     // long long packet_count; // 已处理的包个数
     packet_handler(std::string tb_prefix = ""):table_prefix(tb_prefix),client((ClientOptions().SetHost("localhost")))//构造函数
@@ -125,6 +131,12 @@ public:
         col_icmp_type  =std::make_shared<ColumnUInt8>();
         col_icmp_code  =std::make_shared<ColumnUInt8>();
         HttpStatsCollector collector();
+        if (!server.init()) {
+            throw std::runtime_error("Failed to initialize server");
+        }   
+        if (!server.accept_connection()) {
+            throw std::runtime_error("Failed to accept connection");
+        }
     };
     ~packet_handler() {
         if(queue_len!=0) send2db();  // 线程池销毁时执行
@@ -159,6 +171,8 @@ public:
         col_icmp_type->Append(packet_attr.icmp_type);
         col_icmp_code->Append(packet_attr.icmp_code);
         collector.collectStats(packet);
+        
+        manager.updatePacketCount(packet_attr.hash_val);
         if (queue_len >= MAX_QUEUE_LENGTH) // 如果达到一定数量，就批量存入db
         {
             send2db();
@@ -166,6 +180,23 @@ public:
             queue_len = 0;
             StatsSummary2File(collector,"./stats.txt");
             collector.clear();
+            
+            auto hashesToBeInferred = manager.findUninferredHashesWith100Packets();
+            bool isSendSuccess = server.send_vector(hashesToBeInferred);
+            // std::cout << "manager.getHashCount() = " << manager.getHashCount() << ", hashesToBeInferred.size() = " << hashesToBeInferred.size() << "\n";
+            if(isSendSuccess)
+            {
+                for(auto hash:hashesToBeInferred)
+                {
+                    manager.markAsInferred(hash);
+                }
+                // std::cout << "Sent hashes to be inferred to client" << std::endl;
+            }
+            else
+            {
+                std::cout << "Failed to send hashes to be inferred to client" << std::endl;
+            }
+            
         }
     }
     void flush()

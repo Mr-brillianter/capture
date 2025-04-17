@@ -47,10 +47,10 @@ void onPacketArrives(pcpp::RawPacket *packet, uint32_t numOfPackets, uint8_t thr
 		packet_count++;
 		local_handler.haddle_packet(&parsedPacket);
 
-		// stats->consumePacket(parsedPacket);
-		// stats->consumePacketProtocol(parsedPacket);
-		// stats->updateIpValueTuple(parsedPacket);
-		// stats->consumePacket5minute(parsedPacket);
+		stats->consumePacket(parsedPacket);
+		stats->consumePacketProtocol(parsedPacket);
+		stats->updateIpValueTuple(parsedPacket);
+		stats->consumePacket5minute(parsedPacket);
 	}
 }
 

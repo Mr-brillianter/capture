@@ -43,22 +43,18 @@ void init_db(std::string table_prefix)
 	client.Execute(R"(
 		CREATE TABLE IF NOT EXISTS default.)"+table_prefix+R"(_hashVal_summary(
 			hashVal UInt32,
-			latest_insertTime AggregateFunction(max, DateTime),
 			packet_count AggregateFunction(count, Nullable(Int32)),
-			is_infered Bool
 		)
 		ENGINE = AggregatingMergeTree()
 		ORDER BY hashVal;
 	)");
 
-	// 创建一个物化视图hashVal_mv，存储default.packets表中每个hashVal的最近更新时间，并统计每个hashVal的行数(packet_count),
+	// 创建一个物化视图hashVal_mv，存储default.packets表，统计每个hashVal的行数(packet_count),
 	client.Execute(R"(
 		CREATE MATERIALIZED VIEW IF NOT EXISTS default.)"+table_prefix+R"(_hashVal_mv TO default.)"+table_prefix+R"(_hashVal_summary
 		AS SELECT
 			hashVal,
-			maxState(insertTime) as latest_insertTime,
 			countState() as packet_count,
-			false as is_infered
 		FROM default.)"+table_prefix+R"(_packets
 		GROUP BY hashVal;
 	)");

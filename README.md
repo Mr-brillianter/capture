@@ -4,6 +4,9 @@ chmod 777 ./autorun.sh
 sudo cmake --build build/
 sudo ./bin/live_uni_pac_attr
 
+
+sudo insmod /home/njust/program/PF_RING/kernel/pf_ring.ko
+
 PcapPlusPlus Example Application
 ================================
 https://pcapplusplus.github.io/api-docs/v23.09/

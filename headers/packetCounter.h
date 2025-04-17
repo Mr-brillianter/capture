@@ -484,9 +484,7 @@ struct PacketStats
         }
     }
 
-    /**
-     * Print stats to console
-     */
+   
     void printToConsole()
     {
         // std::lock_guard<std::mutex> guard(mutex);
@@ -495,7 +493,6 @@ struct PacketStats
         // {
             // std::cout << "Interval " << i * 2 << " - " << (i * 2 + 2) << " hours: " << packetCounts[i] << " packets" << std::endl;
         // }
-         
     }
 
     // 获取当前日期字符串并且输出传输速率
@@ -580,20 +577,3 @@ struct PacketStats
         }
     }
 };
-
-/**
- * A callback function for the async capture which is called each time a packet is captured
- */
-// static void onPacketArrives(pcpp::RawPacket* packet, pcpp::PcapLiveDevice* dev, void* cookie)
-// {
-//     // extract the stats object from the cookie
-//     auto* stats = static_cast<PacketStats*>(cookie);
-
-//     // parse the raw packet
-//     pcpp::Packet parsedPacket(packet);
-
-//     // collect stats from packet
-//     stats->consumePacket(parsedPacket);
-//     stats->consumePacketProtocol(parsedPacket);
-//     stats ->updateIpValueTuple(parsedPacket);
-// }
