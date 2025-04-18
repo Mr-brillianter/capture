@@ -2,7 +2,7 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "GDB Debug",
+            "name": "Debug with sudo",
             "type": "cppdbg",
             "request": "launch",
             "program": "${workspaceFolder}/bin/live_uni_pac_attr", // 替换成你的可执行文件路径
@@ -17,11 +17,15 @@
                     "description": "启用 gdb 的 pretty-printing 功能",
                     "text": "-enable-pretty-printing",
                     "ignoreFailures": true
+                },
+                {
+                    "description": "设置远程连接超时",
+                    "text": "set remotetimeout 60",
+                    "ignoreFailures": true
                 }
             ],
-            "preLaunchTask": "build", // 调试前执行的任务（与 tasks.json 配合）
+            "preLaunchTask": "CMake Build", // 调试前执行的任务（与 tasks.json 配合）
             "linux": {
-                // "miDebuggerPath": "sudo /usr/bin/gdb" // 使用 sudo 来运行 gdb
                 "miDebuggerPath": "${workspaceRoot}/gdb_sudo"
             }
         }

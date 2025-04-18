@@ -190,7 +190,7 @@ int main(int argc, char *argv[])
 	{
         while (!is_stop)
         {
-            std::this_thread::sleep_for(std::chrono::seconds(30)); // 每60秒打印一次统计信息
+            std::this_thread::sleep_for(std::chrono::seconds(30)); // 每30秒打印一次统计信息
 			// stats.printToConsole();
 			//调用函数历史记录文件写入
             stats.out_file();

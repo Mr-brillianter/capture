@@ -18,6 +18,7 @@
 #include <unordered_map>
 #include <set>
 #include <unordered_set>
+#include <headers/HashTableManager.h>
 
 enum IpValue {
     EXTRAHIGH,
@@ -55,7 +56,7 @@ struct IpValueTuple
 
 
 /**
- * A struct for collecting packet statistics
+ * A struct shared for collecting packet statistics
  */
 struct PacketStats
 { 
@@ -85,16 +86,13 @@ struct PacketStats
     std::vector<int64_t> packetCounts; // 每两个小时的包计数
     std::vector<int64_t>packetCountsBits; // 每两个小时的包比特数
     std::unordered_map<std::string, IpValueTuple> Ip2IpValueTuple; // IP地址和价值度元组的映射
-
     std::mutex mutex; // 保护共享资源的互斥锁
-    PacketStats() : packetCount5minute(24*12,0),packetCounts(12, 0),packetCountsBits(12,0),lastPacketTime(std::chrono::system_clock::now()) {} // 初始化
+    // HashTableManager manager;
 
-    // Constructor is optional here since the members are already initialized
-    //PacketStats() = default;// 或者省略这一行，编译器会自动生成
+    // 初始化
+    PacketStats() : packetCount5minute(24*12,0),packetCounts(12, 0),packetCountsBits(12,0),lastPacketTime(std::chrono::system_clock::now()) {
 
-    /**
-     * Collect stats from a packet
-     */
+    } 
 
      // 已知TCP端口白名单
     const std::unordered_set<uint16_t> KNOWN_TCP_PORTS = {
@@ -163,6 +161,7 @@ struct PacketStats
         Ip2IpValueTuple[srcIp].packet_count++;
         Ip2IpValueTuple[dstIp].packet_count++;
         uint32_t flowId = pcpp::hash5Tuple(&packet);
+        // manager.updatePacketCount(flowId); //更新某个会话的总包数
         Ip2IpValueTuple[srcIp].session_ids.insert(flowId);
         Ip2IpValueTuple[dstIp].session_ids.insert(flowId);
         Ip2IpValueTuple[srcIp].session_count = Ip2IpValueTuple[srcIp].session_ids.size();
@@ -253,6 +252,7 @@ struct PacketStats
 
         out_value.close();
     }
+
     /**
      * Print stats to console
      */

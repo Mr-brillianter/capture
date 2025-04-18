@@ -9,7 +9,7 @@ cmake -S . -B build -DPcapPlusPlus_ROOT=/home/njust/program/pfringPcapPlusPlus/L
 # 编译
 cmake --build build
 
-./bin/live_uni_pac_attr
+sudo ./bin/live_uni_pac_attr
 
 
 # # 计时
