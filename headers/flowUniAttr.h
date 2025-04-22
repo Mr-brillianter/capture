@@ -76,7 +76,7 @@ class operator_UniAttr
         std::unordered_map<uint32_t, flowUniAttr> m_FlowTable;
     public:
         long long packet_count = 0;  //operator处理的所有流的总包数
-        void haddle_packet(pcpp::Packet* packet)
+        void handle_packet(pcpp::Packet* packet)
         {
             // 根据一个包的五元组计算 会话ID
             packet_count++;

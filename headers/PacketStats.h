@@ -190,7 +190,7 @@ struct PacketStats
     }
     void out_port_file()
     {
-        std::ofstream out("/home/njust/program/example-app/assets/data/portcount.csv", std::ios::app); // 追加到文件末尾
+        std::ofstream out("/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/port_count.csv", std::ios::app); // 追加到文件末尾
         if (out.is_open())
         {
             // 加锁以确保线程安全
@@ -201,7 +201,7 @@ struct PacketStats
         }
         else
         {
-            std::cerr << "无法打开文件: assets/data/portcount.csv" << std::endl;
+            std::cerr << "无法打开文件: /home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/port_count.csv" << std::endl;
         }
     }
     void consumePacketProtocol(pcpp::Packet& packet)
@@ -260,10 +260,6 @@ struct PacketStats
     void printProtocol(std::ostream& out)
     {
         out << "DateTime,IPv4 packet count,IPv6 packet count,TCP packet count,unknown TCP packet count,UDP packet count,DNS packet count,HTTP packet count,SSL packet count";
-        for (size_t i = 0; i < packetCounts.size(); ++i)
-        {
-            out<<",Interval " << i * 2 << " - " << (i * 2 + 2) << " hours";
-        }
         auto now = std::chrono::system_clock::now();
 
         // 转换为 time_t
@@ -289,10 +285,6 @@ struct PacketStats
                     <<dnsPacketCount << ","
                     <<httpPacketCount<< ","
                     <<sslPacketCount ;
-        for (size_t i = 0; i < packetCounts.size(); ++i)
-        {
-            out<< ","<<packetCounts[i]/1000/1000 ;//m
-        }
         out << std::endl;
     }
 
@@ -401,44 +393,157 @@ struct PacketStats
         return ss.str();
     }
 
-    // 输出统计数据到 CSV 文件（默认输出到 trafficDetails.csv）
-    void outputToCSV(const std::string& filename = "/home/njust/program/example-app/assets/trafficDetails.csv")
+    /**
+     * @brief 输出流量统计到CSV文件：[时间],[数据量KB],[包数量],[请求数],[平均速率KB/s]
+     * 
+     * 该函数每12秒执行一次，将5分钟粒度的流量统计数据写入CSV文件。
+     * 处理逻辑：
+     * 1. 读取现有CSV文件内容到内存(map结构)
+     * 2. 更新内存中的统计数据
+     * 3. 将更新后的数据写回文件
+     * 
+     * 特性：
+     * - 线程安全：使用mutex保护共享资源
+     * - 空文件处理：当没有数据时写入全0的一行
+     * - 数据更新：保留历史数据，只更新变化的部分
+     * 
+     * @param filename 输出文件路径，默认为"./backend-demo/stats/trafficDetails.csv"
+     * 
+     * 输出格式：
+     * Time Period,Data Size,Packet Count,Request Count,Average Rate
+     * [时间],[数据量KB],[包数量],[请求数],[平均速率KB/s]
+     * 
+     * @note 文件路径是硬编码的，如需变更路径需要修改代码
+     */
+    void out_5min_file(const std::string& filename = "/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/trafficDetails.csv")
     {
         std::lock_guard<std::mutex> guard(mutex);
 
-        std::ofstream out(filename, std::ios::app);
-        if (!out.is_open())
-        {
+        // 1. 读取现有文件内容到内存
+        std::map<std::string, std::string> timePeriodData;
+        std::ifstream in(filename);
+        if (in.is_open()) {
+            std::string line;
+            if (std::getline(in, line)) { // 跳过表头
+                while (std::getline(in, line)) {
+                    size_t pos = line.find(',');
+                    if (pos != std::string::npos) {
+                        std::string timePeriod = line.substr(0, pos);
+                        timePeriodData[timePeriod] = line;
+                    }
+                }
+            }
+            in.close();
+        }
+
+        // 2. 更新内存中的数据
+        bool hasData = false;
+        for (int i = 0; i < 24 * 12; i++) {
+            if (packetCount5minute[i] > 0) {
+                hasData = true;
+                std::string timePeriod = formatTimestamp(periodStartTimestamp[i]);
+                std::stringstream ss;
+                ss << timePeriod << ","
+                << packetSize5minute[i]/1024 << "KB,"
+                << packetCount5minute[i] << ","
+                << requestCount5minute[i] << ","
+                << averageRate5minute[i]/1024 << "KB/s";
+                timePeriodData[timePeriod] = ss.str();
+            }
+        }
+
+        // 3. 写入文件
+        std::ofstream out(filename, std::ios::trunc);
+        if (!out.is_open()) {
             throw std::runtime_error("Unable to open file: " + filename);
         }
-
-        // 如果文件是新创建的，写入表头（检查文件是否为空）
-        if (out.tellp() == 0) // 判断文件是否为空
-        {
-            out << "Time Period,Data Size,Packet Count,Request Count,Average Rate\n";
+        
+        out << "Time Period,Data Size,Packet Count,Request Count,Average Rate\n";
+        
+        if (hasData) {
+            for (const auto& item : timePeriodData) {
+                out << item.second << "\n";
+            }
+        } else {
+            // 如果没有数据，写入全0的一行
+            std::string currentTime = formatTimestamp(std::time(nullptr));
+            out << currentTime << ",0KB,0,0,0KB/s\n";
         }
-
-        // 遍历每个时间段并写入数据
-        for (int i = 0; i < 24 * 12; i++)
-        {
-            // 格式化时间段
-            std::string timePeriod = formatTimestamp(periodStartTimestamp[i]);
-
-            // 格式化数据大小和速率
-            std::string dataSize = std::to_string(packetSize5minute[i]/1024) + "KB";
-            std::string avgRate = std::to_string(averageRate5minute[i]/1024) + "KB/s";
-
-            // 写入一行数据
-            out << timePeriod << ","
-                 << dataSize << ","
-                 << packetCount5minute[i] << ","
-                 << requestCount5minute[i] <<","
-                 <<avgRate<<"\n";
-        }
-
         out.close();
     }
 
+    /**
+     * @brief 输出协议统计信息到CSV文件
+     * 
+     * 该函数将协议类型的统计信息(如TCP/UDP/ICMP等)追加写入到protocol_stats.csv文件
+     * 每12秒执行一次，记录各协议的包数量占比情况
+     * 
+     * 特性：
+     * - 线程安全：使用mutex保护共享资源
+     * - 文件追加模式：不会覆盖已有数据
+     * - 行数限制：自动维护文件最大行数(MAX_LINES)
+     * 
+     * 输出格式：
+     * [时间戳],[协议类型1:数量],[协议类型2:数量],...
+     * 
+     * @note 文件路径硬编码为：/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/protocol_stats.csv
+     * @see printProtocol() 实际执行统计输出的函数
+     */
+    void out_protocol_file()
+    {
+        std::ofstream out("/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/protocol_stats.csv",std::ios::app);//输出附加在文件末尾        
+        if (out.is_open())
+        {
+            // 加锁以确保线程安全
+            std::lock_guard<std::mutex> guard(mutex);
+            printProtocol(out); // 将输出发送到文件
+            
+            out.close();
+            // 限制最大行数
+            limit_csv_lines("/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/protocol_stats.csv", MAX_LINES);
+        }
+        else
+        {
+            std::cerr << "无法打开文件: /home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/protocol_stats.csv" <<std::endl;
+        }
+    }
+
+    /**
+     * @brief 输出数据包大小统计信息到CSV文件
+     * 
+     * 该函数将数据包大小的统计信息追加写入到time_stats_size.csv文件
+     * 每12秒执行一次，记录不同数据包大小范围的包数量
+     * 
+     * 特性：
+     * - 线程安全：使用mutex保护共享资源
+     * - 文件追加模式：不会覆盖已有数据
+     * - 行数限制：自动维护文件最大行数(MAX_LINES)
+     * 
+     * 输出格式：
+     * [时间戳],[数据包大小范围1:数量],[数据包大小范围2:数量],...
+     * 
+     * @note 文件路径硬编码为：/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/time_stats_size.csv
+     * @see printProtocol_size() 实际执行统计输出的函数
+     */
+    void out_size_file()
+    {
+        //std::ofstream out("history.txt", std::ios::trunc); // 清空文件
+        std::ofstream out("/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/time_stats_size.csv",std::ios::app);//输出附加在文件末尾        
+        if (out.is_open())
+        {
+            // 加锁以确保线程安全
+            std::lock_guard<std::mutex> guard(mutex);
+            printProtocol_size(out); // 将输出发送到文件
+            
+            out.close();
+            // 限制最大行数
+            limit_csv_lines("/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/time_stats_size.csv", MAX_LINES);
+        }
+        else
+        {
+            std::cerr << "无法打开文件/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/time_stats_size.csv" <<std::endl;
+        }
+    }
 
     // 改成每两个小时去请求数据库统计 包数和比特量（行数和packet_len列和）写入到CSV文件
     // 平均速率同上，有没有求和的免重复计算
@@ -482,70 +587,31 @@ struct PacketStats
     // }
 
    
-    // 获取当前日期字符串并且输出传输速率
-    std::string getCurrentDate()
-    {
-        auto now = std::chrono::system_clock::now();
-        auto time_t_now = std::chrono::system_clock::to_time_t(now);
-        std::tm local_tm = *std::localtime(&time_t_now);
+    // // 获取当前日期字符串并且输出传输速率
+    // std::string getCurrentDate()
+    // {
+    //     auto now = std::chrono::system_clock::now();
+    //     auto time_t_now = std::chrono::system_clock::to_time_t(now);
+    //     std::tm local_tm = *std::localtime(&time_t_now);
         
-        // 格式化日期字符串
-        std::ostringstream dateStream;
-        dateStream << std::put_time(&local_tm, "%Y-%m-%d %H:%M:%S"); // 格式化为 "YYYY-MM-DD HH:MM:SS"
+    //     // 格式化日期字符串
+    //     std::ostringstream dateStream;
+    //     dateStream << std::put_time(&local_tm, "%Y-%m-%d %H:%M:%S"); // 格式化为 "YYYY-MM-DD HH:MM:SS"
 
-        // 输出平均传输速率
+    //     // 输出平均传输速率
         
-        // if (totalTime > 0)
-        // {
-        //     averageRate = totalBits / totalTime; // 比特每秒
-        //     // std::cout << "totalBits: " << totalBits/1024/1024 << "mb" << std::endl;
-        //     // std::cout << "totalTime: " << totalTime << "second" << std::endl;
-        //     // std::cout << "Average transmission rate: " << averageRate/1024/1024 << " mb/second" << std::endl;
-        // }
-        // else 
-        // {
-        //     std::cout << "No data processed yet." << std::endl;
-        // }
-        return dateStream.str();
-    }
-    //定义文本输出存储历史记录
-    void out_file()
-    {
+    //     // if (totalTime > 0)
+    //     // {
+    //     //     averageRate = totalBits / totalTime; // 比特每秒
+    //     //     // std::cout << "totalBits: " << totalBits/1024/1024 << "mb" << std::endl;
+    //     //     // std::cout << "totalTime: " << totalTime << "second" << std::endl;
+    //     //     // std::cout << "Average transmission rate: " << averageRate/1024/1024 << " mb/second" << std::endl;
+    //     // }
+    //     // else 
+    //     // {
+    //     //     std::cout << "No data processed yet." << std::endl;
+    //     // }
+    //     return dateStream.str();
+    // }
 
-        //std::ofstream out("history.txt", std::ios::trunc); // 清空文件
-        std::ofstream out("/home/njust/program/example-app/assets/data/time_stats.csv",std::ios::app);//输出附加在文件末尾        
-        if (out.is_open())
-        {
-            // 加锁以确保线程安全
-            std::lock_guard<std::mutex> guard(mutex);
-            printProtocol(out); // 将输--user-data-dir出发送到文件
-            
-            out.close();
-            // 限制最大行数
-            limit_csv_lines("/home/njust/program/example-app/assets/data/time_stats.csv", MAX_LINES);
-        }
-        else
-        {
-            std::cerr << "无法打开文件:assets/data/time_stats.csv" <<std::endl;
-        }
-    }
-    void out_file_size()
-    {
-        //std::ofstream out("history.txt", std::ios::trunc); // 清空文件
-        std::ofstream out("/home/njust/program/example-app/assets/data/time_stats_size.csv",std::ios::app);//输出附加在文件末尾        
-        if (out.is_open())
-        {
-            // 加锁以确保线程安全
-            std::lock_guard<std::mutex> guard(mutex);
-            printProtocol_size(out); // 将输出发送到文件
-            
-            out.close();
-            // 限制最大行数
-            limit_csv_lines("/home/njust/program/example-app/assets/data/time_stats_size.csv", MAX_LINES);
-        }
-        else
-        {
-            std::cerr << "无法打开文件assets/data/time_stats_size.csv" <<std::endl;
-        }
-    }
 };

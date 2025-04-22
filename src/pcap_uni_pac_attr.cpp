@@ -100,7 +100,7 @@ int main(int argc, char *argv[])
 		if (parsedPacket.isPacketOfType(pcpp::IPv4))
 		{	
 			// 准备搜集算子
-			packetHandler->haddle_packet(&parsedPacket);
+			packetHandler->handle_packet(&parsedPacket);
 			pac_count++;
 		}
 	}

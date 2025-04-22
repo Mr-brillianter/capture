@@ -131,7 +131,7 @@ public:
         if(queue_len!=0) send2db();  // 线程池销毁时执行
     }
     //处理函数
-    void haddle_packet(pcpp::Packet *packet)
+    void handle_packet(pcpp::Packet *packet)
     {
         // packet_count++;
         queue_len++;
@@ -166,7 +166,7 @@ public:
             send2db();
             flush();
             queue_len = 0;
-            StatsSummary2File(collector,"./stats.txt");
+            StatsSummary2File(collector,"/home/njust/program/example-app/stats.txt");
             collector.clear();
         }
     }
@@ -284,11 +284,4 @@ public:
             }
         }
     };
-    // 获取包个数:多线程计数不准确
-    // void get_packet_num()
-    // {
-    //     std::cout << "\r存放包数： " << packet_count;
-    //     // std::cout << "存放包数： " << packet_count<< std::this_thread::get_id()<<std::endl;
-    //     std::cout.flush(); 
-    // };
 };

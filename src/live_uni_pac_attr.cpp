@@ -4,7 +4,7 @@
 #include <iostream>
 #include <getopt.h>
 #include "headers/packet_handler.h"
-#include "headers/packetCounter.h"
+#include "headers/PacketStats.h"
 #include "headers/heartbeat.h"
 #include <IPv4Layer.h>
 #include <PcapFileDevice.h>
@@ -38,23 +38,27 @@ void onPacketArrives(pcpp::RawPacket *packet, uint32_t numOfPackets, uint8_t thr
 	// 	std::cout<<"包数量"<<packet_count<<std::endl;
 	// 	// std::cout << " (Thread ID: " << std::this_thread::get_id() << ")" << std::endl;
 	// }
-	auto *stats = static_cast<PacketStats *>(cookie);
+	
+	
+	packet_count++;
 
 	pcpp::Packet parsedPacket(packet);
 	static thread_local packet_handler local_handler; // thread-local instance
 	if (parsedPacket.isPacketOfType(pcpp::IPv4))
 	{
-		packet_count++;
-		local_handler.haddle_packet(&parsedPacket);
+		local_handler.handle_packet(&parsedPacket);
 
-		stats->consumePacket(parsedPacket);
+		auto *stats = static_cast<PacketStats *>(cookie);
+
+		// stats->consumePacket(parsedPacket);
 		stats->consumePacketProtocol(parsedPacket);
-		stats->updateIpValueTuple(parsedPacket);
+		stats->updateSessionStats(parsedPacket,packet_count);
 		stats->consumePacket5minute(parsedPacket);
+		stats->consumePacketPortTraffic(parsedPacket);
 	}
 }
 
-pcpp::PfRingDevice *init(std::string interfaceNameOrIP = "eno1")
+pcpp::PfRingDevice *init(std::string interfaceNameOrIP = "enp7s0")
 {
 	// 获取网卡设备
 	pcpp::PfRingDevice *device = pcpp::PfRingDeviceList::getInstance().getPfRingDeviceByName(interfaceNameOrIP);
@@ -182,7 +186,7 @@ int main(int argc, char *argv[])
 	signal(SIGINT, signal_handler);
 
 	// 初始化
-	dev = init("eno1");
+	dev = init("enp7s0");
 	PacketStats stats;
 	
 	startCapture(dev, &stats);
@@ -190,13 +194,13 @@ int main(int argc, char *argv[])
 	{
         while (!is_stop)
         {
-            std::this_thread::sleep_for(std::chrono::seconds(30)); // 每30秒打印一次统计信息
+            std::this_thread::sleep_for(std::chrono::seconds(12)); // 每12秒打印一次统计信息
 			// stats.printToConsole();
 			//调用函数历史记录文件写入
-            stats.out_file();
-            stats.out_file_size();
-			stats.out_value_file();
-			stats.outputToCSV();
+			stats.out_5min_file();
+			stats.out_protocol_file();
+			stats.out_size_file();
+			stats.out_port_file();
         } 
 	});
 	// 启动心跳包捕获线程
@@ -204,7 +208,7 @@ int main(int argc, char *argv[])
     {
         while (!is_stop)
         {
-            startHeartbeatCapture("eno1"); // 启动心跳包捕获
+            startHeartbeatCapture("enp7s0"); // 启动心跳包捕获
             std::this_thread::sleep_for(std::chrono::seconds(1)); // 防止 CPU 占用过高
         }
     });

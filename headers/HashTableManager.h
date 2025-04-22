@@ -7,6 +7,8 @@
 #include <sstream>
 #include <headers/SocketServer.h>
 
+#define MAX_SEND_ONCE 2000
+
 // 定义日志级别
 enum class LogLevel {
     INFO,
@@ -47,10 +49,13 @@ private:
            << " [" << level_strings[static_cast<int>(level)] << "] "
            << message << std::endl;
         std::cout << ss.str();
+        std::cout.flush();
     }
 
     // 服务器线程函数
     void server_routine() {
+        std::cerr << "server_routine线程启动" << std::endl;
+        log(LogLevel::INFO, "开始初始化服务器...");
         // 初始化服务器
         if (!server.init()) {
             log(LogLevel::ERROR, "服务器初始化失败");
@@ -60,23 +65,21 @@ private:
         // 等待客户端连接
         log(LogLevel::INFO, "等待Python客户端连接...");
         
+        // 阻塞，等待连接
+        server.accept_connection();
+        log(LogLevel::INFO, "Python客户端连接成功");
+
+        // 连接成功后，每12秒发送一次数据
         while (running) {
-            // 阻塞，等待连接
-            server.accept_connection();
-            log(LogLevel::INFO, "客户端连接成功");
-            
-            // 连接成功后，每12秒发送一次数据
-            while (running) {
-                try {
-                    talk_to_python();
-                    std::this_thread::sleep_for(std::chrono::seconds(12));
-                } catch (const std::exception& e) {
-                    log(LogLevel::ERROR, std::string("通信异常: ") + e.what());
-                    break;  // 跳出内层循环，重新连接
-                }
+            try {
+                talk_to_python();
+                std::this_thread::sleep_for(std::chrono::seconds(12));
+            } catch (const std::exception& e) {
+                log(LogLevel::ERROR, std::string("与Python客户端通信异常: ") + e.what());
+                break;  // 跳出内层循环，重新连接
             }
-            log(LogLevel::INFO, "客户端连接断开，等待重新连接...");
         }
+        log(LogLevel::INFO, "客户端连接断开，等待重新连接...");
     }
 
 public:
@@ -88,36 +91,42 @@ public:
 
     // 析构函数
     ~HashTableManager() {
+        // 停止服务器线程并关闭 socket，使 accept 能被中断
         running = false;
+        server.close();
         if (server_thread.joinable()) {
             server_thread.join();
         }
     }
 
-    // 更新指定哈希值的包数
-    void updatePacketCount(uint32_t hashVal) {
+    // 更新指定哈希值的包数,返回会话数
+    long long updatePacketCount(uint32_t hashVal) {
         std::lock_guard<std::mutex> table_lock(hashTable_mutex);
         
         // 检查哈希表大小是否超过限制
         if (hashTable.size() >= MAX_HASH_TABLE_SIZE && hashTable.find(hashVal) == hashTable.end()) {
             log(LogLevel::WARNING, "哈希表已达到最大容量限制");
-            return;
+            return static_cast<long long>(MAX_HASH_TABLE_SIZE);
         }
-        
+        // std::cout<<"called"<<std::endl;
         auto it = hashTable.find(hashVal);
         if (it == hashTable.end()) {
+            // std::cout<<"not found"<<std::endl;
             hashTable[hashVal] = HashEntry();
             hashTable[hashVal].packetCount = 1;
-        } else if (it->second.packetCount < PACKET_THRESHOLD && !it->second.isInferred) {
+        } 
+        else if (it->second.packetCount < PACKET_THRESHOLD && !it->second.isInferred) {
+            // std::cout<<"hashVal:"<<hashVal<<", packetCount:"<<it->second.packetCount<<std::endl;
             ++(it->second.packetCount);
-            
+            // std::cout<<"added"<<std::endl;
             // 如果达到阈值，加入待推理队列
             if (it->second.packetCount >= PACKET_THRESHOLD) {
                 std::lock_guard<std::mutex> queue_lock(queue_mutex);
                 inferenceQueue.push(hashVal);
-                log(LogLevel::INFO, "Hash " + std::to_string(hashVal) + " 达到推理阈值");
+                // log(LogLevel::INFO, "Hash " + std::to_string(hashVal) + " 达到推理阈值");
             }
         }
+        return static_cast<long long>(hashTable.size());
     }
 
     // 获取待推理的哈希值，最多1000个
@@ -126,7 +135,7 @@ public:
         std::lock_guard<std::mutex> queue_lock(queue_mutex);
         
         // 计算要取出的元素数量
-        size_t count = std::min(inferenceQueue.size(), static_cast<size_t>(1000));
+        size_t count = std::min(inferenceQueue.size(), static_cast<size_t>(MAX_SEND_ONCE));
         result.reserve(count);  // 预分配空间
         
         // 一次性取出指定数量的元素

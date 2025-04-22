@@ -45,7 +45,7 @@ void processPcapFileToCsv(const std::string& pcapPath, const std::string& tag,st
 		if (parsedPacket.isPacketOfType(pcpp::IPv4))
 		{	
 			// 准备搜集算子
-			packetHandler->haddle_packet(&parsedPacket);
+			packetHandler->handle_packet(&parsedPacket);
 			pac_count++;
 		}
 	}
