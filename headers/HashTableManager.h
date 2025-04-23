@@ -93,7 +93,6 @@ public:
     ~HashTableManager() {
         // 停止服务器线程并关闭 socket，使 accept 能被中断
         running = false;
-        server.close();
         if (server_thread.joinable()) {
             server_thread.join();
         }

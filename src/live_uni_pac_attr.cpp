@@ -199,7 +199,6 @@ int main(int argc, char *argv[])
 			//调用函数历史记录文件写入
 			stats.out_5min_file();
 			stats.out_protocol_file();
-			stats.out_size_file();
 			stats.out_port_file();
         } 
 	});

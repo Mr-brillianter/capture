@@ -37,42 +37,63 @@ struct PacketRecord {
 std::queue<PacketRecord> packetWindow;  // 滑动窗口队列（最近1秒）
 std::mutex windowMutex;  // 窗口队列专用锁
 
-// 输出 CSV 文件
-void printheartbeat(std::ostream& out, const std::vector<int>& tcpHeartbeatCounts) {
-    out << "DateTime";
-    for (size_t i = 0; i < tcpHeartbeatCounts.size(); ++i) {
-        out << ",Interval " << i * 2 << " - " << (i * 2 + 2) << " hours";
+static const size_t MAX_HEARTBEAT_LINES = 1000;
+
+// 限制CSV文件最大行数：保留表头与最新 max_lines 行
+static void limit_csv_lines(const std::string& filename, size_t max_lines) {
+    std::ifstream infile(filename);
+    std::vector<std::string> lines;
+    std::string line;
+    while (std::getline(infile, line)) {
+        lines.push_back(line);
     }
-    out << std::endl;
-
-    auto now = std::chrono::system_clock::now();
-    std::time_t now_time_t = std::chrono::system_clock::to_time_t(now);
-    std::tm* utc_time = std::gmtime(&now_time_t);
-    utc_time->tm_hour += 8;  // 调整为东八区
-    std::mktime(utc_time);
-
-    char buffer[100];
-    std::strftime(buffer, sizeof(buffer), "%Y-%m-%d %H:%M:%S", utc_time);
-    out << buffer;
-
-    for (size_t i = 0; i < tcpHeartbeatCounts.size(); ++i) {
-        out << "," << tcpHeartbeatCounts[i];
-    }
-    out << std::endl;
+    infile.close();
+    // 行数未超出，则直接返回
+    if (lines.size() <= max_lines + 1) return; // +1 表头
+    // 构建新内容
+    std::vector<std::string> new_lines;
+    new_lines.push_back(lines.front());
+    new_lines.insert(new_lines.end(), lines.end() - max_lines, lines.end());
+    std::ofstream outfile(filename, std::ios::trunc);
+    for (auto &l : new_lines) outfile << l << "\n";
+    outfile.close();
 }
 
-void out_file(const std::vector<int>& tcpHeartbeatCounts) {
-    std::ofstream out("/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/heartbeat.csv", std::ios::app);
-    if (!out.is_open()) {
-        std::cerr << "无法打开文件: /home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/heartbeat.csv" << std::endl;
-        return;
+// 输出 CSV 文件
+void printHeartbeat(const std::vector<int>& tcpHeartbeatCounts) {
+    const std::string filename = "/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/heartbeat.csv";
+    bool needHeader = true;
+    std::ifstream fin(filename);
+    if (fin.is_open()) {
+        std::string hdr;
+        if (std::getline(fin, hdr))
+        {
+            if (hdr.rfind("DateTime", 0) == 0)
+                needHeader = false;
+        }
+        fin.close();
     }
-    {
-        std::lock_guard<std::mutex> guard(mutex);
-        std::stringstream buffer;
-        printheartbeat(buffer, tcpHeartbeatCounts);
-        out << buffer.rdbuf();
+    std::ofstream out(filename, std::ios::app);
+    if (!out.is_open()) { std::cerr << "无法打开文件: " << filename << std::endl; return; }
+    std::lock_guard<std::mutex> guard(mutex);
+    if (needHeader) {
+        out << "DateTime";
+        for (size_t i = 0; i < tcpHeartbeatCounts.size(); ++i)
+            out << ",Interval " << i*2 << " - " << i*2+2 << " hours";
+        out << std::endl;
     }
+
+    // 输出数据行
+    auto now = std::chrono::system_clock::now();
+    std::time_t t = std::chrono::system_clock::to_time_t(now);
+    std::tm* tm = std::gmtime(&t);
+    tm->tm_hour += 8; std::mktime(tm);
+    char buf[64]; std::strftime(buf, sizeof(buf), "%Y-%m-%d %H:%M:%S", tm);
+    out << buf;
+    for (auto cnt : tcpHeartbeatCounts) out << "," << cnt;
+    out << std::endl;
+    out.close();
+    limit_csv_lines(filename, MAX_HEARTBEAT_LINES);
 }
 
 // 处理数据包
@@ -100,7 +121,7 @@ void packets_handler(u_char *args, const struct pcap_pkthdr *header, const u_cha
                     packetWindow.pop();
                 }
                 // 判断异常条件（包大小 > 128KB 或 窗口包数 > 50）
-                is_abnormal = (packet_size > 128 * 1024) || (packetWindow.size() >= 100);
+                is_abnormal = (packet_size > 128 * 1024) || (packetWindow.size() >= 50);
                 // 记录当前包
                 packetWindow.push({now, packet_size});
             }
@@ -114,7 +135,7 @@ void packets_handler(u_char *args, const struct pcap_pkthdr *header, const u_cha
             // --- 定期写入文件 ---
             if (std::chrono::duration_cast<std::chrono::seconds>(now - lastWriteTime).count() >= 30) {
                 printf("[%s] 异常心跳包数: %d\n", timeIntervals[timeIndex], tcpHeartbeatCounts[timeIndex]);
-                out_file(tcpHeartbeatCounts);
+                printHeartbeat(tcpHeartbeatCounts);
                 lastWriteTime = now;
             }
         }

@@ -115,7 +115,7 @@ struct PacketStats
         3389,  // RDP
         3306   // MySQL
     };
-    const size_t MAX_LINES = 1000; // 你可以根据需求调整
+    const size_t MAX_LINES = 10000; // 你可以根据需求调整
 
     void limit_csv_lines(const std::string& filename, size_t max_lines) {
         std::ifstream infile(filename);
@@ -198,6 +198,8 @@ struct PacketStats
             printPortTraffic(out); // 输出端口流量统计到文件
 
             out.close();
+            // 限制最大行数
+            limit_csv_lines("/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/port_count.csv", MAX_LINES);
         }
         else
         {
@@ -254,70 +256,7 @@ struct PacketStats
         #endif
     }
 
-    /**
-     * Print stats to console
-     */
-    void printProtocol(std::ostream& out)
-    {
-        out << "DateTime,IPv4 packet count,IPv6 packet count,TCP packet count,unknown TCP packet count,UDP packet count,DNS packet count,HTTP packet count,SSL packet count";
-        auto now = std::chrono::system_clock::now();
-
-        // 转换为 time_t
-        std::time_t now_time_t = std::chrono::system_clock::to_time_t(now);
-
-        // 转换为 UTC 时间
-        std::tm* utc_time = std::gmtime(&now_time_t); // 获取 UTC 时间
-
-        // 手动调整为东八区 (UTC+8)
-        utc_time->tm_hour += 8;
-
-        // 修正时间溢出（例如加 8 小时超过一天）
-        std::mktime(utc_time); // 自动调整溢出部分，比如日期、月份
-        char buffer[100];
-        std::strftime(buffer, sizeof(buffer), "%Y-%m-%d %H:%M:%S", utc_time);
-        out   << std::endl
-                    <<buffer<<","
-                    <<ipv4PacketCount<< ","
-                    <<ipv6PacketCount<< ","
-                    <<tcpPacketCount << ","
-                    <<unknownTcpPacketCount << ","
-                    <<udpPacketCount << ","
-                    <<dnsPacketCount << ","
-                    <<httpPacketCount<< ","
-                    <<sslPacketCount ;
-        out << std::endl;
-    }
-
-    void printProtocol_size(std::ostream& out)
-    {
-        out << "DateTime";
-        for (size_t i = 0; i < packetCountsBits.size(); ++i)
-        {
-            out<<",Interval " << i * 2 << " - " << (i * 2 + 2) << " hours packet size";
-        }
-        auto now = std::chrono::system_clock::now();
-
-        // 转换为 time_t
-        std::time_t now_time_t = std::chrono::system_clock::to_time_t(now);
-
-        // 转换为 UTC 时间
-        std::tm* utc_time = std::gmtime(&now_time_t); // 获取 UTC 时间
-
-        // 手动调整为东八区 (UTC+8)
-        utc_time->tm_hour += 8;
-
-        // 修正时间溢出（例如加 8 小时超过一天）
-        std::mktime(utc_time); // 自动调整溢出部分，比如日期、月份
-        char buffer[100];
-        std::strftime(buffer, sizeof(buffer), "%Y-%m-%d %H:%M:%S", utc_time);
-        out   << std::endl
-                    <<buffer;
-        for (size_t i = 0; i < packetCountsBits.size(); ++i)
-        {
-            out<< ","<<packetCountsBits[i]/1024/1024/1024 ;
-        }
-        out << std::endl;
-    }
+    
 
     /**
      * Clear all stats
@@ -470,6 +409,8 @@ struct PacketStats
             out << currentTime << ",0KB,0,0,0KB/s\n";
         }
         out.close();
+        // 限制最大行数
+        limit_csv_lines("/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/trafficDetails.csv", MAX_LINES);
     }
 
     /**
@@ -487,16 +428,53 @@ struct PacketStats
      * [时间戳],[协议类型1:数量],[协议类型2:数量],...
      * 
      * @note 文件路径硬编码为：/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/protocol_stats.csv
-     * @see printProtocol() 实际执行统计输出的函数
      */
     void out_protocol_file()
     {
-        std::ofstream out("/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/protocol_stats.csv",std::ios::app);//输出附加在文件末尾        
+        auto filename = "/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/protocol_stats.csv";
+        std::ifstream in(filename);
+        bool hasHead = false;
+        if (in.is_open()) {
+            std::string headerLine;
+            if (std::getline(in, headerLine) && !headerLine.empty()) {
+                hasHead = true;
+            }
+            in.close();
+        }
+
+        std::ofstream out(filename, std::ios::app); // 追加到文件末尾
         if (out.is_open())
         {
             // 加锁以确保线程安全
             std::lock_guard<std::mutex> guard(mutex);
-            printProtocol(out); // 将输出发送到文件
+            if (!hasHead) {
+                out << "DateTime,IPv4 packet count,IPv6 packet count,TCP packet count,unknown TCP packet count,UDP packet count,DNS packet count,HTTP packet count,SSL packet count"<<std::endl;
+            }
+            auto now = std::chrono::system_clock::now();
+
+            // 转换为 time_t
+            std::time_t now_time_t = std::chrono::system_clock::to_time_t(now);
+
+            // 转换为 UTC 时间
+            std::tm* utc_time = std::gmtime(&now_time_t); // 获取 UTC 时间
+
+            // 手动调整为东八区 (UTC+8)
+            utc_time->tm_hour += 8;
+
+            // 修正时间溢出（例如加 8 小时超过一天）
+            std::mktime(utc_time); // 自动调整溢出部分，比如日期、月份
+            char buffer[100];
+            std::strftime(buffer, sizeof(buffer), "%Y-%m-%d %H:%M:%S", utc_time);
+            out<<buffer<<","
+                <<ipv4PacketCount<< ","
+                <<ipv6PacketCount<< ","
+                <<tcpPacketCount << ","
+                <<unknownTcpPacketCount << ","
+                <<udpPacketCount << ","
+                <<dnsPacketCount << ","
+                <<httpPacketCount<< ","
+                <<sslPacketCount ;
+            out << std::endl;
             
             out.close();
             // 限制最大行数
@@ -508,43 +486,8 @@ struct PacketStats
         }
     }
 
-    /**
-     * @brief 输出数据包大小统计信息到CSV文件
-     * 
-     * 该函数将数据包大小的统计信息追加写入到time_stats_size.csv文件
-     * 每12秒执行一次，记录不同数据包大小范围的包数量
-     * 
-     * 特性：
-     * - 线程安全：使用mutex保护共享资源
-     * - 文件追加模式：不会覆盖已有数据
-     * - 行数限制：自动维护文件最大行数(MAX_LINES)
-     * 
-     * 输出格式：
-     * [时间戳],[数据包大小范围1:数量],[数据包大小范围2:数量],...
-     * 
-     * @note 文件路径硬编码为：/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/time_stats_size.csv
-     * @see printProtocol_size() 实际执行统计输出的函数
-     */
-    void out_size_file()
-    {
-        //std::ofstream out("history.txt", std::ios::trunc); // 清空文件
-        std::ofstream out("/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/time_stats_size.csv",std::ios::app);//输出附加在文件末尾        
-        if (out.is_open())
-        {
-            // 加锁以确保线程安全
-            std::lock_guard<std::mutex> guard(mutex);
-            printProtocol_size(out); // 将输出发送到文件
-            
-            out.close();
-            // 限制最大行数
-            limit_csv_lines("/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/time_stats_size.csv", MAX_LINES);
-        }
-        else
-        {
-            std::cerr << "无法打开文件/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/time_stats_size.csv" <<std::endl;
-        }
-    }
-
+    
+    
     // 改成每两个小时去请求数据库统计 包数和比特量（行数和packet_len列和）写入到CSV文件
     // 平均速率同上，有没有求和的免重复计算
     // void consumePacket(pcpp::Packet& packet)
