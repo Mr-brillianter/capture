@@ -202,6 +202,21 @@ FROM packets
 WHERE hashVal IN filtered_hashVals
 GROUP BY hashVal;
 ```
+## 查看版本和特定IP
+```
+query clickhouse version
+SELECT version();
+SELECT hashVal FROM default.src_ip_hash_table WHERE srcIp = '8.8.4.4';
+```
+
+##  列出所有的表和数据库
+```
+SHOW DATABASES;
+SHOW TABLES;
+```
+
+
+
 
 ## 4. PCAP处理命令
 ```bash
