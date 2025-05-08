@@ -1,16 +1,14 @@
-# # 打开VScode
+# 本文件包含了常用命令 
+
+# root权限打开VScode
 sudo code . --no-sandbox --user-data-dir='./usr-data/'
+# 修改归属避免提交commit、修改和打开vscode问题
+sudo chown njust:njust .
 
-# # 使用libpcap-PcapPlusPlus
-# cmake -S . -B build -DPcapPlusPlus_ROOT=/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64
-# # 使用PFRing-PcapPlusPlus
+# 使用libpcap-PcapPlusPlus
+cmake -S . -B build -DPcapPlusPlus_ROOT=/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64
+# 使用PFRing-PcapPlusPlus
 cmake -S . -B build -DPcapPlusPlus_ROOT=/home/njust/program/pfringPcapPlusPlus/LibPcapPlusPlus
-
-# 编译
-cmake --build build
-
-sudo ./bin/live_uni_pac_attr
-
 
 # # 计时
 # /usr/bin/time -v ./example-app "$1"
