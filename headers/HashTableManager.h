@@ -158,7 +158,7 @@ public:
     void talk_to_python() {
         auto hashesToBeInferred = getHashesToInfer();
         if (hashesToBeInferred.empty()) {
-            log(LogLevel::INFO, "没有需要推理的数据");
+            // log(LogLevel::INFO, "没有需要推理的数据");
             return; // 如果没有需要推理的数据，直接返回
         }
 

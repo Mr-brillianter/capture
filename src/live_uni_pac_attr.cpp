@@ -5,7 +5,7 @@
 #include <getopt.h>
 #include "headers/packet_handler.h"
 #include "headers/PacketStats.h"
-#include "headers/heartbeat.h"
+// #include "headers/heartbeat.h"
 #include <IPv4Layer.h>
 #include <PcapFileDevice.h>
 #include <chrono>
@@ -172,7 +172,7 @@ void stopCapture(pcpp::PfRingDevice *device)
 
 // 全局变量注册
 pcpp::PfRingDevice *dev;
-// volatile sig_atomic_t is_stop = 0;
+volatile sig_atomic_t is_stop = 0;
 
 void signal_handler(int signum)
 {
@@ -200,17 +200,9 @@ int main(int argc, char *argv[])
 			stats.out_5min_file();
 			stats.out_protocol_file();
 			stats.out_port_file();
+			// stats.outHeartbeatFile();
         } 
 	});
-	// 启动心跳包捕获线程
-    std::thread heartbeatCaptureThread([&]()
-    {
-        while (!is_stop)
-        {
-            startHeartbeatCapture("enp7s0"); // 启动心跳包捕获
-            std::this_thread::sleep_for(std::chrono::seconds(1)); // 防止 CPU 占用过高
-        }
-    });
 
 	while (!is_stop)
 	{
@@ -218,7 +210,6 @@ int main(int argc, char *argv[])
 	};
 
 	statsPrinter.join(); // 等待统计打印线程结束
-	heartbeatCaptureThread.join();
 
 	// Clear stats
 	stats.clear();

@@ -93,6 +93,8 @@ struct PacketStats
     std::unordered_map<std::string, IpValueTuple> Ip2IpValueTuple; // IP地址和价值度元组的映射
     std::mutex mutex; // 保护共享资源的互斥锁
 
+    std::vector<int> tcpHeartbeatCounts; //每两个小时的异常包数
+
     #if START_SERVER
         HashTableManager manager;  // 条件编译: 启用服务器功能
     #endif
@@ -124,19 +126,56 @@ struct PacketStats
         while (std::getline(infile, line)) {
             lines.push_back(line);
         }
-    infile.close();
+        infile.close();
 
-    // 如果超出最大行数（包含表头），则删除多余的最旧数据
-    if (lines.size() > max_lines + 1) { // +1 是表头
-        // 保留表头和最后的max_lines条数据
-        std::vector<std::string> new_lines;
-        new_lines.push_back(lines[0]);
-        new_lines.insert(new_lines.end(), lines.end() - max_lines, lines.end());
-        std::ofstream outfile(filename, std::ios::trunc);
-        for (auto& l : new_lines) outfile << l << "\n";
-        outfile.close();
+        // 如果超出最大行数（包含表头），则删除多余的最旧数据
+        if (lines.size() > max_lines + 1) { // +1 是表头
+            // 保留表头和最后的max_lines条数据
+            std::vector<std::string> new_lines;
+            new_lines.push_back(lines[0]);
+            new_lines.insert(new_lines.end(), lines.end() - max_lines, lines.end());
+            std::ofstream outfile(filename, std::ios::trunc);
+            for (auto& l : new_lines) outfile << l << "\n";
+            outfile.close();
+        }
     }
-}
+
+    // // 输出 CSV 文件
+    // void outHeartbeatFile() {
+    //     const std::string filename = "/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/heartbeat.csv";
+    //     bool needHeader = true;
+    //     std::ifstream fin(filename);
+    //     if (fin.is_open()) {
+    //         std::string hdr;
+    //         if (std::getline(fin, hdr))
+    //         {
+    //             if (hdr.rfind("DateTime", 0) == 0)
+    //                 needHeader = false;
+    //         }
+    //         fin.close();
+    //     }
+    //     std::ofstream out(filename, std::ios::app);
+    //     if (!out.is_open()) { std::cerr << "无法打开文件: " << filename << std::endl; return; }
+    //     std::lock_guard<std::mutex> guard(mutex);
+    //     if (needHeader) {
+    //         out << "DateTime";
+    //         for (size_t i = 0; i < tcpHeartbeatCounts.size(); ++i)
+    //             out << ",Interval " << i*2 << " - " << i*2+2 << " hours";
+    //         out << std::endl;
+    //     }
+
+    //     // 输出数据行
+    //     auto now = std::chrono::system_clock::now();
+    //     std::time_t t = std::chrono::system_clock::to_time_t(now);
+    //     std::tm* tm = std::gmtime(&t);
+    //     tm->tm_hour += 8; std::mktime(tm);
+    //     char buf[64]; std::strftime(buf, sizeof(buf), "%Y-%m-%d %H:%M:%S", tm);
+    //     out << buf;
+    //     for (auto cnt : tcpHeartbeatCounts) out << "," << cnt;
+    //     out << std::endl;
+    //     out.close();
+    //     limit_csv_lines(filename, MAX_HEARTBEAT_LINES);
+    // }
 
     void consumePacketPortTraffic(pcpp::Packet& packet)
     {
@@ -205,6 +244,11 @@ struct PacketStats
         {
             std::cerr << "无法打开文件: /home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/port_count.csv" << std::endl;
         }
+    }
+
+    void detectHeartbeat(pcpp::Packet& packet)
+    {
+
     }
     void consumePacketProtocol(pcpp::Packet& packet)
     {        
@@ -289,8 +333,8 @@ struct PacketStats
         int packetSize = packet.getRawPacket()->getRawDataLen();
         // 累计数据包大小
         packetSize5minute[index] += packetSize;
-        // 计算平均速率（字节/秒）
         int elapsedSeconds = seconds - periodStartTimestamp[index];
+        // int elapsedSeconds = seconds - currentPeriodStart;
         if (elapsedSeconds > 0)
         {
             averageRate5minute[index] = packetSize5minute[index] / elapsedSeconds;
