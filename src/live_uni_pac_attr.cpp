@@ -1,11 +1,9 @@
-// #include <PcapLiveDeviceList.h>
 #include <PfRingDeviceList.h>
 #include <Packet.h>
 #include <iostream>
 #include <getopt.h>
 #include "headers/packet_handler.h"
 #include "headers/PacketStats.h"
-// #include "headers/heartbeat.h"
 #include <IPv4Layer.h>
 #include <PcapFileDevice.h>
 #include <chrono>
@@ -33,13 +31,6 @@ std::atomic<long long> packet_count;
 
 void onPacketArrives(pcpp::RawPacket *packet, uint32_t numOfPackets, uint8_t threadId, pcpp::PfRingDevice *dev, void *cookie)
 {
-	// if (packet_count%200000==0)
-	// {
-	// 	std::cout<<"包数量"<<packet_count<<std::endl;
-	// 	// std::cout << " (Thread ID: " << std::this_thread::get_id() << ")" << std::endl;
-	// }
-	
-	
 	packet_count++;
 
 	pcpp::Packet parsedPacket(packet);
@@ -47,10 +38,8 @@ void onPacketArrives(pcpp::RawPacket *packet, uint32_t numOfPackets, uint8_t thr
 	if (parsedPacket.isPacketOfType(pcpp::IPv4))
 	{
 		local_handler.handle_packet(&parsedPacket);
-
 		auto *stats = static_cast<PacketStats *>(cookie);
 
-		// stats->consumePacket(parsedPacket);
 		stats->consumePacketProtocol(parsedPacket);
 		stats->updateSessionStats(parsedPacket,packet_count);
 		stats->consumePacket5minute(parsedPacket);
@@ -195,12 +184,10 @@ int main(int argc, char *argv[])
         while (!is_stop)
         {
             std::this_thread::sleep_for(std::chrono::seconds(12)); // 每12秒打印一次统计信息
-			// stats.printToConsole();
 			//调用函数历史记录文件写入
 			stats.out_5min_file();
 			stats.out_protocol_file();
 			stats.out_port_file();
-			// stats.outHeartbeatFile();
         } 
 	});
 

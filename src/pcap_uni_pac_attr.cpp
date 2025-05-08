@@ -22,22 +22,6 @@ void init_db(std::string table_prefix)
 				ORDER BY (hashVal,insertTime)
 				TTL insertTime + INTERVAL 2 HOUR DELETE
     )");
-	// client.Execute(R"(
-	// 	CREATE TABLE IF NOT EXISTS default.)"+table_prefix+R"(_protocol_hash_table (
-	// 		protocol UInt8,
-	// 		hashVal UInt32
-	// 	)
-	// 	ENGINE = MergeTree()
-	// 	ORDER BY (protocol)
-	// )");
-	// client.Execute(R"(
-	// 	CREATE TABLE IF NOT EXISTS )"+table_prefix+R"(.src_ip_hash_table (
-	// 		srcIp String,
-	// 		hashVal UInt32
-	// 	)
-	// 	ENGINE = MergeTree()
-	// 	ORDER BY (srcIp)
-	// )");
 
 	// 创建一个表,用来对结果进行聚合，存储default.packets表中每个hashVal的最近更新时间，并统计每个hashVal的行数(packet_count),
 	client.Execute(R"(

@@ -11,3 +11,5 @@ data/
 metadata/*
 uuid
 preprocessed_configs/*
+assets
+status
