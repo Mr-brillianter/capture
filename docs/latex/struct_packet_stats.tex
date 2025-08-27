@@ -2,37 +2,47 @@
 \hypertarget{struct_packet_stats}{}\label{struct_packet_stats}\index{PacketStats@{PacketStats}}
 
 
+用于收集包统计信息的共享结构体  
+
+
+
+
 {\ttfamily \#include $<$Packet\+Stats.\+h$>$}
 
 
 
-Collaboration diagram for Packet\+Stats\+:
-% FIG 0
+Collaboration diagram for Packet\+Stats\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=180pt]{struct_packet_stats__coll__graph}
+\end{center}
+\end{figure}
 \doxysubsubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
 \mbox{\hyperlink{struct_packet_stats_aa7b17eff35a5c36d9e32be9419c7af1d}{Packet\+Stats}} ()
-\item 
+\begin{DoxyCompactList}\small\item\em 构造函数 -\/ 初始化统计结构 \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{struct_packet_stats_a980a1cbf574a017ba291f146b34af874}{limit\+\_\+csv\+\_\+lines}} (const std\+::string \&filename, size\+\_\+t max\+\_\+lines)
-\item 
+\begin{DoxyCompactList}\small\item\em 限制\+CSV文件行数 \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{struct_packet_stats_a66e4d826eeda0cbe4e01d60d78575a9d}{consume\+Packet\+Port\+Traffic}} (pcpp\+::\+Packet \&packet)
-\item 
+\begin{DoxyCompactList}\small\item\em 消费包的端口流量统计 \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{struct_packet_stats_a8d38a89d1ac60333c58de14a8854c51c}{print\+Port\+Traffic}} (std\+::ostream \&out)
-\item 
+\begin{DoxyCompactList}\small\item\em 打印端口流量统计 \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{struct_packet_stats_a4593401bd2be8127ba6a1af4d0813ab4}{out\+\_\+port\+\_\+file}} ()
-\item 
+\begin{DoxyCompactList}\small\item\em 输出端口统计到文件 \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{struct_packet_stats_aece5055cece3180ac5bcc4d928df4dfc}{detect\+Heartbeat}} (pcpp\+::\+Packet \&packet)
-\item 
+\begin{DoxyCompactList}\small\item\em 检测心跳包 \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{struct_packet_stats_aa381d092fd96512a147282a3d959da27}{consume\+Packet\+Protocol}} (pcpp\+::\+Packet \&packet)
-\item 
+\begin{DoxyCompactList}\small\item\em 消费包的协议统计 \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{struct_packet_stats_ae09666de76c28f0246a8da1b0b1ead09}{update\+Session\+Stats}} (pcpp\+::\+Packet \&packet, const long long \&total\+Packet\+Counts)
-\item 
+\begin{DoxyCompactList}\small\item\em 更新会话统计 \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{struct_packet_stats_acc2e92efbf9508268900f49234570157}{clear}} ()
-\item 
+\begin{DoxyCompactList}\small\item\em 清空所有统计信息 \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{struct_packet_stats_aee4493c3e2a0e479e678ec8b43d442df}{consume\+Packet5minute}} (pcpp\+::\+Packet \&packet)
-\item 
+\begin{DoxyCompactList}\small\item\em 收集5分钟粒度的包统计信息 \end{DoxyCompactList}\item 
 std\+::string \mbox{\hyperlink{struct_packet_stats_adff04f359aa6fcec4d4499f826e2978e}{format\+Timestamp}} (int timestamp)
-\item 
+\begin{DoxyCompactList}\small\item\em 将时间戳转换为格式化字符串 \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{struct_packet_stats_ab14cee4bd710c2c5b99381e36aac5773}{out\+\_\+5min\+\_\+file}} (const std\+::string \&filename="{}/home/njust/program/pcapplusplus-\/23.\+09-\/ubuntu-\/20.\+04-\/gcc-\/9.\+4.\+0-\/x86\+\_\+64/backend-\/demo/stats/traffic\+Details.\+csv"{})
 \begin{DoxyCompactList}\small\item\em 输出流量统计到\+CSV文件：\mbox{[}时间\mbox{]},\mbox{[}数据量\+KB\mbox{]},\mbox{[}包数量\mbox{]},\mbox{[}请求数\mbox{]},\mbox{[}平均速率\+KB/s\mbox{]} \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{struct_packet_stats_ad82ee8819a10b4150840dc9f6c149d4d}{out\+\_\+protocol\+\_\+file}} ()
@@ -41,63 +51,65 @@ void \mbox{\hyperlink{struct_packet_stats_ad82ee8819a10b4150840dc9f6c149d4d}{out
 \begin{DoxyCompactItemize}
 \item 
 int \mbox{\hyperlink{struct_packet_stats_a24fe8f67652ba6ee3acf36a2d5ed4bdd}{ipv4\+Packet\+Count}} = 0
-\item 
+\begin{DoxyCompactList}\small\item\em IPv4包计数 \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{struct_packet_stats_ae0bc057431d5aa0f3ffd8393c50e06c9}{ipv6\+Packet\+Count}} = 0
-\item 
+\begin{DoxyCompactList}\small\item\em IPv6包计数 \end{DoxyCompactList}\item 
 uint64\+\_\+t \mbox{\hyperlink{struct_packet_stats_a96fbd8c5b05c74f38ca4410417891f2e}{tcp\+Packet\+Count}} = 0
-\item 
+\begin{DoxyCompactList}\small\item\em TCP包计数 \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{struct_packet_stats_a472e11c2d2e97ed36bc7e5329990fc40}{udp\+Packet\+Count}} = 0
-\item 
+\begin{DoxyCompactList}\small\item\em UDP包计数 \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{struct_packet_stats_af3efd235b58becc928319f277eded5c9}{dns\+Packet\+Count}} = 0
-\item 
+\begin{DoxyCompactList}\small\item\em DNS包计数 \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{struct_packet_stats_acd5d449cb26baaf748cbe2bfeb51ae48}{http\+Packet\+Count}} = 0
-\item 
+\begin{DoxyCompactList}\small\item\em HTTP包计数 \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{struct_packet_stats_a8cb42d95a404c1fc15fca4e60382bc00}{ssl\+Packet\+Count}} = 0
-\item 
+\begin{DoxyCompactList}\small\item\em SSL包计数 \end{DoxyCompactList}\item 
 uint64\+\_\+t \mbox{\hyperlink{struct_packet_stats_a1edc0e086cc993eecee522f633c53c96}{unknown\+Tcp\+Packet\+Count}} = 0
-\item 
+\begin{DoxyCompactList}\small\item\em 未知\+TCP包计数 \end{DoxyCompactList}\item 
 long long \mbox{\hyperlink{struct_packet_stats_ac49307423238d42966dba02c7472f1b4}{total\+Bits}} = 0
-\item 
+\begin{DoxyCompactList}\small\item\em 总比特数 \end{DoxyCompactList}\item 
 double \mbox{\hyperlink{struct_packet_stats_adcdb058cd604f1dd401360438c838f8d}{total\+Time}} = 0.\+0
-\item 
+\begin{DoxyCompactList}\small\item\em 总传输时间（秒） \end{DoxyCompactList}\item 
 std\+::chrono\+::time\+\_\+point$<$ std\+::chrono\+::system\+\_\+clock $>$ \mbox{\hyperlink{struct_packet_stats_a426231f579e10d4a581c176b44cfd69b}{last\+Packet\+Time}}
-\item 
+\begin{DoxyCompactList}\small\item\em 上一个数据包的时间 \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{struct_packet_stats_ab5715268a7381746a2ad5a30f65bba3b}{first\+Packet}} = true
-\item 
+\begin{DoxyCompactList}\small\item\em 标记是否为第一个数据包 \end{DoxyCompactList}\item 
 std\+::array$<$ long long, 24 \texorpdfstring{$\ast$}{*}12 $>$ \mbox{\hyperlink{struct_packet_stats_a262a7ab49c8265d585b89f4851dcb2f0}{packet\+Size5minute}} = \{0\}
-\item 
+\begin{DoxyCompactList}\small\item\em 数据量（字节） \end{DoxyCompactList}\item 
 std\+::array$<$ long long, 24 \texorpdfstring{$\ast$}{*}12 $>$ \mbox{\hyperlink{struct_packet_stats_af67d7df0569c4dd1d6a0d6fa68a0f217}{average\+Rate5minute}} = \{0\}
-\item 
+\begin{DoxyCompactList}\small\item\em 平均速率（字节/秒） \end{DoxyCompactList}\item 
 std\+::array$<$ long long, 24 \texorpdfstring{$\ast$}{*}12 $>$ \mbox{\hyperlink{struct_packet_stats_aae90702fb2d42f490ae189b68368b01d}{request\+Count5minute}} = \{0\}
-\item 
+\begin{DoxyCompactList}\small\item\em 请求数量（基于流的统计） \end{DoxyCompactList}\item 
 std\+::array$<$ long long, 24 \texorpdfstring{$\ast$}{*}12 $>$ \mbox{\hyperlink{struct_packet_stats_a92b449c4ddd0df1d5a2b6a1be1ff4d16}{period\+Start\+Timestamp}} = \{0\}
-\item 
+\begin{DoxyCompactList}\small\item\em 每个时间段的起始时间戳 \end{DoxyCompactList}\item 
 std\+::array$<$ std\+::unordered\+\_\+set$<$ uint32\+\_\+t $>$, 24 \texorpdfstring{$\ast$}{*}12 $>$ \mbox{\hyperlink{struct_packet_stats_a1a9c2a2f3cdc6ace60df09f95d2ad669}{active\+Flows}}
-\item 
+\begin{DoxyCompactList}\small\item\em 用于记录当前时间段的活跃流（五元组哈希值） \end{DoxyCompactList}\item 
 std\+::vector$<$ int64\+\_\+t $>$ \mbox{\hyperlink{struct_packet_stats_a6b7c39fd1f1cd42bce66b187368be25d}{packet\+Count5minute}}
-\item 
+\begin{DoxyCompactList}\small\item\em 每五分钟的包计数 \end{DoxyCompactList}\item 
 std\+::vector$<$ int64\+\_\+t $>$ \mbox{\hyperlink{struct_packet_stats_a497e9586b014ae5fd30c3bd157d3e6fb}{packet\+Counts}}
-\item 
+\begin{DoxyCompactList}\small\item\em 每两个小时的包计数 \end{DoxyCompactList}\item 
 std\+::vector$<$ int64\+\_\+t $>$ \mbox{\hyperlink{struct_packet_stats_a7b978d00e3340d8c44cd418528eb69da}{packet\+Counts\+Bits}}
-\item 
+\begin{DoxyCompactList}\small\item\em 每两个小时的包比特数 \end{DoxyCompactList}\item 
 std\+::unordered\+\_\+map$<$ std\+::string, \mbox{\hyperlink{struct_ip_value_tuple}{Ip\+Value\+Tuple}} $>$ \mbox{\hyperlink{struct_packet_stats_a0fdbd931114b2c7f542d3f454bc7b509}{Ip2\+Ip\+Value\+Tuple}}
-\item 
+\begin{DoxyCompactList}\small\item\em IP地址和价值度元组的映射 \end{DoxyCompactList}\item 
 std\+::mutex \mbox{\hyperlink{struct_packet_stats_a276bb03271c62713285e9934fc945b44}{mutex}}
-\item 
+\begin{DoxyCompactList}\small\item\em 保护共享资源的互斥锁 \end{DoxyCompactList}\item 
 std\+::vector$<$ int $>$ \mbox{\hyperlink{struct_packet_stats_aeb0b30e2dfd4aa207c75d66564df1e19}{tcp\+Heartbeat\+Counts}}
-\item 
+\begin{DoxyCompactList}\small\item\em 每两个小时的异常包数 \end{DoxyCompactList}\item 
 \mbox{\hyperlink{class_hash_table_manager}{Hash\+Table\+Manager}} \mbox{\hyperlink{struct_packet_stats_a490604221b362fe5b444821555cdf808}{manager}}
-\item 
+\begin{DoxyCompactList}\small\item\em 条件编译\+: 启用服务器功能 \end{DoxyCompactList}\item 
 std\+::unordered\+\_\+map$<$ uint16\+\_\+t, uint64\+\_\+t $>$ \mbox{\hyperlink{struct_packet_stats_a2904c7dfbf3d42e5b2f10c853eb79abc}{port\+Traffic\+Map}}
-\item 
+\begin{DoxyCompactList}\small\item\em 统计指定端口的总流量（单位：字节） \end{DoxyCompactList}\item 
 const std\+::unordered\+\_\+set$<$ uint16\+\_\+t $>$ \mbox{\hyperlink{struct_packet_stats_a7d1f9b8d72fa5a946b865c4c2d5d660d}{KNOWN\+\_\+\+TCP\+\_\+\+PORTS}}
-\item 
+\begin{DoxyCompactList}\small\item\em 已知\+TCP端口白名单 \end{DoxyCompactList}\item 
 const size\+\_\+t \mbox{\hyperlink{struct_packet_stats_a07d6f798bd93acad00c48895fe1d48db}{MAX\+\_\+\+LINES}} = 10000
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em CSV文件最大行数限制 \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
-A struct shared for collecting packet statistics 
+用于收集包统计信息的共享结构体 
+
+包含各种网络协议的统计信息、流量分析、时间序列数据等， 支持多线程安全的统计数据收集和分析功能 
 
 \label{doc-constructors}
 \Hypertarget{struct_packet_stats_doc-constructors}
@@ -110,6 +122,10 @@ Packet\+Stats\+::\+Packet\+Stats (\begin{DoxyParamCaption}{}{}\end{DoxyParamCapt
 
 
 
+构造函数 -\/ 初始化统计结构 
+
+初始化各种统计向量和时间戳 
+
 \label{doc-func-members}
 \Hypertarget{struct_packet_stats_doc-func-members}
 \doxysubsection{Member Function Documentation}
@@ -119,43 +135,106 @@ Packet\+Stats\+::\+Packet\+Stats (\begin{DoxyParamCaption}{}{}\end{DoxyParamCapt
 {\footnotesize\ttfamily \label{struct_packet_stats_acc2e92efbf9508268900f49234570157} 
 void Packet\+Stats\+::clear (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
-Clear all stats \Hypertarget{struct_packet_stats_aee4493c3e2a0e479e678ec8b43d442df}\index{PacketStats@{PacketStats}!consumePacket5minute@{consumePacket5minute}}
+
+
+清空所有统计信息 
+
+重置所有统计计数器到初始状态，线程安全操作 \Hypertarget{struct_packet_stats_aee4493c3e2a0e479e678ec8b43d442df}\index{PacketStats@{PacketStats}!consumePacket5minute@{consumePacket5minute}}
 \index{consumePacket5minute@{consumePacket5minute}!PacketStats@{PacketStats}}
 \doxysubsubsection{\texorpdfstring{consumePacket5minute()}{consumePacket5minute()}}
 {\footnotesize\ttfamily \label{struct_packet_stats_aee4493c3e2a0e479e678ec8b43d442df} 
 void Packet\+Stats\+::consume\+Packet5minute (\begin{DoxyParamCaption}\item[{pcpp\+::\+Packet \&}]{packet}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
-Collect stats from a packet \Hypertarget{struct_packet_stats_a66e4d826eeda0cbe4e01d60d78575a9d}\index{PacketStats@{PacketStats}!consumePacketPortTraffic@{consumePacketPortTraffic}}
+
+
+收集5分钟粒度的包统计信息 
+
+
+\begin{DoxyParams}{Parameters}
+{\em packet} & 网络包引用\\
+\hline
+\end{DoxyParams}
+按5分钟时间段收集包统计信息，包括包数量、数据大小、流统计等 \Hypertarget{struct_packet_stats_a66e4d826eeda0cbe4e01d60d78575a9d}\index{PacketStats@{PacketStats}!consumePacketPortTraffic@{consumePacketPortTraffic}}
 \index{consumePacketPortTraffic@{consumePacketPortTraffic}!PacketStats@{PacketStats}}
 \doxysubsubsection{\texorpdfstring{consumePacketPortTraffic()}{consumePacketPortTraffic()}}
 {\footnotesize\ttfamily \label{struct_packet_stats_a66e4d826eeda0cbe4e01d60d78575a9d} 
 void Packet\+Stats\+::consume\+Packet\+Port\+Traffic (\begin{DoxyParamCaption}\item[{pcpp\+::\+Packet \&}]{packet}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
-\Hypertarget{struct_packet_stats_aa381d092fd96512a147282a3d959da27}\index{PacketStats@{PacketStats}!consumePacketProtocol@{consumePacketProtocol}}
+
+
+消费包的端口流量统计 
+
+
+\begin{DoxyParams}{Parameters}
+{\em packet} & 网络包引用\\
+\hline
+\end{DoxyParams}
+统计特定端口的流量，包括\+TCP和\+UDP协议 \Hypertarget{struct_packet_stats_aa381d092fd96512a147282a3d959da27}\index{PacketStats@{PacketStats}!consumePacketProtocol@{consumePacketProtocol}}
 \index{consumePacketProtocol@{consumePacketProtocol}!PacketStats@{PacketStats}}
 \doxysubsubsection{\texorpdfstring{consumePacketProtocol()}{consumePacketProtocol()}}
 {\footnotesize\ttfamily \label{struct_packet_stats_aa381d092fd96512a147282a3d959da27} 
 void Packet\+Stats\+::consume\+Packet\+Protocol (\begin{DoxyParamCaption}\item[{pcpp\+::\+Packet \&}]{packet}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
-\Hypertarget{struct_packet_stats_aece5055cece3180ac5bcc4d928df4dfc}\index{PacketStats@{PacketStats}!detectHeartbeat@{detectHeartbeat}}
+
+
+消费包的协议统计 
+
+
+\begin{DoxyParams}{Parameters}
+{\em packet} & 网络包引用\\
+\hline
+\end{DoxyParams}
+统计各种网络协议的包数量，包括已知和未知协议的识别 \Hypertarget{struct_packet_stats_aece5055cece3180ac5bcc4d928df4dfc}\index{PacketStats@{PacketStats}!detectHeartbeat@{detectHeartbeat}}
 \index{detectHeartbeat@{detectHeartbeat}!PacketStats@{PacketStats}}
 \doxysubsubsection{\texorpdfstring{detectHeartbeat()}{detectHeartbeat()}}
 {\footnotesize\ttfamily \label{struct_packet_stats_aece5055cece3180ac5bcc4d928df4dfc} 
 void Packet\+Stats\+::detect\+Heartbeat (\begin{DoxyParamCaption}\item[{pcpp\+::\+Packet \&}]{packet}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
-\Hypertarget{struct_packet_stats_adff04f359aa6fcec4d4499f826e2978e}\index{PacketStats@{PacketStats}!formatTimestamp@{formatTimestamp}}
+
+
+检测心跳包 
+
+
+\begin{DoxyParams}{Parameters}
+{\em packet} & 网络包引用\\
+\hline
+\end{DoxyParams}
+检测网络中的心跳包模式（当前为空实现） \Hypertarget{struct_packet_stats_adff04f359aa6fcec4d4499f826e2978e}\index{PacketStats@{PacketStats}!formatTimestamp@{formatTimestamp}}
 \index{formatTimestamp@{formatTimestamp}!PacketStats@{PacketStats}}
 \doxysubsubsection{\texorpdfstring{formatTimestamp()}{formatTimestamp()}}
 {\footnotesize\ttfamily \label{struct_packet_stats_adff04f359aa6fcec4d4499f826e2978e} 
 std\+::string Packet\+Stats\+::format\+Timestamp (\begin{DoxyParamCaption}\item[{int}]{timestamp}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
-\Hypertarget{struct_packet_stats_a980a1cbf574a017ba291f146b34af874}\index{PacketStats@{PacketStats}!limit\_csv\_lines@{limit\_csv\_lines}}
+
+
+将时间戳转换为格式化字符串 
+
+
+\begin{DoxyParams}{Parameters}
+{\em timestamp} & Unix时间戳 \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+格式化的时间字符串（例如：2024-\/12-\/24 14\+:30\+:00）
+\end{DoxyReturn}
+将\+Unix时间戳转换为可读的日期时间格式 \Hypertarget{struct_packet_stats_a980a1cbf574a017ba291f146b34af874}\index{PacketStats@{PacketStats}!limit\_csv\_lines@{limit\_csv\_lines}}
 \index{limit\_csv\_lines@{limit\_csv\_lines}!PacketStats@{PacketStats}}
 \doxysubsubsection{\texorpdfstring{limit\_csv\_lines()}{limit\_csv\_lines()}}
 {\footnotesize\ttfamily \label{struct_packet_stats_a980a1cbf574a017ba291f146b34af874} 
 void Packet\+Stats\+::limit\+\_\+csv\+\_\+lines (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{filename}{, }\item[{size\+\_\+t}]{max\+\_\+lines}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
-\Hypertarget{struct_packet_stats_ab14cee4bd710c2c5b99381e36aac5773}\index{PacketStats@{PacketStats}!out\_5min\_file@{out\_5min\_file}}
+
+
+限制\+CSV文件行数 
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & 文件名 \\
+\hline
+{\em max\+\_\+lines} & 最大行数\\
+\hline
+\end{DoxyParams}
+当\+CSV文件超过最大行数时，保留表头和最新的数据，删除最旧的数据 \Hypertarget{struct_packet_stats_ab14cee4bd710c2c5b99381e36aac5773}\index{PacketStats@{PacketStats}!out\_5min\_file@{out\_5min\_file}}
 \index{out\_5min\_file@{out\_5min\_file}!PacketStats@{PacketStats}}
 \doxysubsubsection{\texorpdfstring{out\_5min\_file()}{out\_5min\_file()}}
 {\footnotesize\ttfamily \label{struct_packet_stats_ab14cee4bd710c2c5b99381e36aac5773} 
@@ -165,6 +244,11 @@ void Packet\+Stats\+::out\+\_\+5min\+\_\+file (\begin{DoxyParamCaption}\item[{co
 
 输出流量统计到\+CSV文件：\mbox{[}时间\mbox{]},\mbox{[}数据量\+KB\mbox{]},\mbox{[}包数量\mbox{]},\mbox{[}请求数\mbox{]},\mbox{[}平均速率\+KB/s\mbox{]} 
 
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & 输出文件路径，默认为"{}./backend-\/demo/stats/traffic\+Details.\+csv"{}\\
+\hline
+\end{DoxyParams}
 该函数每12秒执行一次，将5分钟粒度的流量统计数据写入\+CSV文件。 处理逻辑：
 \begin{DoxyEnumerate}
 \item 读取现有\+CSV文件内容到内存(map结构)
@@ -179,23 +263,17 @@ void Packet\+Stats\+::out\+\_\+5min\+\_\+file (\begin{DoxyParamCaption}\item[{co
 \item 数据更新：保留历史数据，只更新变化的部分
 \end{DoxyItemize}
 
-
-\begin{DoxyParams}{Parameters}
-{\em filename} & 输出文件路径，默认为"{}./backend-\/demo/stats/traffic\+Details.\+csv"{}\\
-\hline
-\end{DoxyParams}
-输出格式： Time Period,Data Size,Packet Count,Request Count,Average \doxylink{struct_rate}{Rate} \mbox{[}时间\mbox{]},\mbox{[}数据量\+KB\mbox{]},\mbox{[}包数量\mbox{]},\mbox{[}请求数\mbox{]},\mbox{[}平均速率\+KB/s\mbox{]}
-
-\begin{DoxyNote}{Note}
-文件路径是硬编码的，如需变更路径需要修改代码 
-\end{DoxyNote}
-\Hypertarget{struct_packet_stats_a4593401bd2be8127ba6a1af4d0813ab4}\index{PacketStats@{PacketStats}!out\_port\_file@{out\_port\_file}}
+输出格式： Time Period,Data Size,Packet Count,Request Count,Average \doxylink{struct_rate}{Rate} \mbox{[}时间\mbox{]},\mbox{[}数据量\+KB\mbox{]},\mbox{[}包数量\mbox{]},\mbox{[}请求数\mbox{]},\mbox{[}平均速率\+KB/s\mbox{]} \Hypertarget{struct_packet_stats_a4593401bd2be8127ba6a1af4d0813ab4}\index{PacketStats@{PacketStats}!out\_port\_file@{out\_port\_file}}
 \index{out\_port\_file@{out\_port\_file}!PacketStats@{PacketStats}}
 \doxysubsubsection{\texorpdfstring{out\_port\_file()}{out\_port\_file()}}
 {\footnotesize\ttfamily \label{struct_packet_stats_a4593401bd2be8127ba6a1af4d0813ab4} 
 void Packet\+Stats\+::out\+\_\+port\+\_\+file (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
-\Hypertarget{struct_packet_stats_ad82ee8819a10b4150840dc9f6c149d4d}\index{PacketStats@{PacketStats}!out\_protocol\_file@{out\_protocol\_file}}
+
+
+输出端口统计到文件 
+
+将端口流量统计信息追加写入到\+CSV文件，并限制文件最大行数 \Hypertarget{struct_packet_stats_ad82ee8819a10b4150840dc9f6c149d4d}\index{PacketStats@{PacketStats}!out\_protocol\_file@{out\_protocol\_file}}
 \index{out\_protocol\_file@{out\_protocol\_file}!PacketStats@{PacketStats}}
 \doxysubsubsection{\texorpdfstring{out\_protocol\_file()}{out\_protocol\_file()}}
 {\footnotesize\ttfamily \label{struct_packet_stats_ad82ee8819a10b4150840dc9f6c149d4d} 
@@ -214,24 +292,39 @@ void Packet\+Stats\+::out\+\_\+protocol\+\_\+file (\begin{DoxyParamCaption}{}{}\
 \item 行数限制：自动维护文件最大行数(\+MAX\+\_\+\+LINES)
 \end{DoxyItemize}
 
-输出格式： \mbox{[}时间戳\mbox{]},\mbox{[}协议类型1\+:数量\mbox{]},\mbox{[}协议类型2\+:数量\mbox{]},...
-
-\begin{DoxyNote}{Note}
-文件路径硬编码为：/home/njust/program/pcapplusplus-\/23.09-\/ubuntu-\/20.\+04-\/gcc-\/9.\+4.\+0-\/x86\+\_\+64/backend-\/demo/stats/protocol\+\_\+stats.\+csv 
-\end{DoxyNote}
-\Hypertarget{struct_packet_stats_a8d38a89d1ac60333c58de14a8854c51c}\index{PacketStats@{PacketStats}!printPortTraffic@{printPortTraffic}}
+输出格式： \mbox{[}时间戳\mbox{]},\mbox{[}协议类型1\+:数量\mbox{]},\mbox{[}协议类型2\+:数量\mbox{]},... \Hypertarget{struct_packet_stats_a8d38a89d1ac60333c58de14a8854c51c}\index{PacketStats@{PacketStats}!printPortTraffic@{printPortTraffic}}
 \index{printPortTraffic@{printPortTraffic}!PacketStats@{PacketStats}}
 \doxysubsubsection{\texorpdfstring{printPortTraffic()}{printPortTraffic()}}
 {\footnotesize\ttfamily \label{struct_packet_stats_a8d38a89d1ac60333c58de14a8854c51c} 
 void Packet\+Stats\+::print\+Port\+Traffic (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{out}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
-\Hypertarget{struct_packet_stats_ae09666de76c28f0246a8da1b0b1ead09}\index{PacketStats@{PacketStats}!updateSessionStats@{updateSessionStats}}
+
+
+打印端口流量统计 
+
+
+\begin{DoxyParams}{Parameters}
+{\em out} & 输出流\\
+\hline
+\end{DoxyParams}
+将端口流量统计信息格式化输出到指定流 \Hypertarget{struct_packet_stats_ae09666de76c28f0246a8da1b0b1ead09}\index{PacketStats@{PacketStats}!updateSessionStats@{updateSessionStats}}
 \index{updateSessionStats@{updateSessionStats}!PacketStats@{PacketStats}}
 \doxysubsubsection{\texorpdfstring{updateSessionStats()}{updateSessionStats()}}
 {\footnotesize\ttfamily \label{struct_packet_stats_ae09666de76c28f0246a8da1b0b1ead09} 
 void Packet\+Stats\+::update\+Session\+Stats (\begin{DoxyParamCaption}\item[{pcpp\+::\+Packet \&}]{packet}{, }\item[{const long long \&}]{total\+Packet\+Counts}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 
+
+更新会话统计 
+
+
+\begin{DoxyParams}{Parameters}
+{\em packet} & 网络包引用 \\
+\hline
+{\em total\+Packet\+Counts} & 总包数\\
+\hline
+\end{DoxyParams}
+更新网络流的会话统计信息，使用哈希表管理器跟踪流状态 
 
 \label{doc-variable-members}
 \Hypertarget{struct_packet_stats_doc-variable-members}
@@ -242,11 +335,19 @@ void Packet\+Stats\+::update\+Session\+Stats (\begin{DoxyParamCaption}\item[{pcp
 {\footnotesize\ttfamily \label{struct_packet_stats_a1a9c2a2f3cdc6ace60df09f95d2ad669} 
 std\+::array$<$std\+::unordered\+\_\+set$<$uint32\+\_\+t$>$, 24 \texorpdfstring{$\ast$}{*} 12$>$ Packet\+Stats\+::active\+Flows}
 
+
+
+用于记录当前时间段的活跃流（五元组哈希值） 
+
 \Hypertarget{struct_packet_stats_af67d7df0569c4dd1d6a0d6fa68a0f217}\index{PacketStats@{PacketStats}!averageRate5minute@{averageRate5minute}}
 \index{averageRate5minute@{averageRate5minute}!PacketStats@{PacketStats}}
 \doxysubsubsection{\texorpdfstring{averageRate5minute}{averageRate5minute}}
 {\footnotesize\ttfamily \label{struct_packet_stats_af67d7df0569c4dd1d6a0d6fa68a0f217} 
 std\+::array$<$long long, 24 \texorpdfstring{$\ast$}{*} 12$>$ Packet\+Stats\+::average\+Rate5minute = \{0\}}
+
+
+
+平均速率（字节/秒） 
 
 \Hypertarget{struct_packet_stats_af3efd235b58becc928319f277eded5c9}\index{PacketStats@{PacketStats}!dnsPacketCount@{dnsPacketCount}}
 \index{dnsPacketCount@{dnsPacketCount}!PacketStats@{PacketStats}}
@@ -254,11 +355,19 @@ std\+::array$<$long long, 24 \texorpdfstring{$\ast$}{*} 12$>$ Packet\+Stats\+::a
 {\footnotesize\ttfamily \label{struct_packet_stats_af3efd235b58becc928319f277eded5c9} 
 int Packet\+Stats\+::dns\+Packet\+Count = 0}
 
+
+
+DNS包计数 
+
 \Hypertarget{struct_packet_stats_ab5715268a7381746a2ad5a30f65bba3b}\index{PacketStats@{PacketStats}!firstPacket@{firstPacket}}
 \index{firstPacket@{firstPacket}!PacketStats@{PacketStats}}
 \doxysubsubsection{\texorpdfstring{firstPacket}{firstPacket}}
 {\footnotesize\ttfamily \label{struct_packet_stats_ab5715268a7381746a2ad5a30f65bba3b} 
 bool Packet\+Stats\+::first\+Packet = true}
+
+
+
+标记是否为第一个数据包 
 
 \Hypertarget{struct_packet_stats_acd5d449cb26baaf748cbe2bfeb51ae48}\index{PacketStats@{PacketStats}!httpPacketCount@{httpPacketCount}}
 \index{httpPacketCount@{httpPacketCount}!PacketStats@{PacketStats}}
@@ -266,11 +375,19 @@ bool Packet\+Stats\+::first\+Packet = true}
 {\footnotesize\ttfamily \label{struct_packet_stats_acd5d449cb26baaf748cbe2bfeb51ae48} 
 int Packet\+Stats\+::http\+Packet\+Count = 0}
 
+
+
+HTTP包计数 
+
 \Hypertarget{struct_packet_stats_a0fdbd931114b2c7f542d3f454bc7b509}\index{PacketStats@{PacketStats}!Ip2IpValueTuple@{Ip2IpValueTuple}}
 \index{Ip2IpValueTuple@{Ip2IpValueTuple}!PacketStats@{PacketStats}}
 \doxysubsubsection{\texorpdfstring{Ip2IpValueTuple}{Ip2IpValueTuple}}
 {\footnotesize\ttfamily \label{struct_packet_stats_a0fdbd931114b2c7f542d3f454bc7b509} 
 std\+::unordered\+\_\+map$<$std\+::string, \mbox{\hyperlink{struct_ip_value_tuple}{Ip\+Value\+Tuple}}$>$ Packet\+Stats\+::\+Ip2\+Ip\+Value\+Tuple}
+
+
+
+IP地址和价值度元组的映射 
 
 \Hypertarget{struct_packet_stats_a24fe8f67652ba6ee3acf36a2d5ed4bdd}\index{PacketStats@{PacketStats}!ipv4PacketCount@{ipv4PacketCount}}
 \index{ipv4PacketCount@{ipv4PacketCount}!PacketStats@{PacketStats}}
@@ -278,11 +395,19 @@ std\+::unordered\+\_\+map$<$std\+::string, \mbox{\hyperlink{struct_ip_value_tupl
 {\footnotesize\ttfamily \label{struct_packet_stats_a24fe8f67652ba6ee3acf36a2d5ed4bdd} 
 int Packet\+Stats\+::ipv4\+Packet\+Count = 0}
 
+
+
+IPv4包计数 
+
 \Hypertarget{struct_packet_stats_ae0bc057431d5aa0f3ffd8393c50e06c9}\index{PacketStats@{PacketStats}!ipv6PacketCount@{ipv6PacketCount}}
 \index{ipv6PacketCount@{ipv6PacketCount}!PacketStats@{PacketStats}}
 \doxysubsubsection{\texorpdfstring{ipv6PacketCount}{ipv6PacketCount}}
 {\footnotesize\ttfamily \label{struct_packet_stats_ae0bc057431d5aa0f3ffd8393c50e06c9} 
 int Packet\+Stats\+::ipv6\+Packet\+Count = 0}
+
+
+
+IPv6包计数 
 
 \Hypertarget{struct_packet_stats_a7d1f9b8d72fa5a946b865c4c2d5d660d}\index{PacketStats@{PacketStats}!KNOWN\_TCP\_PORTS@{KNOWN\_TCP\_PORTS}}
 \index{KNOWN\_TCP\_PORTS@{KNOWN\_TCP\_PORTS}!PacketStats@{PacketStats}}
@@ -304,11 +429,19 @@ const std\+::unordered\+\_\+set$<$uint16\+\_\+t$>$ Packet\+Stats\+::\+KNOWN\+\_\
 \DoxyCodeLine{\ \ \ \ \}}
 
 \end{DoxyCode}
-\Hypertarget{struct_packet_stats_a426231f579e10d4a581c176b44cfd69b}\index{PacketStats@{PacketStats}!lastPacketTime@{lastPacketTime}}
+
+
+已知\+TCP端口白名单 
+
+定义常见的\+TCP服务端口，用于识别已知协议 \Hypertarget{struct_packet_stats_a426231f579e10d4a581c176b44cfd69b}\index{PacketStats@{PacketStats}!lastPacketTime@{lastPacketTime}}
 \index{lastPacketTime@{lastPacketTime}!PacketStats@{PacketStats}}
 \doxysubsubsection{\texorpdfstring{lastPacketTime}{lastPacketTime}}
 {\footnotesize\ttfamily \label{struct_packet_stats_a426231f579e10d4a581c176b44cfd69b} 
 std\+::chrono\+::time\+\_\+point$<$std\+::chrono\+::system\+\_\+clock$>$ Packet\+Stats\+::last\+Packet\+Time}
+
+
+
+上一个数据包的时间 
 
 \Hypertarget{struct_packet_stats_a490604221b362fe5b444821555cdf808}\index{PacketStats@{PacketStats}!manager@{manager}}
 \index{manager@{manager}!PacketStats@{PacketStats}}
@@ -316,11 +449,19 @@ std\+::chrono\+::time\+\_\+point$<$std\+::chrono\+::system\+\_\+clock$>$ Packet\
 {\footnotesize\ttfamily \label{struct_packet_stats_a490604221b362fe5b444821555cdf808} 
 \mbox{\hyperlink{class_hash_table_manager}{Hash\+Table\+Manager}} Packet\+Stats\+::manager}
 
+
+
+条件编译\+: 启用服务器功能 
+
 \Hypertarget{struct_packet_stats_a07d6f798bd93acad00c48895fe1d48db}\index{PacketStats@{PacketStats}!MAX\_LINES@{MAX\_LINES}}
 \index{MAX\_LINES@{MAX\_LINES}!PacketStats@{PacketStats}}
 \doxysubsubsection{\texorpdfstring{MAX\_LINES}{MAX\_LINES}}
 {\footnotesize\ttfamily \label{struct_packet_stats_a07d6f798bd93acad00c48895fe1d48db} 
 const size\+\_\+t Packet\+Stats\+::\+MAX\+\_\+\+LINES = 10000}
+
+
+
+CSV文件最大行数限制 
 
 \Hypertarget{struct_packet_stats_a276bb03271c62713285e9934fc945b44}\index{PacketStats@{PacketStats}!mutex@{mutex}}
 \index{mutex@{mutex}!PacketStats@{PacketStats}}
@@ -328,11 +469,19 @@ const size\+\_\+t Packet\+Stats\+::\+MAX\+\_\+\+LINES = 10000}
 {\footnotesize\ttfamily \label{struct_packet_stats_a276bb03271c62713285e9934fc945b44} 
 std\+::mutex Packet\+Stats\+::mutex}
 
+
+
+保护共享资源的互斥锁 
+
 \Hypertarget{struct_packet_stats_a6b7c39fd1f1cd42bce66b187368be25d}\index{PacketStats@{PacketStats}!packetCount5minute@{packetCount5minute}}
 \index{packetCount5minute@{packetCount5minute}!PacketStats@{PacketStats}}
 \doxysubsubsection{\texorpdfstring{packetCount5minute}{packetCount5minute}}
 {\footnotesize\ttfamily \label{struct_packet_stats_a6b7c39fd1f1cd42bce66b187368be25d} 
 std\+::vector$<$int64\+\_\+t$>$ Packet\+Stats\+::packet\+Count5minute}
+
+
+
+每五分钟的包计数 
 
 \Hypertarget{struct_packet_stats_a497e9586b014ae5fd30c3bd157d3e6fb}\index{PacketStats@{PacketStats}!packetCounts@{packetCounts}}
 \index{packetCounts@{packetCounts}!PacketStats@{PacketStats}}
@@ -340,11 +489,19 @@ std\+::vector$<$int64\+\_\+t$>$ Packet\+Stats\+::packet\+Count5minute}
 {\footnotesize\ttfamily \label{struct_packet_stats_a497e9586b014ae5fd30c3bd157d3e6fb} 
 std\+::vector$<$int64\+\_\+t$>$ Packet\+Stats\+::packet\+Counts}
 
+
+
+每两个小时的包计数 
+
 \Hypertarget{struct_packet_stats_a7b978d00e3340d8c44cd418528eb69da}\index{PacketStats@{PacketStats}!packetCountsBits@{packetCountsBits}}
 \index{packetCountsBits@{packetCountsBits}!PacketStats@{PacketStats}}
 \doxysubsubsection{\texorpdfstring{packetCountsBits}{packetCountsBits}}
 {\footnotesize\ttfamily \label{struct_packet_stats_a7b978d00e3340d8c44cd418528eb69da} 
 std\+::vector$<$int64\+\_\+t$>$ Packet\+Stats\+::packet\+Counts\+Bits}
+
+
+
+每两个小时的包比特数 
 
 \Hypertarget{struct_packet_stats_a262a7ab49c8265d585b89f4851dcb2f0}\index{PacketStats@{PacketStats}!packetSize5minute@{packetSize5minute}}
 \index{packetSize5minute@{packetSize5minute}!PacketStats@{PacketStats}}
@@ -352,11 +509,19 @@ std\+::vector$<$int64\+\_\+t$>$ Packet\+Stats\+::packet\+Counts\+Bits}
 {\footnotesize\ttfamily \label{struct_packet_stats_a262a7ab49c8265d585b89f4851dcb2f0} 
 std\+::array$<$long long, 24 \texorpdfstring{$\ast$}{*} 12$>$ Packet\+Stats\+::packet\+Size5minute = \{0\}}
 
+
+
+数据量（字节） 
+
 \Hypertarget{struct_packet_stats_a92b449c4ddd0df1d5a2b6a1be1ff4d16}\index{PacketStats@{PacketStats}!periodStartTimestamp@{periodStartTimestamp}}
 \index{periodStartTimestamp@{periodStartTimestamp}!PacketStats@{PacketStats}}
 \doxysubsubsection{\texorpdfstring{periodStartTimestamp}{periodStartTimestamp}}
 {\footnotesize\ttfamily \label{struct_packet_stats_a92b449c4ddd0df1d5a2b6a1be1ff4d16} 
 std\+::array$<$long long, 24 \texorpdfstring{$\ast$}{*} 12$>$ Packet\+Stats\+::period\+Start\+Timestamp = \{0\}}
+
+
+
+每个时间段的起始时间戳 
 
 \Hypertarget{struct_packet_stats_a2904c7dfbf3d42e5b2f10c853eb79abc}\index{PacketStats@{PacketStats}!portTrafficMap@{portTrafficMap}}
 \index{portTrafficMap@{portTrafficMap}!PacketStats@{PacketStats}}
@@ -364,11 +529,19 @@ std\+::array$<$long long, 24 \texorpdfstring{$\ast$}{*} 12$>$ Packet\+Stats\+::p
 {\footnotesize\ttfamily \label{struct_packet_stats_a2904c7dfbf3d42e5b2f10c853eb79abc} 
 std\+::unordered\+\_\+map$<$uint16\+\_\+t, uint64\+\_\+t$>$ Packet\+Stats\+::port\+Traffic\+Map}
 
+
+
+统计指定端口的总流量（单位：字节） 
+
 \Hypertarget{struct_packet_stats_aae90702fb2d42f490ae189b68368b01d}\index{PacketStats@{PacketStats}!requestCount5minute@{requestCount5minute}}
 \index{requestCount5minute@{requestCount5minute}!PacketStats@{PacketStats}}
 \doxysubsubsection{\texorpdfstring{requestCount5minute}{requestCount5minute}}
 {\footnotesize\ttfamily \label{struct_packet_stats_aae90702fb2d42f490ae189b68368b01d} 
 std\+::array$<$long long, 24 \texorpdfstring{$\ast$}{*} 12$>$ Packet\+Stats\+::request\+Count5minute = \{0\}}
+
+
+
+请求数量（基于流的统计） 
 
 \Hypertarget{struct_packet_stats_a8cb42d95a404c1fc15fca4e60382bc00}\index{PacketStats@{PacketStats}!sslPacketCount@{sslPacketCount}}
 \index{sslPacketCount@{sslPacketCount}!PacketStats@{PacketStats}}
@@ -376,11 +549,19 @@ std\+::array$<$long long, 24 \texorpdfstring{$\ast$}{*} 12$>$ Packet\+Stats\+::r
 {\footnotesize\ttfamily \label{struct_packet_stats_a8cb42d95a404c1fc15fca4e60382bc00} 
 int Packet\+Stats\+::ssl\+Packet\+Count = 0}
 
+
+
+SSL包计数 
+
 \Hypertarget{struct_packet_stats_aeb0b30e2dfd4aa207c75d66564df1e19}\index{PacketStats@{PacketStats}!tcpHeartbeatCounts@{tcpHeartbeatCounts}}
 \index{tcpHeartbeatCounts@{tcpHeartbeatCounts}!PacketStats@{PacketStats}}
 \doxysubsubsection{\texorpdfstring{tcpHeartbeatCounts}{tcpHeartbeatCounts}}
 {\footnotesize\ttfamily \label{struct_packet_stats_aeb0b30e2dfd4aa207c75d66564df1e19} 
 std\+::vector$<$int$>$ Packet\+Stats\+::tcp\+Heartbeat\+Counts}
+
+
+
+每两个小时的异常包数 
 
 \Hypertarget{struct_packet_stats_a96fbd8c5b05c74f38ca4410417891f2e}\index{PacketStats@{PacketStats}!tcpPacketCount@{tcpPacketCount}}
 \index{tcpPacketCount@{tcpPacketCount}!PacketStats@{PacketStats}}
@@ -388,11 +569,19 @@ std\+::vector$<$int$>$ Packet\+Stats\+::tcp\+Heartbeat\+Counts}
 {\footnotesize\ttfamily \label{struct_packet_stats_a96fbd8c5b05c74f38ca4410417891f2e} 
 uint64\+\_\+t Packet\+Stats\+::tcp\+Packet\+Count = 0}
 
+
+
+TCP包计数 
+
 \Hypertarget{struct_packet_stats_ac49307423238d42966dba02c7472f1b4}\index{PacketStats@{PacketStats}!totalBits@{totalBits}}
 \index{totalBits@{totalBits}!PacketStats@{PacketStats}}
 \doxysubsubsection{\texorpdfstring{totalBits}{totalBits}}
 {\footnotesize\ttfamily \label{struct_packet_stats_ac49307423238d42966dba02c7472f1b4} 
 long long Packet\+Stats\+::total\+Bits = 0}
+
+
+
+总比特数 
 
 \Hypertarget{struct_packet_stats_adcdb058cd604f1dd401360438c838f8d}\index{PacketStats@{PacketStats}!totalTime@{totalTime}}
 \index{totalTime@{totalTime}!PacketStats@{PacketStats}}
@@ -400,17 +589,29 @@ long long Packet\+Stats\+::total\+Bits = 0}
 {\footnotesize\ttfamily \label{struct_packet_stats_adcdb058cd604f1dd401360438c838f8d} 
 double Packet\+Stats\+::total\+Time = 0.\+0}
 
+
+
+总传输时间（秒） 
+
 \Hypertarget{struct_packet_stats_a472e11c2d2e97ed36bc7e5329990fc40}\index{PacketStats@{PacketStats}!udpPacketCount@{udpPacketCount}}
 \index{udpPacketCount@{udpPacketCount}!PacketStats@{PacketStats}}
 \doxysubsubsection{\texorpdfstring{udpPacketCount}{udpPacketCount}}
 {\footnotesize\ttfamily \label{struct_packet_stats_a472e11c2d2e97ed36bc7e5329990fc40} 
 int Packet\+Stats\+::udp\+Packet\+Count = 0}
 
+
+
+UDP包计数 
+
 \Hypertarget{struct_packet_stats_a1edc0e086cc993eecee522f633c53c96}\index{PacketStats@{PacketStats}!unknownTcpPacketCount@{unknownTcpPacketCount}}
 \index{unknownTcpPacketCount@{unknownTcpPacketCount}!PacketStats@{PacketStats}}
 \doxysubsubsection{\texorpdfstring{unknownTcpPacketCount}{unknownTcpPacketCount}}
 {\footnotesize\ttfamily \label{struct_packet_stats_a1edc0e086cc993eecee522f633c53c96} 
 uint64\+\_\+t Packet\+Stats\+::unknown\+Tcp\+Packet\+Count = 0}
+
+
+
+未知\+TCP包计数 
 
 
 

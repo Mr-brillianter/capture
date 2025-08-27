@@ -28,6 +28,7 @@
   <td id="projectalign">
    <div id="projectname">capture<span id="projectnumber">&#160;1.2.0</span>
    </div>
+   <div id="projectbrief">这是一个基于 PcapPlusPlus、PF_RING 和 ClickHouse 构建的高性能网络流量分析系统，专注于实时流量捕获、解析与存储。</div>
   </td>
  </tr>
  </tbody>
@@ -92,26 +93,40 @@ $(function(){initNavTree('struct_packet_stats.html','','struct_packet_stats-memb
 </div><!--header-->
 <div class="contents">
 
+<p>用于收集包统计信息的共享结构体  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="_packet_stats_8h_source.html">PacketStats.h</a>&gt;</code></p>
 <div class="dynheader">
 Collaboration diagram for PacketStats:</div>
 <div class="dyncontent">
-<div class="center"><!-- SVG 0 --></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="struct_packet_stats__coll__graph.svg" width="144" height="235"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aa7b17eff35a5c36d9e32be9419c7af1d" id="r_aa7b17eff35a5c36d9e32be9419c7af1d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa7b17eff35a5c36d9e32be9419c7af1d">PacketStats</a> ()</td></tr>
+<tr class="memdesc:aa7b17eff35a5c36d9e32be9419c7af1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数 - 初始化统计结构  <br /></td></tr>
 <tr class="memitem:a980a1cbf574a017ba291f146b34af874" id="r_a980a1cbf574a017ba291f146b34af874"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a980a1cbf574a017ba291f146b34af874">limit_csv_lines</a> (const std::string &amp;filename, size_t max_lines)</td></tr>
+<tr class="memdesc:a980a1cbf574a017ba291f146b34af874"><td class="mdescLeft">&#160;</td><td class="mdescRight">限制CSV文件行数  <br /></td></tr>
 <tr class="memitem:a66e4d826eeda0cbe4e01d60d78575a9d" id="r_a66e4d826eeda0cbe4e01d60d78575a9d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a66e4d826eeda0cbe4e01d60d78575a9d">consumePacketPortTraffic</a> (pcpp::Packet &amp;packet)</td></tr>
+<tr class="memdesc:a66e4d826eeda0cbe4e01d60d78575a9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">消费包的端口流量统计  <br /></td></tr>
 <tr class="memitem:a8d38a89d1ac60333c58de14a8854c51c" id="r_a8d38a89d1ac60333c58de14a8854c51c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8d38a89d1ac60333c58de14a8854c51c">printPortTraffic</a> (std::ostream &amp;out)</td></tr>
+<tr class="memdesc:a8d38a89d1ac60333c58de14a8854c51c"><td class="mdescLeft">&#160;</td><td class="mdescRight">打印端口流量统计  <br /></td></tr>
 <tr class="memitem:a4593401bd2be8127ba6a1af4d0813ab4" id="r_a4593401bd2be8127ba6a1af4d0813ab4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4593401bd2be8127ba6a1af4d0813ab4">out_port_file</a> ()</td></tr>
+<tr class="memdesc:a4593401bd2be8127ba6a1af4d0813ab4"><td class="mdescLeft">&#160;</td><td class="mdescRight">输出端口统计到文件  <br /></td></tr>
 <tr class="memitem:aece5055cece3180ac5bcc4d928df4dfc" id="r_aece5055cece3180ac5bcc4d928df4dfc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aece5055cece3180ac5bcc4d928df4dfc">detectHeartbeat</a> (pcpp::Packet &amp;packet)</td></tr>
+<tr class="memdesc:aece5055cece3180ac5bcc4d928df4dfc"><td class="mdescLeft">&#160;</td><td class="mdescRight">检测心跳包  <br /></td></tr>
 <tr class="memitem:aa381d092fd96512a147282a3d959da27" id="r_aa381d092fd96512a147282a3d959da27"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa381d092fd96512a147282a3d959da27">consumePacketProtocol</a> (pcpp::Packet &amp;packet)</td></tr>
+<tr class="memdesc:aa381d092fd96512a147282a3d959da27"><td class="mdescLeft">&#160;</td><td class="mdescRight">消费包的协议统计  <br /></td></tr>
 <tr class="memitem:ae09666de76c28f0246a8da1b0b1ead09" id="r_ae09666de76c28f0246a8da1b0b1ead09"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae09666de76c28f0246a8da1b0b1ead09">updateSessionStats</a> (pcpp::Packet &amp;packet, const long long &amp;totalPacketCounts)</td></tr>
+<tr class="memdesc:ae09666de76c28f0246a8da1b0b1ead09"><td class="mdescLeft">&#160;</td><td class="mdescRight">更新会话统计  <br /></td></tr>
 <tr class="memitem:acc2e92efbf9508268900f49234570157" id="r_acc2e92efbf9508268900f49234570157"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acc2e92efbf9508268900f49234570157">clear</a> ()</td></tr>
+<tr class="memdesc:acc2e92efbf9508268900f49234570157"><td class="mdescLeft">&#160;</td><td class="mdescRight">清空所有统计信息  <br /></td></tr>
 <tr class="memitem:aee4493c3e2a0e479e678ec8b43d442df" id="r_aee4493c3e2a0e479e678ec8b43d442df"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aee4493c3e2a0e479e678ec8b43d442df">consumePacket5minute</a> (pcpp::Packet &amp;packet)</td></tr>
+<tr class="memdesc:aee4493c3e2a0e479e678ec8b43d442df"><td class="mdescLeft">&#160;</td><td class="mdescRight">收集5分钟粒度的包统计信息  <br /></td></tr>
 <tr class="memitem:adff04f359aa6fcec4d4499f826e2978e" id="r_adff04f359aa6fcec4d4499f826e2978e"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adff04f359aa6fcec4d4499f826e2978e">formatTimestamp</a> (int timestamp)</td></tr>
+<tr class="memdesc:adff04f359aa6fcec4d4499f826e2978e"><td class="mdescLeft">&#160;</td><td class="mdescRight">将时间戳转换为格式化字符串  <br /></td></tr>
 <tr class="memitem:ab14cee4bd710c2c5b99381e36aac5773" id="r_ab14cee4bd710c2c5b99381e36aac5773"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab14cee4bd710c2c5b99381e36aac5773">out_5min_file</a> (const std::string &amp;filename=&quot;/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/trafficDetails.csv&quot;)</td></tr>
 <tr class="memdesc:ab14cee4bd710c2c5b99381e36aac5773"><td class="mdescLeft">&#160;</td><td class="mdescRight">输出流量统计到CSV文件：[时间],[数据量KB],[包数量],[请求数],[平均速率KB/s]  <br /></td></tr>
 <tr class="memitem:ad82ee8819a10b4150840dc9f6c149d4d" id="r_ad82ee8819a10b4150840dc9f6c149d4d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad82ee8819a10b4150840dc9f6c149d4d">out_protocol_file</a> ()</td></tr>
@@ -120,35 +135,63 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a24fe8f67652ba6ee3acf36a2d5ed4bdd" id="r_a24fe8f67652ba6ee3acf36a2d5ed4bdd"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a24fe8f67652ba6ee3acf36a2d5ed4bdd">ipv4PacketCount</a> = 0</td></tr>
+<tr class="memdesc:a24fe8f67652ba6ee3acf36a2d5ed4bdd"><td class="mdescLeft">&#160;</td><td class="mdescRight">IPv4包计数  <br /></td></tr>
 <tr class="memitem:ae0bc057431d5aa0f3ffd8393c50e06c9" id="r_ae0bc057431d5aa0f3ffd8393c50e06c9"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae0bc057431d5aa0f3ffd8393c50e06c9">ipv6PacketCount</a> = 0</td></tr>
+<tr class="memdesc:ae0bc057431d5aa0f3ffd8393c50e06c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">IPv6包计数  <br /></td></tr>
 <tr class="memitem:a96fbd8c5b05c74f38ca4410417891f2e" id="r_a96fbd8c5b05c74f38ca4410417891f2e"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a96fbd8c5b05c74f38ca4410417891f2e">tcpPacketCount</a> = 0</td></tr>
+<tr class="memdesc:a96fbd8c5b05c74f38ca4410417891f2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">TCP包计数  <br /></td></tr>
 <tr class="memitem:a472e11c2d2e97ed36bc7e5329990fc40" id="r_a472e11c2d2e97ed36bc7e5329990fc40"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a472e11c2d2e97ed36bc7e5329990fc40">udpPacketCount</a> = 0</td></tr>
+<tr class="memdesc:a472e11c2d2e97ed36bc7e5329990fc40"><td class="mdescLeft">&#160;</td><td class="mdescRight">UDP包计数  <br /></td></tr>
 <tr class="memitem:af3efd235b58becc928319f277eded5c9" id="r_af3efd235b58becc928319f277eded5c9"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af3efd235b58becc928319f277eded5c9">dnsPacketCount</a> = 0</td></tr>
+<tr class="memdesc:af3efd235b58becc928319f277eded5c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS包计数  <br /></td></tr>
 <tr class="memitem:acd5d449cb26baaf748cbe2bfeb51ae48" id="r_acd5d449cb26baaf748cbe2bfeb51ae48"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acd5d449cb26baaf748cbe2bfeb51ae48">httpPacketCount</a> = 0</td></tr>
+<tr class="memdesc:acd5d449cb26baaf748cbe2bfeb51ae48"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP包计数  <br /></td></tr>
 <tr class="memitem:a8cb42d95a404c1fc15fca4e60382bc00" id="r_a8cb42d95a404c1fc15fca4e60382bc00"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8cb42d95a404c1fc15fca4e60382bc00">sslPacketCount</a> = 0</td></tr>
+<tr class="memdesc:a8cb42d95a404c1fc15fca4e60382bc00"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSL包计数  <br /></td></tr>
 <tr class="memitem:a1edc0e086cc993eecee522f633c53c96" id="r_a1edc0e086cc993eecee522f633c53c96"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1edc0e086cc993eecee522f633c53c96">unknownTcpPacketCount</a> = 0</td></tr>
+<tr class="memdesc:a1edc0e086cc993eecee522f633c53c96"><td class="mdescLeft">&#160;</td><td class="mdescRight">未知TCP包计数  <br /></td></tr>
 <tr class="memitem:ac49307423238d42966dba02c7472f1b4" id="r_ac49307423238d42966dba02c7472f1b4"><td class="memItemLeft" align="right" valign="top">long long&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac49307423238d42966dba02c7472f1b4">totalBits</a> = 0</td></tr>
+<tr class="memdesc:ac49307423238d42966dba02c7472f1b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">总比特数  <br /></td></tr>
 <tr class="memitem:adcdb058cd604f1dd401360438c838f8d" id="r_adcdb058cd604f1dd401360438c838f8d"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adcdb058cd604f1dd401360438c838f8d">totalTime</a> = 0.0</td></tr>
+<tr class="memdesc:adcdb058cd604f1dd401360438c838f8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">总传输时间（秒）  <br /></td></tr>
 <tr class="memitem:a426231f579e10d4a581c176b44cfd69b" id="r_a426231f579e10d4a581c176b44cfd69b"><td class="memItemLeft" align="right" valign="top">std::chrono::time_point&lt; std::chrono::system_clock &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a426231f579e10d4a581c176b44cfd69b">lastPacketTime</a></td></tr>
+<tr class="memdesc:a426231f579e10d4a581c176b44cfd69b"><td class="mdescLeft">&#160;</td><td class="mdescRight">上一个数据包的时间  <br /></td></tr>
 <tr class="memitem:ab5715268a7381746a2ad5a30f65bba3b" id="r_ab5715268a7381746a2ad5a30f65bba3b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab5715268a7381746a2ad5a30f65bba3b">firstPacket</a> = true</td></tr>
+<tr class="memdesc:ab5715268a7381746a2ad5a30f65bba3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">标记是否为第一个数据包  <br /></td></tr>
 <tr class="memitem:a262a7ab49c8265d585b89f4851dcb2f0" id="r_a262a7ab49c8265d585b89f4851dcb2f0"><td class="memItemLeft" align="right" valign="top">std::array&lt; long long, 24 *12 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a262a7ab49c8265d585b89f4851dcb2f0">packetSize5minute</a> = {0}</td></tr>
+<tr class="memdesc:a262a7ab49c8265d585b89f4851dcb2f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">数据量（字节）  <br /></td></tr>
 <tr class="memitem:af67d7df0569c4dd1d6a0d6fa68a0f217" id="r_af67d7df0569c4dd1d6a0d6fa68a0f217"><td class="memItemLeft" align="right" valign="top">std::array&lt; long long, 24 *12 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af67d7df0569c4dd1d6a0d6fa68a0f217">averageRate5minute</a> = {0}</td></tr>
+<tr class="memdesc:af67d7df0569c4dd1d6a0d6fa68a0f217"><td class="mdescLeft">&#160;</td><td class="mdescRight">平均速率（字节/秒）  <br /></td></tr>
 <tr class="memitem:aae90702fb2d42f490ae189b68368b01d" id="r_aae90702fb2d42f490ae189b68368b01d"><td class="memItemLeft" align="right" valign="top">std::array&lt; long long, 24 *12 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aae90702fb2d42f490ae189b68368b01d">requestCount5minute</a> = {0}</td></tr>
+<tr class="memdesc:aae90702fb2d42f490ae189b68368b01d"><td class="mdescLeft">&#160;</td><td class="mdescRight">请求数量（基于流的统计）  <br /></td></tr>
 <tr class="memitem:a92b449c4ddd0df1d5a2b6a1be1ff4d16" id="r_a92b449c4ddd0df1d5a2b6a1be1ff4d16"><td class="memItemLeft" align="right" valign="top">std::array&lt; long long, 24 *12 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a92b449c4ddd0df1d5a2b6a1be1ff4d16">periodStartTimestamp</a> = {0}</td></tr>
+<tr class="memdesc:a92b449c4ddd0df1d5a2b6a1be1ff4d16"><td class="mdescLeft">&#160;</td><td class="mdescRight">每个时间段的起始时间戳  <br /></td></tr>
 <tr class="memitem:a1a9c2a2f3cdc6ace60df09f95d2ad669" id="r_a1a9c2a2f3cdc6ace60df09f95d2ad669"><td class="memItemLeft" align="right" valign="top">std::array&lt; std::unordered_set&lt; uint32_t &gt;, 24 *12 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a9c2a2f3cdc6ace60df09f95d2ad669">activeFlows</a></td></tr>
+<tr class="memdesc:a1a9c2a2f3cdc6ace60df09f95d2ad669"><td class="mdescLeft">&#160;</td><td class="mdescRight">用于记录当前时间段的活跃流（五元组哈希值）  <br /></td></tr>
 <tr class="memitem:a6b7c39fd1f1cd42bce66b187368be25d" id="r_a6b7c39fd1f1cd42bce66b187368be25d"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int64_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b7c39fd1f1cd42bce66b187368be25d">packetCount5minute</a></td></tr>
+<tr class="memdesc:a6b7c39fd1f1cd42bce66b187368be25d"><td class="mdescLeft">&#160;</td><td class="mdescRight">每五分钟的包计数  <br /></td></tr>
 <tr class="memitem:a497e9586b014ae5fd30c3bd157d3e6fb" id="r_a497e9586b014ae5fd30c3bd157d3e6fb"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int64_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a497e9586b014ae5fd30c3bd157d3e6fb">packetCounts</a></td></tr>
+<tr class="memdesc:a497e9586b014ae5fd30c3bd157d3e6fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">每两个小时的包计数  <br /></td></tr>
 <tr class="memitem:a7b978d00e3340d8c44cd418528eb69da" id="r_a7b978d00e3340d8c44cd418528eb69da"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int64_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7b978d00e3340d8c44cd418528eb69da">packetCountsBits</a></td></tr>
+<tr class="memdesc:a7b978d00e3340d8c44cd418528eb69da"><td class="mdescLeft">&#160;</td><td class="mdescRight">每两个小时的包比特数  <br /></td></tr>
 <tr class="memitem:a0fdbd931114b2c7f542d3f454bc7b509" id="r_a0fdbd931114b2c7f542d3f454bc7b509"><td class="memItemLeft" align="right" valign="top">std::unordered_map&lt; std::string, <a class="el" href="struct_ip_value_tuple.html">IpValueTuple</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0fdbd931114b2c7f542d3f454bc7b509">Ip2IpValueTuple</a></td></tr>
+<tr class="memdesc:a0fdbd931114b2c7f542d3f454bc7b509"><td class="mdescLeft">&#160;</td><td class="mdescRight">IP地址和价值度元组的映射  <br /></td></tr>
 <tr class="memitem:a276bb03271c62713285e9934fc945b44" id="r_a276bb03271c62713285e9934fc945b44"><td class="memItemLeft" align="right" valign="top">std::mutex&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a276bb03271c62713285e9934fc945b44">mutex</a></td></tr>
+<tr class="memdesc:a276bb03271c62713285e9934fc945b44"><td class="mdescLeft">&#160;</td><td class="mdescRight">保护共享资源的互斥锁  <br /></td></tr>
 <tr class="memitem:aeb0b30e2dfd4aa207c75d66564df1e19" id="r_aeb0b30e2dfd4aa207c75d66564df1e19"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeb0b30e2dfd4aa207c75d66564df1e19">tcpHeartbeatCounts</a></td></tr>
+<tr class="memdesc:aeb0b30e2dfd4aa207c75d66564df1e19"><td class="mdescLeft">&#160;</td><td class="mdescRight">每两个小时的异常包数  <br /></td></tr>
 <tr class="memitem:a490604221b362fe5b444821555cdf808" id="r_a490604221b362fe5b444821555cdf808"><td class="memItemLeft" align="right" valign="top"><a class="el" href="class_hash_table_manager.html">HashTableManager</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a490604221b362fe5b444821555cdf808">manager</a></td></tr>
+<tr class="memdesc:a490604221b362fe5b444821555cdf808"><td class="mdescLeft">&#160;</td><td class="mdescRight">条件编译: 启用服务器功能  <br /></td></tr>
 <tr class="memitem:a2904c7dfbf3d42e5b2f10c853eb79abc" id="r_a2904c7dfbf3d42e5b2f10c853eb79abc"><td class="memItemLeft" align="right" valign="top">std::unordered_map&lt; uint16_t, uint64_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2904c7dfbf3d42e5b2f10c853eb79abc">portTrafficMap</a></td></tr>
+<tr class="memdesc:a2904c7dfbf3d42e5b2f10c853eb79abc"><td class="mdescLeft">&#160;</td><td class="mdescRight">统计指定端口的总流量（单位：字节）  <br /></td></tr>
 <tr class="memitem:a7d1f9b8d72fa5a946b865c4c2d5d660d" id="r_a7d1f9b8d72fa5a946b865c4c2d5d660d"><td class="memItemLeft" align="right" valign="top">const std::unordered_set&lt; uint16_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7d1f9b8d72fa5a946b865c4c2d5d660d">KNOWN_TCP_PORTS</a></td></tr>
+<tr class="memdesc:a7d1f9b8d72fa5a946b865c4c2d5d660d"><td class="mdescLeft">&#160;</td><td class="mdescRight">已知TCP端口白名单  <br /></td></tr>
 <tr class="memitem:a07d6f798bd93acad00c48895fe1d48db" id="r_a07d6f798bd93acad00c48895fe1d48db"><td class="memItemLeft" align="right" valign="top">const size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a07d6f798bd93acad00c48895fe1d48db">MAX_LINES</a> = 10000</td></tr>
+<tr class="memdesc:a07d6f798bd93acad00c48895fe1d48db"><td class="mdescLeft">&#160;</td><td class="mdescRight">CSV文件最大行数限制  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>A struct shared for collecting packet statistics </p>
+<div class="textblock"><p>用于收集包统计信息的共享结构体 </p>
+<p>包含各种网络协议的统计信息、流量分析、时间序列数据等， 支持多线程安全的统计数据收集和分析功能 </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aa7b17eff35a5c36d9e32be9419c7af1d" name="aa7b17eff35a5c36d9e32be9419c7af1d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa7b17eff35a5c36d9e32be9419c7af1d">&#9670;&#160;</a></span>PacketStats()</h2>
@@ -172,6 +215,9 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>构造函数 - 初始化统计结构 </p>
+<p>初始化各种统计向量和时间戳 </p>
 
 </div>
 </div>
@@ -198,7 +244,9 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Clear all stats </p>
+
+<p>清空所有统计信息 </p>
+<p>重置所有统计计数器到初始状态，线程安全操作 </p>
 
 </div>
 </div>
@@ -224,7 +272,15 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Collect stats from a packet </p>
+
+<p>收集5分钟粒度的包统计信息 </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">packet</td><td>网络包引用</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>按5分钟时间段收集包统计信息，包括包数量、数据大小、流统计等 </p>
 
 </div>
 </div>
@@ -251,6 +307,15 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>消费包的端口流量统计 </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">packet</td><td>网络包引用</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>统计特定端口的流量，包括TCP和UDP协议 </p>
+
 </div>
 </div>
 <a id="aa381d092fd96512a147282a3d959da27" name="aa381d092fd96512a147282a3d959da27"></a>
@@ -275,6 +340,15 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>消费包的协议统计 </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">packet</td><td>网络包引用</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>统计各种网络协议的包数量，包括已知和未知协议的识别 </p>
 
 </div>
 </div>
@@ -301,6 +375,15 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>检测心跳包 </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">packet</td><td>网络包引用</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>检测网络中的心跳包模式（当前为空实现） </p>
+
 </div>
 </div>
 <a id="adff04f359aa6fcec4d4499f826e2978e" name="adff04f359aa6fcec4d4499f826e2978e"></a>
@@ -325,6 +408,16 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>将时间戳转换为格式化字符串 </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">timestamp</td><td>Unix时间戳 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>格式化的时间字符串（例如：2024-12-24 14:30:00）</dd></dl>
+<p>将Unix时间戳转换为可读的日期时间格式 </p>
 
 </div>
 </div>
@@ -355,6 +448,16 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>限制CSV文件行数 </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">filename</td><td>文件名 </td></tr>
+    <tr><td class="paramname">max_lines</td><td>最大行数</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>当CSV文件超过最大行数时，保留表头和最新的数据，删除最旧的数据 </p>
+
 </div>
 </div>
 <a id="ab14cee4bd710c2c5b99381e36aac5773" name="ab14cee4bd710c2c5b99381e36aac5773"></a>
@@ -381,6 +484,12 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>输出流量统计到CSV文件：[时间],[数据量KB],[包数量],[请求数],[平均速率KB/s] </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">filename</td><td>输出文件路径，默认为"./backend-demo/stats/trafficDetails.csv"</td></tr>
+  </table>
+  </dd>
+</dl>
 <p>该函数每12秒执行一次，将5分钟粒度的流量统计数据写入CSV文件。 处理逻辑：</p><ol type="1">
 <li>读取现有CSV文件内容到内存(map结构)</li>
 <li>更新内存中的统计数据</li>
@@ -391,14 +500,7 @@ Public Attributes</h2></td></tr>
 <li>空文件处理：当没有数据时写入全0的一行</li>
 <li>数据更新：保留历史数据，只更新变化的部分</li>
 </ul>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">filename</td><td>输出文件路径，默认为"./backend-demo/stats/trafficDetails.csv"</td></tr>
-  </table>
-  </dd>
-</dl>
-<p>输出格式： Time Period,Data Size,Packet Count,Request Count,Average <a class="el" href="struct_rate.html">Rate</a> [时间],[数据量KB],[包数量],[请求数],[平均速率KB/s]</p>
-<dl class="section note"><dt>Note</dt><dd>文件路径是硬编码的，如需变更路径需要修改代码 </dd></dl>
+<p>输出格式： Time Period,Data Size,Packet Count,Request Count,Average <a class="el" href="struct_rate.html" title="用于封装速率统计的辅助结构体">Rate</a> [时间],[数据量KB],[包数量],[请求数],[平均速率KB/s] </p>
 
 </div>
 </div>
@@ -424,6 +526,9 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>输出端口统计到文件 </p>
+<p>将端口流量统计信息追加写入到CSV文件，并限制文件最大行数 </p>
 
 </div>
 </div>
@@ -457,8 +562,7 @@ Public Attributes</h2></td></tr>
 <li>文件追加模式：不会覆盖已有数据</li>
 <li>行数限制：自动维护文件最大行数(MAX_LINES)</li>
 </ul>
-<p>输出格式： [时间戳],[协议类型1:数量],[协议类型2:数量],...</p>
-<dl class="section note"><dt>Note</dt><dd>文件路径硬编码为：/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/protocol_stats.csv </dd></dl>
+<p>输出格式： [时间戳],[协议类型1:数量],[协议类型2:数量],... </p>
 
 </div>
 </div>
@@ -484,6 +588,15 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>打印端口流量统计 </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">out</td><td>输出流</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>将端口流量统计信息格式化输出到指定流 </p>
 
 </div>
 </div>
@@ -514,6 +627,16 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>更新会话统计 </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">packet</td><td>网络包引用 </td></tr>
+    <tr><td class="paramname">totalPacketCounts</td><td>总包数</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>更新网络流的会话统计信息，使用哈希表管理器跟踪流状态 </p>
+
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
@@ -529,6 +652,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>用于记录当前时间段的活跃流（五元组哈希值） </p>
+
 </div>
 </div>
 <a id="af67d7df0569c4dd1d6a0d6fa68a0f217" name="af67d7df0569c4dd1d6a0d6fa68a0f217"></a>
@@ -542,6 +667,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>平均速率（字节/秒） </p>
 
 </div>
 </div>
@@ -557,6 +684,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>DNS包计数 </p>
+
 </div>
 </div>
 <a id="ab5715268a7381746a2ad5a30f65bba3b" name="ab5715268a7381746a2ad5a30f65bba3b"></a>
@@ -570,6 +699,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>标记是否为第一个数据包 </p>
 
 </div>
 </div>
@@ -585,6 +716,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>HTTP包计数 </p>
+
 </div>
 </div>
 <a id="a0fdbd931114b2c7f542d3f454bc7b509" name="a0fdbd931114b2c7f542d3f454bc7b509"></a>
@@ -598,6 +731,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>IP地址和价值度元组的映射 </p>
 
 </div>
 </div>
@@ -613,6 +748,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>IPv4包计数 </p>
+
 </div>
 </div>
 <a id="ae0bc057431d5aa0f3ffd8393c50e06c9" name="ae0bc057431d5aa0f3ffd8393c50e06c9"></a>
@@ -626,6 +763,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>IPv6包计数 </p>
 
 </div>
 </div>
@@ -651,6 +790,9 @@ Public Attributes</h2></td></tr>
 <div class="line">        3306   </div>
 <div class="line">    }</div>
 </div><!-- fragment -->
+<p>已知TCP端口白名单 </p>
+<p>定义常见的TCP服务端口，用于识别已知协议 </p>
+
 </div>
 </div>
 <a id="a426231f579e10d4a581c176b44cfd69b" name="a426231f579e10d4a581c176b44cfd69b"></a>
@@ -664,6 +806,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>上一个数据包的时间 </p>
 
 </div>
 </div>
@@ -679,6 +823,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>条件编译: 启用服务器功能 </p>
+
 </div>
 </div>
 <a id="a07d6f798bd93acad00c48895fe1d48db" name="a07d6f798bd93acad00c48895fe1d48db"></a>
@@ -692,6 +838,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>CSV文件最大行数限制 </p>
 
 </div>
 </div>
@@ -707,6 +855,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>保护共享资源的互斥锁 </p>
+
 </div>
 </div>
 <a id="a6b7c39fd1f1cd42bce66b187368be25d" name="a6b7c39fd1f1cd42bce66b187368be25d"></a>
@@ -720,6 +870,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>每五分钟的包计数 </p>
 
 </div>
 </div>
@@ -735,6 +887,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>每两个小时的包计数 </p>
+
 </div>
 </div>
 <a id="a7b978d00e3340d8c44cd418528eb69da" name="a7b978d00e3340d8c44cd418528eb69da"></a>
@@ -748,6 +902,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>每两个小时的包比特数 </p>
 
 </div>
 </div>
@@ -763,6 +919,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>数据量（字节） </p>
+
 </div>
 </div>
 <a id="a92b449c4ddd0df1d5a2b6a1be1ff4d16" name="a92b449c4ddd0df1d5a2b6a1be1ff4d16"></a>
@@ -776,6 +934,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>每个时间段的起始时间戳 </p>
 
 </div>
 </div>
@@ -791,6 +951,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>统计指定端口的总流量（单位：字节） </p>
+
 </div>
 </div>
 <a id="aae90702fb2d42f490ae189b68368b01d" name="aae90702fb2d42f490ae189b68368b01d"></a>
@@ -804,6 +966,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>请求数量（基于流的统计） </p>
 
 </div>
 </div>
@@ -819,6 +983,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>SSL包计数 </p>
+
 </div>
 </div>
 <a id="aeb0b30e2dfd4aa207c75d66564df1e19" name="aeb0b30e2dfd4aa207c75d66564df1e19"></a>
@@ -832,6 +998,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>每两个小时的异常包数 </p>
 
 </div>
 </div>
@@ -847,6 +1015,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>TCP包计数 </p>
+
 </div>
 </div>
 <a id="ac49307423238d42966dba02c7472f1b4" name="ac49307423238d42966dba02c7472f1b4"></a>
@@ -860,6 +1030,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>总比特数 </p>
 
 </div>
 </div>
@@ -875,6 +1047,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>总传输时间（秒） </p>
+
 </div>
 </div>
 <a id="a472e11c2d2e97ed36bc7e5329990fc40" name="a472e11c2d2e97ed36bc7e5329990fc40"></a>
@@ -889,6 +1063,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>UDP包计数 </p>
+
 </div>
 </div>
 <a id="a1edc0e086cc993eecee522f633c53c96" name="a1edc0e086cc993eecee522f633c53c96"></a>
@@ -902,6 +1078,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>未知TCP包计数 </p>
 
 </div>
 </div>

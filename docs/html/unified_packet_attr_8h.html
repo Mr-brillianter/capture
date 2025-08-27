@@ -28,6 +28,7 @@
   <td id="projectalign">
    <div id="projectname">capture<span id="projectnumber">&#160;1.2.0</span>
    </div>
+   <div id="projectbrief">这是一个基于 PcapPlusPlus、PF_RING 和 ClickHouse 构建的高性能网络流量分析系统，专注于实时流量捕获、解析与存储。</div>
   </td>
  </tr>
  </tbody>
@@ -91,6 +92,9 @@ $(function(){initNavTree('unified_packet_attr_8h.html','',''); });
   <div class="headertitle"><div class="title">unifiedPacketAttr.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>统一包属性类  
+<a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;vector&gt;</code><br />
 <code>#include &lt;queue&gt;</code><br />
 <code>#include &lt;unordered_map&gt;</code><br />
@@ -110,12 +114,12 @@ $(function(){initNavTree('unified_packet_attr_8h.html','',''); });
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for unifiedPacketAttr.h:</div>
 <div class="dyncontent">
-<div class="center"><!-- SVG 0 --></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="unified_packet_attr_8h__incl.svg" width="1743" height="112"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><!-- SVG 1 --></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="unified_packet_attr_8h__dep__incl.svg" width="543" height="187"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="unified_packet_attr_8h_source.html">Go to the source code of this file.</a></p>
@@ -123,12 +127,19 @@ This graph shows which files directly or indirectly include this file:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:unifiedPacketAttr" id="r_unifiedPacketAttr"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classunified_packet_attr.html">unifiedPacketAttr</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">包统一属性基类，表征了IPv4的IP到传输层大多数有用的属性  <a href="classunified_packet_attr.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
 <tr class="memitem:a984a1fb71ddc8e691fb1255072d2ec46" id="r_a984a1fb71ddc8e691fb1255072d2ec46"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a984a1fb71ddc8e691fb1255072d2ec46">MAX_QUEUE_LENGTH</a>&#160;&#160;&#160;20000</td></tr>
+<tr class="memdesc:a984a1fb71ddc8e691fb1255072d2ec46"><td class="mdescLeft">&#160;</td><td class="mdescRight">最大队列长度（调整以获得最佳速度）  <br /></td></tr>
 </table>
-<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>统一包属性类 </p>
+<p>此文件定义了统一包属性类，用于从网络包中提取和存储各层协议的属性信息。 包括IPv4层、传输层（TCP/UDP/ICMP）的各种字段信息。 </p><dl class="section author"><dt>Author</dt><dd>网络流量分析团队 </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2024 </dd></dl>
+<dl class="section version"><dt>Version</dt><dd>1.0 </dd></dl>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
 <a id="a984a1fb71ddc8e691fb1255072d2ec46" name="a984a1fb71ddc8e691fb1255072d2ec46"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a984a1fb71ddc8e691fb1255072d2ec46">&#9670;&#160;</a></span>MAX_QUEUE_LENGTH</h2>
 
@@ -140,6 +151,9 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>最大队列长度（调整以获得最佳速度） </p>
+<p>定义处理队列的最大长度，用于优化处理性能 </p>
 
 </div>
 </div>

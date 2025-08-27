@@ -28,6 +28,7 @@
   <td id="projectalign">
    <div id="projectname">capture<span id="projectnumber">&#160;1.2.0</span>
    </div>
+   <div id="projectbrief">这是一个基于 PcapPlusPlus、PF_RING 和 ClickHouse 构建的高性能网络流量分析系统，专注于实时流量捕获、解析与存储。</div>
   </td>
  </tr>
  </tbody>
@@ -91,21 +92,31 @@ $(function(){initNavTree('struct_http_stats_collector_1_1_http_flow_data.html','
   <div class="headertitle"><div class="title">HttpStatsCollector::HttpFlowData Struct Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>为每个流收集的辅助数据，用于帮助计算该流的统计信息  
+ <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a901aec742955a6b5c8f13830ca954e06" id="r_a901aec742955a6b5c8f13830ca954e06"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a901aec742955a6b5c8f13830ca954e06">clear</a> ()</td></tr>
+<tr class="memdesc:a901aec742955a6b5c8f13830ca954e06"><td class="mdescLeft">&#160;</td><td class="mdescRight">清空流数据  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a81f05109a88820bf18537c2166c71905" id="r_a81f05109a88820bf18537c2166c71905"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a81f05109a88820bf18537c2166c71905">numOfOpenTransactions</a></td></tr>
+<tr class="memdesc:a81f05109a88820bf18537c2166c71905"><td class="mdescLeft">&#160;</td><td class="mdescRight">已开始但尚未关闭的事务数（请求已到达但响应尚未到达）  <br /></td></tr>
 <tr class="memitem:a674a3068a47bb2b460c105ba8453224c" id="r_a674a3068a47bb2b460c105ba8453224c"><td class="memItemLeft" align="right" valign="top">pcpp::ProtocolType&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a674a3068a47bb2b460c105ba8453224c">lastSeenMessage</a></td></tr>
+<tr class="memdesc:a674a3068a47bb2b460c105ba8453224c"><td class="mdescLeft">&#160;</td><td class="mdescRight">此流上最后看到的HTTP消息（请求、响应或都不是）。用于识别HTTP管道化  <br /></td></tr>
 <tr class="memitem:a612ddf09735cb66751a518efa4332337" id="r_a612ddf09735cb66751a518efa4332337"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a612ddf09735cb66751a518efa4332337">httpPipeliningFlow</a></td></tr>
+<tr class="memdesc:a612ddf09735cb66751a518efa4332337"><td class="mdescLeft">&#160;</td><td class="mdescRight">此流上是否识别出HTTP管道化  <br /></td></tr>
 <tr class="memitem:abf595fcd9585a74736d4636f7b644a6d" id="r_abf595fcd9585a74736d4636f7b644a6d"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abf595fcd9585a74736d4636f7b644a6d">curSeqNumberRequests</a></td></tr>
+<tr class="memdesc:abf595fcd9585a74736d4636f7b644a6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">从客户端到服务器的当前TCP序列号。用于识别TCP重传  <br /></td></tr>
 <tr class="memitem:ac59f9859b50509594e0b035e83f8254c" id="r_ac59f9859b50509594e0b035e83f8254c"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac59f9859b50509594e0b035e83f8254c">curSeqNumberResponses</a></td></tr>
+<tr class="memdesc:ac59f9859b50509594e0b035e83f8254c"><td class="mdescLeft">&#160;</td><td class="mdescRight">从服务器到客户端的当前TCP序列号。用于识别TCP重传  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Auxiliary data collected for each flow for help calculating stats on this flow </p>
+<div class="textblock"><p>为每个流收集的辅助数据，用于帮助计算该流的统计信息 </p>
+<p>跟踪流的事务状态、管道化检测和序列号信息 </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a901aec742955a6b5c8f13830ca954e06" name="a901aec742955a6b5c8f13830ca954e06"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a901aec742955a6b5c8f13830ca954e06">&#9670;&#160;</a></span>clear()</h2>
@@ -130,6 +141,9 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>清空流数据 </p>
+<p>重置所有流相关的统计信息 </p>
+
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
@@ -145,6 +159,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>从客户端到服务器的当前TCP序列号。用于识别TCP重传 </p>
+
 </div>
 </div>
 <a id="ac59f9859b50509594e0b035e83f8254c" name="ac59f9859b50509594e0b035e83f8254c"></a>
@@ -158,6 +174,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>从服务器到客户端的当前TCP序列号。用于识别TCP重传 </p>
 
 </div>
 </div>
@@ -173,6 +191,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>此流上是否识别出HTTP管道化 </p>
+
 </div>
 </div>
 <a id="a674a3068a47bb2b460c105ba8453224c" name="a674a3068a47bb2b460c105ba8453224c"></a>
@@ -187,6 +207,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>此流上最后看到的HTTP消息（请求、响应或都不是）。用于识别HTTP管道化 </p>
+
 </div>
 </div>
 <a id="a81f05109a88820bf18537c2166c71905" name="a81f05109a88820bf18537c2166c71905"></a>
@@ -200,6 +222,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>已开始但尚未关闭的事务数（请求已到达但响应尚未到达） </p>
 
 </div>
 </div>

@@ -1,0 +1,5 @@
+<map id="HttpGeneralStats" name="HttpGeneralStats">
+<area shape="rect" id="Node000001" title="用于收集HTTP通用统计信息的结构体" alt="" coords="5,168,128,195"/>
+<area shape="rect" id="Node000002" href="$struct_rate.html" title="用于封装速率统计的辅助结构体" alt="" coords="42,5,91,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="69,48,69,168,64,168,64,48"/>
+</map>

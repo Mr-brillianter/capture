@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.14.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>capture: Main Page</title>
+<title>capture: 高性能网络流量分析系统</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -28,6 +28,7 @@
   <td id="projectalign">
    <div id="projectname">capture<span id="projectnumber">&#160;1.2.0</span>
    </div>
+   <div id="projectbrief">这是一个基于 PcapPlusPlus、PF_RING 和 ClickHouse 构建的高性能网络流量分析系统，专注于实时流量捕获、解析与存储。</div>
   </td>
  </tr>
  </tbody>
@@ -87,10 +88,233 @@ $(function(){initNavTree('index.html','',''); });
 </div>
 </div>
 
-<div class="header">
-  <div class="headertitle"><div class="title">capture Documentation</div></div>
+<div><div class="header">
+  <div class="headertitle"><div class="title">高性能网络流量分析系统 </div></div>
 </div><!--header-->
 <div class="contents">
+<div class="textblock"><p><a class="anchor" id="md__r_e_a_d_m_e"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+系统概述</h1>
+<p>这是一个基于 PcapPlusPlus、PF_RING 和 ClickHouse 构建的高性能网络流量分析系统，专注于实时流量捕获、解析与存储。</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+核心特性</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+数据捕获能力</h2>
+<ul>
+<li>✨ 实时在线流量捕获和解析</li>
+<li>📦 离线数据包文件解析支持</li>
+<li>🚀 处理性能超过 2Gbps</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+流量分析引擎</h2>
+<ul>
+<li>🔄 维护动态流表（LUT）结构</li>
+<li>🌐 支持网络层和传输层的统一流级表征</li>
+<li>📊 提供基础流量统计分析功能</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+系统架构</h2>
+<ul>
+<li>💾 采用 ClickHouse 作为高性能数据仓库</li>
+<li>🔌 集成 Python Socket 通信接口（端口 8888）</li>
+<li>🛠️ 基于 PcapPlusPlus 和 PF_RING 的高效数据包处理</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+技术优势</h2>
+<ul>
+<li>高性能：突破 2Gbps 处理速率</li>
+<li>灵活性：支持在线/离线双模式解析</li>
+<li>可扩展：完整的数据存储与分析管道</li>
+</ul>
+<p>这个系统完美结合了高性能网络数据捕获和现代数据仓库技术，为网络流量分析提供了一个强大而完整的解决方案。 </p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+编译和运行</h1>
+<p>可以直接在终端-执行任务，选择任务即可，也可以运行下列命令 </p><div class="fragment"><div class="line"># 编译</div>
+<div class="line">sudo cmake --build build/</div>
+<div class="line"># 运行</div>
+<div class="line">sudo ./bin/live_uni_pac_attr</div>
+<div class="line"># 如果没有加载pfring内核模块</div>
+<div class="line">sudo insmod /home/njust/program/PF_RING/kernel/pf_ring.ko</div>
+</div><!-- fragment --> <h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+sudo版本调试</h1>
+<p>在Vscode调试下使用Debug with sudo即可，配置已经在launch.json和tasks.json </p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+常用命令参考指南</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+开发环境配置</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+VSCode 相关</h3>
+<div class="fragment"><div class="line"># root权限打开VScode</div>
+<div class="line">sudo code . --no-sandbox --user-data-dir=&#39;./usr-data/&#39;</div>
+<div class="line"> </div>
+<div class="line"># 修改文件归属以解决提交commit、修改和打开vscode的权限问题</div>
+<div class="line">sudo chown njust:njust .</div>
+</div><!-- fragment --> <h3 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+流量重放</h3>
+<div class="fragment"><div class="line">apt install tcpreplay</div>
+<div class="line"> </div>
+<div class="line">sudo tcpreplay --topspeed -i enp7s0 &quot;/home/njust/数据集/数据集调研/pcap/synthetic_attack/dataset/anonymized/full_anonymized/Sunday_2021-05-02_1206_adjusted.pcap&quot;</div>
+</div><!-- fragment --> <h3 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+列出pfring网卡</h3>
+<div class="fragment"><div class="line">/home/njust/program/pfringPcapPlusPlus/PcapPlusPlus/build/examples_bin# ./PfRingTrafficFilter --list</div>
+<div class="line">    -&gt; Name: enp7s0   Index: 3     MAC address: 14:d8:64:92:f0:cb   Available RX channels: 8   MTU: 1518</div>
+<div class="line">    -&gt; Name: any      Index: N/A   MAC address: N/A                 Available RX channels: 0   MTU: 18</div>
+<div class="line">    -&gt; Name: lo       Index: 1     MAC address: N/A                 Available RX channels: 1   MTU: 65554</div>
+<div class="line">    -&gt; Name: eno1     Index: 2     MAC address: e8:9c:25:98:aa:2a   Available RX channels: 1   MTU: 1518</div>
+<div class="line">    -&gt; Name: docker0  Index: 4     MAC address: 02:42:3a:d5:a3:68   Available RX channels: 1   MTU: 1518</div>
+<div class="line">    -&gt; Name: br-e5358eb32785 Index: 5     MAC address: 02:42:a1:26:60:29   Available RX channels: 1   MTU: 1518</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+测试pfring</h3>
+<div class="fragment"><div class="line">./PfRingTrafficFilter -n enp7s0</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+clickhouse</h3>
+<div class="fragment"><div class="line">clickhouse-server</div>
+</div><!-- fragment --> <h3 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
+clickhouse的cpp通信库安装</h3>
+<div class="fragment"><div class="line">git clone https://github.com/ClickHouse/clickhouse-cpp.git</div>
+<div class="line">cd clickhouse-cpp</div>
+<div class="line">git submodule update --init --recursive</div>
+<div class="line">cmake . -B build -DCMAKE_BUILD_TYPE=Debug</div>
+<div class="line">cmake --build build</div>
+<div class="line">cd build </div>
+<div class="line">make install</div>
+</div><!-- fragment --> <h1 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
+配置说明文档</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
+1. 编译配置</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
+使用libpcap版本</h3>
+<div class="fragment"><div class="line">cmake -S . -B build -DPcapPlusPlus_ROOT=/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
+使用PFRing版本</h3>
+<div class="fragment"><div class="line">cmake -S . -B build -DPcapPlusPlus_ROOT=/home/njust/program/pfringPcapPlusPlus/LibPcapPlusPlus</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
+2. 性能测试命令</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
+程序执行与计时</h3>
+<div class="fragment"><div class="line"># 基本计时命令</div>
+<div class="line">time ./bin/pcap2csv /home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/data/traffic/数据集1/TrafficSets.txt /home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/data/traffic/数据集1/FlowAttr.csv</div>
+<div class="line"> </div>
+<div class="line"># 详细计时（可选）</div>
+<div class="line">/usr/bin/time -v ./example-app &quot;$1&quot;</div>
+<div class="line"> </div>
+<div class="line"># 流量回放</div>
+<div class="line">tcpreplay --topspeed -i enp7s0 &quot;/home/njust/数据集/数据集调研/pcap/synthetic_attack/dataset/anonymized/full_anonymized/Sunday_2021-05-02_1206_adjusted.pcap&quot;</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
+3. ClickHouse数据库操作</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
+表操作</h3>
+<div class="fragment"><div class="line"><span class="comment">-- 创建数据包表</span></div>
+<div class="line"><span class="keyword">CREATE</span> <span class="keyword">TABLE</span> <span class="keywordflow">IF</span> <span class="keyword">NOT</span> <span class="keyword">EXISTS</span> <span class="keyword">default</span>.packets (</div>
+<div class="line">    insertTime DateTime <span class="keyword">DEFAULT</span> now(),</div>
+<div class="line">    hashVal UInt32,</div>
+<div class="line">    packetLen Int32,</div>
+<div class="line">    tvSec UInt32,</div>
+<div class="line">    tvNsec UInt32,</div>
+<div class="line">    srcIp String,</div>
+<div class="line">    dstIp String,</div>
+<div class="line">    ttl UInt8,</div>
+<div class="line">    tos UInt8,</div>
+<div class="line">    id UInt16,</div>
+<div class="line">    offset UInt16,</div>
+<div class="line">    protocolIP UInt8,</div>
+<div class="line">    protocol UInt8,</div>
+<div class="line">    lenLoad UInt16,</div>
+<div class="line">    srcPort UInt16,</div>
+<div class="line">    dstPort UInt16,</div>
+<div class="line">    ackNum UInt32,</div>
+<div class="line">    seqNum UInt32,</div>
+<div class="line">    flag UInt16,</div>
+<div class="line">    <span class="keyword">window</span> UInt16,</div>
+<div class="line">    lenUdp UInt16,</div>
+<div class="line">    icmpType UInt8,</div>
+<div class="line">    icmpCode UInt8</div>
+<div class="line">) </div>
+<div class="line">ENGINE = MergeTree()</div>
+<div class="line"><span class="keyword">ORDER</span> <span class="keyword">BY</span> (insertTime,hashVal)</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">-- 删除表</span></div>
+<div class="line"><span class="keyword">DROP</span> <span class="keyword">TABLE</span> <span class="keyword">default</span>.packets</div>
+<div class="line"><span class="keyword">DROP</span> <span class="keyword">TABLE</span> <span class="keyword">default</span>.hashVal_summary</div>
+<div class="line"><span class="keyword">DROP</span> <span class="keyword">TABLE</span> <span class="keyword">default</span>.protocol_hash_table</div>
+<div class="line"><span class="keyword">DROP</span> <span class="keyword">TABLE</span> <span class="keyword">default</span>.src_ip_hash_table</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
+查询操作</h3>
+<div class="fragment"><div class="line"><span class="comment">-- 查看表行数</span></div>
+<div class="line"><span class="keyword">SELECT</span> count() <span class="keyword">FROM</span> <span class="keyword">default</span>.packets</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">-- 查看表大小</span></div>
+<div class="line"><span class="keyword">SELECT</span> formatReadableSize(sum(data_compressed_bytes)) <span class="keyword">AS</span> table_size</div>
+<div class="line"><span class="keyword">FROM</span> <span class="keyword">system</span>.parts</div>
+<div class="line"><span class="keyword">WHERE</span> active <span class="keyword">AND</span> database = <span class="stringliteral">&#39;default&#39;</span> <span class="keyword">AND</span> <span class="keyword">table</span> = <span class="stringliteral">&#39;numbers&#39;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="comment">-- 统计分析</span></div>
+<div class="line"><span class="keyword">SELECT</span> count(tvSec), min(tvSec), max(tvSec),</div>
+<div class="line">       avg(tvSec), stddevSamp(tvSec)</div>
+<div class="line"><span class="keyword">FROM</span> <span class="keyword">default</span>.packets;</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">-- 计算中位数</span></div>
+<div class="line"><span class="keyword">SELECT</span> quantile(<span class="stringliteral">0</span>.<span class="stringliteral">5</span>)(tvSec) <span class="keyword">as</span> median</div>
+<div class="line"><span class="keyword">FROM</span> <span class="keyword">default</span>.packets;</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
+复杂查询示例</h3>
+<div class="fragment"><div class="line"><span class="keyword">WITH</span> filtered_hashVals <span class="keyword">AS</span> (</div>
+<div class="line">    <span class="keyword">SELECT</span> hashVal </div>
+<div class="line">    <span class="keyword">FROM</span> hashVal_summary </div>
+<div class="line">    <span class="keyword">WHERE</span> packet_count &gt; <span class="stringliteral">50</span> </div>
+<div class="line">          <span class="keyword">AND</span> latest_insertTime &lt; now() - <span class="keyword">INTERVAL</span> <span class="stringliteral">5</span> <span class="keyword">SECOND</span> </div>
+<div class="line">          <span class="keyword">AND</span> packet_count - calculated_packet_count &gt; <span class="stringliteral">50</span></div>
+<div class="line">)</div>
+<div class="line"><span class="keyword">SELECT</span> </div>
+<div class="line">    hashVal,</div>
+<div class="line">    groupArray(ttl),</div>
+<div class="line">    groupArray(tos),</div>
+<div class="line">    groupArray(id),</div>
+<div class="line">    groupArray(offset),</div>
+<div class="line">    groupArray(packetLen),</div>
+<div class="line">    groupArray(tvNsec),</div>
+<div class="line">    groupArray(lenLoad),</div>
+<div class="line">    groupArray(ackNum),</div>
+<div class="line">    groupArray(seqNum),</div>
+<div class="line">    groupArray(flag),</div>
+<div class="line">    groupArray(<span class="keyword">window</span>),</div>
+<div class="line">    groupArray(lenUdp),</div>
+<div class="line">    groupArray(icmpType),</div>
+<div class="line">    groupArray(icmpCode)</div>
+<div class="line"><span class="keyword">FROM</span> packets</div>
+<div class="line"><span class="keyword">WHERE</span> hashVal <span class="keyword">IN</span> filtered_hashVals</div>
+<div class="line"><span class="keyword">GROUP</span> <span class="keyword">BY</span> hashVal;</div>
+</div><!-- fragment --> <h2 class="doxsection"><a class="anchor" id="autotoc_md27"></a>
+查看版本和特定IP</h2>
+<div class="fragment"><div class="line">query clickhouse version</div>
+<div class="line">SELECT version();</div>
+<div class="line">SELECT hashVal FROM default.src_ip_hash_table WHERE srcIp = &#39;8.8.4.4&#39;;</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
+列出所有的表和数据库</h2>
+<div class="fragment"><div class="line">SHOW DATABASES;</div>
+<div class="line">SHOW TABLES;</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
+4. PCAP处理命令</h2>
+<div class="fragment"><div class="line"># PCAP文件处理示例</div>
+<div class="line">./bin/pcap_uni_pac_attr &quot;/home/njust/数据集/数据集调研/pcap/synthetic_attack/dataset/anonymized/full_anonymized/Monday_2021-03-29.anonymized.pcap&quot; &quot;pcap_demo&quot;</div>
+</div><!-- fragment --> <h1 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
+错误处理</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
+tcpreplay时的错误：Unable to send packet: Error with PF_PACKET send() [42]: Message too long (errno = 90)</h2>
+<p>原因MTU过小，pcap中包长过大，ip link show dev enp7s0查看网卡mtu：1500，使用editcap分包软件分pcap，用-s使得包长不超过1472 </p><div class="fragment"><div class="line">editcap -s 1472 &quot;/home/njust/数据集/数据集调研/pcap/synthetic_attack/dataset/anonymized/full_anonymized/Sunday_2021-05-02_1206.pcap&quot; &quot;/home/njust/数据集/数据集调研/pcap/synthetic_attack/dataset/anonymized/full_anonymized/Sunday_2021-05-02_1206_adjusted.pcap&quot;</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
+error: ‘icmphdr’ is not a member of ‘pcpp’; did you mean ‘iphdr’?:</h2>
+<p>忘记包含头文件 include &lt;IcmpLayer.h&gt; </p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
+error:tcp_attribute(&amp;parsedPacket); ‘parsedPacket’ declared as reference but not initialized:实例语法错了</h2>
+<p>tcp_attribute TcpAttr(&amp;parsedPacket);</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md34"></a>
+参考：</h1>
+<ul>
+<li><a href="https://pcapplusplus.github.io/api-docs/v23.09/">PcapPlusPlus Doc</a></li>
+<li><a href="https://clickhouse.com/docs">CLickhouse Doc</a> </li>
+</ul>
+</div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->
 </div><!-- doc-content -->

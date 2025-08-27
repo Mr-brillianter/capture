@@ -28,6 +28,7 @@
   <td id="projectalign">
    <div id="projectname">capture<span id="projectnumber">&#160;1.2.0</span>
    </div>
+   <div id="projectbrief">这是一个基于 PcapPlusPlus、PF_RING 和 ClickHouse 构建的高性能网络流量分析系统，专注于实时流量捕获、解析与存储。</div>
   </td>
  </tr>
  </tbody>
@@ -91,6 +92,9 @@ $(function(){initNavTree('packet__handler_8h.html','',''); });
   <div class="headertitle"><div class="title">packet_handler.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>网络包处理器  
+<a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;vector&gt;</code><br />
 <code>#include &lt;queue&gt;</code><br />
 <code>#include &lt;unordered_map&gt;</code><br />
@@ -113,12 +117,12 @@ $(function(){initNavTree('packet__handler_8h.html','',''); });
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for packet_handler.h:</div>
 <div class="dyncontent">
-<div class="center"><!-- SVG 0 --></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="packet__handler_8h__incl.svg" width="1927" height="187"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><!-- SVG 1 --></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="packet__handler_8h__dep__incl.svg" width="376" height="112"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="packet__handler_8h_source.html">Go to the source code of this file.</a></p>
@@ -126,17 +130,26 @@ This graph shows which files directly or indirectly include this file:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:packet_5Fhandler" id="r_packet_5Fhandler"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classpacket__handler.html">packet_handler</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">包处理类回调：统计、批量存入  <a href="classpacket__handler.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
 <tr class="memitem:a984a1fb71ddc8e691fb1255072d2ec46" id="r_a984a1fb71ddc8e691fb1255072d2ec46"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a984a1fb71ddc8e691fb1255072d2ec46">MAX_QUEUE_LENGTH</a>&#160;&#160;&#160;20000</td></tr>
+<tr class="memdesc:a984a1fb71ddc8e691fb1255072d2ec46"><td class="mdescLeft">&#160;</td><td class="mdescRight">最大队列长度（调整以获得最佳速度）  <br /></td></tr>
 <tr class="memitem:ae25ca0d493074f5e706eeb328cac4ed9" id="r_ae25ca0d493074f5e706eeb328cac4ed9"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae25ca0d493074f5e706eeb328cac4ed9">WRITE_STAT_LINE</a>(description,  counter,  measurement)</td></tr>
+<tr class="memdesc:ae25ca0d493074f5e706eeb328cac4ed9"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入统计行的宏定义  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a4205cb338c61c46202707d688ddc5cd3" id="r_a4205cb338c61c46202707d688ddc5cd3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4205cb338c61c46202707d688ddc5cd3">StatsSummary2File</a> (<a class="el" href="class_http_stats_collector.html">HttpStatsCollector</a> &amp;collector, std::string filename)</td></tr>
+<tr class="memdesc:a4205cb338c61c46202707d688ddc5cd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">将HTTP统计摘要写入文件  <br /></td></tr>
 </table>
-<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>网络包处理器 </p>
+<p>此文件定义了用于处理网络包的类和函数，包括包统计、批量存储到ClickHouse数据库 以及HTTP统计信息的收集和导出功能。 </p><dl class="section author"><dt>Author</dt><dd>网络流量分析团队 </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2024 </dd></dl>
+<dl class="section version"><dt>Version</dt><dd>1.0 </dd></dl>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
 <a id="a984a1fb71ddc8e691fb1255072d2ec46" name="a984a1fb71ddc8e691fb1255072d2ec46"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a984a1fb71ddc8e691fb1255072d2ec46">&#9670;&#160;</a></span>MAX_QUEUE_LENGTH</h2>
 
@@ -148,6 +161,9 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>最大队列长度（调整以获得最佳速度） </p>
+<p>定义批量处理的包数量阈值，达到此数量时触发数据库写入操作 </p>
 
 </div>
 </div>
@@ -180,6 +196,17 @@ Functions</h2></td></tr>
 <div class="line">            &lt;&lt; <span class="charliteral">&#39;,&#39;</span>\</div>
 <div class="line">            &lt;&lt;measurement&lt;&lt; std::endl;</div>
 </div><!-- fragment -->
+<p>写入统计行的宏定义 </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">description</td><td>统计项描述 </td></tr>
+    <tr><td class="paramname">counter</td><td>统计计数器 </td></tr>
+    <tr><td class="paramname">measurement</td><td>测量单位</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>用于格式化输出统计信息到文件的宏 </p>
+
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -201,6 +228,16 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>将HTTP统计摘要写入文件 </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">collector</td><td>HTTP统计收集器的引用 </td></tr>
+    <tr><td class="paramname">filename</td><td>输出文件名</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>将HTTP统计信息以CSV格式写入指定文件，包括包数量、流数量、 事务数量、数据量等各种统计指标 </p>
 
 </div>
 </div>

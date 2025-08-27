@@ -28,6 +28,7 @@
   <td id="projectalign">
    <div id="projectname">capture<span id="projectnumber">&#160;1.2.0</span>
    </div>
+   <div id="projectbrief">这是一个基于 PcapPlusPlus、PF_RING 和 ClickHouse 构建的高性能网络流量分析系统，专注于实时流量捕获、解析与存储。</div>
   </td>
  </tr>
  </tbody>
@@ -91,6 +92,9 @@ $(function(){initNavTree('_hash_table_manager_8h.html','',''); });
   <div class="headertitle"><div class="title">HashTableManager.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>网络流推理跟踪的哈希表管理器  
+<a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;iostream&gt;</code><br />
 <code>#include &lt;unordered_map&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
@@ -101,12 +105,12 @@ $(function(){initNavTree('_hash_table_manager_8h.html','',''); });
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for HashTableManager.h:</div>
 <div class="dyncontent">
-<div class="center"><!-- SVG 0 --></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="_hash_table_manager_8h__incl.svg" width="822" height="187"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><!-- SVG 1 --></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="_hash_table_manager_8h__dep__incl.svg" width="206" height="187"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="_hash_table_manager_8h_source.html">Go to the source code of this file.</a></p>
@@ -114,11 +118,14 @@ This graph shows which files directly or indirectly include this file:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:HashEntry" id="r_HashEntry"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_hash_entry.html">HashEntry</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">哈希表中条目的结构体  <a href="struct_hash_entry.html#details">More...</a><br /></td></tr>
 <tr class="memitem:HashTableManager" id="r_HashTableManager"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_hash_table_manager.html">HashTableManager</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">维护哈希表的类  <a href="class_hash_table_manager.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
 <tr class="memitem:aac718c1bccb58c02a34875c8442fbcce" id="r_aac718c1bccb58c02a34875c8442fbcce"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aac718c1bccb58c02a34875c8442fbcce">MAX_SEND_ONCE</a>&#160;&#160;&#160;2000</td></tr>
+<tr class="memdesc:aac718c1bccb58c02a34875c8442fbcce"><td class="mdescLeft">&#160;</td><td class="mdescRight">一次向Python客户端发送的最大哈希值数量  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
@@ -126,8 +133,14 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#aca1fd1d8935433e6ba2e3918214e07f9a059e9861e0400dfbe05c98a841f3f96b">WARNING</a>
 , <a class="el" href="#aca1fd1d8935433e6ba2e3918214e07f9abb1ca97ec761fc37101737ba0aa2e7c5">ERROR</a>
  }</td></tr>
+<tr class="memdesc:aca1fd1d8935433e6ba2e3918214e07f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">日志级别枚举  <a href="#aca1fd1d8935433e6ba2e3918214e07f9">More...</a><br /></td></tr>
 </table>
-<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>网络流推理跟踪的哈希表管理器 </p>
+<p>维护哪些流hash已经被推理，哪些应该被推理。此文件定义了用于管理网络流哈希值的类和结构， 跟踪哪些流已经被处理用于推理，并维护准备进行机器学习推理的流队列。 它通过套接字连接与Python推理客户端进行通信。 </p><dl class="section author"><dt>Author</dt><dd>网络流量分析团队 </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2024 </dd></dl>
+<dl class="section version"><dt>Version</dt><dd>1.0 </dd></dl>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
 <a id="aac718c1bccb58c02a34875c8442fbcce" name="aac718c1bccb58c02a34875c8442fbcce"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aac718c1bccb58c02a34875c8442fbcce">&#9670;&#160;</a></span>MAX_SEND_ONCE</h2>
 
@@ -139,6 +152,9 @@ Enumerations</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>一次向Python客户端发送的最大哈希值数量 </p>
+<p>限制推理请求的批次大小，防止Python推理客户端过载，确保合理的响应时间 </p>
 
 </div>
 </div>
@@ -162,10 +178,16 @@ Enumerations</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>日志级别枚举 </p>
+<p>定义日志消息的严重程度级别，用于调试和监控系统行为 </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="aca1fd1d8935433e6ba2e3918214e07f9a551b723eafd6a31d444fcb2f5920fbd3" name="aca1fd1d8935433e6ba2e3918214e07f9a551b723eafd6a31d444fcb2f5920fbd3"></a>INFO&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="aca1fd1d8935433e6ba2e3918214e07f9a059e9861e0400dfbe05c98a841f3f96b" name="aca1fd1d8935433e6ba2e3918214e07f9a059e9861e0400dfbe05c98a841f3f96b"></a>WARNING&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="aca1fd1d8935433e6ba2e3918214e07f9abb1ca97ec761fc37101737ba0aa2e7c5" name="aca1fd1d8935433e6ba2e3918214e07f9abb1ca97ec761fc37101737ba0aa2e7c5"></a>ERROR&#160;</td><td class="fielddoc"></td></tr>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="aca1fd1d8935433e6ba2e3918214e07f9a551b723eafd6a31d444fcb2f5920fbd3" name="aca1fd1d8935433e6ba2e3918214e07f9a551b723eafd6a31d444fcb2f5920fbd3"></a>INFO&#160;</td><td class="fielddoc"><p>信息性消息 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aca1fd1d8935433e6ba2e3918214e07f9a059e9861e0400dfbe05c98a841f3f96b" name="aca1fd1d8935433e6ba2e3918214e07f9a059e9861e0400dfbe05c98a841f3f96b"></a>WARNING&#160;</td><td class="fielddoc"><p>潜在问题的警告消息 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aca1fd1d8935433e6ba2e3918214e07f9abb1ca97ec761fc37101737ba0aa2e7c5" name="aca1fd1d8935433e6ba2e3918214e07f9abb1ca97ec761fc37101737ba0aa2e7c5"></a>ERROR&#160;</td><td class="fielddoc"><p>严重问题的错误消息 </p>
+</td></tr>
 </table>
 
 </div>

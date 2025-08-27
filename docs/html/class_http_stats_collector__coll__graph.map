@@ -1,0 +1,15 @@
+<map id="HttpStatsCollector" name="HttpStatsCollector">
+<area shape="rect" id="Node000001" title="HTTP统计信息收集器" alt="" coords="203,408,332,435"/>
+<area shape="rect" id="Node000002" href="$struct_http_general_stats.html" title="用于收集HTTP通用统计信息的结构体" alt="" coords="5,219,128,245"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="65,260,65,287,74,313,104,346,140,372,180,391,217,405,215,410,178,396,138,377,100,350,70,316,60,288,59,261"/>
+<area shape="rect" id="Node000003" href="$struct_rate.html" title="用于封装速率统计的辅助结构体" alt="" coords="148,5,198,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="134,31,112,42,94,58,82,77,74,99,65,144,65,187,67,218,62,218,59,187,60,144,69,97,78,75,90,54,109,37,132,26"/>
+<area shape="rect" id="Node000005" href="$struct_http_message_stats.html" title="用于收集HTTP消息统计信息的基础结构体" alt="" coords="211,168,341,195"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="213,37,233,54,251,83,264,115,277,167,271,168,259,116,246,86,228,58,209,41"/>
+<area shape="rect" id="Node000004" href="$struct_http_request_stats.html" title="用于收集所有HTTP请求统计信息的结构体" alt="" coords="213,279,339,305"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="274,321,272,339,270,408,265,408,267,338,269,321"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="278,210,278,278,273,278,273,210"/>
+<area shape="rect" id="Node000006" href="$struct_http_response_stats.html" title="用于收集所有HTTP响应统计信息的结构体" alt="" coords="364,279,500,305"/>
+<area shape="poly" id="edge7_Node000006_Node000005" title=" " alt="" coords="308,202,415,276,412,280,305,206"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="432,322,424,355,416,371,404,386,371,407,334,418,332,413,369,402,401,382,411,369,419,353,427,320"/>
+</map>

@@ -2,38 +2,55 @@
 \hypertarget{struct_http_message_stats}{}\label{struct_http_message_stats}\index{HttpMessageStats@{HttpMessageStats}}
 
 
+用于收集\+HTTP消息统计信息的基础结构体  
+
+
+
+
 {\ttfamily \#include $<$Http\+Stats\+Collector.\+h$>$}
 
 
 
-Inheritance diagram for Http\+Message\+Stats\+:
-% FIG 0
+Inheritance diagram for Http\+Message\+Stats\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=296pt]{struct_http_message_stats__inherit__graph}
+\end{center}
+\end{figure}
 
 
-Collaboration diagram for Http\+Message\+Stats\+:
-% FIG 1
+Collaboration diagram for Http\+Message\+Stats\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=196pt]{struct_http_message_stats__coll__graph}
+\end{center}
+\end{figure}
 \doxysubsubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
 virtual \mbox{\hyperlink{struct_http_message_stats_a08655ddc1d06dfb8bb235564520a2a4a}{\texorpdfstring{$\sim$}{\string~}\+Http\+Message\+Stats}} ()
-\item 
+\begin{DoxyCompactList}\small\item\em 虚析构函数 \end{DoxyCompactList}\item 
 virtual void \mbox{\hyperlink{struct_http_message_stats_a0bf277a1bec75c8a949703fe24ba9e77}{clear}} ()
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 清空消息统计数据 \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Public Attributes}
 \begin{DoxyCompactItemize}
 \item 
 int \mbox{\hyperlink{struct_http_message_stats_a62189a252deb81148091759cacdae8bc}{num\+Of\+Messages}}
-\item 
+\begin{DoxyCompactList}\small\item\em 该类型\+HTTP消息的总数（请求/响应） \end{DoxyCompactList}\item 
 \mbox{\hyperlink{struct_rate}{Rate}} \mbox{\hyperlink{struct_http_message_stats_a2f7b4d6a97a3ea83f50cfc5fe72a3c83}{message\+Rate}}
-\item 
+\begin{DoxyCompactList}\small\item\em 该类型\+HTTP消息的速率 \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{struct_http_message_stats_a911b95ea79a393f88a4861247fb3403c}{total\+Message\+Header\+Size}}
-\item 
+\begin{DoxyCompactList}\small\item\em 消息头的总大小（字节） \end{DoxyCompactList}\item 
 double \mbox{\hyperlink{struct_http_message_stats_a8b75f68b6888a4f9f1de99d3f53412ac}{average\+Message\+Header\+Size}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 平均消息头大小 \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
-A base struct for collecting stats on HTTP messages 
+用于收集\+HTTP消息统计信息的基础结构体 
+
+提供\+HTTP消息（请求/响应）的基本统计信息收集功能 
 
 \label{doc-constructors}
 \Hypertarget{struct_http_message_stats_doc-constructors}
@@ -46,6 +63,10 @@ virtual Http\+Message\+Stats\+::\texorpdfstring{$\sim$}{\string~}\+Http\+Message
 
 
 
+虚析构函数 
+
+确保派生类能够正确析构 
+
 \label{doc-func-members}
 \Hypertarget{struct_http_message_stats_doc-func-members}
 \doxysubsection{Member Function Documentation}
@@ -56,6 +77,10 @@ virtual Http\+Message\+Stats\+::\texorpdfstring{$\sim$}{\string~}\+Http\+Message
 virtual void Http\+Message\+Stats\+::clear (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
 
 
+
+清空消息统计数据 
+
+将所有消息统计指标重置为初始值 
 
 Reimplemented in \mbox{\hyperlink{struct_http_request_stats_afd48b2cf61fca43b458d8a56186b7840}{Http\+Request\+Stats}}, and \mbox{\hyperlink{struct_http_response_stats_a981fe9819e7c4f00b5fe2ba3594c4820}{Http\+Response\+Stats}}.
 
@@ -70,11 +95,19 @@ Reimplemented in \mbox{\hyperlink{struct_http_request_stats_afd48b2cf61fca43b458
 {\footnotesize\ttfamily \label{struct_http_message_stats_a8b75f68b6888a4f9f1de99d3f53412ac} 
 double Http\+Message\+Stats\+::average\+Message\+Header\+Size}
 
+
+
+平均消息头大小 
+
 \Hypertarget{struct_http_message_stats_a2f7b4d6a97a3ea83f50cfc5fe72a3c83}\index{HttpMessageStats@{HttpMessageStats}!messageRate@{messageRate}}
 \index{messageRate@{messageRate}!HttpMessageStats@{HttpMessageStats}}
 \doxysubsubsection{\texorpdfstring{messageRate}{messageRate}}
 {\footnotesize\ttfamily \label{struct_http_message_stats_a2f7b4d6a97a3ea83f50cfc5fe72a3c83} 
 \mbox{\hyperlink{struct_rate}{Rate}} Http\+Message\+Stats\+::message\+Rate}
+
+
+
+该类型\+HTTP消息的速率 
 
 \Hypertarget{struct_http_message_stats_a62189a252deb81148091759cacdae8bc}\index{HttpMessageStats@{HttpMessageStats}!numOfMessages@{numOfMessages}}
 \index{numOfMessages@{numOfMessages}!HttpMessageStats@{HttpMessageStats}}
@@ -82,11 +115,19 @@ double Http\+Message\+Stats\+::average\+Message\+Header\+Size}
 {\footnotesize\ttfamily \label{struct_http_message_stats_a62189a252deb81148091759cacdae8bc} 
 int Http\+Message\+Stats\+::num\+Of\+Messages}
 
+
+
+该类型\+HTTP消息的总数（请求/响应） 
+
 \Hypertarget{struct_http_message_stats_a911b95ea79a393f88a4861247fb3403c}\index{HttpMessageStats@{HttpMessageStats}!totalMessageHeaderSize@{totalMessageHeaderSize}}
 \index{totalMessageHeaderSize@{totalMessageHeaderSize}!HttpMessageStats@{HttpMessageStats}}
 \doxysubsubsection{\texorpdfstring{totalMessageHeaderSize}{totalMessageHeaderSize}}
 {\footnotesize\ttfamily \label{struct_http_message_stats_a911b95ea79a393f88a4861247fb3403c} 
 int Http\+Message\+Stats\+::total\+Message\+Header\+Size}
+
+
+
+消息头的总大小（字节） 
 
 
 

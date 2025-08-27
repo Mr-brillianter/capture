@@ -2,65 +2,75 @@
 \hypertarget{structflow_uni_attr}{}\label{structflow_uni_attr}\index{flowUniAttr@{flowUniAttr}}
 
 
+存储网络流统一属性的结构体  
+
+
+
+
 {\ttfamily \#include $<$flow\+Uni\+Attr.\+h$>$}
 
 \doxysubsubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
 void \mbox{\hyperlink{structflow_uni_attr_af1872c42afef534d91574e59ce93fb8b}{clear}} ()
-\item 
+\begin{DoxyCompactList}\small\item\em 清空所有流数据 \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{structflow_uni_attr_afa222275823dcda0fd25facb83d2262d}{resize}} ()
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 调整流数据数组大小 \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Public Attributes}
 \begin{DoxyCompactItemize}
 \item 
 uint32\+\_\+t \mbox{\hyperlink{structflow_uni_attr_a94269473d46bafd026ae8a8ef545a526}{hash\+\_\+val}}
-\item 
+\begin{DoxyCompactList}\small\item\em 流标识的哈希值 \end{DoxyCompactList}\item 
 std\+::string \mbox{\hyperlink{structflow_uni_attr_a3e7a4110f538fdd250ac2d2b3e11b265}{src\+\_\+ip}}
-\item 
+\begin{DoxyCompactList}\small\item\em 源\+IP地址 \end{DoxyCompactList}\item 
 std\+::string \mbox{\hyperlink{structflow_uni_attr_a540caa7731f25ada163081fdc5df5f28}{dst\+\_\+ip}}
-\item 
+\begin{DoxyCompactList}\small\item\em 目标\+IP地址 \end{DoxyCompactList}\item 
 uint16\+\_\+t \mbox{\hyperlink{structflow_uni_attr_a6f0fff30707dd9d8df504df68f8c1062}{protocol}}
-\item 
+\begin{DoxyCompactList}\small\item\em 传输层协议类型（\+TCP=0, UDP=1, ICMP=2） \end{DoxyCompactList}\item 
 uint16\+\_\+t \mbox{\hyperlink{structflow_uni_attr_a3bd697adee29be706c63c49eb57daf73}{src\+\_\+port}}
-\item 
+\begin{DoxyCompactList}\small\item\em 源端口号（\+ICMP不适用） \end{DoxyCompactList}\item 
 uint16\+\_\+t \mbox{\hyperlink{structflow_uni_attr_ad399721dda026890672708bdcf0a3d6a}{dst\+\_\+port}}
-\item 
-size\+\_\+t \mbox{\hyperlink{structflow_uni_attr_ad1fa1ce9286818062c634bc8df4ea738}{packet\+\_\+count}} =0
-\item 
+\begin{DoxyCompactList}\small\item\em 目标端口号（\+ICMP不适用） \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{structflow_uni_attr_ad1fa1ce9286818062c634bc8df4ea738}{packet\+\_\+count}} = 0
+\begin{DoxyCompactList}\small\item\em 此流中的包数量 \end{DoxyCompactList}\item 
 std\+::vector$<$ uint32\+\_\+t $>$ \mbox{\hyperlink{structflow_uni_attr_a99f55dc7d7cb1dddbcbb1a957916c597}{packet\+\_\+len}}
-\item 
+\begin{DoxyCompactList}\small\item\em 包长度序列 \end{DoxyCompactList}\item 
 std\+::vector$<$ uint32\+\_\+t $>$ \mbox{\hyperlink{structflow_uni_attr_a49dbeb09604c3889dfe12568a380dd04}{tv\+\_\+sec}}
-\item 
+\begin{DoxyCompactList}\small\item\em 时间戳秒数序列 \end{DoxyCompactList}\item 
 std\+::vector$<$ uint32\+\_\+t $>$ \mbox{\hyperlink{structflow_uni_attr_ab7d5a67b7726f2a537ba8c44e39b2ba6}{tv\+\_\+nsec}}
-\item 
+\begin{DoxyCompactList}\small\item\em 时间戳纳秒数序列 \end{DoxyCompactList}\item 
 std\+::vector$<$ uint16\+\_\+t $>$ \mbox{\hyperlink{structflow_uni_attr_a5fc6699584863e3d65ca07173a37a13f}{ttl}}
-\item 
+\begin{DoxyCompactList}\small\item\em 生存时间值序列 \end{DoxyCompactList}\item 
 std\+::vector$<$ uint16\+\_\+t $>$ \mbox{\hyperlink{structflow_uni_attr_a8fe1f095af5222d42b5eba6d8c40ee0a}{tos}}
-\item 
+\begin{DoxyCompactList}\small\item\em 服务类型值序列 \end{DoxyCompactList}\item 
 std\+::vector$<$ uint16\+\_\+t $>$ \mbox{\hyperlink{structflow_uni_attr_a692db5e75d8fa4270fa24527c8f92173}{id}}
-\item 
+\begin{DoxyCompactList}\small\item\em IP标识值序列 \end{DoxyCompactList}\item 
 std\+::vector$<$ uint16\+\_\+t $>$ \mbox{\hyperlink{structflow_uni_attr_afbffc6b10a9dbc79aa541bf8335f6fab}{offset}}
-\item 
+\begin{DoxyCompactList}\small\item\em 片偏移值序列 \end{DoxyCompactList}\item 
 std\+::vector$<$ uint16\+\_\+t $>$ \mbox{\hyperlink{structflow_uni_attr_aff3bb9739dae752f5c8a25a9be28ba9a}{protocol\+\_\+ip}}
-\item 
+\begin{DoxyCompactList}\small\item\em IP协议值序列 \end{DoxyCompactList}\item 
 std\+::vector$<$ uint16\+\_\+t $>$ \mbox{\hyperlink{structflow_uni_attr_a0a0ab7d383a061a1c41256eafd5cdb66}{len\+\_\+load}}
-\item 
+\begin{DoxyCompactList}\small\item\em 负载长度序列 \end{DoxyCompactList}\item 
 std\+::vector$<$ uint32\+\_\+t $>$ \mbox{\hyperlink{structflow_uni_attr_ab5d9c9df5911a037e8dc36ea25bac956}{ack\+\_\+num}}
-\item 
+\begin{DoxyCompactList}\small\item\em 确认号序列（仅\+TCP） \end{DoxyCompactList}\item 
 std\+::vector$<$ uint32\+\_\+t $>$ \mbox{\hyperlink{structflow_uni_attr_a4f9248d640119fee654c7613da48846d}{seq\+\_\+num}}
-\item 
+\begin{DoxyCompactList}\small\item\em 序列号序列（仅\+TCP） \end{DoxyCompactList}\item 
 std\+::vector$<$ uint16\+\_\+t $>$ \mbox{\hyperlink{structflow_uni_attr_a74a1b3127652dd0b0a727b7f18fc22f4}{flag}}
-\item 
+\begin{DoxyCompactList}\small\item\em TCP标志值序列 \end{DoxyCompactList}\item 
 std\+::vector$<$ uint16\+\_\+t $>$ \mbox{\hyperlink{structflow_uni_attr_adbe628a9094c5947761bd4a0a7cf2b93}{window}}
-\item 
+\begin{DoxyCompactList}\small\item\em TCP窗口大小序列 \end{DoxyCompactList}\item 
 std\+::vector$<$ uint16\+\_\+t $>$ \mbox{\hyperlink{structflow_uni_attr_ab32280cd46be79f86e94b300b266709c}{len\+\_\+udp}}
-\item 
+\begin{DoxyCompactList}\small\item\em UDP长度值序列 \end{DoxyCompactList}\item 
 std\+::vector$<$ uint16\+\_\+t $>$ \mbox{\hyperlink{structflow_uni_attr_a1816258160212ee921950c342fdca2a9}{icmp\+\_\+type}}
-\item 
+\begin{DoxyCompactList}\small\item\em ICMP类型值序列 \end{DoxyCompactList}\item 
 std\+::vector$<$ uint16\+\_\+t $>$ \mbox{\hyperlink{structflow_uni_attr_a74edfe3b6d5a0401e1356d69d54d31fa}{icmp\+\_\+code}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em ICMP代码值序列 \end{DoxyCompactList}\end{DoxyCompactItemize}
 
+
+\doxysubsection{Detailed Description}
+存储网络流统一属性的结构体 
+
+此结构包含从属于同一网络流的包中提取的所有相关属性， 包括\+IP头部、传输层信息和协议特定数据。所有uint8类型都转换为 uint16以防止写入\+CSV文件时的类型问题。 
 
 \label{doc-func-members}
 \Hypertarget{structflow_uni_attr_doc-func-members}
@@ -71,12 +81,26 @@ std\+::vector$<$ uint16\+\_\+t $>$ \mbox{\hyperlink{structflow_uni_attr_a74edfe3
 {\footnotesize\ttfamily \label{structflow_uni_attr_af1872c42afef534d91574e59ce93fb8b} 
 void flow\+Uni\+Attr\+::clear (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
+
+
+清空所有流数据 
+
+将流结构重置为初始状态 \begin{DoxyNote}{Note}
+当前实现为空函数 
+\end{DoxyNote}
 \Hypertarget{structflow_uni_attr_afa222275823dcda0fd25facb83d2262d}\index{flowUniAttr@{flowUniAttr}!resize@{resize}}
 \index{resize@{resize}!flowUniAttr@{flowUniAttr}}
 \doxysubsubsection{\texorpdfstring{resize()}{resize()}}
 {\footnotesize\ttfamily \label{structflow_uni_attr_afa222275823dcda0fd25facb83d2262d} 
 void flow\+Uni\+Attr\+::resize (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
+
+
+调整流数据数组大小 
+
+截断超过最大长度的数组，并在需要时用零填充 \begin{DoxyNote}{Note}
+当前实现为空函数 
+\end{DoxyNote}
 
 
 \label{doc-variable-members}
@@ -88,11 +112,19 @@ void flow\+Uni\+Attr\+::resize (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaptio
 {\footnotesize\ttfamily \label{structflow_uni_attr_ab5d9c9df5911a037e8dc36ea25bac956} 
 std\+::vector$<$uint32\+\_\+t$>$ flow\+Uni\+Attr\+::ack\+\_\+num}
 
+
+
+确认号序列（仅\+TCP） 
+
 \Hypertarget{structflow_uni_attr_a540caa7731f25ada163081fdc5df5f28}\index{flowUniAttr@{flowUniAttr}!dst\_ip@{dst\_ip}}
 \index{dst\_ip@{dst\_ip}!flowUniAttr@{flowUniAttr}}
 \doxysubsubsection{\texorpdfstring{dst\_ip}{dst\_ip}}
 {\footnotesize\ttfamily \label{structflow_uni_attr_a540caa7731f25ada163081fdc5df5f28} 
 std\+::string flow\+Uni\+Attr\+::dst\+\_\+ip}
+
+
+
+目标\+IP地址 
 
 \Hypertarget{structflow_uni_attr_ad399721dda026890672708bdcf0a3d6a}\index{flowUniAttr@{flowUniAttr}!dst\_port@{dst\_port}}
 \index{dst\_port@{dst\_port}!flowUniAttr@{flowUniAttr}}
@@ -100,11 +132,19 @@ std\+::string flow\+Uni\+Attr\+::dst\+\_\+ip}
 {\footnotesize\ttfamily \label{structflow_uni_attr_ad399721dda026890672708bdcf0a3d6a} 
 uint16\+\_\+t flow\+Uni\+Attr\+::dst\+\_\+port}
 
+
+
+目标端口号（\+ICMP不适用） 
+
 \Hypertarget{structflow_uni_attr_a74a1b3127652dd0b0a727b7f18fc22f4}\index{flowUniAttr@{flowUniAttr}!flag@{flag}}
 \index{flag@{flag}!flowUniAttr@{flowUniAttr}}
 \doxysubsubsection{\texorpdfstring{flag}{flag}}
 {\footnotesize\ttfamily \label{structflow_uni_attr_a74a1b3127652dd0b0a727b7f18fc22f4} 
 std\+::vector$<$uint16\+\_\+t$>$ flow\+Uni\+Attr\+::flag}
+
+
+
+TCP标志值序列 
 
 \Hypertarget{structflow_uni_attr_a94269473d46bafd026ae8a8ef545a526}\index{flowUniAttr@{flowUniAttr}!hash\_val@{hash\_val}}
 \index{hash\_val@{hash\_val}!flowUniAttr@{flowUniAttr}}
@@ -112,11 +152,19 @@ std\+::vector$<$uint16\+\_\+t$>$ flow\+Uni\+Attr\+::flag}
 {\footnotesize\ttfamily \label{structflow_uni_attr_a94269473d46bafd026ae8a8ef545a526} 
 uint32\+\_\+t flow\+Uni\+Attr\+::hash\+\_\+val}
 
+
+
+流标识的哈希值 
+
 \Hypertarget{structflow_uni_attr_a74edfe3b6d5a0401e1356d69d54d31fa}\index{flowUniAttr@{flowUniAttr}!icmp\_code@{icmp\_code}}
 \index{icmp\_code@{icmp\_code}!flowUniAttr@{flowUniAttr}}
 \doxysubsubsection{\texorpdfstring{icmp\_code}{icmp\_code}}
 {\footnotesize\ttfamily \label{structflow_uni_attr_a74edfe3b6d5a0401e1356d69d54d31fa} 
 std\+::vector$<$uint16\+\_\+t$>$ flow\+Uni\+Attr\+::icmp\+\_\+code}
+
+
+
+ICMP代码值序列 
 
 \Hypertarget{structflow_uni_attr_a1816258160212ee921950c342fdca2a9}\index{flowUniAttr@{flowUniAttr}!icmp\_type@{icmp\_type}}
 \index{icmp\_type@{icmp\_type}!flowUniAttr@{flowUniAttr}}
@@ -124,11 +172,19 @@ std\+::vector$<$uint16\+\_\+t$>$ flow\+Uni\+Attr\+::icmp\+\_\+code}
 {\footnotesize\ttfamily \label{structflow_uni_attr_a1816258160212ee921950c342fdca2a9} 
 std\+::vector$<$uint16\+\_\+t$>$ flow\+Uni\+Attr\+::icmp\+\_\+type}
 
+
+
+ICMP类型值序列 
+
 \Hypertarget{structflow_uni_attr_a692db5e75d8fa4270fa24527c8f92173}\index{flowUniAttr@{flowUniAttr}!id@{id}}
 \index{id@{id}!flowUniAttr@{flowUniAttr}}
 \doxysubsubsection{\texorpdfstring{id}{id}}
 {\footnotesize\ttfamily \label{structflow_uni_attr_a692db5e75d8fa4270fa24527c8f92173} 
 std\+::vector$<$uint16\+\_\+t$>$ flow\+Uni\+Attr\+::id}
+
+
+
+IP标识值序列 
 
 \Hypertarget{structflow_uni_attr_a0a0ab7d383a061a1c41256eafd5cdb66}\index{flowUniAttr@{flowUniAttr}!len\_load@{len\_load}}
 \index{len\_load@{len\_load}!flowUniAttr@{flowUniAttr}}
@@ -136,11 +192,19 @@ std\+::vector$<$uint16\+\_\+t$>$ flow\+Uni\+Attr\+::id}
 {\footnotesize\ttfamily \label{structflow_uni_attr_a0a0ab7d383a061a1c41256eafd5cdb66} 
 std\+::vector$<$uint16\+\_\+t$>$ flow\+Uni\+Attr\+::len\+\_\+load}
 
+
+
+负载长度序列 
+
 \Hypertarget{structflow_uni_attr_ab32280cd46be79f86e94b300b266709c}\index{flowUniAttr@{flowUniAttr}!len\_udp@{len\_udp}}
 \index{len\_udp@{len\_udp}!flowUniAttr@{flowUniAttr}}
 \doxysubsubsection{\texorpdfstring{len\_udp}{len\_udp}}
 {\footnotesize\ttfamily \label{structflow_uni_attr_ab32280cd46be79f86e94b300b266709c} 
 std\+::vector$<$uint16\+\_\+t$>$ flow\+Uni\+Attr\+::len\+\_\+udp}
+
+
+
+UDP长度值序列 
 
 \Hypertarget{structflow_uni_attr_afbffc6b10a9dbc79aa541bf8335f6fab}\index{flowUniAttr@{flowUniAttr}!offset@{offset}}
 \index{offset@{offset}!flowUniAttr@{flowUniAttr}}
@@ -148,11 +212,19 @@ std\+::vector$<$uint16\+\_\+t$>$ flow\+Uni\+Attr\+::len\+\_\+udp}
 {\footnotesize\ttfamily \label{structflow_uni_attr_afbffc6b10a9dbc79aa541bf8335f6fab} 
 std\+::vector$<$uint16\+\_\+t$>$ flow\+Uni\+Attr\+::offset}
 
+
+
+片偏移值序列 
+
 \Hypertarget{structflow_uni_attr_ad1fa1ce9286818062c634bc8df4ea738}\index{flowUniAttr@{flowUniAttr}!packet\_count@{packet\_count}}
 \index{packet\_count@{packet\_count}!flowUniAttr@{flowUniAttr}}
 \doxysubsubsection{\texorpdfstring{packet\_count}{packet\_count}}
 {\footnotesize\ttfamily \label{structflow_uni_attr_ad1fa1ce9286818062c634bc8df4ea738} 
-size\+\_\+t flow\+Uni\+Attr\+::packet\+\_\+count =0}
+size\+\_\+t flow\+Uni\+Attr\+::packet\+\_\+count = 0}
+
+
+
+此流中的包数量 
 
 \Hypertarget{structflow_uni_attr_a99f55dc7d7cb1dddbcbb1a957916c597}\index{flowUniAttr@{flowUniAttr}!packet\_len@{packet\_len}}
 \index{packet\_len@{packet\_len}!flowUniAttr@{flowUniAttr}}
@@ -160,11 +232,19 @@ size\+\_\+t flow\+Uni\+Attr\+::packet\+\_\+count =0}
 {\footnotesize\ttfamily \label{structflow_uni_attr_a99f55dc7d7cb1dddbcbb1a957916c597} 
 std\+::vector$<$uint32\+\_\+t$>$ flow\+Uni\+Attr\+::packet\+\_\+len}
 
+
+
+包长度序列 
+
 \Hypertarget{structflow_uni_attr_a6f0fff30707dd9d8df504df68f8c1062}\index{flowUniAttr@{flowUniAttr}!protocol@{protocol}}
 \index{protocol@{protocol}!flowUniAttr@{flowUniAttr}}
 \doxysubsubsection{\texorpdfstring{protocol}{protocol}}
 {\footnotesize\ttfamily \label{structflow_uni_attr_a6f0fff30707dd9d8df504df68f8c1062} 
 uint16\+\_\+t flow\+Uni\+Attr\+::protocol}
+
+
+
+传输层协议类型（\+TCP=0, UDP=1, ICMP=2） 
 
 \Hypertarget{structflow_uni_attr_aff3bb9739dae752f5c8a25a9be28ba9a}\index{flowUniAttr@{flowUniAttr}!protocol\_ip@{protocol\_ip}}
 \index{protocol\_ip@{protocol\_ip}!flowUniAttr@{flowUniAttr}}
@@ -172,11 +252,19 @@ uint16\+\_\+t flow\+Uni\+Attr\+::protocol}
 {\footnotesize\ttfamily \label{structflow_uni_attr_aff3bb9739dae752f5c8a25a9be28ba9a} 
 std\+::vector$<$uint16\+\_\+t$>$ flow\+Uni\+Attr\+::protocol\+\_\+ip}
 
+
+
+IP协议值序列 
+
 \Hypertarget{structflow_uni_attr_a4f9248d640119fee654c7613da48846d}\index{flowUniAttr@{flowUniAttr}!seq\_num@{seq\_num}}
 \index{seq\_num@{seq\_num}!flowUniAttr@{flowUniAttr}}
 \doxysubsubsection{\texorpdfstring{seq\_num}{seq\_num}}
 {\footnotesize\ttfamily \label{structflow_uni_attr_a4f9248d640119fee654c7613da48846d} 
 std\+::vector$<$uint32\+\_\+t$>$ flow\+Uni\+Attr\+::seq\+\_\+num}
+
+
+
+序列号序列（仅\+TCP） 
 
 \Hypertarget{structflow_uni_attr_a3e7a4110f538fdd250ac2d2b3e11b265}\index{flowUniAttr@{flowUniAttr}!src\_ip@{src\_ip}}
 \index{src\_ip@{src\_ip}!flowUniAttr@{flowUniAttr}}
@@ -184,11 +272,19 @@ std\+::vector$<$uint32\+\_\+t$>$ flow\+Uni\+Attr\+::seq\+\_\+num}
 {\footnotesize\ttfamily \label{structflow_uni_attr_a3e7a4110f538fdd250ac2d2b3e11b265} 
 std\+::string flow\+Uni\+Attr\+::src\+\_\+ip}
 
+
+
+源\+IP地址 
+
 \Hypertarget{structflow_uni_attr_a3bd697adee29be706c63c49eb57daf73}\index{flowUniAttr@{flowUniAttr}!src\_port@{src\_port}}
 \index{src\_port@{src\_port}!flowUniAttr@{flowUniAttr}}
 \doxysubsubsection{\texorpdfstring{src\_port}{src\_port}}
 {\footnotesize\ttfamily \label{structflow_uni_attr_a3bd697adee29be706c63c49eb57daf73} 
 uint16\+\_\+t flow\+Uni\+Attr\+::src\+\_\+port}
+
+
+
+源端口号（\+ICMP不适用） 
 
 \Hypertarget{structflow_uni_attr_a8fe1f095af5222d42b5eba6d8c40ee0a}\index{flowUniAttr@{flowUniAttr}!tos@{tos}}
 \index{tos@{tos}!flowUniAttr@{flowUniAttr}}
@@ -196,11 +292,19 @@ uint16\+\_\+t flow\+Uni\+Attr\+::src\+\_\+port}
 {\footnotesize\ttfamily \label{structflow_uni_attr_a8fe1f095af5222d42b5eba6d8c40ee0a} 
 std\+::vector$<$uint16\+\_\+t$>$ flow\+Uni\+Attr\+::tos}
 
+
+
+服务类型值序列 
+
 \Hypertarget{structflow_uni_attr_a5fc6699584863e3d65ca07173a37a13f}\index{flowUniAttr@{flowUniAttr}!ttl@{ttl}}
 \index{ttl@{ttl}!flowUniAttr@{flowUniAttr}}
 \doxysubsubsection{\texorpdfstring{ttl}{ttl}}
 {\footnotesize\ttfamily \label{structflow_uni_attr_a5fc6699584863e3d65ca07173a37a13f} 
 std\+::vector$<$uint16\+\_\+t$>$ flow\+Uni\+Attr\+::ttl}
+
+
+
+生存时间值序列 
 
 \Hypertarget{structflow_uni_attr_ab7d5a67b7726f2a537ba8c44e39b2ba6}\index{flowUniAttr@{flowUniAttr}!tv\_nsec@{tv\_nsec}}
 \index{tv\_nsec@{tv\_nsec}!flowUniAttr@{flowUniAttr}}
@@ -208,17 +312,29 @@ std\+::vector$<$uint16\+\_\+t$>$ flow\+Uni\+Attr\+::ttl}
 {\footnotesize\ttfamily \label{structflow_uni_attr_ab7d5a67b7726f2a537ba8c44e39b2ba6} 
 std\+::vector$<$uint32\+\_\+t$>$ flow\+Uni\+Attr\+::tv\+\_\+nsec}
 
+
+
+时间戳纳秒数序列 
+
 \Hypertarget{structflow_uni_attr_a49dbeb09604c3889dfe12568a380dd04}\index{flowUniAttr@{flowUniAttr}!tv\_sec@{tv\_sec}}
 \index{tv\_sec@{tv\_sec}!flowUniAttr@{flowUniAttr}}
 \doxysubsubsection{\texorpdfstring{tv\_sec}{tv\_sec}}
 {\footnotesize\ttfamily \label{structflow_uni_attr_a49dbeb09604c3889dfe12568a380dd04} 
 std\+::vector$<$uint32\+\_\+t$>$ flow\+Uni\+Attr\+::tv\+\_\+sec}
 
+
+
+时间戳秒数序列 
+
 \Hypertarget{structflow_uni_attr_adbe628a9094c5947761bd4a0a7cf2b93}\index{flowUniAttr@{flowUniAttr}!window@{window}}
 \index{window@{window}!flowUniAttr@{flowUniAttr}}
 \doxysubsubsection{\texorpdfstring{window}{window}}
 {\footnotesize\ttfamily \label{structflow_uni_attr_adbe628a9094c5947761bd4a0a7cf2b93} 
 std\+::vector$<$uint16\+\_\+t$>$ flow\+Uni\+Attr\+::window}
+
+
+
+TCP窗口大小序列 
 
 
 

@@ -2,54 +2,71 @@
 \hypertarget{struct_http_response_stats}{}\label{struct_http_response_stats}\index{HttpResponseStats@{HttpResponseStats}}
 
 
+用于收集所有\+HTTP响应统计信息的结构体  
+
+
+
+
 {\ttfamily \#include $<$Http\+Stats\+Collector.\+h$>$}
 
 
 
-Inheritance diagram for Http\+Response\+Stats\+:
-% FIG 0
+Inheritance diagram for Http\+Response\+Stats\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=182pt]{struct_http_response_stats__inherit__graph}
+\end{center}
+\end{figure}
 
 
-Collaboration diagram for Http\+Response\+Stats\+:
-% FIG 1
+Collaboration diagram for Http\+Response\+Stats\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=198pt]{struct_http_response_stats__coll__graph}
+\end{center}
+\end{figure}
 \doxysubsubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
 void \mbox{\hyperlink{struct_http_response_stats_a981fe9819e7c4f00b5fe2ba3594c4820}{clear}} ()
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 清空响应统计数据 \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{struct_http_message_stats}{Http\+Message\+Stats}}}
 \begin{DoxyCompactItemize}
 \item 
 virtual \mbox{\hyperlink{struct_http_message_stats_a08655ddc1d06dfb8bb235564520a2a4a}{\texorpdfstring{$\sim$}{\string~}\+Http\+Message\+Stats}} ()
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 虚析构函数 \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Public Attributes}
 \begin{DoxyCompactItemize}
 \item 
 std\+::map$<$ std\+::string, int $>$ \mbox{\hyperlink{struct_http_response_stats_a7b3bb8d54e51832daf88c849befe6d80}{status\+Code\+Count}}
-\item 
+\begin{DoxyCompactList}\small\item\em 统计流量中不同状态码的映射表 \end{DoxyCompactList}\item 
 std\+::map$<$ std\+::string, int $>$ \mbox{\hyperlink{struct_http_response_stats_ad48a5d1bf0f8ec5c4168416da86354bb}{content\+Type\+Count}}
-\item 
+\begin{DoxyCompactList}\small\item\em 统计流量中内容类型的映射表 \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{struct_http_response_stats_a07889f60176150ea20f443e8bd6f1a3a}{num\+Of\+Messages\+With\+Content\+Length}}
-\item 
+\begin{DoxyCompactList}\small\item\em 包含"{}content-\/length"{}字段的响应总数 \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{struct_http_response_stats_abc3c71ed22c543ab80b46ee43db5e45c}{total\+Content\+Length\+Size}}
-\item 
+\begin{DoxyCompactList}\small\item\em 从包含"{}content-\/length"{}字段的响应中提取的总正文大小 \end{DoxyCompactList}\item 
 double \mbox{\hyperlink{struct_http_response_stats_a38d73ad2bfaaeafbc8d7e5cd8df0ebc2}{average\+Content\+Length\+Size}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 平均正文大小 \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsection*{Public Attributes inherited from \mbox{\hyperlink{struct_http_message_stats}{Http\+Message\+Stats}}}
 \begin{DoxyCompactItemize}
 \item 
 int \mbox{\hyperlink{struct_http_message_stats_a62189a252deb81148091759cacdae8bc}{num\+Of\+Messages}}
-\item 
+\begin{DoxyCompactList}\small\item\em 该类型\+HTTP消息的总数（请求/响应） \end{DoxyCompactList}\item 
 \mbox{\hyperlink{struct_rate}{Rate}} \mbox{\hyperlink{struct_http_message_stats_a2f7b4d6a97a3ea83f50cfc5fe72a3c83}{message\+Rate}}
-\item 
+\begin{DoxyCompactList}\small\item\em 该类型\+HTTP消息的速率 \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{struct_http_message_stats_a911b95ea79a393f88a4861247fb3403c}{total\+Message\+Header\+Size}}
-\item 
+\begin{DoxyCompactList}\small\item\em 消息头的总大小（字节） \end{DoxyCompactList}\item 
 double \mbox{\hyperlink{struct_http_message_stats_a8b75f68b6888a4f9f1de99d3f53412ac}{average\+Message\+Header\+Size}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 平均消息头大小 \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
-A struct for collecting stats on all HTTP responses 
+用于收集所有\+HTTP响应统计信息的结构体 
+
+继承自\+Http\+Message\+Stats，添加了状态码、内容类型和内容长度的统计功能 
 
 \label{doc-func-members}
 \Hypertarget{struct_http_response_stats_doc-func-members}
@@ -61,6 +78,10 @@ A struct for collecting stats on all HTTP responses
 void Http\+Response\+Stats\+::clear (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
 
 
+
+清空响应统计数据 
+
+清空基类数据并重置状态码、内容类型等统计 
 
 Reimplemented from \mbox{\hyperlink{struct_http_message_stats_a0bf277a1bec75c8a949703fe24ba9e77}{Http\+Message\+Stats}}.
 
@@ -75,11 +96,19 @@ Reimplemented from \mbox{\hyperlink{struct_http_message_stats_a0bf277a1bec75c8a9
 {\footnotesize\ttfamily \label{struct_http_response_stats_a38d73ad2bfaaeafbc8d7e5cd8df0ebc2} 
 double Http\+Response\+Stats\+::average\+Content\+Length\+Size}
 
+
+
+平均正文大小 
+
 \Hypertarget{struct_http_response_stats_ad48a5d1bf0f8ec5c4168416da86354bb}\index{HttpResponseStats@{HttpResponseStats}!contentTypeCount@{contentTypeCount}}
 \index{contentTypeCount@{contentTypeCount}!HttpResponseStats@{HttpResponseStats}}
 \doxysubsubsection{\texorpdfstring{contentTypeCount}{contentTypeCount}}
 {\footnotesize\ttfamily \label{struct_http_response_stats_ad48a5d1bf0f8ec5c4168416da86354bb} 
 std\+::map$<$std\+::string, int$>$ Http\+Response\+Stats\+::content\+Type\+Count}
+
+
+
+统计流量中内容类型的映射表 
 
 \Hypertarget{struct_http_response_stats_a07889f60176150ea20f443e8bd6f1a3a}\index{HttpResponseStats@{HttpResponseStats}!numOfMessagesWithContentLength@{numOfMessagesWithContentLength}}
 \index{numOfMessagesWithContentLength@{numOfMessagesWithContentLength}!HttpResponseStats@{HttpResponseStats}}
@@ -87,17 +116,29 @@ std\+::map$<$std\+::string, int$>$ Http\+Response\+Stats\+::content\+Type\+Count
 {\footnotesize\ttfamily \label{struct_http_response_stats_a07889f60176150ea20f443e8bd6f1a3a} 
 int Http\+Response\+Stats\+::num\+Of\+Messages\+With\+Content\+Length}
 
+
+
+包含"{}content-\/length"{}字段的响应总数 
+
 \Hypertarget{struct_http_response_stats_a7b3bb8d54e51832daf88c849befe6d80}\index{HttpResponseStats@{HttpResponseStats}!statusCodeCount@{statusCodeCount}}
 \index{statusCodeCount@{statusCodeCount}!HttpResponseStats@{HttpResponseStats}}
 \doxysubsubsection{\texorpdfstring{statusCodeCount}{statusCodeCount}}
 {\footnotesize\ttfamily \label{struct_http_response_stats_a7b3bb8d54e51832daf88c849befe6d80} 
 std\+::map$<$std\+::string, int$>$ Http\+Response\+Stats\+::status\+Code\+Count}
 
+
+
+统计流量中不同状态码的映射表 
+
 \Hypertarget{struct_http_response_stats_abc3c71ed22c543ab80b46ee43db5e45c}\index{HttpResponseStats@{HttpResponseStats}!totalContentLengthSize@{totalContentLengthSize}}
 \index{totalContentLengthSize@{totalContentLengthSize}!HttpResponseStats@{HttpResponseStats}}
 \doxysubsubsection{\texorpdfstring{totalContentLengthSize}{totalContentLengthSize}}
 {\footnotesize\ttfamily \label{struct_http_response_stats_abc3c71ed22c543ab80b46ee43db5e45c} 
 int Http\+Response\+Stats\+::total\+Content\+Length\+Size}
+
+
+
+从包含"{}content-\/length"{}字段的响应中提取的总正文大小 
 
 
 

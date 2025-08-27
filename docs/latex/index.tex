@@ -1,0 +1,257 @@
+\chapter{高性能网络流量分析系统 }
+\hypertarget{index}{}\label{index}\index{高性能网络流量分析系统@{高性能网络流量分析系统}}
+\label{index_md__r_e_a_d_m_e}%
+\Hypertarget{index_md__r_e_a_d_m_e}%
+\hypertarget{index_autotoc_md1}{}\doxysection{\texorpdfstring{系统概述}{系统概述}}\label{index_autotoc_md1}
+这是一个基于 Pcap\+Plus\+Plus、\+PF\+\_\+\+RING 和 Click\+House 构建的高性能网络流量分析系统，专注于实时流量捕获、解析与存储。\hypertarget{index_autotoc_md2}{}\doxysection{\texorpdfstring{核心特性}{核心特性}}\label{index_autotoc_md2}
+\hypertarget{index_autotoc_md3}{}\doxysubsection{\texorpdfstring{数据捕获能力}{数据捕获能力}}\label{index_autotoc_md3}
+
+\begin{DoxyItemize}
+\item ✨ 实时在线流量捕获和解析
+\item 📦 离线数据包文件解析支持
+\item 🚀 处理性能超过 2Gbps
+\end{DoxyItemize}\hypertarget{index_autotoc_md4}{}\doxysubsection{\texorpdfstring{流量分析引擎}{流量分析引擎}}\label{index_autotoc_md4}
+
+\begin{DoxyItemize}
+\item 🔄 维护动态流表（\+LUT）结构
+\item 🌐 支持网络层和传输层的统一流级表征
+\item 📊 提供基础流量统计分析功能
+\end{DoxyItemize}\hypertarget{index_autotoc_md5}{}\doxysubsection{\texorpdfstring{系统架构}{系统架构}}\label{index_autotoc_md5}
+
+\begin{DoxyItemize}
+\item 💾 采用 Click\+House 作为高性能数据仓库
+\item 🔌 集成 Python Socket 通信接口（端口 8888）
+\item 🛠️ 基于 Pcap\+Plus\+Plus 和 PF\+\_\+\+RING 的高效数据包处理
+\end{DoxyItemize}\hypertarget{index_autotoc_md6}{}\doxysubsection{\texorpdfstring{技术优势}{技术优势}}\label{index_autotoc_md6}
+
+\begin{DoxyItemize}
+\item 高性能：突破 2Gbps 处理速率
+\item 灵活性：支持在线/离线双模式解析
+\item 可扩展：完整的数据存储与分析管道
+\end{DoxyItemize}
+
+这个系统完美结合了高性能网络数据捕获和现代数据仓库技术，为网络流量分析提供了一个强大而完整的解决方案。 \hypertarget{index_autotoc_md7}{}\doxysection{\texorpdfstring{编译和运行}{编译和运行}}\label{index_autotoc_md7}
+可以直接在终端-\/执行任务，选择任务即可，也可以运行下列命令 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ 编译}
+\DoxyCodeLine{sudo\ cmake\ -\/-\/build\ build/}
+\DoxyCodeLine{\#\ 运行}
+\DoxyCodeLine{sudo\ ./bin/live\_uni\_pac\_attr}
+\DoxyCodeLine{\#\ 如果没有加载pfring内核模块}
+\DoxyCodeLine{sudo\ insmod\ /home/njust/program/PF\_RING/kernel/pf\_ring.ko}
+
+\end{DoxyCode}
+ \hypertarget{index_autotoc_md8}{}\doxysection{\texorpdfstring{sudo版本调试}{sudo版本调试}}\label{index_autotoc_md8}
+在\+Vscode调试下使用\+Debug with sudo即可，配置已经在launch.\+json和tasks.\+json \hypertarget{index_autotoc_md9}{}\doxysection{\texorpdfstring{常用命令参考指南}{常用命令参考指南}}\label{index_autotoc_md9}
+\hypertarget{index_autotoc_md10}{}\doxysubsection{\texorpdfstring{开发环境配置}{开发环境配置}}\label{index_autotoc_md10}
+\hypertarget{index_autotoc_md11}{}\doxysubsubsection{\texorpdfstring{VSCode 相关}{VSCode 相关}}\label{index_autotoc_md11}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ root权限打开VScode}
+\DoxyCodeLine{sudo\ code\ .\ -\/-\/no-\/sandbox\ -\/-\/user-\/data-\/dir='./usr-\/data/'}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ 修改文件归属以解决提交commit、修改和打开vscode的权限问题}
+\DoxyCodeLine{sudo\ chown\ njust:njust\ .}
+
+\end{DoxyCode}
+ \hypertarget{index_autotoc_md12}{}\doxysubsubsection{\texorpdfstring{流量重放}{流量重放}}\label{index_autotoc_md12}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{apt\ install\ tcpreplay}
+\DoxyCodeLine{}
+\DoxyCodeLine{sudo\ tcpreplay\ -\/-\/topspeed\ -\/i\ enp7s0\ "{}/home/njust/数据集/数据集调研/pcap/synthetic\_attack/dataset/anonymized/full\_anonymized/Sunday\_2021-\/05-\/02\_1206\_adjusted.pcap"{}}
+
+\end{DoxyCode}
+ \hypertarget{index_autotoc_md13}{}\doxysubsubsection{\texorpdfstring{列出pfring网卡}{列出pfring网卡}}\label{index_autotoc_md13}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{/home/njust/program/pfringPcapPlusPlus/PcapPlusPlus/build/examples\_bin\#\ ./PfRingTrafficFilter\ -\/-\/list}
+\DoxyCodeLine{\ \ \ \ -\/>\ Name:\ enp7s0\ \ \ Index:\ 3\ \ \ \ \ MAC\ address:\ 14:d8:64:92:f0:cb\ \ \ Available\ RX\ channels:\ 8\ \ \ MTU:\ 1518}
+\DoxyCodeLine{\ \ \ \ -\/>\ Name:\ any\ \ \ \ \ \ Index:\ N/A\ \ \ MAC\ address:\ N/A\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Available\ RX\ channels:\ 0\ \ \ MTU:\ 18}
+\DoxyCodeLine{\ \ \ \ -\/>\ Name:\ lo\ \ \ \ \ \ \ Index:\ 1\ \ \ \ \ MAC\ address:\ N/A\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Available\ RX\ channels:\ 1\ \ \ MTU:\ 65554}
+\DoxyCodeLine{\ \ \ \ -\/>\ Name:\ eno1\ \ \ \ \ Index:\ 2\ \ \ \ \ MAC\ address:\ e8:9c:25:98:aa:2a\ \ \ Available\ RX\ channels:\ 1\ \ \ MTU:\ 1518}
+\DoxyCodeLine{\ \ \ \ -\/>\ Name:\ docker0\ \ Index:\ 4\ \ \ \ \ MAC\ address:\ 02:42:3a:d5:a3:68\ \ \ Available\ RX\ channels:\ 1\ \ \ MTU:\ 1518}
+\DoxyCodeLine{\ \ \ \ -\/>\ Name:\ br-\/e5358eb32785\ Index:\ 5\ \ \ \ \ MAC\ address:\ 02:42:a1:26:60:29\ \ \ Available\ RX\ channels:\ 1\ \ \ MTU:\ 1518}
+
+\end{DoxyCode}
+\hypertarget{index_autotoc_md14}{}\doxysubsubsection{\texorpdfstring{测试pfring}{测试pfring}}\label{index_autotoc_md14}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{./PfRingTrafficFilter\ -\/n\ enp7s0}
+
+\end{DoxyCode}
+\hypertarget{index_autotoc_md15}{}\doxysubsubsection{\texorpdfstring{clickhouse}{clickhouse}}\label{index_autotoc_md15}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{clickhouse-\/server}
+
+\end{DoxyCode}
+ \hypertarget{index_autotoc_md16}{}\doxysubsubsection{\texorpdfstring{clickhouse的cpp通信库安装}{clickhouse的cpp通信库安装}}\label{index_autotoc_md16}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{git\ clone\ https://github.com/ClickHouse/clickhouse-\/cpp.git}
+\DoxyCodeLine{cd\ clickhouse-\/cpp}
+\DoxyCodeLine{git\ submodule\ update\ -\/-\/init\ -\/-\/recursive}
+\DoxyCodeLine{cmake\ .\ -\/B\ build\ -\/DCMAKE\_BUILD\_TYPE=Debug}
+\DoxyCodeLine{cmake\ -\/-\/build\ build}
+\DoxyCodeLine{cd\ build\ }
+\DoxyCodeLine{make\ install}
+
+\end{DoxyCode}
+ \hypertarget{index_autotoc_md17}{}\doxysection{\texorpdfstring{配置说明文档}{配置说明文档}}\label{index_autotoc_md17}
+\hypertarget{index_autotoc_md18}{}\doxysubsection{\texorpdfstring{1. 编译配置}{1. 编译配置}}\label{index_autotoc_md18}
+\hypertarget{index_autotoc_md19}{}\doxysubsubsection{\texorpdfstring{使用libpcap版本}{使用libpcap版本}}\label{index_autotoc_md19}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cmake\ -\/S\ .\ -\/B\ build\ -\/DPcapPlusPlus\_ROOT=/home/njust/program/pcapplusplus-\/23.09-\/ubuntu-\/20.04-\/gcc-\/9.4.0-\/x86\_64}
+
+\end{DoxyCode}
+\hypertarget{index_autotoc_md20}{}\doxysubsubsection{\texorpdfstring{使用\+PFRing版本}{使用\+PFRing版本}}\label{index_autotoc_md20}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cmake\ -\/S\ .\ -\/B\ build\ -\/DPcapPlusPlus\_ROOT=/home/njust/program/pfringPcapPlusPlus/LibPcapPlusPlus}
+
+\end{DoxyCode}
+\hypertarget{index_autotoc_md21}{}\doxysubsection{\texorpdfstring{2. 性能测试命令}{2. 性能测试命令}}\label{index_autotoc_md21}
+\hypertarget{index_autotoc_md22}{}\doxysubsubsection{\texorpdfstring{程序执行与计时}{程序执行与计时}}\label{index_autotoc_md22}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ 基本计时命令}
+\DoxyCodeLine{time\ ./bin/pcap2csv\ /home/njust/program/pcapplusplus-\/23.09-\/ubuntu-\/20.04-\/gcc-\/9.4.0-\/x86\_64/backend-\/demo/data/traffic/数据集1/TrafficSets.txt\ /home/njust/program/pcapplusplus-\/23.09-\/ubuntu-\/20.04-\/gcc-\/9.4.0-\/x86\_64/backend-\/demo/data/traffic/数据集1/FlowAttr.csv}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ 详细计时（可选）}
+\DoxyCodeLine{/usr/bin/time\ -\/v\ ./example-\/app\ "{}\$1"{}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ 流量回放}
+\DoxyCodeLine{tcpreplay\ -\/-\/topspeed\ -\/i\ enp7s0\ "{}/home/njust/数据集/数据集调研/pcap/synthetic\_attack/dataset/anonymized/full\_anonymized/Sunday\_2021-\/05-\/02\_1206\_adjusted.pcap"{}}
+
+\end{DoxyCode}
+\hypertarget{index_autotoc_md23}{}\doxysubsection{\texorpdfstring{3. Click\+House数据库操作}{3. Click\+House数据库操作}}\label{index_autotoc_md23}
+\hypertarget{index_autotoc_md24}{}\doxysubsubsection{\texorpdfstring{表操作}{表操作}}\label{index_autotoc_md24}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{comment}{-\/-\/\ 创建数据包表}}
+\DoxyCodeLine{\textcolor{keyword}{CREATE}\ \textcolor{keyword}{TABLE}\ \textcolor{keywordflow}{IF}\ \textcolor{keyword}{NOT}\ \textcolor{keyword}{EXISTS}\ \textcolor{keyword}{default}.packets\ (}
+\DoxyCodeLine{\ \ \ \ insertTime\ DateTime\ \textcolor{keyword}{DEFAULT}\ now(),}
+\DoxyCodeLine{\ \ \ \ hashVal\ UInt32,}
+\DoxyCodeLine{\ \ \ \ packetLen\ Int32,}
+\DoxyCodeLine{\ \ \ \ tvSec\ UInt32,}
+\DoxyCodeLine{\ \ \ \ tvNsec\ UInt32,}
+\DoxyCodeLine{\ \ \ \ srcIp\ String,}
+\DoxyCodeLine{\ \ \ \ dstIp\ String,}
+\DoxyCodeLine{\ \ \ \ ttl\ UInt8,}
+\DoxyCodeLine{\ \ \ \ tos\ UInt8,}
+\DoxyCodeLine{\ \ \ \ id\ UInt16,}
+\DoxyCodeLine{\ \ \ \ offset\ UInt16,}
+\DoxyCodeLine{\ \ \ \ protocolIP\ UInt8,}
+\DoxyCodeLine{\ \ \ \ protocol\ UInt8,}
+\DoxyCodeLine{\ \ \ \ lenLoad\ UInt16,}
+\DoxyCodeLine{\ \ \ \ srcPort\ UInt16,}
+\DoxyCodeLine{\ \ \ \ dstPort\ UInt16,}
+\DoxyCodeLine{\ \ \ \ ackNum\ UInt32,}
+\DoxyCodeLine{\ \ \ \ seqNum\ UInt32,}
+\DoxyCodeLine{\ \ \ \ flag\ UInt16,}
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{window}\ UInt16,}
+\DoxyCodeLine{\ \ \ \ lenUdp\ UInt16,}
+\DoxyCodeLine{\ \ \ \ icmpType\ UInt8,}
+\DoxyCodeLine{\ \ \ \ icmpCode\ UInt8}
+\DoxyCodeLine{)\ }
+\DoxyCodeLine{ENGINE\ =\ MergeTree()}
+\DoxyCodeLine{\textcolor{keyword}{ORDER}\ \textcolor{keyword}{BY}\ (insertTime,hashVal)}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{comment}{-\/-\/\ 删除表}}
+\DoxyCodeLine{\textcolor{keyword}{DROP}\ \textcolor{keyword}{TABLE}\ \textcolor{keyword}{default}.packets}
+\DoxyCodeLine{\textcolor{keyword}{DROP}\ \textcolor{keyword}{TABLE}\ \textcolor{keyword}{default}.hashVal\_summary}
+\DoxyCodeLine{\textcolor{keyword}{DROP}\ \textcolor{keyword}{TABLE}\ \textcolor{keyword}{default}.protocol\_hash\_table}
+\DoxyCodeLine{\textcolor{keyword}{DROP}\ \textcolor{keyword}{TABLE}\ \textcolor{keyword}{default}.src\_ip\_hash\_table}
+
+\end{DoxyCode}
+\hypertarget{index_autotoc_md25}{}\doxysubsubsection{\texorpdfstring{查询操作}{查询操作}}\label{index_autotoc_md25}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{comment}{-\/-\/\ 查看表行数}}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}\ count()\ \textcolor{keyword}{FROM}\ \textcolor{keyword}{default}.packets}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{comment}{-\/-\/\ 查看表大小}}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}\ formatReadableSize(sum(data\_compressed\_bytes))\ \textcolor{keyword}{AS}\ table\_size}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ \textcolor{keyword}{system}.parts}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ active\ \textcolor{keyword}{AND}\ database\ =\ \textcolor{stringliteral}{'default'}\ \textcolor{keyword}{AND}\ \textcolor{keyword}{table}\ =\ \textcolor{stringliteral}{'numbers'}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{comment}{-\/-\/\ 统计分析}}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}\ count(tvSec),\ min(tvSec),\ max(tvSec),}
+\DoxyCodeLine{\ \ \ \ \ \ \ avg(tvSec),\ stddevSamp(tvSec)}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ \textcolor{keyword}{default}.packets;}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{comment}{-\/-\/\ 计算中位数}}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}\ quantile(\textcolor{stringliteral}{0}.\textcolor{stringliteral}{5})(tvSec)\ \textcolor{keyword}{as}\ median}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ \textcolor{keyword}{default}.packets;}
+
+\end{DoxyCode}
+\hypertarget{index_autotoc_md26}{}\doxysubsubsection{\texorpdfstring{复杂查询示例}{复杂查询示例}}\label{index_autotoc_md26}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{WITH}\ filtered\_hashVals\ \textcolor{keyword}{AS}\ (}
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{SELECT}\ hashVal\ }
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{FROM}\ hashVal\_summary\ }
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{WHERE}\ packet\_count\ >\ \textcolor{stringliteral}{50}\ }
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{AND}\ latest\_insertTime\ <\ now()\ -\/\ \textcolor{keyword}{INTERVAL}\ \textcolor{stringliteral}{5}\ \textcolor{keyword}{SECOND}\ }
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{AND}\ packet\_count\ -\/\ calculated\_packet\_count\ >\ \textcolor{stringliteral}{50}}
+\DoxyCodeLine{)}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}\ }
+\DoxyCodeLine{\ \ \ \ hashVal,}
+\DoxyCodeLine{\ \ \ \ groupArray(ttl),}
+\DoxyCodeLine{\ \ \ \ groupArray(tos),}
+\DoxyCodeLine{\ \ \ \ groupArray(id),}
+\DoxyCodeLine{\ \ \ \ groupArray(offset),}
+\DoxyCodeLine{\ \ \ \ groupArray(packetLen),}
+\DoxyCodeLine{\ \ \ \ groupArray(tvNsec),}
+\DoxyCodeLine{\ \ \ \ groupArray(lenLoad),}
+\DoxyCodeLine{\ \ \ \ groupArray(ackNum),}
+\DoxyCodeLine{\ \ \ \ groupArray(seqNum),}
+\DoxyCodeLine{\ \ \ \ groupArray(flag),}
+\DoxyCodeLine{\ \ \ \ groupArray(\textcolor{keyword}{window}),}
+\DoxyCodeLine{\ \ \ \ groupArray(lenUdp),}
+\DoxyCodeLine{\ \ \ \ groupArray(icmpType),}
+\DoxyCodeLine{\ \ \ \ groupArray(icmpCode)}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ packets}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ hashVal\ \textcolor{keyword}{IN}\ filtered\_hashVals}
+\DoxyCodeLine{\textcolor{keyword}{GROUP}\ \textcolor{keyword}{BY}\ hashVal;}
+
+\end{DoxyCode}
+ \hypertarget{index_autotoc_md27}{}\doxysubsection{\texorpdfstring{查看版本和特定\+IP}{查看版本和特定\+IP}}\label{index_autotoc_md27}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{query\ clickhouse\ version}
+\DoxyCodeLine{SELECT\ version();}
+\DoxyCodeLine{SELECT\ hashVal\ FROM\ default.src\_ip\_hash\_table\ WHERE\ srcIp\ =\ '8.8.4.4';}
+
+\end{DoxyCode}
+\hypertarget{index_autotoc_md28}{}\doxysubsection{\texorpdfstring{列出所有的表和数据库}{列出所有的表和数据库}}\label{index_autotoc_md28}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{SHOW\ DATABASES;}
+\DoxyCodeLine{SHOW\ TABLES;}
+
+\end{DoxyCode}
+\hypertarget{index_autotoc_md29}{}\doxysubsection{\texorpdfstring{4. PCAP处理命令}{4. PCAP处理命令}}\label{index_autotoc_md29}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ PCAP文件处理示例}
+\DoxyCodeLine{./bin/pcap\_uni\_pac\_attr\ "{}/home/njust/数据集/数据集调研/pcap/synthetic\_attack/dataset/anonymized/full\_anonymized/Monday\_2021-\/03-\/29.anonymized.pcap"{}\ "{}pcap\_demo"{}}
+
+\end{DoxyCode}
+ \hypertarget{index_autotoc_md30}{}\doxysection{\texorpdfstring{错误处理}{错误处理}}\label{index_autotoc_md30}
+\hypertarget{index_autotoc_md31}{}\doxysubsection{\texorpdfstring{tcpreplay时的错误：\+Unable to send packet\+: Error with PF\+\_\+\+PACKET send() \mbox{[}42\mbox{]}\+: Message too long (errno = 90)}{tcpreplay时的错误：\+Unable to send packet\+: Error with PF\+\_\+\+PACKET send() \mbox{[}42\mbox{]}\+: Message too long (errno = 90)}}\label{index_autotoc_md31}
+原因\+MTU过小，pcap中包长过大，ip link show dev enp7s0查看网卡mtu：1500，使用editcap分包软件分pcap，用-\/s使得包长不超过1472 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{editcap\ -\/s\ 1472\ "{}/home/njust/数据集/数据集调研/pcap/synthetic\_attack/dataset/anonymized/full\_anonymized/Sunday\_2021-\/05-\/02\_1206.pcap"{}\ "{}/home/njust/数据集/数据集调研/pcap/synthetic\_attack/dataset/anonymized/full\_anonymized/Sunday\_2021-\/05-\/02\_1206\_adjusted.pcap"{}}
+
+\end{DoxyCode}
+\hypertarget{index_autotoc_md32}{}\doxysubsection{\texorpdfstring{error\+: ‘icmphdr’ is not a member of ‘pcpp’; did you mean ‘iphdr’?\+:}{error\+: ‘icmphdr’ is not a member of ‘pcpp’; did you mean ‘iphdr’?\+:}}\label{index_autotoc_md32}
+忘记包含头文件 \#include \texorpdfstring{$<$}{<}Icmp\+Layer.\+h\texorpdfstring{$>$}{>} \hypertarget{index_autotoc_md33}{}\doxysubsection{\texorpdfstring{error\+:tcp\+\_\+attribute(\&parsed\+Packet); ‘parsed\+Packet’ declared as reference but not initialized\+:实例语法错了}{error\+:tcp\+\_\+attribute(\&parsed\+Packet); ‘parsed\+Packet’ declared as reference but not initialized\+:实例语法错了}}\label{index_autotoc_md33}
+tcp\+\_\+attribute Tcp\+Attr(\&parsed\+Packet);\hypertarget{index_autotoc_md34}{}\doxysection{\texorpdfstring{参考：}{参考：}}\label{index_autotoc_md34}
+
+\begin{DoxyItemize}
+\item \href{https://pcapplusplus.github.io/api-docs/v23.09/}{\texttt{Pcap\+Plus\+Plus Doc}}
+\item \href{https://clickhouse.com/docs}{\texttt{CLickhouse Doc}} 
+\end{DoxyItemize}

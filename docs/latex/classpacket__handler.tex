@@ -2,81 +2,96 @@
 \hypertarget{classpacket__handler}{}\label{classpacket__handler}\index{packet\_handler@{packet\_handler}}
 
 
+包处理类回调：统计、批量存入  
+
+
+
+
 {\ttfamily \#include $<$packet\+\_\+handler.\+h$>$}
 
 
 
-Collaboration diagram for packet\+\_\+handler\+:
-% FIG 0
+Collaboration diagram for packet\+\_\+handler\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classpacket__handler__coll__graph}
+\end{center}
+\end{figure}
 \doxysubsubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
 \mbox{\hyperlink{classpacket__handler_a143cfc8cc608528318c12a4f5f8027be}{packet\+\_\+handler}} (std\+::string tb\+\_\+prefix="{}"{})
-\item 
+\begin{DoxyCompactList}\small\item\em 构造函数 \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classpacket__handler_abb94d1d763dde65ccf46de14cb2847ae}{\texorpdfstring{$\sim$}{\string~}packet\+\_\+handler}} ()
-\item 
+\begin{DoxyCompactList}\small\item\em 析构函数 \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classpacket__handler_af929c43f941e31bafce844f2e7d9bcdd}{handle\+\_\+packet}} (pcpp\+::\+Packet \texorpdfstring{$\ast$}{*}packet)
-\item 
+\begin{DoxyCompactList}\small\item\em 处理函数 \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classpacket__handler_a9429280f6e60a184074611cd0ea259a4}{flush}} ()
-\item 
+\begin{DoxyCompactList}\small\item\em 清空所有数据列 \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classpacket__handler_a7dc53348befc911d388bcc953b653d4e}{send2db}} ()
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 发送数据到数据库 \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Private Attributes}
 \begin{DoxyCompactItemize}
 \item 
 int \mbox{\hyperlink{classpacket__handler_a65f41ae8ff78be39a8906981cdd2ac23}{queue\+\_\+len}}
-\item 
+\begin{DoxyCompactList}\small\item\em 当前队列长度 \end{DoxyCompactList}\item 
 std\+::string \mbox{\hyperlink{classpacket__handler_af2c6b5c4b2475b667c482f4af5c5fff8}{table\+\_\+prefix}}
-\item 
+\begin{DoxyCompactList}\small\item\em 数据库表前缀 \end{DoxyCompactList}\item 
 Client \mbox{\hyperlink{classpacket__handler_ad2fb0e936184e292a97575148d5b900b}{client}}
-\item 
+\begin{DoxyCompactList}\small\item\em Click\+House客户端 \end{DoxyCompactList}\item 
 std\+::shared\+\_\+ptr$<$ Column\+UInt32 $>$ \mbox{\hyperlink{classpacket__handler_a03f3c4c0d482e2fb9eaa2a6c1a9ebed7}{col\+\_\+hash\+\_\+val}}
-\item 
+\begin{DoxyCompactList}\small\item\em 哈希值列 \end{DoxyCompactList}\item 
 std\+::shared\+\_\+ptr$<$ Column\+Int32 $>$ \mbox{\hyperlink{classpacket__handler_ab2ab4f1ea8966fcb75760a8133e16647}{col\+\_\+packet\+\_\+len}}
-\item 
+\begin{DoxyCompactList}\small\item\em 包长度列（类型待确认） \end{DoxyCompactList}\item 
 std\+::shared\+\_\+ptr$<$ Column\+UInt32 $>$ \mbox{\hyperlink{classpacket__handler_aa2c2d8b5113394cbdb8d5e2ddbd10244}{col\+\_\+tv\+\_\+sec}}
-\item 
+\begin{DoxyCompactList}\small\item\em 时间戳秒数列（类型待确认） \end{DoxyCompactList}\item 
 std\+::shared\+\_\+ptr$<$ Column\+UInt32 $>$ \mbox{\hyperlink{classpacket__handler_aca39debe9e89245416a873e432061ca5}{col\+\_\+tv\+\_\+nsec}}
-\item 
+\begin{DoxyCompactList}\small\item\em 时间戳纳秒数列 \end{DoxyCompactList}\item 
 std\+::shared\+\_\+ptr$<$ Column\+String $>$ \mbox{\hyperlink{classpacket__handler_a1f2fd497f22432f859c05f027fc627d5}{col\+\_\+src\+\_\+ip}}
-\item 
+\begin{DoxyCompactList}\small\item\em 源\+IP地址列 \end{DoxyCompactList}\item 
 std\+::shared\+\_\+ptr$<$ Column\+String $>$ \mbox{\hyperlink{classpacket__handler_aa99ee33b8bff8a16ff0c4dbe32b44740}{col\+\_\+dst\+\_\+ip}}
-\item 
+\begin{DoxyCompactList}\small\item\em 目标\+IP地址列 \end{DoxyCompactList}\item 
 std\+::shared\+\_\+ptr$<$ Column\+UInt8 $>$ \mbox{\hyperlink{classpacket__handler_abb6eb8cceb84c3b3437dff4be6941811}{col\+\_\+ttl}}
-\item 
+\begin{DoxyCompactList}\small\item\em TTL列 \end{DoxyCompactList}\item 
 std\+::shared\+\_\+ptr$<$ Column\+UInt8 $>$ \mbox{\hyperlink{classpacket__handler_a9a5242ee6ebbc652c6a0fa4686b75961}{col\+\_\+tos}}
-\item 
+\begin{DoxyCompactList}\small\item\em TOS列 \end{DoxyCompactList}\item 
 std\+::shared\+\_\+ptr$<$ Column\+UInt16 $>$ \mbox{\hyperlink{classpacket__handler_afd19db0611b47cfb36bc9c63f9353e87}{col\+\_\+id}}
-\item 
+\begin{DoxyCompactList}\small\item\em IP标识列 \end{DoxyCompactList}\item 
 std\+::shared\+\_\+ptr$<$ Column\+UInt16 $>$ \mbox{\hyperlink{classpacket__handler_a61d0eda3707bbaa38c58b0e5b341e926}{col\+\_\+offset}}
-\item 
+\begin{DoxyCompactList}\small\item\em 片偏移列 \end{DoxyCompactList}\item 
 std\+::shared\+\_\+ptr$<$ Column\+UInt8 $>$ \mbox{\hyperlink{classpacket__handler_ae3999f9aee4b0be544c59773d54e45ae}{col\+\_\+protocol\+\_\+ip}}
-\item 
+\begin{DoxyCompactList}\small\item\em IP协议列 \end{DoxyCompactList}\item 
 std\+::shared\+\_\+ptr$<$ Column\+UInt8 $>$ \mbox{\hyperlink{classpacket__handler_aa3d750f31c9f38dad7bca02f180b580b}{col\+\_\+protocol}}
-\item 
+\begin{DoxyCompactList}\small\item\em 传输层协议列 \end{DoxyCompactList}\item 
 std\+::shared\+\_\+ptr$<$ Column\+UInt16 $>$ \mbox{\hyperlink{classpacket__handler_a950e36585841571a912ae0ae34e0d51f}{col\+\_\+len\+\_\+load}}
-\item 
+\begin{DoxyCompactList}\small\item\em 负载长度列 \end{DoxyCompactList}\item 
 std\+::shared\+\_\+ptr$<$ Column\+UInt16 $>$ \mbox{\hyperlink{classpacket__handler_a9dfc89e2162700a5d9c6c63083a0aec0}{col\+\_\+src\+\_\+port}}
-\item 
+\begin{DoxyCompactList}\small\item\em 源端口列 \end{DoxyCompactList}\item 
 std\+::shared\+\_\+ptr$<$ Column\+UInt16 $>$ \mbox{\hyperlink{classpacket__handler_a6cb27d00be1a38981c7cea4c4b355822}{col\+\_\+dst\+\_\+port}}
-\item 
+\begin{DoxyCompactList}\small\item\em 目标端口列 \end{DoxyCompactList}\item 
 std\+::shared\+\_\+ptr$<$ Column\+UInt32 $>$ \mbox{\hyperlink{classpacket__handler_aaad8358445dc81996ba2a366cb65da4b}{col\+\_\+ack\+\_\+num}}
-\item 
+\begin{DoxyCompactList}\small\item\em 确认号列 \end{DoxyCompactList}\item 
 std\+::shared\+\_\+ptr$<$ Column\+UInt32 $>$ \mbox{\hyperlink{classpacket__handler_a43f8a0008bfb4fb6e308c1243dbd6da9}{col\+\_\+seq\+\_\+num}}
-\item 
+\begin{DoxyCompactList}\small\item\em 序列号列 \end{DoxyCompactList}\item 
 std\+::shared\+\_\+ptr$<$ Column\+UInt16 $>$ \mbox{\hyperlink{classpacket__handler_a028263f1ea5952878d539cdf71260c16}{col\+\_\+flag}}
-\item 
+\begin{DoxyCompactList}\small\item\em 标志位列 \end{DoxyCompactList}\item 
 std\+::shared\+\_\+ptr$<$ Column\+UInt16 $>$ \mbox{\hyperlink{classpacket__handler_a8ef418924330735d80d41fd16a1abd15}{col\+\_\+window}}
-\item 
+\begin{DoxyCompactList}\small\item\em 窗口大小列 \end{DoxyCompactList}\item 
 std\+::shared\+\_\+ptr$<$ Column\+UInt16 $>$ \mbox{\hyperlink{classpacket__handler_acb51915a85da000f611848a2d8caedd7}{col\+\_\+len\+\_\+udp}}
-\item 
+\begin{DoxyCompactList}\small\item\em UDP长度列 \end{DoxyCompactList}\item 
 std\+::shared\+\_\+ptr$<$ Column\+UInt8 $>$ \mbox{\hyperlink{classpacket__handler_ae181a5aad2bfb6e9afecaa6ddd6bfeea}{col\+\_\+icmp\+\_\+type}}
-\item 
+\begin{DoxyCompactList}\small\item\em ICMP类型列 \end{DoxyCompactList}\item 
 std\+::shared\+\_\+ptr$<$ Column\+UInt8 $>$ \mbox{\hyperlink{classpacket__handler_abf6bf3a4978f6c2de8f535dcd5d5cfa5}{col\+\_\+icmp\+\_\+code}}
-\item 
+\begin{DoxyCompactList}\small\item\em ICMP代码列 \end{DoxyCompactList}\item 
 \mbox{\hyperlink{class_http_stats_collector}{Http\+Stats\+Collector}} \mbox{\hyperlink{classpacket__handler_aadc1821c30b87f44089ac45f976d5c29}{collector}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em HTTP统计收集器 \end{DoxyCompactList}\end{DoxyCompactItemize}
 
+
+\doxysubsection{Detailed Description}
+包处理类回调：统计、批量存入 
+
+此类负责处理网络包，收集统计信息，并批量存储到\+Click\+House数据库。 包含各种网络层的数据列以及\+HTTP统计收集功能。 
 
 \label{doc-constructors}
 \Hypertarget{classpacket__handler_doc-constructors}
@@ -87,13 +102,26 @@ std\+::shared\+\_\+ptr$<$ Column\+UInt8 $>$ \mbox{\hyperlink{classpacket__handle
 {\footnotesize\ttfamily \label{classpacket__handler_a143cfc8cc608528318c12a4f5f8027be} 
 packet\+\_\+handler\+::packet\+\_\+handler (\begin{DoxyParamCaption}\item[{std\+::string}]{tb\+\_\+prefix}{ = {\ttfamily "{}"{}}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
-\Hypertarget{classpacket__handler_abb94d1d763dde65ccf46de14cb2847ae}\index{packet\_handler@{packet\_handler}!````~packet\_handler@{\texorpdfstring{$\sim$}{\string~}packet\_handler}}
+
+
+构造函数 
+
+
+\begin{DoxyParams}{Parameters}
+{\em tb\+\_\+prefix} & 数据库表前缀，默认为空字符串\\
+\hline
+\end{DoxyParams}
+初始化所有\+Click\+House数据列和\+HTTP统计收集器， 建立与本地\+Click\+House数据库的连接 \Hypertarget{classpacket__handler_abb94d1d763dde65ccf46de14cb2847ae}\index{packet\_handler@{packet\_handler}!````~packet\_handler@{\texorpdfstring{$\sim$}{\string~}packet\_handler}}
 \index{````~packet\_handler@{\texorpdfstring{$\sim$}{\string~}packet\_handler}!packet\_handler@{packet\_handler}}
 \doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}packet\_handler()}{\string~packet\_handler()}}
 {\footnotesize\ttfamily \label{classpacket__handler_abb94d1d763dde65ccf46de14cb2847ae} 
 packet\+\_\+handler\+::\texorpdfstring{$\sim$}{\string~}packet\+\_\+handler (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 
+
+析构函数 
+
+线程池销毁时执行，如果队列中还有数据则发送到数据库 
 
 \label{doc-func-members}
 \Hypertarget{classpacket__handler_doc-func-members}
@@ -104,19 +132,36 @@ packet\+\_\+handler\+::\texorpdfstring{$\sim$}{\string~}packet\+\_\+handler (\be
 {\footnotesize\ttfamily \label{classpacket__handler_a9429280f6e60a184074611cd0ea259a4} 
 void packet\+\_\+handler\+::flush (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
-\Hypertarget{classpacket__handler_af929c43f941e31bafce844f2e7d9bcdd}\index{packet\_handler@{packet\_handler}!handle\_packet@{handle\_packet}}
+
+
+清空所有数据列 
+
+清空所有\+Click\+House数据列的内容，为下一批数据做准备 \Hypertarget{classpacket__handler_af929c43f941e31bafce844f2e7d9bcdd}\index{packet\_handler@{packet\_handler}!handle\_packet@{handle\_packet}}
 \index{handle\_packet@{handle\_packet}!packet\_handler@{packet\_handler}}
 \doxysubsubsection{\texorpdfstring{handle\_packet()}{handle\_packet()}}
 {\footnotesize\ttfamily \label{classpacket__handler_af929c43f941e31bafce844f2e7d9bcdd} 
 void packet\+\_\+handler\+::handle\+\_\+packet (\begin{DoxyParamCaption}\item[{pcpp\+::\+Packet \texorpdfstring{$\ast$}{*}}]{packet}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
-\Hypertarget{classpacket__handler_a7dc53348befc911d388bcc953b653d4e}\index{packet\_handler@{packet\_handler}!send2db@{send2db}}
+
+
+处理函数 
+
+
+\begin{DoxyParams}{Parameters}
+{\em packet} & 要处理的网络包指针\\
+\hline
+\end{DoxyParams}
+解析包的各种属性并添加到相应的数据列中，收集\+HTTP统计信息。 当队列达到最大长度时，批量发送数据到数据库并清空队列。 \Hypertarget{classpacket__handler_a7dc53348befc911d388bcc953b653d4e}\index{packet\_handler@{packet\_handler}!send2db@{send2db}}
 \index{send2db@{send2db}!packet\_handler@{packet\_handler}}
 \doxysubsubsection{\texorpdfstring{send2db()}{send2db()}}
 {\footnotesize\ttfamily \label{classpacket__handler_a7dc53348befc911d388bcc953b653d4e} 
 void packet\+\_\+handler\+::send2db (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 
+
+发送数据到数据库 
+
+将收集的包数据批量插入到\+Click\+House数据库的多个表中， 包括主包表、源\+IP哈希表和协议哈希表。包含错误处理和重试机制。 
 
 \label{doc-variable-members}
 \Hypertarget{classpacket__handler_doc-variable-members}
@@ -127,11 +172,19 @@ void packet\+\_\+handler\+::send2db (\begin{DoxyParamCaption}{}{}\end{DoxyParamC
 {\footnotesize\ttfamily \label{classpacket__handler_ad2fb0e936184e292a97575148d5b900b} 
 Client packet\+\_\+handler\+::client\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+Click\+House客户端 
+
 \Hypertarget{classpacket__handler_aaad8358445dc81996ba2a366cb65da4b}\index{packet\_handler@{packet\_handler}!col\_ack\_num@{col\_ack\_num}}
 \index{col\_ack\_num@{col\_ack\_num}!packet\_handler@{packet\_handler}}
 \doxysubsubsection{\texorpdfstring{col\_ack\_num}{col\_ack\_num}}
 {\footnotesize\ttfamily \label{classpacket__handler_aaad8358445dc81996ba2a366cb65da4b} 
 std\+::shared\+\_\+ptr$<$Column\+UInt32$>$ packet\+\_\+handler\+::col\+\_\+ack\+\_\+num\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+确认号列 
 
 \Hypertarget{classpacket__handler_aa99ee33b8bff8a16ff0c4dbe32b44740}\index{packet\_handler@{packet\_handler}!col\_dst\_ip@{col\_dst\_ip}}
 \index{col\_dst\_ip@{col\_dst\_ip}!packet\_handler@{packet\_handler}}
@@ -139,11 +192,19 @@ std\+::shared\+\_\+ptr$<$Column\+UInt32$>$ packet\+\_\+handler\+::col\+\_\+ack\+
 {\footnotesize\ttfamily \label{classpacket__handler_aa99ee33b8bff8a16ff0c4dbe32b44740} 
 std\+::shared\+\_\+ptr$<$Column\+String$>$ packet\+\_\+handler\+::col\+\_\+dst\+\_\+ip\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+目标\+IP地址列 
+
 \Hypertarget{classpacket__handler_a6cb27d00be1a38981c7cea4c4b355822}\index{packet\_handler@{packet\_handler}!col\_dst\_port@{col\_dst\_port}}
 \index{col\_dst\_port@{col\_dst\_port}!packet\_handler@{packet\_handler}}
 \doxysubsubsection{\texorpdfstring{col\_dst\_port}{col\_dst\_port}}
 {\footnotesize\ttfamily \label{classpacket__handler_a6cb27d00be1a38981c7cea4c4b355822} 
 std\+::shared\+\_\+ptr$<$Column\+UInt16$>$ packet\+\_\+handler\+::col\+\_\+dst\+\_\+port\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+目标端口列 
 
 \Hypertarget{classpacket__handler_a028263f1ea5952878d539cdf71260c16}\index{packet\_handler@{packet\_handler}!col\_flag@{col\_flag}}
 \index{col\_flag@{col\_flag}!packet\_handler@{packet\_handler}}
@@ -151,11 +212,19 @@ std\+::shared\+\_\+ptr$<$Column\+UInt16$>$ packet\+\_\+handler\+::col\+\_\+dst\+
 {\footnotesize\ttfamily \label{classpacket__handler_a028263f1ea5952878d539cdf71260c16} 
 std\+::shared\+\_\+ptr$<$Column\+UInt16$>$ packet\+\_\+handler\+::col\+\_\+flag\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+标志位列 
+
 \Hypertarget{classpacket__handler_a03f3c4c0d482e2fb9eaa2a6c1a9ebed7}\index{packet\_handler@{packet\_handler}!col\_hash\_val@{col\_hash\_val}}
 \index{col\_hash\_val@{col\_hash\_val}!packet\_handler@{packet\_handler}}
 \doxysubsubsection{\texorpdfstring{col\_hash\_val}{col\_hash\_val}}
 {\footnotesize\ttfamily \label{classpacket__handler_a03f3c4c0d482e2fb9eaa2a6c1a9ebed7} 
 std\+::shared\+\_\+ptr$<$Column\+UInt32$>$ packet\+\_\+handler\+::col\+\_\+hash\+\_\+val\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+哈希值列 
 
 \Hypertarget{classpacket__handler_abf6bf3a4978f6c2de8f535dcd5d5cfa5}\index{packet\_handler@{packet\_handler}!col\_icmp\_code@{col\_icmp\_code}}
 \index{col\_icmp\_code@{col\_icmp\_code}!packet\_handler@{packet\_handler}}
@@ -163,11 +232,19 @@ std\+::shared\+\_\+ptr$<$Column\+UInt32$>$ packet\+\_\+handler\+::col\+\_\+hash\
 {\footnotesize\ttfamily \label{classpacket__handler_abf6bf3a4978f6c2de8f535dcd5d5cfa5} 
 std\+::shared\+\_\+ptr$<$Column\+UInt8$>$ packet\+\_\+handler\+::col\+\_\+icmp\+\_\+code\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+ICMP代码列 
+
 \Hypertarget{classpacket__handler_ae181a5aad2bfb6e9afecaa6ddd6bfeea}\index{packet\_handler@{packet\_handler}!col\_icmp\_type@{col\_icmp\_type}}
 \index{col\_icmp\_type@{col\_icmp\_type}!packet\_handler@{packet\_handler}}
 \doxysubsubsection{\texorpdfstring{col\_icmp\_type}{col\_icmp\_type}}
 {\footnotesize\ttfamily \label{classpacket__handler_ae181a5aad2bfb6e9afecaa6ddd6bfeea} 
 std\+::shared\+\_\+ptr$<$Column\+UInt8$>$ packet\+\_\+handler\+::col\+\_\+icmp\+\_\+type\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+ICMP类型列 
 
 \Hypertarget{classpacket__handler_afd19db0611b47cfb36bc9c63f9353e87}\index{packet\_handler@{packet\_handler}!col\_id@{col\_id}}
 \index{col\_id@{col\_id}!packet\_handler@{packet\_handler}}
@@ -175,11 +252,19 @@ std\+::shared\+\_\+ptr$<$Column\+UInt8$>$ packet\+\_\+handler\+::col\+\_\+icmp\+
 {\footnotesize\ttfamily \label{classpacket__handler_afd19db0611b47cfb36bc9c63f9353e87} 
 std\+::shared\+\_\+ptr$<$Column\+UInt16$>$ packet\+\_\+handler\+::col\+\_\+id\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+IP标识列 
+
 \Hypertarget{classpacket__handler_a950e36585841571a912ae0ae34e0d51f}\index{packet\_handler@{packet\_handler}!col\_len\_load@{col\_len\_load}}
 \index{col\_len\_load@{col\_len\_load}!packet\_handler@{packet\_handler}}
 \doxysubsubsection{\texorpdfstring{col\_len\_load}{col\_len\_load}}
 {\footnotesize\ttfamily \label{classpacket__handler_a950e36585841571a912ae0ae34e0d51f} 
 std\+::shared\+\_\+ptr$<$Column\+UInt16$>$ packet\+\_\+handler\+::col\+\_\+len\+\_\+load\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+负载长度列 
 
 \Hypertarget{classpacket__handler_acb51915a85da000f611848a2d8caedd7}\index{packet\_handler@{packet\_handler}!col\_len\_udp@{col\_len\_udp}}
 \index{col\_len\_udp@{col\_len\_udp}!packet\_handler@{packet\_handler}}
@@ -187,11 +272,19 @@ std\+::shared\+\_\+ptr$<$Column\+UInt16$>$ packet\+\_\+handler\+::col\+\_\+len\+
 {\footnotesize\ttfamily \label{classpacket__handler_acb51915a85da000f611848a2d8caedd7} 
 std\+::shared\+\_\+ptr$<$Column\+UInt16$>$ packet\+\_\+handler\+::col\+\_\+len\+\_\+udp\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+UDP长度列 
+
 \Hypertarget{classpacket__handler_a61d0eda3707bbaa38c58b0e5b341e926}\index{packet\_handler@{packet\_handler}!col\_offset@{col\_offset}}
 \index{col\_offset@{col\_offset}!packet\_handler@{packet\_handler}}
 \doxysubsubsection{\texorpdfstring{col\_offset}{col\_offset}}
 {\footnotesize\ttfamily \label{classpacket__handler_a61d0eda3707bbaa38c58b0e5b341e926} 
 std\+::shared\+\_\+ptr$<$Column\+UInt16$>$ packet\+\_\+handler\+::col\+\_\+offset\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+片偏移列 
 
 \Hypertarget{classpacket__handler_ab2ab4f1ea8966fcb75760a8133e16647}\index{packet\_handler@{packet\_handler}!col\_packet\_len@{col\_packet\_len}}
 \index{col\_packet\_len@{col\_packet\_len}!packet\_handler@{packet\_handler}}
@@ -199,11 +292,19 @@ std\+::shared\+\_\+ptr$<$Column\+UInt16$>$ packet\+\_\+handler\+::col\+\_\+offse
 {\footnotesize\ttfamily \label{classpacket__handler_ab2ab4f1ea8966fcb75760a8133e16647} 
 std\+::shared\+\_\+ptr$<$Column\+Int32$>$ packet\+\_\+handler\+::col\+\_\+packet\+\_\+len\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+包长度列（类型待确认） 
+
 \Hypertarget{classpacket__handler_aa3d750f31c9f38dad7bca02f180b580b}\index{packet\_handler@{packet\_handler}!col\_protocol@{col\_protocol}}
 \index{col\_protocol@{col\_protocol}!packet\_handler@{packet\_handler}}
 \doxysubsubsection{\texorpdfstring{col\_protocol}{col\_protocol}}
 {\footnotesize\ttfamily \label{classpacket__handler_aa3d750f31c9f38dad7bca02f180b580b} 
 std\+::shared\+\_\+ptr$<$Column\+UInt8$>$ packet\+\_\+handler\+::col\+\_\+protocol\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+传输层协议列 
 
 \Hypertarget{classpacket__handler_ae3999f9aee4b0be544c59773d54e45ae}\index{packet\_handler@{packet\_handler}!col\_protocol\_ip@{col\_protocol\_ip}}
 \index{col\_protocol\_ip@{col\_protocol\_ip}!packet\_handler@{packet\_handler}}
@@ -211,11 +312,19 @@ std\+::shared\+\_\+ptr$<$Column\+UInt8$>$ packet\+\_\+handler\+::col\+\_\+protoc
 {\footnotesize\ttfamily \label{classpacket__handler_ae3999f9aee4b0be544c59773d54e45ae} 
 std\+::shared\+\_\+ptr$<$Column\+UInt8$>$ packet\+\_\+handler\+::col\+\_\+protocol\+\_\+ip\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+IP协议列 
+
 \Hypertarget{classpacket__handler_a43f8a0008bfb4fb6e308c1243dbd6da9}\index{packet\_handler@{packet\_handler}!col\_seq\_num@{col\_seq\_num}}
 \index{col\_seq\_num@{col\_seq\_num}!packet\_handler@{packet\_handler}}
 \doxysubsubsection{\texorpdfstring{col\_seq\_num}{col\_seq\_num}}
 {\footnotesize\ttfamily \label{classpacket__handler_a43f8a0008bfb4fb6e308c1243dbd6da9} 
 std\+::shared\+\_\+ptr$<$Column\+UInt32$>$ packet\+\_\+handler\+::col\+\_\+seq\+\_\+num\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+序列号列 
 
 \Hypertarget{classpacket__handler_a1f2fd497f22432f859c05f027fc627d5}\index{packet\_handler@{packet\_handler}!col\_src\_ip@{col\_src\_ip}}
 \index{col\_src\_ip@{col\_src\_ip}!packet\_handler@{packet\_handler}}
@@ -223,11 +332,19 @@ std\+::shared\+\_\+ptr$<$Column\+UInt32$>$ packet\+\_\+handler\+::col\+\_\+seq\+
 {\footnotesize\ttfamily \label{classpacket__handler_a1f2fd497f22432f859c05f027fc627d5} 
 std\+::shared\+\_\+ptr$<$Column\+String$>$ packet\+\_\+handler\+::col\+\_\+src\+\_\+ip\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+源\+IP地址列 
+
 \Hypertarget{classpacket__handler_a9dfc89e2162700a5d9c6c63083a0aec0}\index{packet\_handler@{packet\_handler}!col\_src\_port@{col\_src\_port}}
 \index{col\_src\_port@{col\_src\_port}!packet\_handler@{packet\_handler}}
 \doxysubsubsection{\texorpdfstring{col\_src\_port}{col\_src\_port}}
 {\footnotesize\ttfamily \label{classpacket__handler_a9dfc89e2162700a5d9c6c63083a0aec0} 
 std\+::shared\+\_\+ptr$<$Column\+UInt16$>$ packet\+\_\+handler\+::col\+\_\+src\+\_\+port\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+源端口列 
 
 \Hypertarget{classpacket__handler_a9a5242ee6ebbc652c6a0fa4686b75961}\index{packet\_handler@{packet\_handler}!col\_tos@{col\_tos}}
 \index{col\_tos@{col\_tos}!packet\_handler@{packet\_handler}}
@@ -235,11 +352,19 @@ std\+::shared\+\_\+ptr$<$Column\+UInt16$>$ packet\+\_\+handler\+::col\+\_\+src\+
 {\footnotesize\ttfamily \label{classpacket__handler_a9a5242ee6ebbc652c6a0fa4686b75961} 
 std\+::shared\+\_\+ptr$<$Column\+UInt8$>$ packet\+\_\+handler\+::col\+\_\+tos\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+TOS列 
+
 \Hypertarget{classpacket__handler_abb6eb8cceb84c3b3437dff4be6941811}\index{packet\_handler@{packet\_handler}!col\_ttl@{col\_ttl}}
 \index{col\_ttl@{col\_ttl}!packet\_handler@{packet\_handler}}
 \doxysubsubsection{\texorpdfstring{col\_ttl}{col\_ttl}}
 {\footnotesize\ttfamily \label{classpacket__handler_abb6eb8cceb84c3b3437dff4be6941811} 
 std\+::shared\+\_\+ptr$<$Column\+UInt8$>$ packet\+\_\+handler\+::col\+\_\+ttl\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+TTL列 
 
 \Hypertarget{classpacket__handler_aca39debe9e89245416a873e432061ca5}\index{packet\_handler@{packet\_handler}!col\_tv\_nsec@{col\_tv\_nsec}}
 \index{col\_tv\_nsec@{col\_tv\_nsec}!packet\_handler@{packet\_handler}}
@@ -247,11 +372,19 @@ std\+::shared\+\_\+ptr$<$Column\+UInt8$>$ packet\+\_\+handler\+::col\+\_\+ttl\hs
 {\footnotesize\ttfamily \label{classpacket__handler_aca39debe9e89245416a873e432061ca5} 
 std\+::shared\+\_\+ptr$<$Column\+UInt32$>$ packet\+\_\+handler\+::col\+\_\+tv\+\_\+nsec\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+时间戳纳秒数列 
+
 \Hypertarget{classpacket__handler_aa2c2d8b5113394cbdb8d5e2ddbd10244}\index{packet\_handler@{packet\_handler}!col\_tv\_sec@{col\_tv\_sec}}
 \index{col\_tv\_sec@{col\_tv\_sec}!packet\_handler@{packet\_handler}}
 \doxysubsubsection{\texorpdfstring{col\_tv\_sec}{col\_tv\_sec}}
 {\footnotesize\ttfamily \label{classpacket__handler_aa2c2d8b5113394cbdb8d5e2ddbd10244} 
 std\+::shared\+\_\+ptr$<$Column\+UInt32$>$ packet\+\_\+handler\+::col\+\_\+tv\+\_\+sec\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+时间戳秒数列（类型待确认） 
 
 \Hypertarget{classpacket__handler_a8ef418924330735d80d41fd16a1abd15}\index{packet\_handler@{packet\_handler}!col\_window@{col\_window}}
 \index{col\_window@{col\_window}!packet\_handler@{packet\_handler}}
@@ -259,11 +392,19 @@ std\+::shared\+\_\+ptr$<$Column\+UInt32$>$ packet\+\_\+handler\+::col\+\_\+tv\+\
 {\footnotesize\ttfamily \label{classpacket__handler_a8ef418924330735d80d41fd16a1abd15} 
 std\+::shared\+\_\+ptr$<$Column\+UInt16$>$ packet\+\_\+handler\+::col\+\_\+window\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+窗口大小列 
+
 \Hypertarget{classpacket__handler_aadc1821c30b87f44089ac45f976d5c29}\index{packet\_handler@{packet\_handler}!collector@{collector}}
 \index{collector@{collector}!packet\_handler@{packet\_handler}}
 \doxysubsubsection{\texorpdfstring{collector}{collector}}
 {\footnotesize\ttfamily \label{classpacket__handler_aadc1821c30b87f44089ac45f976d5c29} 
 \mbox{\hyperlink{class_http_stats_collector}{Http\+Stats\+Collector}} packet\+\_\+handler\+::collector\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+HTTP统计收集器 
 
 \Hypertarget{classpacket__handler_a65f41ae8ff78be39a8906981cdd2ac23}\index{packet\_handler@{packet\_handler}!queue\_len@{queue\_len}}
 \index{queue\_len@{queue\_len}!packet\_handler@{packet\_handler}}
@@ -271,11 +412,19 @@ std\+::shared\+\_\+ptr$<$Column\+UInt16$>$ packet\+\_\+handler\+::col\+\_\+windo
 {\footnotesize\ttfamily \label{classpacket__handler_a65f41ae8ff78be39a8906981cdd2ac23} 
 int packet\+\_\+handler\+::queue\+\_\+len\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+当前队列长度 
+
 \Hypertarget{classpacket__handler_af2c6b5c4b2475b667c482f4af5c5fff8}\index{packet\_handler@{packet\_handler}!table\_prefix@{table\_prefix}}
 \index{table\_prefix@{table\_prefix}!packet\_handler@{packet\_handler}}
 \doxysubsubsection{\texorpdfstring{table\_prefix}{table\_prefix}}
 {\footnotesize\ttfamily \label{classpacket__handler_af2c6b5c4b2475b667c482f4af5c5fff8} 
 std\+::string packet\+\_\+handler\+::table\+\_\+prefix\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+数据库表前缀 
 
 
 

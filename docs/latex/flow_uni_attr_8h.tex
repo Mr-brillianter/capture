@@ -1,5 +1,10 @@
 \doxysection{headers/flow\+Uni\+Attr.h File Reference}
 \hypertarget{flow_uni_attr_8h}{}\label{flow_uni_attr_8h}\index{headers/flowUniAttr.h@{headers/flowUniAttr.h}}
+
+
+网络流量分析的流统一属性  
+
+
 {\ttfamily \#include $<$vector$>$}\newline
 {\ttfamily \#include $<$unordered\+\_\+map$>$}\newline
 {\ttfamily \#include $<$functional$>$}\newline
@@ -13,27 +18,51 @@
 {\ttfamily \#include $<$ctime$>$}\newline
 {\ttfamily \#include $<$fstream$>$}\newline
 {\ttfamily \#include $<$headers/unified\+Packet\+Attr.\+h$>$}\newline
-Include dependency graph for flow\+Uni\+Attr.\+h\+:
-% FIG 0
-This graph shows which files directly or indirectly include this file\+:
-% FIG 1
+Include dependency graph for flow\+Uni\+Attr.\+h\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flow_uni_attr_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=191pt]{flow_uni_attr_8h__dep__incl}
+\end{center}
+\end{figure}
 \doxysubsubsection*{Classes}
 \begin{DoxyCompactItemize}
 \item 
 struct \mbox{\hyperlink{structflow_uni_attr}{flow\+Uni\+Attr}}
-\item 
+\begin{DoxyCompactList}\small\item\em 存储网络流统一属性的结构体 \end{DoxyCompactList}\item 
 class \mbox{\hyperlink{classoperator___uni_attr}{operator\+\_\+\+Uni\+Attr}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 处理网络包并提取流级属性的类 \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Macros}
 \begin{DoxyCompactItemize}
 \item 
 \#define \mbox{\hyperlink{flow_uni_attr_8h_ad52458ad252bca8ae1982f6034e5d5eb}{MAX\+\_\+\+SIZE\+\_\+\+PAC\+\_\+\+LEN}}~100
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 每个流会话的最大包数 \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
 {\footnotesize template$<$typename T$>$ }\\void \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\+\_\+to\+\_\+csv}} (const std\+::vector$<$ T $>$ \&seq, std\+::ofstream \&outputF)
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 将向量序列转换为\+CSV格式的模板函数 \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+网络流量分析的流统一属性 
+
+从分支all\+\_\+flow\+\_\+level operator\+Uni\+Attr.\+h修改而来。此文件定义了以统一方式处理网络流属性的结构和类。 它提供了从网络包中提取、存储和导出流级统计信息的功能。 \begin{DoxyAuthor}{Author}
+网络流量分析团队 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+2024 
+\end{DoxyDate}
+\begin{DoxyVersion}{Version}
+1.\+0 
+\end{DoxyVersion}
 
 
 \label{doc-define-members}
@@ -47,6 +76,10 @@ class \mbox{\hyperlink{classoperator___uni_attr}{operator\+\_\+\+Uni\+Attr}}
 
 
 
+每个流会话的最大包数 
+
+定义单个网络流可以存储的包数量上限，以防止过度内存使用 
+
 \label{doc-func-members}
 \Hypertarget{flow_uni_attr_8h_doc-func-members}
 \doxysubsection{Function Documentation}
@@ -57,3 +90,20 @@ class \mbox{\hyperlink{classoperator___uni_attr}{operator\+\_\+\+Uni\+Attr}}
 template$<$typename T$>$ \\
 void sequence\+\_\+to\+\_\+csv (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ T $>$ \&}]{seq}{, }\item[{std\+::ofstream \&}]{outputF}{}\end{DoxyParamCaption})}
 
+
+
+将向量序列转换为\+CSV格式的模板函数 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em T} & 向量中元素的类型 \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em seq} & 要转换的向量序列 \\
+\hline
+{\em outputF} & 写入\+CSV数据的输出文件流\\
+\hline
+\end{DoxyParams}
+将向量的每个元素后跟逗号写入输出流 

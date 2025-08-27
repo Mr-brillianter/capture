@@ -28,6 +28,7 @@
   <td id="projectalign">
    <div id="projectname">capture<span id="projectnumber">&#160;1.2.0</span>
    </div>
+   <div id="projectbrief">这是一个基于 PcapPlusPlus、PF_RING 和 ClickHouse 构建的高性能网络流量分析系统，专注于实时流量捕获、解析与存储。</div>
   </td>
  </tr>
  </tbody>
@@ -92,22 +93,32 @@ $(function(){initNavTree('classoperator___uni_attr.html','','classoperator___uni
 </div><!--header-->
 <div class="contents">
 
+<p>处理网络包并提取流级属性的类  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="flow_uni_attr_8h_source.html">flowUniAttr.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aaf9db55b3a6bba13e42383f29c57be6c" id="r_aaf9db55b3a6bba13e42383f29c57be6c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaf9db55b3a6bba13e42383f29c57be6c">handle_packet</a> (pcpp::Packet *packet)</td></tr>
+<tr class="memdesc:aaf9db55b3a6bba13e42383f29c57be6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">处理单个网络包  <br /></td></tr>
 <tr class="memitem:aca3657db8d439220a243639c7de2bed6" id="r_aca3657db8d439220a243639c7de2bed6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aca3657db8d439220a243639c7de2bed6">to_csv</a> (std::ofstream &amp;outputFile, const std::string &amp;tag)</td></tr>
+<tr class="memdesc:aca3657db8d439220a243639c7de2bed6"><td class="mdescLeft">&#160;</td><td class="mdescRight">将流数据导出为CSV格式  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:ac59e6740acb08ee1bf5bc87978f0f275" id="r_ac59e6740acb08ee1bf5bc87978f0f275"><td class="memItemLeft" align="right" valign="top">long long&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac59e6740acb08ee1bf5bc87978f0f275">packet_count</a> = 0</td></tr>
+<tr class="memdesc:ac59e6740acb08ee1bf5bc87978f0f275"><td class="mdescLeft">&#160;</td><td class="mdescRight">此操作器处理的总包数  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
 <tr class="memitem:a79bb2d9ba1754f341e79aeeb3a1b0cba" id="r_a79bb2d9ba1754f341e79aeeb3a1b0cba"><td class="memItemLeft" align="right" valign="top">std::unordered_map&lt; uint32_t, <a class="el" href="structflow_uni_attr.html">flowUniAttr</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a79bb2d9ba1754f341e79aeeb3a1b0cba">m_FlowTable</a></td></tr>
+<tr class="memdesc:a79bb2d9ba1754f341e79aeeb3a1b0cba"><td class="mdescLeft">&#160;</td><td class="mdescRight">将流哈希值映射到流属性的哈希表  <br /></td></tr>
 </table>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>处理网络包并提取流级属性的类 </p>
+<p>此类维护网络流的哈希表，处理传入的包以提取和存储每个流的统一属性。 它提供将收集的数据导出为CSV格式的功能。 </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="aaf9db55b3a6bba13e42383f29c57be6c" name="aaf9db55b3a6bba13e42383f29c57be6c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aaf9db55b3a6bba13e42383f29c57be6c">&#9670;&#160;</a></span>handle_packet()</h2>
 
@@ -130,6 +141,15 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>处理单个网络包 </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">packet</td><td>要处理的包的指针</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>从包中提取统一属性并更新哈希表中相应的流条目。 如果这是新流的第一个包，则创建新的流条目。 忽略已达到最大包数的流中的包。 </p>
 
 </div>
 </div>
@@ -160,6 +180,16 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>将流数据导出为CSV格式 </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">outputFile</td><td>写入CSV数据的输出文件流 </td></tr>
+    <tr><td class="paramname">tag</td><td>附加在每行末尾的标签字符串</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>将所有达到最大包数的流导出为CSV格式。 每行包含流的五元组，后跟所有属性序列。 仅处理包数 &gt;= MAX_SIZE_PAC_LEN 的流以过滤掉非常短的流。 </p>
+
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
@@ -183,6 +213,9 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>将流哈希值映射到流属性的哈希表 </p>
+<p>使用哈希值作为键来快速定位和更新流统计信息 </p>
+
 </div>
 </div>
 <a id="ac59e6740acb08ee1bf5bc87978f0f275" name="ac59e6740acb08ee1bf5bc87978f0f275"></a>
@@ -196,6 +229,9 @@ Private Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>此操作器处理的总包数 </p>
+<p>跟踪所有流中处理的包总数 </p>
 
 </div>
 </div>

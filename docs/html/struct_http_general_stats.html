@@ -28,6 +28,7 @@
   <td id="projectalign">
    <div id="projectname">capture<span id="projectnumber">&#160;1.2.0</span>
    </div>
+   <div id="projectbrief">这是一个基于 PcapPlusPlus、PF_RING 和 ClickHouse 构建的高性能网络流量分析系统，专注于实时流量捕获、解析与存储。</div>
   </td>
  </tr>
  </tbody>
@@ -92,35 +93,53 @@ $(function(){initNavTree('struct_http_general_stats.html','','struct_http_genera
 </div><!--header-->
 <div class="contents">
 
+<p>用于收集HTTP通用统计信息的结构体  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="_http_stats_collector_8h_source.html">HttpStatsCollector.h</a>&gt;</code></p>
 <div class="dynheader">
 Collaboration diagram for HttpGeneralStats:</div>
 <div class="dyncontent">
-<div class="center"><!-- SVG 0 --></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="struct_http_general_stats__coll__graph.svg" width="206" height="200"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aff3bd78bfe3a53ac2e883b5cc456731d" id="r_aff3bd78bfe3a53ac2e883b5cc456731d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aff3bd78bfe3a53ac2e883b5cc456731d">clear</a> ()</td></tr>
+<tr class="memdesc:aff3bd78bfe3a53ac2e883b5cc456731d"><td class="mdescLeft">&#160;</td><td class="mdescRight">清空所有统计数据  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a85c11adfe4410a3a6ec0f654db27e788" id="r_a85c11adfe4410a3a6ec0f654db27e788"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a85c11adfe4410a3a6ec0f654db27e788">numOfHttpFlows</a></td></tr>
+<tr class="memdesc:a85c11adfe4410a3a6ec0f654db27e788"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP流的总数  <br /></td></tr>
 <tr class="memitem:a5ed17841985d721e32b6548592f84340" id="r_a5ed17841985d721e32b6548592f84340"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_rate.html">Rate</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5ed17841985d721e32b6548592f84340">httpFlowRate</a></td></tr>
+<tr class="memdesc:a5ed17841985d721e32b6548592f84340"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP流的速率  <br /></td></tr>
 <tr class="memitem:a8757d644e495aa974de04612b869727e" id="r_a8757d644e495aa974de04612b869727e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8757d644e495aa974de04612b869727e">numOfHttpPipeliningFlows</a></td></tr>
+<tr class="memdesc:a8757d644e495aa974de04612b869727e"><td class="mdescLeft">&#160;</td><td class="mdescRight">包含至少一个HTTP管道化事务的HTTP流总数  <br /></td></tr>
 <tr class="memitem:a79ace6e33e68f0ac196660a69a6bcd38" id="r_a79ace6e33e68f0ac196660a69a6bcd38"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a79ace6e33e68f0ac196660a69a6bcd38">numOfHttpTransactions</a></td></tr>
+<tr class="memdesc:a79ace6e33e68f0ac196660a69a6bcd38"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP事务的总数  <br /></td></tr>
 <tr class="memitem:aab6182aeae78923eb0db28126f733a45" id="r_aab6182aeae78923eb0db28126f733a45"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_rate.html">Rate</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aab6182aeae78923eb0db28126f733a45">httpTransactionsRate</a></td></tr>
+<tr class="memdesc:aab6182aeae78923eb0db28126f733a45"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP事务的速率  <br /></td></tr>
 <tr class="memitem:a33ceb9e6a3a95a5db59d488671442284" id="r_a33ceb9e6a3a95a5db59d488671442284"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a33ceb9e6a3a95a5db59d488671442284">averageNumOfHttpTransactionsPerFlow</a></td></tr>
+<tr class="memdesc:a33ceb9e6a3a95a5db59d488671442284"><td class="mdescLeft">&#160;</td><td class="mdescRight">每个流的平均HTTP事务数  <br /></td></tr>
 <tr class="memitem:a176ec30b3f0abd733c6f48aa8889448b" id="r_a176ec30b3f0abd733c6f48aa8889448b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a176ec30b3f0abd733c6f48aa8889448b">numOfHttpPackets</a></td></tr>
+<tr class="memdesc:a176ec30b3f0abd733c6f48aa8889448b"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP包的总数  <br /></td></tr>
 <tr class="memitem:ac516ff1be5c60bf6d39a86342e7f7c6e" id="r_ac516ff1be5c60bf6d39a86342e7f7c6e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_rate.html">Rate</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac516ff1be5c60bf6d39a86342e7f7c6e">httpPacketRate</a></td></tr>
+<tr class="memdesc:ac516ff1be5c60bf6d39a86342e7f7c6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP包的速率  <br /></td></tr>
 <tr class="memitem:af49ee1bc1e2595f52e5225c359bd7594" id="r_af49ee1bc1e2595f52e5225c359bd7594"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af49ee1bc1e2595f52e5225c359bd7594">averageNumOfPacketsPerFlow</a></td></tr>
+<tr class="memdesc:af49ee1bc1e2595f52e5225c359bd7594"><td class="mdescLeft">&#160;</td><td class="mdescRight">每个流的平均HTTP包数  <br /></td></tr>
 <tr class="memitem:a6abb50fc3ca51d8b1a8b74d1a9912f35" id="r_a6abb50fc3ca51d8b1a8b74d1a9912f35"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6abb50fc3ca51d8b1a8b74d1a9912f35">amountOfHttpTraffic</a></td></tr>
+<tr class="memdesc:a6abb50fc3ca51d8b1a8b74d1a9912f35"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP流量总字节数  <br /></td></tr>
 <tr class="memitem:a27fb898edf3ab87b375895f4a52be42e" id="r_a27fb898edf3ab87b375895f4a52be42e"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a27fb898edf3ab87b375895f4a52be42e">averageAmountOfDataPerFlow</a></td></tr>
+<tr class="memdesc:a27fb898edf3ab87b375895f4a52be42e"><td class="mdescLeft">&#160;</td><td class="mdescRight">每个流的平均HTTP流量  <br /></td></tr>
 <tr class="memitem:ab1f970085cdf4a65e9ce3f6da77e3f40" id="r_ab1f970085cdf4a65e9ce3f6da77e3f40"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_rate.html">Rate</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab1f970085cdf4a65e9ce3f6da77e3f40">httpTrafficRate</a></td></tr>
+<tr class="memdesc:ab1f970085cdf4a65e9ce3f6da77e3f40"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP流量速率  <br /></td></tr>
 <tr class="memitem:a494d7947c60ed4d865678bde09dd7d4f" id="r_a494d7947c60ed4d865678bde09dd7d4f"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a494d7947c60ed4d865678bde09dd7d4f">sampleTime</a></td></tr>
+<tr class="memdesc:a494d7947c60ed4d865678bde09dd7d4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">统计收集总时间  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>A struct for collecting general HTTP stats </p>
+<div class="textblock"><p>用于收集HTTP通用统计信息的结构体 </p>
+<p>包含HTTP流数量、事务数量、包数量、流量大小等各种统计指标 </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="aff3bd78bfe3a53ac2e883b5cc456731d" name="aff3bd78bfe3a53ac2e883b5cc456731d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aff3bd78bfe3a53ac2e883b5cc456731d">&#9670;&#160;</a></span>clear()</h2>
@@ -145,6 +164,9 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>清空所有统计数据 </p>
+<p>将所有统计指标重置为初始值 </p>
+
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
@@ -160,6 +182,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>HTTP流量总字节数 </p>
+
 </div>
 </div>
 <a id="a27fb898edf3ab87b375895f4a52be42e" name="a27fb898edf3ab87b375895f4a52be42e"></a>
@@ -173,6 +197,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>每个流的平均HTTP流量 </p>
 
 </div>
 </div>
@@ -188,6 +214,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>每个流的平均HTTP事务数 </p>
+
 </div>
 </div>
 <a id="af49ee1bc1e2595f52e5225c359bd7594" name="af49ee1bc1e2595f52e5225c359bd7594"></a>
@@ -201,6 +229,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>每个流的平均HTTP包数 </p>
 
 </div>
 </div>
@@ -216,6 +246,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>HTTP流的速率 </p>
+
 </div>
 </div>
 <a id="ac516ff1be5c60bf6d39a86342e7f7c6e" name="ac516ff1be5c60bf6d39a86342e7f7c6e"></a>
@@ -229,6 +261,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>HTTP包的速率 </p>
 
 </div>
 </div>
@@ -244,6 +278,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>HTTP流量速率 </p>
+
 </div>
 </div>
 <a id="aab6182aeae78923eb0db28126f733a45" name="aab6182aeae78923eb0db28126f733a45"></a>
@@ -257,6 +293,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>HTTP事务的速率 </p>
 
 </div>
 </div>
@@ -272,6 +310,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>HTTP流的总数 </p>
+
 </div>
 </div>
 <a id="a176ec30b3f0abd733c6f48aa8889448b" name="a176ec30b3f0abd733c6f48aa8889448b"></a>
@@ -285,6 +325,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>HTTP包的总数 </p>
 
 </div>
 </div>
@@ -300,6 +342,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>包含至少一个HTTP管道化事务的HTTP流总数 </p>
+
 </div>
 </div>
 <a id="a79ace6e33e68f0ac196660a69a6bcd38" name="a79ace6e33e68f0ac196660a69a6bcd38"></a>
@@ -314,6 +358,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>HTTP事务的总数 </p>
+
 </div>
 </div>
 <a id="a494d7947c60ed4d865678bde09dd7d4f" name="a494d7947c60ed4d865678bde09dd7d4f"></a>
@@ -327,6 +373,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>统计收集总时间 </p>
 
 </div>
 </div>

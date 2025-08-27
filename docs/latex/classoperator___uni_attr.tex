@@ -2,26 +2,36 @@
 \hypertarget{classoperator___uni_attr}{}\label{classoperator___uni_attr}\index{operator\_UniAttr@{operator\_UniAttr}}
 
 
+处理网络包并提取流级属性的类  
+
+
+
+
 {\ttfamily \#include $<$flow\+Uni\+Attr.\+h$>$}
 
 \doxysubsubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
 void \mbox{\hyperlink{classoperator___uni_attr_aaf9db55b3a6bba13e42383f29c57be6c}{handle\+\_\+packet}} (pcpp\+::\+Packet \texorpdfstring{$\ast$}{*}packet)
-\item 
+\begin{DoxyCompactList}\small\item\em 处理单个网络包 \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classoperator___uni_attr_aca3657db8d439220a243639c7de2bed6}{to\+\_\+csv}} (std\+::ofstream \&output\+File, const std\+::string \&tag)
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 将流数据导出为\+CSV格式 \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Public Attributes}
 \begin{DoxyCompactItemize}
 \item 
 long long \mbox{\hyperlink{classoperator___uni_attr_ac59e6740acb08ee1bf5bc87978f0f275}{packet\+\_\+count}} = 0
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 此操作器处理的总包数 \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Private Attributes}
 \begin{DoxyCompactItemize}
 \item 
 std\+::unordered\+\_\+map$<$ uint32\+\_\+t, \mbox{\hyperlink{structflow_uni_attr}{flow\+Uni\+Attr}} $>$ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\+\_\+\+Flow\+Table}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 将流哈希值映射到流属性的哈希表 \end{DoxyCompactList}\end{DoxyCompactItemize}
 
+
+\doxysubsection{Detailed Description}
+处理网络包并提取流级属性的类 
+
+此类维护网络流的哈希表，处理传入的包以提取和存储每个流的统一属性。 它提供将收集的数据导出为\+CSV格式的功能。 
 
 \label{doc-func-members}
 \Hypertarget{classoperator___uni_attr_doc-func-members}
@@ -32,13 +42,33 @@ std\+::unordered\+\_\+map$<$ uint32\+\_\+t, \mbox{\hyperlink{structflow_uni_attr
 {\footnotesize\ttfamily \label{classoperator___uni_attr_aaf9db55b3a6bba13e42383f29c57be6c} 
 void operator\+\_\+\+Uni\+Attr\+::handle\+\_\+packet (\begin{DoxyParamCaption}\item[{pcpp\+::\+Packet \texorpdfstring{$\ast$}{*}}]{packet}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
-\Hypertarget{classoperator___uni_attr_aca3657db8d439220a243639c7de2bed6}\index{operator\_UniAttr@{operator\_UniAttr}!to\_csv@{to\_csv}}
+
+
+处理单个网络包 
+
+
+\begin{DoxyParams}{Parameters}
+{\em packet} & 要处理的包的指针\\
+\hline
+\end{DoxyParams}
+从包中提取统一属性并更新哈希表中相应的流条目。 如果这是新流的第一个包，则创建新的流条目。 忽略已达到最大包数的流中的包。 \Hypertarget{classoperator___uni_attr_aca3657db8d439220a243639c7de2bed6}\index{operator\_UniAttr@{operator\_UniAttr}!to\_csv@{to\_csv}}
 \index{to\_csv@{to\_csv}!operator\_UniAttr@{operator\_UniAttr}}
 \doxysubsubsection{\texorpdfstring{to\_csv()}{to\_csv()}}
 {\footnotesize\ttfamily \label{classoperator___uni_attr_aca3657db8d439220a243639c7de2bed6} 
 void operator\+\_\+\+Uni\+Attr\+::to\+\_\+csv (\begin{DoxyParamCaption}\item[{std\+::ofstream \&}]{output\+File}{, }\item[{const std\+::string \&}]{tag}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 
+
+将流数据导出为\+CSV格式 
+
+
+\begin{DoxyParams}{Parameters}
+{\em output\+File} & 写入\+CSV数据的输出文件流 \\
+\hline
+{\em tag} & 附加在每行末尾的标签字符串\\
+\hline
+\end{DoxyParams}
+将所有达到最大包数的流导出为\+CSV格式。 每行包含流的五元组，后跟所有属性序列。 仅处理包数 \texorpdfstring{$>$}{>}= MAX\+\_\+\+SIZE\+\_\+\+PAC\+\_\+\+LEN 的流以过滤掉非常短的流。 
 
 \label{doc-variable-members}
 \Hypertarget{classoperator___uni_attr_doc-variable-members}
@@ -49,13 +79,21 @@ void operator\+\_\+\+Uni\+Attr\+::to\+\_\+csv (\begin{DoxyParamCaption}\item[{st
 {\footnotesize\ttfamily \label{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba} 
 std\+::unordered\+\_\+map$<$uint32\+\_\+t, \mbox{\hyperlink{structflow_uni_attr}{flow\+Uni\+Attr}}$>$ operator\+\_\+\+Uni\+Attr\+::m\+\_\+\+Flow\+Table\hspace{0.3cm}{\ttfamily [private]}}
 
-\Hypertarget{classoperator___uni_attr_ac59e6740acb08ee1bf5bc87978f0f275}\index{operator\_UniAttr@{operator\_UniAttr}!packet\_count@{packet\_count}}
+
+
+将流哈希值映射到流属性的哈希表 
+
+使用哈希值作为键来快速定位和更新流统计信息 \Hypertarget{classoperator___uni_attr_ac59e6740acb08ee1bf5bc87978f0f275}\index{operator\_UniAttr@{operator\_UniAttr}!packet\_count@{packet\_count}}
 \index{packet\_count@{packet\_count}!operator\_UniAttr@{operator\_UniAttr}}
 \doxysubsubsection{\texorpdfstring{packet\_count}{packet\_count}}
 {\footnotesize\ttfamily \label{classoperator___uni_attr_ac59e6740acb08ee1bf5bc87978f0f275} 
 long long operator\+\_\+\+Uni\+Attr\+::packet\+\_\+count = 0}
 
 
+
+此操作器处理的总包数 
+
+跟踪所有流中处理的包总数 
 
 The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
 \item 

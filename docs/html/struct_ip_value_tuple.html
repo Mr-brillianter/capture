@@ -28,6 +28,7 @@
   <td id="projectalign">
    <div id="projectname">capture<span id="projectnumber">&#160;1.2.0</span>
    </div>
+   <div id="projectbrief">这是一个基于 PcapPlusPlus、PF_RING 和 ClickHouse 构建的高性能网络流量分析系统，专注于实时流量捕获、解析与存储。</div>
   </td>
  </tr>
  </tbody>
@@ -92,18 +93,30 @@ $(function(){initNavTree('struct_ip_value_tuple.html','','struct_ip_value_tuple-
 </div><!--header-->
 <div class="contents">
 
+<p>用来计算一个IP地址的价值度元组  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="_packet_stats_8h_source.html">PacketStats.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:aac56ee3c15f2d5478bd03eebc9b619e6" id="r_aac56ee3c15f2d5478bd03eebc9b619e6"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aac56ee3c15f2d5478bd03eebc9b619e6">ipValueScore</a></td></tr>
+<tr class="memdesc:aac56ee3c15f2d5478bd03eebc9b619e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">IP价值度分数  <br /></td></tr>
 <tr class="memitem:a205f82525c5a871f7023d92c5851b202" id="r_a205f82525c5a871f7023d92c5851b202"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_packet_stats_8h.html#a2555d2c401eba1b844f1191e826f0453">IpValue</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a205f82525c5a871f7023d92c5851b202">ipValue</a></td></tr>
+<tr class="memdesc:a205f82525c5a871f7023d92c5851b202"><td class="mdescLeft">&#160;</td><td class="mdescRight">IP地址价值度等级  <br /></td></tr>
 <tr class="memitem:a04fd10a080037ffb69fb4b523941d685" id="r_a04fd10a080037ffb69fb4b523941d685"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a04fd10a080037ffb69fb4b523941d685">GB</a></td></tr>
+<tr class="memdesc:a04fd10a080037ffb69fb4b523941d685"><td class="mdescLeft">&#160;</td><td class="mdescRight">数据量（GB）  <br /></td></tr>
 <tr class="memitem:ad2c923945a45471678291afcbb053e6c" id="r_ad2c923945a45471678291afcbb053e6c"><td class="memItemLeft" align="right" valign="top">int64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad2c923945a45471678291afcbb053e6c">packet_count</a></td></tr>
+<tr class="memdesc:ad2c923945a45471678291afcbb053e6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">包数  <br /></td></tr>
 <tr class="memitem:a050fb285f75f4635e5f09865360b9fe6" id="r_a050fb285f75f4635e5f09865360b9fe6"><td class="memItemLeft" align="right" valign="top">std::set&lt; uint32_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a050fb285f75f4635e5f09865360b9fe6">session_ids</a></td></tr>
+<tr class="memdesc:a050fb285f75f4635e5f09865360b9fe6"><td class="mdescLeft">&#160;</td><td class="mdescRight">会话ID集合  <br /></td></tr>
 <tr class="memitem:a96a148da27cc1fecbd40d72e67ec3943" id="r_a96a148da27cc1fecbd40d72e67ec3943"><td class="memItemLeft" align="right" valign="top">int64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a96a148da27cc1fecbd40d72e67ec3943">session_count</a></td></tr>
+<tr class="memdesc:a96a148da27cc1fecbd40d72e67ec3943"><td class="mdescLeft">&#160;</td><td class="mdescRight">通联会话数  <br /></td></tr>
 </table>
-<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>用来计算一个IP地址的价值度元组 </p>
+<p>包含IP地址的各种统计指标，用于评估IP地址的重要性和活跃度 </p>
+</div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="a04fd10a080037ffb69fb4b523941d685" name="a04fd10a080037ffb69fb4b523941d685"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a04fd10a080037ffb69fb4b523941d685">&#9670;&#160;</a></span>GB</h2>
 
@@ -115,6 +128,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>数据量（GB） </p>
 
 </div>
 </div>
@@ -130,6 +145,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>IP地址价值度等级 </p>
+
 </div>
 </div>
 <a id="aac56ee3c15f2d5478bd03eebc9b619e6" name="aac56ee3c15f2d5478bd03eebc9b619e6"></a>
@@ -143,6 +160,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>IP价值度分数 </p>
 
 </div>
 </div>
@@ -158,6 +177,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>包数 </p>
+
 </div>
 </div>
 <a id="a96a148da27cc1fecbd40d72e67ec3943" name="a96a148da27cc1fecbd40d72e67ec3943"></a>
@@ -172,6 +193,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>通联会话数 </p>
+
 </div>
 </div>
 <a id="a050fb285f75f4635e5f09865360b9fe6" name="a050fb285f75f4635e5f09865360b9fe6"></a>
@@ -185,6 +208,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>会话ID集合 </p>
 
 </div>
 </div>

@@ -2,50 +2,62 @@
 \hypertarget{struct_http_general_stats}{}\label{struct_http_general_stats}\index{HttpGeneralStats@{HttpGeneralStats}}
 
 
+用于收集\+HTTP通用统计信息的结构体  
+
+
+
+
 {\ttfamily \#include $<$Http\+Stats\+Collector.\+h$>$}
 
 
 
-Collaboration diagram for Http\+General\+Stats\+:
-% FIG 0
+Collaboration diagram for Http\+General\+Stats\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=226pt]{struct_http_general_stats__coll__graph}
+\end{center}
+\end{figure}
 \doxysubsubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
 void \mbox{\hyperlink{struct_http_general_stats_aff3bd78bfe3a53ac2e883b5cc456731d}{clear}} ()
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 清空所有统计数据 \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Public Attributes}
 \begin{DoxyCompactItemize}
 \item 
 int \mbox{\hyperlink{struct_http_general_stats_a85c11adfe4410a3a6ec0f654db27e788}{num\+Of\+Http\+Flows}}
-\item 
+\begin{DoxyCompactList}\small\item\em HTTP流的总数 \end{DoxyCompactList}\item 
 \mbox{\hyperlink{struct_rate}{Rate}} \mbox{\hyperlink{struct_http_general_stats_a5ed17841985d721e32b6548592f84340}{http\+Flow\+Rate}}
-\item 
+\begin{DoxyCompactList}\small\item\em HTTP流的速率 \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{struct_http_general_stats_a8757d644e495aa974de04612b869727e}{num\+Of\+Http\+Pipelining\+Flows}}
-\item 
+\begin{DoxyCompactList}\small\item\em 包含至少一个\+HTTP管道化事务的\+HTTP流总数 \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{struct_http_general_stats_a79ace6e33e68f0ac196660a69a6bcd38}{num\+Of\+Http\+Transactions}}
-\item 
+\begin{DoxyCompactList}\small\item\em HTTP事务的总数 \end{DoxyCompactList}\item 
 \mbox{\hyperlink{struct_rate}{Rate}} \mbox{\hyperlink{struct_http_general_stats_aab6182aeae78923eb0db28126f733a45}{http\+Transactions\+Rate}}
-\item 
+\begin{DoxyCompactList}\small\item\em HTTP事务的速率 \end{DoxyCompactList}\item 
 double \mbox{\hyperlink{struct_http_general_stats_a33ceb9e6a3a95a5db59d488671442284}{average\+Num\+Of\+Http\+Transactions\+Per\+Flow}}
-\item 
+\begin{DoxyCompactList}\small\item\em 每个流的平均\+HTTP事务数 \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{struct_http_general_stats_a176ec30b3f0abd733c6f48aa8889448b}{num\+Of\+Http\+Packets}}
-\item 
+\begin{DoxyCompactList}\small\item\em HTTP包的总数 \end{DoxyCompactList}\item 
 \mbox{\hyperlink{struct_rate}{Rate}} \mbox{\hyperlink{struct_http_general_stats_ac516ff1be5c60bf6d39a86342e7f7c6e}{http\+Packet\+Rate}}
-\item 
+\begin{DoxyCompactList}\small\item\em HTTP包的速率 \end{DoxyCompactList}\item 
 double \mbox{\hyperlink{struct_http_general_stats_af49ee1bc1e2595f52e5225c359bd7594}{average\+Num\+Of\+Packets\+Per\+Flow}}
-\item 
+\begin{DoxyCompactList}\small\item\em 每个流的平均\+HTTP包数 \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{struct_http_general_stats_a6abb50fc3ca51d8b1a8b74d1a9912f35}{amount\+Of\+Http\+Traffic}}
-\item 
+\begin{DoxyCompactList}\small\item\em HTTP流量总字节数 \end{DoxyCompactList}\item 
 double \mbox{\hyperlink{struct_http_general_stats_a27fb898edf3ab87b375895f4a52be42e}{average\+Amount\+Of\+Data\+Per\+Flow}}
-\item 
+\begin{DoxyCompactList}\small\item\em 每个流的平均\+HTTP流量 \end{DoxyCompactList}\item 
 \mbox{\hyperlink{struct_rate}{Rate}} \mbox{\hyperlink{struct_http_general_stats_ab1f970085cdf4a65e9ce3f6da77e3f40}{http\+Traffic\+Rate}}
-\item 
+\begin{DoxyCompactList}\small\item\em HTTP流量速率 \end{DoxyCompactList}\item 
 double \mbox{\hyperlink{struct_http_general_stats_a494d7947c60ed4d865678bde09dd7d4f}{sample\+Time}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 统计收集总时间 \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
-A struct for collecting general HTTP stats 
+用于收集\+HTTP通用统计信息的结构体 
+
+包含\+HTTP流数量、事务数量、包数量、流量大小等各种统计指标 
 
 \label{doc-func-members}
 \Hypertarget{struct_http_general_stats_doc-func-members}
@@ -58,6 +70,10 @@ void Http\+General\+Stats\+::clear (\begin{DoxyParamCaption}{}{}\end{DoxyParamCa
 
 
 
+清空所有统计数据 
+
+将所有统计指标重置为初始值 
+
 \label{doc-variable-members}
 \Hypertarget{struct_http_general_stats_doc-variable-members}
 \doxysubsection{Member Data Documentation}
@@ -67,11 +83,19 @@ void Http\+General\+Stats\+::clear (\begin{DoxyParamCaption}{}{}\end{DoxyParamCa
 {\footnotesize\ttfamily \label{struct_http_general_stats_a6abb50fc3ca51d8b1a8b74d1a9912f35} 
 int Http\+General\+Stats\+::amount\+Of\+Http\+Traffic}
 
+
+
+HTTP流量总字节数 
+
 \Hypertarget{struct_http_general_stats_a27fb898edf3ab87b375895f4a52be42e}\index{HttpGeneralStats@{HttpGeneralStats}!averageAmountOfDataPerFlow@{averageAmountOfDataPerFlow}}
 \index{averageAmountOfDataPerFlow@{averageAmountOfDataPerFlow}!HttpGeneralStats@{HttpGeneralStats}}
 \doxysubsubsection{\texorpdfstring{averageAmountOfDataPerFlow}{averageAmountOfDataPerFlow}}
 {\footnotesize\ttfamily \label{struct_http_general_stats_a27fb898edf3ab87b375895f4a52be42e} 
 double Http\+General\+Stats\+::average\+Amount\+Of\+Data\+Per\+Flow}
+
+
+
+每个流的平均\+HTTP流量 
 
 \Hypertarget{struct_http_general_stats_a33ceb9e6a3a95a5db59d488671442284}\index{HttpGeneralStats@{HttpGeneralStats}!averageNumOfHttpTransactionsPerFlow@{averageNumOfHttpTransactionsPerFlow}}
 \index{averageNumOfHttpTransactionsPerFlow@{averageNumOfHttpTransactionsPerFlow}!HttpGeneralStats@{HttpGeneralStats}}
@@ -79,11 +103,19 @@ double Http\+General\+Stats\+::average\+Amount\+Of\+Data\+Per\+Flow}
 {\footnotesize\ttfamily \label{struct_http_general_stats_a33ceb9e6a3a95a5db59d488671442284} 
 double Http\+General\+Stats\+::average\+Num\+Of\+Http\+Transactions\+Per\+Flow}
 
+
+
+每个流的平均\+HTTP事务数 
+
 \Hypertarget{struct_http_general_stats_af49ee1bc1e2595f52e5225c359bd7594}\index{HttpGeneralStats@{HttpGeneralStats}!averageNumOfPacketsPerFlow@{averageNumOfPacketsPerFlow}}
 \index{averageNumOfPacketsPerFlow@{averageNumOfPacketsPerFlow}!HttpGeneralStats@{HttpGeneralStats}}
 \doxysubsubsection{\texorpdfstring{averageNumOfPacketsPerFlow}{averageNumOfPacketsPerFlow}}
 {\footnotesize\ttfamily \label{struct_http_general_stats_af49ee1bc1e2595f52e5225c359bd7594} 
 double Http\+General\+Stats\+::average\+Num\+Of\+Packets\+Per\+Flow}
+
+
+
+每个流的平均\+HTTP包数 
 
 \Hypertarget{struct_http_general_stats_a5ed17841985d721e32b6548592f84340}\index{HttpGeneralStats@{HttpGeneralStats}!httpFlowRate@{httpFlowRate}}
 \index{httpFlowRate@{httpFlowRate}!HttpGeneralStats@{HttpGeneralStats}}
@@ -91,11 +123,19 @@ double Http\+General\+Stats\+::average\+Num\+Of\+Packets\+Per\+Flow}
 {\footnotesize\ttfamily \label{struct_http_general_stats_a5ed17841985d721e32b6548592f84340} 
 \mbox{\hyperlink{struct_rate}{Rate}} Http\+General\+Stats\+::http\+Flow\+Rate}
 
+
+
+HTTP流的速率 
+
 \Hypertarget{struct_http_general_stats_ac516ff1be5c60bf6d39a86342e7f7c6e}\index{HttpGeneralStats@{HttpGeneralStats}!httpPacketRate@{httpPacketRate}}
 \index{httpPacketRate@{httpPacketRate}!HttpGeneralStats@{HttpGeneralStats}}
 \doxysubsubsection{\texorpdfstring{httpPacketRate}{httpPacketRate}}
 {\footnotesize\ttfamily \label{struct_http_general_stats_ac516ff1be5c60bf6d39a86342e7f7c6e} 
 \mbox{\hyperlink{struct_rate}{Rate}} Http\+General\+Stats\+::http\+Packet\+Rate}
+
+
+
+HTTP包的速率 
 
 \Hypertarget{struct_http_general_stats_ab1f970085cdf4a65e9ce3f6da77e3f40}\index{HttpGeneralStats@{HttpGeneralStats}!httpTrafficRate@{httpTrafficRate}}
 \index{httpTrafficRate@{httpTrafficRate}!HttpGeneralStats@{HttpGeneralStats}}
@@ -103,11 +143,19 @@ double Http\+General\+Stats\+::average\+Num\+Of\+Packets\+Per\+Flow}
 {\footnotesize\ttfamily \label{struct_http_general_stats_ab1f970085cdf4a65e9ce3f6da77e3f40} 
 \mbox{\hyperlink{struct_rate}{Rate}} Http\+General\+Stats\+::http\+Traffic\+Rate}
 
+
+
+HTTP流量速率 
+
 \Hypertarget{struct_http_general_stats_aab6182aeae78923eb0db28126f733a45}\index{HttpGeneralStats@{HttpGeneralStats}!httpTransactionsRate@{httpTransactionsRate}}
 \index{httpTransactionsRate@{httpTransactionsRate}!HttpGeneralStats@{HttpGeneralStats}}
 \doxysubsubsection{\texorpdfstring{httpTransactionsRate}{httpTransactionsRate}}
 {\footnotesize\ttfamily \label{struct_http_general_stats_aab6182aeae78923eb0db28126f733a45} 
 \mbox{\hyperlink{struct_rate}{Rate}} Http\+General\+Stats\+::http\+Transactions\+Rate}
+
+
+
+HTTP事务的速率 
 
 \Hypertarget{struct_http_general_stats_a85c11adfe4410a3a6ec0f654db27e788}\index{HttpGeneralStats@{HttpGeneralStats}!numOfHttpFlows@{numOfHttpFlows}}
 \index{numOfHttpFlows@{numOfHttpFlows}!HttpGeneralStats@{HttpGeneralStats}}
@@ -115,11 +163,19 @@ double Http\+General\+Stats\+::average\+Num\+Of\+Packets\+Per\+Flow}
 {\footnotesize\ttfamily \label{struct_http_general_stats_a85c11adfe4410a3a6ec0f654db27e788} 
 int Http\+General\+Stats\+::num\+Of\+Http\+Flows}
 
+
+
+HTTP流的总数 
+
 \Hypertarget{struct_http_general_stats_a176ec30b3f0abd733c6f48aa8889448b}\index{HttpGeneralStats@{HttpGeneralStats}!numOfHttpPackets@{numOfHttpPackets}}
 \index{numOfHttpPackets@{numOfHttpPackets}!HttpGeneralStats@{HttpGeneralStats}}
 \doxysubsubsection{\texorpdfstring{numOfHttpPackets}{numOfHttpPackets}}
 {\footnotesize\ttfamily \label{struct_http_general_stats_a176ec30b3f0abd733c6f48aa8889448b} 
 int Http\+General\+Stats\+::num\+Of\+Http\+Packets}
+
+
+
+HTTP包的总数 
 
 \Hypertarget{struct_http_general_stats_a8757d644e495aa974de04612b869727e}\index{HttpGeneralStats@{HttpGeneralStats}!numOfHttpPipeliningFlows@{numOfHttpPipeliningFlows}}
 \index{numOfHttpPipeliningFlows@{numOfHttpPipeliningFlows}!HttpGeneralStats@{HttpGeneralStats}}
@@ -127,17 +183,29 @@ int Http\+General\+Stats\+::num\+Of\+Http\+Packets}
 {\footnotesize\ttfamily \label{struct_http_general_stats_a8757d644e495aa974de04612b869727e} 
 int Http\+General\+Stats\+::num\+Of\+Http\+Pipelining\+Flows}
 
+
+
+包含至少一个\+HTTP管道化事务的\+HTTP流总数 
+
 \Hypertarget{struct_http_general_stats_a79ace6e33e68f0ac196660a69a6bcd38}\index{HttpGeneralStats@{HttpGeneralStats}!numOfHttpTransactions@{numOfHttpTransactions}}
 \index{numOfHttpTransactions@{numOfHttpTransactions}!HttpGeneralStats@{HttpGeneralStats}}
 \doxysubsubsection{\texorpdfstring{numOfHttpTransactions}{numOfHttpTransactions}}
 {\footnotesize\ttfamily \label{struct_http_general_stats_a79ace6e33e68f0ac196660a69a6bcd38} 
 int Http\+General\+Stats\+::num\+Of\+Http\+Transactions}
 
+
+
+HTTP事务的总数 
+
 \Hypertarget{struct_http_general_stats_a494d7947c60ed4d865678bde09dd7d4f}\index{HttpGeneralStats@{HttpGeneralStats}!sampleTime@{sampleTime}}
 \index{sampleTime@{sampleTime}!HttpGeneralStats@{HttpGeneralStats}}
 \doxysubsubsection{\texorpdfstring{sampleTime}{sampleTime}}
 {\footnotesize\ttfamily \label{struct_http_general_stats_a494d7947c60ed4d865678bde09dd7d4f} 
 double Http\+General\+Stats\+::sample\+Time}
+
+
+
+统计收集总时间 
 
 
 

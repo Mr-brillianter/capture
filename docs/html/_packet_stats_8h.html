@@ -28,6 +28,7 @@
   <td id="projectalign">
    <div id="projectname">capture<span id="projectnumber">&#160;1.2.0</span>
    </div>
+   <div id="projectbrief">这是一个基于 PcapPlusPlus、PF_RING 和 ClickHouse 构建的高性能网络流量分析系统，专注于实时流量捕获、解析与存储。</div>
   </td>
  </tr>
  </tbody>
@@ -91,6 +92,9 @@ $(function(){initNavTree('_packet_stats_8h.html','',''); });
   <div class="headertitle"><div class="title">PacketStats.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>网络包统计信息收集器  
+<a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;iostream&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
 <code>#include &lt;thread&gt;</code><br />
@@ -111,12 +115,12 @@ $(function(){initNavTree('_packet_stats_8h.html','',''); });
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for PacketStats.h:</div>
 <div class="dyncontent">
-<div class="center"><!-- SVG 0 --></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="_packet_stats_8h__incl.svg" width="1716" height="262"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><!-- SVG 1 --></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="_packet_stats_8h__dep__incl.svg" width="178" height="112"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="_packet_stats_8h_source.html">Go to the source code of this file.</a></p>
@@ -124,11 +128,14 @@ This graph shows which files directly or indirectly include this file:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:IpValueTuple" id="r_IpValueTuple"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_ip_value_tuple.html">IpValueTuple</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">用来计算一个IP地址的价值度元组  <a href="struct_ip_value_tuple.html#details">More...</a><br /></td></tr>
 <tr class="memitem:PacketStats" id="r_PacketStats"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_packet_stats.html">PacketStats</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">用于收集包统计信息的共享结构体  <a href="struct_packet_stats.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
 <tr class="memitem:a9d0702a3796fad5979c2b6d56fb16333" id="r_a9d0702a3796fad5979c2b6d56fb16333"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9d0702a3796fad5979c2b6d56fb16333">START_SERVER</a>&#160;&#160;&#160;1</td></tr>
+<tr class="memdesc:a9d0702a3796fad5979c2b6d56fb16333"><td class="mdescLeft">&#160;</td><td class="mdescRight">控制是否启用 <a class="el" href="class_hash_table_manager.html" title="维护哈希表的类">HashTableManager</a>  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
@@ -141,12 +148,19 @@ Enumerations</h2></td></tr>
 &#160;&#160;<a class="el" href="#a2555d2c401eba1b844f1191e826f0453a072cda28ee95ba7816dda6daf236b84d">EXTRALOW</a>
 <br />
  }</td></tr>
+<tr class="memdesc:a2555d2c401eba1b844f1191e826f0453"><td class="mdescLeft">&#160;</td><td class="mdescRight">IP地址价值度枚举  <a href="#a2555d2c401eba1b844f1191e826f0453">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:aa4d3573ec03dd825ea9bc8b064615f20" id="r_aa4d3573ec03dd825ea9bc8b064615f20"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa4d3573ec03dd825ea9bc8b064615f20">ipValueToString</a> (<a class="el" href="#a2555d2c401eba1b844f1191e826f0453">IpValue</a> value)</td></tr>
+<tr class="memdesc:aa4d3573ec03dd825ea9bc8b064615f20"><td class="mdescLeft">&#160;</td><td class="mdescRight">将枚举值转换为字符串  <br /></td></tr>
 </table>
-<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>网络包统计信息收集器 </p>
+<p>此文件定义了用于收集和分析网络包统计信息的结构和枚举， 包括IP价值度评估、协议统计、流量分析等功能。 </p><dl class="section author"><dt>Author</dt><dd>网络流量分析团队 </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2024 </dd></dl>
+<dl class="section version"><dt>Version</dt><dd>1.0 </dd></dl>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
 <a id="a9d0702a3796fad5979c2b6d56fb16333" name="a9d0702a3796fad5979c2b6d56fb16333"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9d0702a3796fad5979c2b6d56fb16333">&#9670;&#160;</a></span>START_SERVER</h2>
 
@@ -158,6 +172,9 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>控制是否启用 <a class="el" href="class_hash_table_manager.html" title="维护哈希表的类">HashTableManager</a> </p>
+<p>编译时开关，用于控制是否包含哈希表管理器功能 </p>
 
 </div>
 </div>
@@ -173,12 +190,20 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>IP地址价值度枚举 </p>
+<p>定义IP地址的价值等级，用于网络流量分析中的重要性评估 </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a2555d2c401eba1b844f1191e826f0453ae5e238124a48b3205f955c1b1d918963" name="a2555d2c401eba1b844f1191e826f0453ae5e238124a48b3205f955c1b1d918963"></a>EXTRAHIGH&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="a2555d2c401eba1b844f1191e826f0453a0c3a1dacf94061154b3ee354359c5893" name="a2555d2c401eba1b844f1191e826f0453a0c3a1dacf94061154b3ee354359c5893"></a>HIGH&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="a2555d2c401eba1b844f1191e826f0453a5340ec7ecef6cc3886684a3bd3450d64" name="a2555d2c401eba1b844f1191e826f0453a5340ec7ecef6cc3886684a3bd3450d64"></a>MEDIUM&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="a2555d2c401eba1b844f1191e826f0453a6a226f4143ca3b18999551694cdb72a8" name="a2555d2c401eba1b844f1191e826f0453a6a226f4143ca3b18999551694cdb72a8"></a>LOW&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="a2555d2c401eba1b844f1191e826f0453a072cda28ee95ba7816dda6daf236b84d" name="a2555d2c401eba1b844f1191e826f0453a072cda28ee95ba7816dda6daf236b84d"></a>EXTRALOW&#160;</td><td class="fielddoc"></td></tr>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a2555d2c401eba1b844f1191e826f0453ae5e238124a48b3205f955c1b1d918963" name="a2555d2c401eba1b844f1191e826f0453ae5e238124a48b3205f955c1b1d918963"></a>EXTRAHIGH&#160;</td><td class="fielddoc"><p>很高价值 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a2555d2c401eba1b844f1191e826f0453a0c3a1dacf94061154b3ee354359c5893" name="a2555d2c401eba1b844f1191e826f0453a0c3a1dacf94061154b3ee354359c5893"></a>HIGH&#160;</td><td class="fielddoc"><p>较高价值 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a2555d2c401eba1b844f1191e826f0453a5340ec7ecef6cc3886684a3bd3450d64" name="a2555d2c401eba1b844f1191e826f0453a5340ec7ecef6cc3886684a3bd3450d64"></a>MEDIUM&#160;</td><td class="fielddoc"><p>中等价值 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a2555d2c401eba1b844f1191e826f0453a6a226f4143ca3b18999551694cdb72a8" name="a2555d2c401eba1b844f1191e826f0453a6a226f4143ca3b18999551694cdb72a8"></a>LOW&#160;</td><td class="fielddoc"><p>较低价值 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a2555d2c401eba1b844f1191e826f0453a072cda28ee95ba7816dda6daf236b84d" name="a2555d2c401eba1b844f1191e826f0453a072cda28ee95ba7816dda6daf236b84d"></a>EXTRALOW&#160;</td><td class="fielddoc"><p>很低价值 </p>
+</td></tr>
 </table>
 
 </div>
@@ -198,6 +223,16 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>将枚举值转换为字符串 </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>IP价值度枚举值 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>对应的中文字符串描述</dd></dl>
+<p>提供IP价值度枚举到中文字符串的转换功能 </p>
 
 </div>
 </div>

@@ -1,3 +1,13 @@
+/**
+ * @file SocketServer.h
+ * @brief TCP套接字服务器类
+ * @details 此文件定义了一个TCP套接字服务器类，用于与Python客户端进行通信。
+ *          提供连接管理、数据发送接收、自动重连等功能。
+ * @author 网络流量分析团队
+ * @date 2024
+ * @version 1.0
+ */
+
 #include <iostream>
 #include <cstring>
 #include <sys/socket.h>
@@ -5,25 +15,62 @@
 #include <unistd.h>
 #include <sys/ioctl.h>
 
+/**
+ * @def PORT
+ * @brief 服务器监听端口号
+ * @details 默认监听8888端口
+ */
 #define PORT 8888
+
+/**
+ * @def BUFFER_SIZE
+ * @brief 缓冲区大小
+ * @details 用于接收数据的缓冲区大小，单位为字节
+ */
 #define BUFFER_SIZE 1024
+
+/**
+ * @def MAX_RETRY_ATTEMPTS
+ * @brief 最大重试次数
+ * @details 当发送失败时的最大重试次数
+ */
 #define MAX_RETRY_ATTEMPTS 3
+
+/**
+ * @def RETRY_DELAY_MS
+ * @brief 重试延迟时间
+ * @details 重试之间的延迟时间，单位为毫秒
+ */
 #define RETRY_DELAY_MS 1000
 
+/**
+ * @class SocketServer
+ * @brief TCP套接字服务器类
+ * @details 提供TCP服务器功能，包括初始化、连接管理、数据传输等。
+ *          支持自动重连和错误处理机制。
+ */
 class SocketServer {
 private:
-    int server_fd;
-    int new_socket;
-    struct sockaddr_in address;
-    int addrlen;
-    int is_connect;
+    int server_fd;              /**< @brief 服务器套接字文件描述符 */
+    int new_socket;             /**< @brief 客户端连接套接字文件描述符 */
+    struct sockaddr_in address; /**< @brief 服务器地址结构 */
+    int addrlen;                /**< @brief 地址结构长度 */
+    int is_connect;             /**< @brief 连接状态标志 */
 
 public:
+    /**
+     * @brief 构造函数
+     * @details 初始化套接字服务器的各种参数和状态
+     */
     SocketServer() : server_fd(-1), new_socket(-1), addrlen(sizeof(address)),is_connect(0) {
         memset(&address, 0, sizeof(address));
     }
 
-    // 初始化服务器
+    /**
+     * @brief 初始化服务器
+     * @return 成功返回true，失败返回false
+     * @details 创建套接字、设置选项、绑定地址端口、开始监听
+     */
     bool init() {
         int opt = 1;
         std::cout << "开始初始化服务器..." << std::endl;
@@ -62,7 +109,11 @@ public:
         return true;
     }
 
-    // 接受连接（阻塞等待）
+    /**
+     * @brief 接受客户端连接（阻塞等待）
+     * @return 成功返回true，失败返回false
+     * @details 阻塞等待客户端连接，成功后更新连接状态
+     */
     bool accept_connection() {
         if ((new_socket = accept(server_fd, (struct sockaddr *)&address, (socklen_t*)&addrlen)) < 0) {
             std::cerr << "接受连接失败: " << strerror(errno) << std::endl;
@@ -73,12 +124,22 @@ public:
         return true;
     }
 
-    // 接收消息
+    /**
+     * @brief 接收消息
+     * @param buffer 接收缓冲区
+     * @param buffer_size 缓冲区大小
+     * @return 接收到的字节数，失败返回-1
+     * @details 从客户端接收数据到指定缓冲区
+     */
     ssize_t receive(char *buffer, size_t buffer_size) {
         return recv(new_socket, buffer, buffer_size, 0);
     }
 
-    // 重新连接
+    /**
+     * @brief 重新连接
+     * @return 成功返回true，失败返回false
+     * @details 关闭现有连接并重新等待客户端连接
+     */
     bool reconnect() {
         // 关闭现有连接
         if (new_socket != -1) {
@@ -92,7 +153,12 @@ public:
         return accept_connection();
     }
 
-    // 发送消息（带重试）
+    /**
+     * @brief 发送消息（带重试机制）
+     * @param message 要发送的消息
+     * @return 发送的字节数，失败返回-1
+     * @details 向客户端发送字符串消息，支持自动重连和重试
+     */
     ssize_t send(const char *message) {
         size_t len = strlen(message);
         int retry_count = 0;
@@ -122,7 +188,12 @@ public:
         return -1;
     }
 
-    // 发送 std::vector<uint32_t> 数据（带重试）
+    /**
+     * @brief 发送uint32_t向量数据（带重试机制）
+     * @param data 要发送的uint32_t向量
+     * @return 成功返回true，失败返回false
+     * @details 先发送数据大小，再发送数据内容。支持自动重连和重试机制。
+     */
     bool send_vector(const std::vector<uint32_t>& data) {
         size_t size = data.size();
         int retry_count = 0;
@@ -179,7 +250,10 @@ public:
         return false;
     }
 
-    // 关闭连接
+    /**
+     * @brief 关闭连接
+     * @details 等待所有数据发送完成后关闭客户端和服务器套接字
+     */
     void close() {
         if (new_socket != -1) {
             // 等待所有数据发送完成
@@ -201,31 +275,11 @@ public:
         std::cout << "Connection closed" << std::endl;
     }
 
+    /**
+     * @brief 析构函数
+     * @details 自动关闭所有连接
+     */
     ~SocketServer() {
-        // 自动关闭连接
         close();
     }
 };
-
-
-
-// int main() {
-//     SocketServer server;
-//     if (!server.init()) {
-//         return 1;
-//     }
-//     if (!server.accept_connection()) {
-//         return 1;
-//     }
-//     char buffer[BUFFER_SIZE] = {0};
-//     // 接收消息
-//     ssize_t bytes_received = server.receive(buffer, BUFFER_SIZE);
-//     if (bytes_received > 0) {
-//         std::cout << "Received from client: " << buffer << std::endl;
-//     }
-//     // 发送消息
-//     const char *response = "Hello from C++ server!";
-//     server.send(response);
-//     return 0;
-// }
-    

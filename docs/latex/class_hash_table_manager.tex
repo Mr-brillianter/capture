@@ -2,61 +2,76 @@
 \hypertarget{class_hash_table_manager}{}\label{class_hash_table_manager}\index{HashTableManager@{HashTableManager}}
 
 
+维护哈希表的类  
+
+
+
+
 {\ttfamily \#include $<$Hash\+Table\+Manager.\+h$>$}
 
 
 
-Collaboration diagram for Hash\+Table\+Manager\+:
-% FIG 0
+Collaboration diagram for Hash\+Table\+Manager\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=180pt]{class_hash_table_manager__coll__graph}
+\end{center}
+\end{figure}
 \doxysubsubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
 \mbox{\hyperlink{class_hash_table_manager_a9c324854dce8cfabf6f34cb5d2401db2}{Hash\+Table\+Manager}} ()
-\item 
+\begin{DoxyCompactList}\small\item\em 构造函数 \end{DoxyCompactList}\item 
 \mbox{\hyperlink{class_hash_table_manager_af3a2995fca94774297bbdb92ff254e98}{\texorpdfstring{$\sim$}{\string~}\+Hash\+Table\+Manager}} ()
-\item 
+\begin{DoxyCompactList}\small\item\em 析构函数 \end{DoxyCompactList}\item 
 long long \mbox{\hyperlink{class_hash_table_manager_a43838c0e01799b6ebc1ac59395f3ae48}{update\+Packet\+Count}} (uint32\+\_\+t hash\+Val)
-\item 
+\begin{DoxyCompactList}\small\item\em 更新指定哈希值的包数 \end{DoxyCompactList}\item 
 std\+::vector$<$ uint32\+\_\+t $>$ \mbox{\hyperlink{class_hash_table_manager_a37b534e0433967feb3e0dda7d3b93f99}{get\+Hashes\+To\+Infer}} ()
-\item 
+\begin{DoxyCompactList}\small\item\em 获取待推理的哈希值 \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{class_hash_table_manager_a5bac21d8f7aff4403d46ed18b7a3efdc}{mark\+As\+Inferred}} (uint32\+\_\+t hash\+Val)
-\item 
+\begin{DoxyCompactList}\small\item\em 标记某个哈希值为已推理 \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{class_hash_table_manager_aef216a59389e0c6c9217b1e3d8c8dc2c}{talk\+\_\+to\+\_\+python}} ()
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 与\+Python推理客户端通信 \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Private Member Functions}
 \begin{DoxyCompactItemize}
 \item 
 void \mbox{\hyperlink{class_hash_table_manager_ad9faa58bef14cc6559a254bf956eecac}{log}} (\mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9}{Log\+Level}} level, const std\+::string \&message)
-\item 
+\begin{DoxyCompactList}\small\item\em 记录日志 \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{class_hash_table_manager_ab3db2e38172a622b14e1ae07820a25bc}{server\+\_\+routine}} ()
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 服务器线程函数 \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Private Attributes}
 \begin{DoxyCompactItemize}
 \item 
 std\+::unordered\+\_\+map$<$ uint32\+\_\+t, \mbox{\hyperlink{struct_hash_entry}{Hash\+Entry}} $>$ \mbox{\hyperlink{class_hash_table_manager_a42203b2adc0564d37aa2d3663e7724ad}{hash\+Table}}
-\item 
+\begin{DoxyCompactList}\small\item\em 存储哈希表数据 \end{DoxyCompactList}\item 
 std\+::queue$<$ uint32\+\_\+t $>$ \mbox{\hyperlink{class_hash_table_manager_a6787c7939a146446c0ac445b14fe27ae}{inference\+Queue}}
-\item 
+\begin{DoxyCompactList}\small\item\em 待推理队列 \end{DoxyCompactList}\item 
 \mbox{\hyperlink{class_socket_server}{Socket\+Server}} \mbox{\hyperlink{class_hash_table_manager_a65fab0f3d0a96ea7fd9c8fcc8c63ac8b}{server}}
-\item 
+\begin{DoxyCompactList}\small\item\em 用于\+Python客户端通信的套接字服务器 \end{DoxyCompactList}\item 
 std\+::thread \mbox{\hyperlink{class_hash_table_manager_afd4794438e81f15d534ca27933afa3af}{server\+\_\+thread}}
-\item 
+\begin{DoxyCompactList}\small\item\em 服务器线程 \end{DoxyCompactList}\item 
 std\+::atomic$<$ bool $>$ \mbox{\hyperlink{class_hash_table_manager_a0e63d432b09aa66a96a2438d4500a898}{running}}
-\item 
+\begin{DoxyCompactList}\small\item\em 控制服务器线程运行 \end{DoxyCompactList}\item 
 std\+::mutex \mbox{\hyperlink{class_hash_table_manager_ae9617aaed01aec1a75b8b898dfc80ec0}{hash\+Table\+\_\+mutex}}
-\item 
+\begin{DoxyCompactList}\small\item\em 保护哈希表的互斥锁 \end{DoxyCompactList}\item 
 std\+::mutex \mbox{\hyperlink{class_hash_table_manager_af8456f27f7a28127ab5d71ca060927f6}{queue\+\_\+mutex}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 保护待推理队列的互斥锁 \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Static Private Attributes}
 \begin{DoxyCompactItemize}
 \item 
 static constexpr size\+\_\+t \mbox{\hyperlink{class_hash_table_manager_adbb9439b82b434537ae72a0d8f8c6322}{MAX\+\_\+\+HASH\+\_\+\+TABLE\+\_\+\+SIZE}} = 1000000
-\item 
+\begin{DoxyCompactList}\small\item\em 哈希表最大容量 \end{DoxyCompactList}\item 
 static constexpr int \mbox{\hyperlink{class_hash_table_manager_a9e4dd90e8d94c5c1e6c38b64edac7f0e}{RECONNECT\+\_\+\+DELAY\+\_\+\+MS}} = 5000
-\item 
+\begin{DoxyCompactList}\small\item\em 重连延迟（毫秒） \end{DoxyCompactList}\item 
 static constexpr int \mbox{\hyperlink{class_hash_table_manager_a84803818e42f68c3b56b52900f095414}{PACKET\+\_\+\+THRESHOLD}} = 100
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 包数阈值 \end{DoxyCompactList}\end{DoxyCompactItemize}
 
+
+\doxysubsection{Detailed Description}
+维护哈希表的类 
+
+此类维护网络流的哈希表，跟踪包数，管理准备推理的流队列， 并通过套接字连接与\+Python推理客户端通信。它运行后台服务器线程 来处理客户端连接和定期数据传输。 
 
 \label{doc-constructors}
 \Hypertarget{class_hash_table_manager_doc-constructors}
@@ -67,13 +82,21 @@ static constexpr int \mbox{\hyperlink{class_hash_table_manager_a84803818e42f68c3
 {\footnotesize\ttfamily \label{class_hash_table_manager_a9c324854dce8cfabf6f34cb5d2401db2} 
 Hash\+Table\+Manager\+::\+Hash\+Table\+Manager (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
-\Hypertarget{class_hash_table_manager_af3a2995fca94774297bbdb92ff254e98}\index{HashTableManager@{HashTableManager}!````~HashTableManager@{\texorpdfstring{$\sim$}{\string~}HashTableManager}}
+
+
+构造函数 
+
+初始化哈希表管理器并启动后台服务器线程 \Hypertarget{class_hash_table_manager_af3a2995fca94774297bbdb92ff254e98}\index{HashTableManager@{HashTableManager}!````~HashTableManager@{\texorpdfstring{$\sim$}{\string~}HashTableManager}}
 \index{````~HashTableManager@{\texorpdfstring{$\sim$}{\string~}HashTableManager}!HashTableManager@{HashTableManager}}
 \doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}HashTableManager()}{\string~HashTableManager()}}
 {\footnotesize\ttfamily \label{class_hash_table_manager_af3a2995fca94774297bbdb92ff254e98} 
 Hash\+Table\+Manager\+::\texorpdfstring{$\sim$}{\string~}\+Hash\+Table\+Manager (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 
+
+析构函数 
+
+停止服务器线程并关闭 socket，使 accept 能被中断 
 
 \label{doc-func-members}
 \Hypertarget{class_hash_table_manager_doc-func-members}
@@ -84,30 +107,75 @@ Hash\+Table\+Manager\+::\texorpdfstring{$\sim$}{\string~}\+Hash\+Table\+Manager 
 {\footnotesize\ttfamily \label{class_hash_table_manager_a37b534e0433967feb3e0dda7d3b93f99} 
 std\+::vector$<$ uint32\+\_\+t $>$ Hash\+Table\+Manager\+::get\+Hashes\+To\+Infer (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
-\Hypertarget{class_hash_table_manager_ad9faa58bef14cc6559a254bf956eecac}\index{HashTableManager@{HashTableManager}!log@{log}}
+
+
+获取待推理的哈希值 
+
+\begin{DoxyReturn}{Returns}
+准备推理的哈希值向量（最多\+MAX\+\_\+\+SEND\+\_\+\+ONCE个条目）
+\end{DoxyReturn}
+从推理队列中检索最多\+MAX\+\_\+\+SEND\+\_\+\+ONCE个哈希值。 线程安全操作，从队列中移除条目。 \Hypertarget{class_hash_table_manager_ad9faa58bef14cc6559a254bf956eecac}\index{HashTableManager@{HashTableManager}!log@{log}}
 \index{log@{log}!HashTableManager@{HashTableManager}}
 \doxysubsubsection{\texorpdfstring{log()}{log()}}
 {\footnotesize\ttfamily \label{class_hash_table_manager_ad9faa58bef14cc6559a254bf956eecac} 
 void Hash\+Table\+Manager\+::log (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9}{Log\+Level}}}]{level}{, }\item[{const std\+::string \&}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
 
-\Hypertarget{class_hash_table_manager_a5bac21d8f7aff4403d46ed18b7a3efdc}\index{HashTableManager@{HashTableManager}!markAsInferred@{markAsInferred}}
+
+
+记录日志 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & 日志消息的严重程度级别 \\
+\hline
+{\em message} & 要记录的消息内容\\
+\hline
+\end{DoxyParams}
+格式化并输出带有时间戳和级别信息的日志消息 \Hypertarget{class_hash_table_manager_a5bac21d8f7aff4403d46ed18b7a3efdc}\index{HashTableManager@{HashTableManager}!markAsInferred@{markAsInferred}}
 \index{markAsInferred@{markAsInferred}!HashTableManager@{HashTableManager}}
 \doxysubsubsection{\texorpdfstring{markAsInferred()}{markAsInferred()}}
 {\footnotesize\ttfamily \label{class_hash_table_manager_a5bac21d8f7aff4403d46ed18b7a3efdc} 
 void Hash\+Table\+Manager\+::mark\+As\+Inferred (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{hash\+Val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
-\Hypertarget{class_hash_table_manager_ab3db2e38172a622b14e1ae07820a25bc}\index{HashTableManager@{HashTableManager}!server\_routine@{server\_routine}}
+
+
+标记某个哈希值为已推理 
+
+
+\begin{DoxyParams}{Parameters}
+{\em hash\+Val} & 要标记为已推理的哈希值\\
+\hline
+\end{DoxyParams}
+设置指定流的推理标志，防止其再次被添加到推理队列 \Hypertarget{class_hash_table_manager_ab3db2e38172a622b14e1ae07820a25bc}\index{HashTableManager@{HashTableManager}!server\_routine@{server\_routine}}
 \index{server\_routine@{server\_routine}!HashTableManager@{HashTableManager}}
 \doxysubsubsection{\texorpdfstring{server\_routine()}{server\_routine()}}
 {\footnotesize\ttfamily \label{class_hash_table_manager_ab3db2e38172a622b14e1ae07820a25bc} 
 void Hash\+Table\+Manager\+::server\+\_\+routine (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
 
+
+
+服务器线程函数 
+
+初始化套接字服务器，等待\+Python客户端连接， 并定期向连接的客户端发送推理数据。处理连接失败并尝试重连。 
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::runtime\+\_\+error} & 如果服务器初始化失败 \\
+\hline
+\end{DoxyExceptions}
 \Hypertarget{class_hash_table_manager_aef216a59389e0c6c9217b1e3d8c8dc2c}\index{HashTableManager@{HashTableManager}!talk\_to\_python@{talk\_to\_python}}
 \index{talk\_to\_python@{talk\_to\_python}!HashTableManager@{HashTableManager}}
 \doxysubsubsection{\texorpdfstring{talk\_to\_python()}{talk\_to\_python()}}
 {\footnotesize\ttfamily \label{class_hash_table_manager_aef216a59389e0c6c9217b1e3d8c8dc2c} 
 void Hash\+Table\+Manager\+::talk\+\_\+to\+\_\+python (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
+
+
+与\+Python推理客户端通信 
+
+检索准备推理的哈希值并将其发送到连接的\+Python客户端。 将成功发送的哈希值标记为已推理。 
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::runtime\+\_\+error} & 如果与\+Python客户端通信失败 \\
+\hline
+\end{DoxyExceptions}
 \Hypertarget{class_hash_table_manager_a43838c0e01799b6ebc1ac59395f3ae48}\index{HashTableManager@{HashTableManager}!updatePacketCount@{updatePacketCount}}
 \index{updatePacketCount@{updatePacketCount}!HashTableManager@{HashTableManager}}
 \doxysubsubsection{\texorpdfstring{updatePacketCount()}{updatePacketCount()}}
@@ -115,6 +183,18 @@ void Hash\+Table\+Manager\+::talk\+\_\+to\+\_\+python (\begin{DoxyParamCaption}{
 long long Hash\+Table\+Manager\+::update\+Packet\+Count (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{hash\+Val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 
+
+更新指定哈希值的包数 
+
+
+\begin{DoxyParams}{Parameters}
+{\em hash\+Val} & 网络流的哈希值 \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+哈希表中当前的会话数（流数）
+\end{DoxyReturn}
+增加给定流的包数。如果流达到包数阈值且尚未被推理， 将其添加到推理队列。为之前未见过的流创建新条目。 
 
 \label{doc-variable-members}
 \Hypertarget{class_hash_table_manager_doc-variable-members}
@@ -125,11 +205,19 @@ long long Hash\+Table\+Manager\+::update\+Packet\+Count (\begin{DoxyParamCaption
 {\footnotesize\ttfamily \label{class_hash_table_manager_a42203b2adc0564d37aa2d3663e7724ad} 
 std\+::unordered\+\_\+map$<$uint32\+\_\+t, \mbox{\hyperlink{struct_hash_entry}{Hash\+Entry}}$>$ Hash\+Table\+Manager\+::hash\+Table\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+存储哈希表数据 
+
 \Hypertarget{class_hash_table_manager_ae9617aaed01aec1a75b8b898dfc80ec0}\index{HashTableManager@{HashTableManager}!hashTable\_mutex@{hashTable\_mutex}}
 \index{hashTable\_mutex@{hashTable\_mutex}!HashTableManager@{HashTableManager}}
 \doxysubsubsection{\texorpdfstring{hashTable\_mutex}{hashTable\_mutex}}
 {\footnotesize\ttfamily \label{class_hash_table_manager_ae9617aaed01aec1a75b8b898dfc80ec0} 
 std\+::mutex Hash\+Table\+Manager\+::hash\+Table\+\_\+mutex\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+保护哈希表的互斥锁 
 
 \Hypertarget{class_hash_table_manager_a6787c7939a146446c0ac445b14fe27ae}\index{HashTableManager@{HashTableManager}!inferenceQueue@{inferenceQueue}}
 \index{inferenceQueue@{inferenceQueue}!HashTableManager@{HashTableManager}}
@@ -137,11 +225,19 @@ std\+::mutex Hash\+Table\+Manager\+::hash\+Table\+\_\+mutex\hspace{0.3cm}{\ttfam
 {\footnotesize\ttfamily \label{class_hash_table_manager_a6787c7939a146446c0ac445b14fe27ae} 
 std\+::queue$<$uint32\+\_\+t$>$ Hash\+Table\+Manager\+::inference\+Queue\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+待推理队列 
+
 \Hypertarget{class_hash_table_manager_adbb9439b82b434537ae72a0d8f8c6322}\index{HashTableManager@{HashTableManager}!MAX\_HASH\_TABLE\_SIZE@{MAX\_HASH\_TABLE\_SIZE}}
 \index{MAX\_HASH\_TABLE\_SIZE@{MAX\_HASH\_TABLE\_SIZE}!HashTableManager@{HashTableManager}}
 \doxysubsubsection{\texorpdfstring{MAX\_HASH\_TABLE\_SIZE}{MAX\_HASH\_TABLE\_SIZE}}
 {\footnotesize\ttfamily \label{class_hash_table_manager_adbb9439b82b434537ae72a0d8f8c6322} 
 size\+\_\+t Hash\+Table\+Manager\+::\+MAX\+\_\+\+HASH\+\_\+\+TABLE\+\_\+\+SIZE = 1000000\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}, {\ttfamily [private]}}
+
+
+
+哈希表最大容量 
 
 \Hypertarget{class_hash_table_manager_a84803818e42f68c3b56b52900f095414}\index{HashTableManager@{HashTableManager}!PACKET\_THRESHOLD@{PACKET\_THRESHOLD}}
 \index{PACKET\_THRESHOLD@{PACKET\_THRESHOLD}!HashTableManager@{HashTableManager}}
@@ -149,11 +245,19 @@ size\+\_\+t Hash\+Table\+Manager\+::\+MAX\+\_\+\+HASH\+\_\+\+TABLE\+\_\+\+SIZE =
 {\footnotesize\ttfamily \label{class_hash_table_manager_a84803818e42f68c3b56b52900f095414} 
 int Hash\+Table\+Manager\+::\+PACKET\+\_\+\+THRESHOLD = 100\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}, {\ttfamily [private]}}
 
+
+
+包数阈值 
+
 \Hypertarget{class_hash_table_manager_af8456f27f7a28127ab5d71ca060927f6}\index{HashTableManager@{HashTableManager}!queue\_mutex@{queue\_mutex}}
 \index{queue\_mutex@{queue\_mutex}!HashTableManager@{HashTableManager}}
 \doxysubsubsection{\texorpdfstring{queue\_mutex}{queue\_mutex}}
 {\footnotesize\ttfamily \label{class_hash_table_manager_af8456f27f7a28127ab5d71ca060927f6} 
 std\+::mutex Hash\+Table\+Manager\+::queue\+\_\+mutex\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+保护待推理队列的互斥锁 
 
 \Hypertarget{class_hash_table_manager_a9e4dd90e8d94c5c1e6c38b64edac7f0e}\index{HashTableManager@{HashTableManager}!RECONNECT\_DELAY\_MS@{RECONNECT\_DELAY\_MS}}
 \index{RECONNECT\_DELAY\_MS@{RECONNECT\_DELAY\_MS}!HashTableManager@{HashTableManager}}
@@ -161,11 +265,19 @@ std\+::mutex Hash\+Table\+Manager\+::queue\+\_\+mutex\hspace{0.3cm}{\ttfamily [p
 {\footnotesize\ttfamily \label{class_hash_table_manager_a9e4dd90e8d94c5c1e6c38b64edac7f0e} 
 int Hash\+Table\+Manager\+::\+RECONNECT\+\_\+\+DELAY\+\_\+\+MS = 5000\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}, {\ttfamily [private]}}
 
+
+
+重连延迟（毫秒） 
+
 \Hypertarget{class_hash_table_manager_a0e63d432b09aa66a96a2438d4500a898}\index{HashTableManager@{HashTableManager}!running@{running}}
 \index{running@{running}!HashTableManager@{HashTableManager}}
 \doxysubsubsection{\texorpdfstring{running}{running}}
 {\footnotesize\ttfamily \label{class_hash_table_manager_a0e63d432b09aa66a96a2438d4500a898} 
 std\+::atomic$<$bool$>$ Hash\+Table\+Manager\+::running\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+控制服务器线程运行 
 
 \Hypertarget{class_hash_table_manager_a65fab0f3d0a96ea7fd9c8fcc8c63ac8b}\index{HashTableManager@{HashTableManager}!server@{server}}
 \index{server@{server}!HashTableManager@{HashTableManager}}
@@ -173,11 +285,19 @@ std\+::atomic$<$bool$>$ Hash\+Table\+Manager\+::running\hspace{0.3cm}{\ttfamily 
 {\footnotesize\ttfamily \label{class_hash_table_manager_a65fab0f3d0a96ea7fd9c8fcc8c63ac8b} 
 \mbox{\hyperlink{class_socket_server}{Socket\+Server}} Hash\+Table\+Manager\+::server\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+用于\+Python客户端通信的套接字服务器 
+
 \Hypertarget{class_hash_table_manager_afd4794438e81f15d534ca27933afa3af}\index{HashTableManager@{HashTableManager}!server\_thread@{server\_thread}}
 \index{server\_thread@{server\_thread}!HashTableManager@{HashTableManager}}
 \doxysubsubsection{\texorpdfstring{server\_thread}{server\_thread}}
 {\footnotesize\ttfamily \label{class_hash_table_manager_afd4794438e81f15d534ca27933afa3af} 
 std\+::thread Hash\+Table\+Manager\+::server\+\_\+thread\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+服务器线程 
 
 
 

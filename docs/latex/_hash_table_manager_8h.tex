@@ -1,5 +1,10 @@
 \doxysection{headers/\+Hash\+Table\+Manager.h File Reference}
 \hypertarget{_hash_table_manager_8h}{}\label{_hash_table_manager_8h}\index{headers/HashTableManager.h@{headers/HashTableManager.h}}
+
+
+网络流推理跟踪的哈希表管理器  
+
+
 {\ttfamily \#include $<$iostream$>$}\newline
 {\ttfamily \#include $<$unordered\+\_\+map$>$}\newline
 {\ttfamily \#include $<$vector$>$}\newline
@@ -7,22 +12,32 @@
 {\ttfamily \#include $<$chrono$>$}\newline
 {\ttfamily \#include $<$sstream$>$}\newline
 {\ttfamily \#include $<$headers/\+Socket\+Server.\+h$>$}\newline
-Include dependency graph for Hash\+Table\+Manager.\+h\+:
-% FIG 0
-This graph shows which files directly or indirectly include this file\+:
-% FIG 1
+Include dependency graph for Hash\+Table\+Manager.\+h\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{_hash_table_manager_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=226pt]{_hash_table_manager_8h__dep__incl}
+\end{center}
+\end{figure}
 \doxysubsubsection*{Classes}
 \begin{DoxyCompactItemize}
 \item 
 struct \mbox{\hyperlink{struct_hash_entry}{Hash\+Entry}}
-\item 
+\begin{DoxyCompactList}\small\item\em 哈希表中条目的结构体 \end{DoxyCompactList}\item 
 class \mbox{\hyperlink{class_hash_table_manager}{Hash\+Table\+Manager}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 维护哈希表的类 \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Macros}
 \begin{DoxyCompactItemize}
 \item 
 \#define \mbox{\hyperlink{_hash_table_manager_8h_aac718c1bccb58c02a34875c8442fbcce}{MAX\+\_\+\+SEND\+\_\+\+ONCE}}~2000
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 一次向\+Python客户端发送的最大哈希值数量 \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Enumerations}
 \begin{DoxyCompactItemize}
 \item 
@@ -30,7 +45,21 @@ enum class \mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e
 , \mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9a059e9861e0400dfbe05c98a841f3f96b}{WARNING}}
 , \mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9abb1ca97ec761fc37101737ba0aa2e7c5}{ERROR}}
  \}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 日志级别枚举 \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+网络流推理跟踪的哈希表管理器 
+
+维护哪些流hash已经被推理，哪些应该被推理。此文件定义了用于管理网络流哈希值的类和结构， 跟踪哪些流已经被处理用于推理，并维护准备进行机器学习推理的流队列。 它通过套接字连接与\+Python推理客户端进行通信。 \begin{DoxyAuthor}{Author}
+网络流量分析团队 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+2024 
+\end{DoxyDate}
+\begin{DoxyVersion}{Version}
+1.\+0 
+\end{DoxyVersion}
 
 
 \label{doc-define-members}
@@ -44,6 +73,10 @@ enum class \mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e
 
 
 
+一次向\+Python客户端发送的最大哈希值数量 
+
+限制推理请求的批次大小，防止\+Python推理客户端过载，确保合理的响应时间 
+
 \label{doc-enum-members}
 \Hypertarget{_hash_table_manager_8h_doc-enum-members}
 \doxysubsection{Enumeration Type Documentation}
@@ -53,17 +86,21 @@ enum class \mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e
 {\footnotesize\ttfamily \label{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9} 
 enum class \mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9}{Log\+Level}}\hspace{0.3cm}{\ttfamily [strong]}}
 
-\begin{DoxyEnumFields}[2]{Enumerator}
+
+
+日志级别枚举 
+
+定义日志消息的严重程度级别，用于调试和监控系统行为 \begin{DoxyEnumFields}[2]{Enumerator}
 \raisebox{\heightof{T}}[0pt][0pt]{\index{INFO@{INFO}!HashTableManager.h@{HashTableManager.h}}\index{HashTableManager.h@{HashTableManager.h}!INFO@{INFO}}}\Hypertarget{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9a551b723eafd6a31d444fcb2f5920fbd3}\label{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9a551b723eafd6a31d444fcb2f5920fbd3} 
-INFO&\\
+INFO&信息性消息 \\
 \hline
 
 \raisebox{\heightof{T}}[0pt][0pt]{\index{WARNING@{WARNING}!HashTableManager.h@{HashTableManager.h}}\index{HashTableManager.h@{HashTableManager.h}!WARNING@{WARNING}}}\Hypertarget{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9a059e9861e0400dfbe05c98a841f3f96b}\label{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9a059e9861e0400dfbe05c98a841f3f96b} 
-WARNING&\\
+WARNING&潜在问题的警告消息 \\
 \hline
 
 \raisebox{\heightof{T}}[0pt][0pt]{\index{ERROR@{ERROR}!HashTableManager.h@{HashTableManager.h}}\index{HashTableManager.h@{HashTableManager.h}!ERROR@{ERROR}}}\Hypertarget{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9abb1ca97ec761fc37101737ba0aa2e7c5}\label{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9abb1ca97ec761fc37101737ba0aa2e7c5} 
-ERROR&\\
+ERROR&严重问题的错误消息 \\
 \hline
 
 \end{DoxyEnumFields}

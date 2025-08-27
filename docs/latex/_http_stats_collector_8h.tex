@@ -1,5 +1,10 @@
 \doxysection{headers/\+Http\+Stats\+Collector.h File Reference}
 \hypertarget{_http_stats_collector_8h}{}\label{_http_stats_collector_8h}\index{headers/HttpStatsCollector.h@{headers/HttpStatsCollector.h}}
+
+
+HTTP统计信息收集器  
+
+
 {\ttfamily \#include $<$map$>$}\newline
 {\ttfamily \#include $<$sstream$>$}\newline
 {\ttfamily \#include "{}Http\+Layer.\+h"{}}\newline
@@ -8,24 +13,48 @@
 {\ttfamily \#include "{}Payload\+Layer.\+h"{}}\newline
 {\ttfamily \#include "{}Packet\+Utils.\+h"{}}\newline
 {\ttfamily \#include "{}System\+Utils.\+h"{}}\newline
-Include dependency graph for Http\+Stats\+Collector.\+h\+:
-% FIG 0
-This graph shows which files directly or indirectly include this file\+:
-% FIG 1
+Include dependency graph for Http\+Stats\+Collector.\+h\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{_http_stats_collector_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{_http_stats_collector_8h__dep__incl}
+\end{center}
+\end{figure}
 \doxysubsubsection*{Classes}
 \begin{DoxyCompactItemize}
 \item 
 struct \mbox{\hyperlink{struct_rate}{Rate}}
-\item 
+\begin{DoxyCompactList}\small\item\em 用于封装速率统计的辅助结构体 \end{DoxyCompactList}\item 
 struct \mbox{\hyperlink{struct_http_general_stats}{Http\+General\+Stats}}
-\item 
+\begin{DoxyCompactList}\small\item\em 用于收集\+HTTP通用统计信息的结构体 \end{DoxyCompactList}\item 
 struct \mbox{\hyperlink{struct_http_message_stats}{Http\+Message\+Stats}}
-\item 
+\begin{DoxyCompactList}\small\item\em 用于收集\+HTTP消息统计信息的基础结构体 \end{DoxyCompactList}\item 
 struct \mbox{\hyperlink{struct_http_request_stats}{Http\+Request\+Stats}}
-\item 
+\begin{DoxyCompactList}\small\item\em 用于收集所有\+HTTP请求统计信息的结构体 \end{DoxyCompactList}\item 
 struct \mbox{\hyperlink{struct_http_response_stats}{Http\+Response\+Stats}}
-\item 
+\begin{DoxyCompactList}\small\item\em 用于收集所有\+HTTP响应统计信息的结构体 \end{DoxyCompactList}\item 
 class \mbox{\hyperlink{class_http_stats_collector}{Http\+Stats\+Collector}}
-\item 
+\begin{DoxyCompactList}\small\item\em HTTP统计信息收集器 \end{DoxyCompactList}\item 
 struct \mbox{\hyperlink{struct_http_stats_collector_1_1_http_flow_data}{Http\+Stats\+Collector\+::\+Http\+Flow\+Data}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 为每个流收集的辅助数据，用于帮助计算该流的统计信息 \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+HTTP统计信息收集器 
+
+从\+Http\+Stats\+Collector.\+h修改而来。此文件定义了用于收集\+HTTP流量统计信息的结构和类， 包括\+HTTP请求、响应、流量速率等各种统计数据的收集和计算。 \begin{DoxyAuthor}{Author}
+网络流量分析团队 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+2024 
+\end{DoxyDate}
+\begin{DoxyVersion}{Version}
+1.\+0 
+\end{DoxyVersion}

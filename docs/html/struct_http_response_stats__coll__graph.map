@@ -1,0 +1,7 @@
+<map id="HttpResponseStats" name="HttpResponseStats">
+<area shape="rect" id="Node000001" title="用于收集所有HTTP响应统计信息的结构体" alt="" coords="5,180,142,207"/>
+<area shape="rect" id="Node000002" href="$struct_http_message_stats.html" title="用于收集HTTP消息统计信息的基础结构体" alt="" coords="8,104,139,131"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="76,146,76,180,71,180,71,146"/>
+<area shape="rect" id="Node000003" href="$struct_rate.html" title="用于封装速率统计的辅助结构体" alt="" coords="49,5,98,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="76,48,76,104,71,104,71,48"/>
+</map>

@@ -28,6 +28,7 @@
   <td id="projectalign">
    <div id="projectname">capture<span id="projectnumber">&#160;1.2.0</span>
    </div>
+   <div id="projectbrief">这是一个基于 PcapPlusPlus、PF_RING 和 ClickHouse 构建的高性能网络流量分析系统，专注于实时流量捕获、解析与存储。</div>
   </td>
  </tr>
  </tbody>
@@ -92,18 +93,27 @@ $(function(){initNavTree('struct_hash_entry.html','','struct_hash_entry-members'
 </div><!--header-->
 <div class="contents">
 
+<p>哈希表中条目的结构体  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="_hash_table_manager_8h_source.html">HashTableManager.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aee083a123acfd49a2aca31c6fb708425" id="r_aee083a123acfd49a2aca31c6fb708425"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aee083a123acfd49a2aca31c6fb708425">HashEntry</a> ()</td></tr>
+<tr class="memdesc:aee083a123acfd49a2aca31c6fb708425"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认构造函数  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a417aff1b154e133adb910168de2f4417" id="r_a417aff1b154e133adb910168de2f4417"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a417aff1b154e133adb910168de2f4417">packetCount</a>: 7</td></tr>
+<tr class="memdesc:a417aff1b154e133adb910168de2f4417"><td class="mdescLeft">&#160;</td><td class="mdescRight">流中的包数（最大127，足够记录到100的阈值）  <br /></td></tr>
 <tr class="memitem:a35cc4436315b64632e192b746bb08be0" id="r_a35cc4436315b64632e192b746bb08be0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a35cc4436315b64632e192b746bb08be0">isInferred</a>: 1</td></tr>
+<tr class="memdesc:a35cc4436315b64632e192b746bb08be0"><td class="mdescLeft">&#160;</td><td class="mdescRight">标志位，指示流是否已被推理处理  <br /></td></tr>
 </table>
-<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>哈希表中条目的结构体 </p>
+<p>每个条目跟踪流的包数以及是否已被处理用于推理。使用位字段优化内存使用。 </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aee083a123acfd49a2aca31c6fb708425" name="aee083a123acfd49a2aca31c6fb708425"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aee083a123acfd49a2aca31c6fb708425">&#9670;&#160;</a></span>HashEntry()</h2>
 
@@ -127,6 +137,9 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>默认构造函数 </p>
+<p>初始化包数为0，推理标志为false </p>
+
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
@@ -142,6 +155,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>标志位，指示流是否已被推理处理 </p>
+
 </div>
 </div>
 <a id="a417aff1b154e133adb910168de2f4417" name="a417aff1b154e133adb910168de2f4417"></a>
@@ -155,6 +170,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>流中的包数（最大127，足够记录到100的阈值） </p>
 
 </div>
 </div>

@@ -2,169 +2,181 @@
 \hypertarget{flow_uni_attr_8h_source}{}\label{flow_uni_attr_8h_source}\index{headers/flowUniAttr.h@{headers/flowUniAttr.h}}
 \mbox{\hyperlink{flow_uni_attr_8h}{Go to the documentation of this file.}}
 \begin{DoxyCode}{0}
-\DoxyCodeLine{00001\ \textcolor{comment}{//\ modified\ from\ branch:all\_flow\_level\ opearatorUniAttr.h}}
-\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#pragma\ once}}
-\DoxyCodeLine{00003\ }
-\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <vector>}}
-\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
-\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <functional>}}
-\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <sstream>}}
-\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}TcpLayer.h"{}}}
-\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <UdpLayer.h>}}
-\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}IPv4Layer.h"{}}}
-\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}PayloadLayer.h"{}}}
-\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}PacketUtils.h"{}}}
-\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}SystemUtils.h"{}}}
-\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <ctime>}}
-\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include<fstream>}\ }
-\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{unified_packet_attr_8h}{headers/unifiedPacketAttr.h}}>}}
-\DoxyCodeLine{00017\ }
-\DoxyCodeLine{00018\ \textcolor{comment}{//\ 每条会话最多包数}}
-\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#define\ MAX\_SIZE\_PAC\_LEN\ 100}}
-\DoxyCodeLine{00020\ }
-\DoxyCodeLine{00021\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structflow_uni_attr}{flowUniAttr}}}
-\DoxyCodeLine{00022\ \{}
-\DoxyCodeLine{00023\ \ \ \ \ \textcolor{comment}{//\ vector\ type\ is\ sequence\ by\ default.\ 把所有的uint8都转成uint16，防止出现类型问题，比如写入查看csv为NULL}}
-\DoxyCodeLine{00024\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structflow_uni_attr_a94269473d46bafd026ae8a8ef545a526}{hash\_val}};}
-\DoxyCodeLine{00025\ \ \ \ \ std::string\ \mbox{\hyperlink{structflow_uni_attr_a3e7a4110f538fdd250ac2d2b3e11b265}{src\_ip}};}
-\DoxyCodeLine{00026\ \ \ \ \ std::string\ \mbox{\hyperlink{structflow_uni_attr_a540caa7731f25ada163081fdc5df5f28}{dst\_ip}};}
-\DoxyCodeLine{00027\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structflow_uni_attr_a6f0fff30707dd9d8df504df68f8c1062}{protocol}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 传输层协议类型tcp,udp,icmp,0,1,2}}
-\DoxyCodeLine{00028\ \ \ \ \ uint16\_t\ \ \mbox{\hyperlink{structflow_uni_attr_a3bd697adee29be706c63c49eb57daf73}{src\_port}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 源端口,icmp没有}}
-\DoxyCodeLine{00029\ \ \ \ \ uint16\_t\ \ \mbox{\hyperlink{structflow_uni_attr_ad399721dda026890672708bdcf0a3d6a}{dst\_port}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 目的端口,icmp没有}}
-\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{structflow_uni_attr_ad1fa1ce9286818062c634bc8df4ea738}{packet\_count}}\ =0;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 一条流的包个数}}
-\DoxyCodeLine{00031\ \ \ \ \ \textcolor{comment}{//通用属性}}
-\DoxyCodeLine{00032\ \ \ \ \ std::vector<uint32\_t>\ \mbox{\hyperlink{structflow_uni_attr_a99f55dc7d7cb1dddbcbb1a957916c597}{packet\_len}};\textcolor{comment}{//包长序列}}
-\DoxyCodeLine{00033\ \ \ \ \ std::vector<uint32\_t>\ \mbox{\hyperlink{structflow_uni_attr_a49dbeb09604c3889dfe12568a380dd04}{tv\_sec}};}
-\DoxyCodeLine{00034\ \ \ \ \ std::vector<uint32\_t>\ \mbox{\hyperlink{structflow_uni_attr_ab7d5a67b7726f2a537ba8c44e39b2ba6}{tv\_nsec}};}
-\DoxyCodeLine{00035\ \ \ \ \ \textcolor{comment}{//\ ipv4\ 属性}}
-\DoxyCodeLine{00036\ \ \ \ \ std::vector<uint16\_t>\ \mbox{\hyperlink{structflow_uni_attr_a5fc6699584863e3d65ca07173a37a13f}{ttl}};}
-\DoxyCodeLine{00037\ \ \ \ \ std::vector<uint16\_t>\ \mbox{\hyperlink{structflow_uni_attr_a8fe1f095af5222d42b5eba6d8c40ee0a}{tos}};}
-\DoxyCodeLine{00038\ \ \ \ \ std::vector<uint16\_t>\ \mbox{\hyperlink{structflow_uni_attr_a692db5e75d8fa4270fa24527c8f92173}{id}};}
-\DoxyCodeLine{00039\ \ \ \ \ std::vector<uint16\_t>\ \mbox{\hyperlink{structflow_uni_attr_afbffc6b10a9dbc79aa541bf8335f6fab}{offset}};}
-\DoxyCodeLine{00040\ \ \ \ \ std::vector<uint16\_t>\ \mbox{\hyperlink{structflow_uni_attr_aff3bb9739dae752f5c8a25a9be28ba9a}{protocol\_ip}};}
-\DoxyCodeLine{00041\ \ \ \ \ \textcolor{comment}{//\ 传输层通用属性}}
-\DoxyCodeLine{00042\ \ \ \ \ std::vector<uint16\_t>\ \mbox{\hyperlink{structflow_uni_attr_a0a0ab7d383a061a1c41256eafd5cdb66}{len\_load}};\ \ \ \ \ \ \textcolor{comment}{//\ 负载长度}}
-\DoxyCodeLine{00043\ \ \ \ \ std::vector<uint32\_t>\ \mbox{\hyperlink{structflow_uni_attr_ab5d9c9df5911a037e8dc36ea25bac956}{ack\_num}};\ \ \ \ \ \ \ \textcolor{comment}{//\ 确认号，udp没有}}
-\DoxyCodeLine{00044\ \ \ \ \ std::vector<uint32\_t>\ \mbox{\hyperlink{structflow_uni_attr_a4f9248d640119fee654c7613da48846d}{seq\_num}};\ \ \ \ \ \ \textcolor{comment}{//\ 序列号，udp没有}}
-\DoxyCodeLine{00045\ \ \ \ \ \textcolor{comment}{//\ tcp属性}}
-\DoxyCodeLine{00046\ \ \ \ \ std::vector<uint16\_t>\ \mbox{\hyperlink{structflow_uni_attr_a74a1b3127652dd0b0a727b7f18fc22f4}{flag}};\ \ \ \ \ \ \ \ \textcolor{comment}{//\ 标志位}}
-\DoxyCodeLine{00047\ \ \ \ \ std::vector<uint16\_t>\ \mbox{\hyperlink{structflow_uni_attr_adbe628a9094c5947761bd4a0a7cf2b93}{window}};\ \textcolor{comment}{//\ 窗口大小}}
-\DoxyCodeLine{00048\ \ \ \ \ \textcolor{comment}{//\ udp属性}}
-\DoxyCodeLine{00049\ \ \ \ \ std::vector<uint16\_t>\ \mbox{\hyperlink{structflow_uni_attr_ab32280cd46be79f86e94b300b266709c}{len\_udp}};\textcolor{comment}{//\ udp长度}}
-\DoxyCodeLine{00050\ \ \ \ \ \textcolor{comment}{//\ icmp属性}}
-\DoxyCodeLine{00051\ \ \ \ \ std::vector<uint16\_t>\ \mbox{\hyperlink{structflow_uni_attr_a1816258160212ee921950c342fdca2a9}{icmp\_type}};\ \textcolor{comment}{//\ icmp类型}}
-\DoxyCodeLine{00052\ \ \ \ \ std::vector<uint16\_t>\ \mbox{\hyperlink{structflow_uni_attr_a74edfe3b6d5a0401e1356d69d54d31fa}{icmp\_code}};\ \textcolor{comment}{//\ icmp代码}}
-\DoxyCodeLine{00053\ }
-\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{structflow_uni_attr_af1872c42afef534d91574e59ce93fb8b}{clear}}()}
-\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \{\ \ \ ;}
-\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00057\ }
-\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{structflow_uni_attr_afa222275823dcda0fd25facb83d2262d}{resize}}()}
-\DoxyCodeLine{00059\ \ \ \ \ \{\textcolor{comment}{//截断过长的数组，同时填0:由于大于的直接就没处理,此处不做处理;TODO:fill\ 0}}
-\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ ;}
-\DoxyCodeLine{00061\ \ \ \ \ \}}
-\DoxyCodeLine{00062\ \};}
-\DoxyCodeLine{00063\ }
-\DoxyCodeLine{00064\ \textcolor{comment}{//\ 序列到csv的工具函数,泛型}}
-\DoxyCodeLine{00065\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ T>}
-\DoxyCodeLine{00066\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(\textcolor{keyword}{const}\ std::vector<T>\&\ seq,\ std::ofstream\&\ outputF)\ \{}
-\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ val\ :\ seq)\ \{}
-\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ outputF\ <<\ val\ <<\ \textcolor{charliteral}{','};}
-\DoxyCodeLine{00069\ \ \ \ \ \}}
-\DoxyCodeLine{00070\ \}}
-\DoxyCodeLine{00071\ }
-\DoxyCodeLine{00072\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classoperator___uni_attr}{operator\_UniAttr}}}
-\DoxyCodeLine{00073\ \{\ \ \ }
-\DoxyCodeLine{00074\ \ \ \ \ \textcolor{keyword}{private}:}
-\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \textcolor{comment}{//给定hash\_val，查找流统一属性}}
-\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ std::unordered\_map<uint32\_t,\ flowUniAttr>\ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}};}
-\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keyword}{public}:}
-\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{classoperator___uni_attr_ac59e6740acb08ee1bf5bc87978f0f275}{packet\_count}}\ =\ 0;\ \ \textcolor{comment}{//operator处理的所有流的总包数}}
-\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classoperator___uni_attr_aaf9db55b3a6bba13e42383f29c57be6c}{handle\_packet}}(pcpp::Packet*\ packet)}
-\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \{}
-\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 根据一个包的五元组计算\ 会话ID}}
-\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_ac59e6740acb08ee1bf5bc87978f0f275}{packet\_count}}++;}
-\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr}{unifiedPacketAttr}}\ packet\_attr(packet);\ \ \textcolor{comment}{//解析得到想要的一个包的统一属性}}
-\DoxyCodeLine{00084\ }
-\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ hashVal\ =\ packet\_attr.\mbox{\hyperlink{classunified_packet_attr_ade72e5cbff90299685cb803d49a6a2a2}{hash\_val}};}
-\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}.find(hashVal)\ ==\ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}.end())\ \ \ \textcolor{comment}{//\ 如果是新会话,该包是流的第一个包,首先清空表，然后设定hashVal+五元组：}}
-\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \ \ \ \ \{\ \ \ }
-\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].clear();}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <functional>}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <sstream>}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ "{}TcpLayer.h"{}}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <UdpLayer.h>}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ "{}IPv4Layer.h"{}}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ "{}PayloadLayer.h"{}}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ "{}PacketUtils.h"{}}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ "{}SystemUtils.h"{}}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ <ctime>}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#include<fstream>}\ }
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{unified_packet_attr_8h}{headers/unifiedPacketAttr.h}}>}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#define\ MAX\_SIZE\_PAC\_LEN\ 100}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00041\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structflow_uni_attr}{flowUniAttr}}}
+\DoxyCodeLine{00042\ \{}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{comment}{//\ 流标识信息}}
+\DoxyCodeLine{00044\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structflow_uni_attr_a94269473d46bafd026ae8a8ef545a526}{hash\_val}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00045\ \ \ \ \ std::string\ \mbox{\hyperlink{structflow_uni_attr_a3e7a4110f538fdd250ac2d2b3e11b265}{src\_ip}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00046\ \ \ \ \ std::string\ \mbox{\hyperlink{structflow_uni_attr_a540caa7731f25ada163081fdc5df5f28}{dst\_ip}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00047\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structflow_uni_attr_a6f0fff30707dd9d8df504df68f8c1062}{protocol}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00048\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structflow_uni_attr_a3bd697adee29be706c63c49eb57daf73}{src\_port}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00049\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structflow_uni_attr_ad399721dda026890672708bdcf0a3d6a}{dst\_port}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{structflow_uni_attr_ad1fa1ce9286818062c634bc8df4ea738}{packet\_count}}\ =\ 0;\ \ \ \ }
+\DoxyCodeLine{00051\ \ \ \ \ }
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{comment}{//\ 通用包属性（按包到达顺序排列的序列）}}
+\DoxyCodeLine{00053\ \ \ \ \ std::vector<uint32\_t>\ \mbox{\hyperlink{structflow_uni_attr_a99f55dc7d7cb1dddbcbb1a957916c597}{packet\_len}};\ \ \ }
+\DoxyCodeLine{00054\ \ \ \ \ std::vector<uint32\_t>\ \mbox{\hyperlink{structflow_uni_attr_a49dbeb09604c3889dfe12568a380dd04}{tv\_sec}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00055\ \ \ \ \ std::vector<uint32\_t>\ \mbox{\hyperlink{structflow_uni_attr_ab7d5a67b7726f2a537ba8c44e39b2ba6}{tv\_nsec}};\ \ \ \ \ \ }
+\DoxyCodeLine{00056\ \ \ \ \ }
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{comment}{//\ IPv4层属性}}
+\DoxyCodeLine{00058\ \ \ \ \ std::vector<uint16\_t>\ \mbox{\hyperlink{structflow_uni_attr_a5fc6699584863e3d65ca07173a37a13f}{ttl}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00059\ \ \ \ \ std::vector<uint16\_t>\ \mbox{\hyperlink{structflow_uni_attr_a8fe1f095af5222d42b5eba6d8c40ee0a}{tos}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00060\ \ \ \ \ std::vector<uint16\_t>\ \mbox{\hyperlink{structflow_uni_attr_a692db5e75d8fa4270fa24527c8f92173}{id}};\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00061\ \ \ \ \ std::vector<uint16\_t>\ \mbox{\hyperlink{structflow_uni_attr_afbffc6b10a9dbc79aa541bf8335f6fab}{offset}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00062\ \ \ \ \ std::vector<uint16\_t>\ \mbox{\hyperlink{structflow_uni_attr_aff3bb9739dae752f5c8a25a9be28ba9a}{protocol\_ip}};\ \ }
+\DoxyCodeLine{00063\ \ \ \ \ }
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{comment}{//\ 传输层通用属性}}
+\DoxyCodeLine{00065\ \ \ \ \ std::vector<uint16\_t>\ \mbox{\hyperlink{structflow_uni_attr_a0a0ab7d383a061a1c41256eafd5cdb66}{len\_load}};\ \ \ \ \ }
+\DoxyCodeLine{00066\ \ \ \ \ std::vector<uint32\_t>\ \mbox{\hyperlink{structflow_uni_attr_ab5d9c9df5911a037e8dc36ea25bac956}{ack\_num}};\ \ \ \ \ \ }
+\DoxyCodeLine{00067\ \ \ \ \ std::vector<uint32\_t>\ \mbox{\hyperlink{structflow_uni_attr_a4f9248d640119fee654c7613da48846d}{seq\_num}};\ \ \ \ \ \ }
+\DoxyCodeLine{00068\ \ \ \ \ }
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{comment}{//\ TCP特定属性}}
+\DoxyCodeLine{00070\ \ \ \ \ std::vector<uint16\_t>\ \mbox{\hyperlink{structflow_uni_attr_a74a1b3127652dd0b0a727b7f18fc22f4}{flag}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00071\ \ \ \ \ std::vector<uint16\_t>\ \mbox{\hyperlink{structflow_uni_attr_adbe628a9094c5947761bd4a0a7cf2b93}{window}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00072\ \ \ \ \ }
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{comment}{//\ UDP特定属性}}
+\DoxyCodeLine{00074\ \ \ \ \ std::vector<uint16\_t>\ \mbox{\hyperlink{structflow_uni_attr_ab32280cd46be79f86e94b300b266709c}{len\_udp}};\ \ \ \ \ \ }
+\DoxyCodeLine{00075\ \ \ \ \ }
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{comment}{//\ ICMP特定属性}}
+\DoxyCodeLine{00077\ \ \ \ \ std::vector<uint16\_t>\ \mbox{\hyperlink{structflow_uni_attr_a1816258160212ee921950c342fdca2a9}{icmp\_type}};\ \ \ \ }
+\DoxyCodeLine{00078\ \ \ \ \ std::vector<uint16\_t>\ \mbox{\hyperlink{structflow_uni_attr_a74edfe3b6d5a0401e1356d69d54d31fa}{icmp\_code}};\ \ \ \ }
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{structflow_uni_attr_af1872c42afef534d91574e59ce93fb8b}{clear}}()}
+\DoxyCodeLine{00086\ \ \ \ \ \{}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ TODO:\ 实现清空所有向量并重置计数器}}
+\DoxyCodeLine{00088\ \ \ \ \ \}}
 \DoxyCodeLine{00089\ }
-\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].hash\_val\ =\ hashVal;}
-\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].src\_ip\ =\ packet\_attr.\mbox{\hyperlink{classunified_packet_attr_ac33300a44f993a473ec80c9cb999b8a1}{src\_ip}}\ ;}
-\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].dst\_ip\ =\ packet\_attr.\mbox{\hyperlink{classunified_packet_attr_aa9c151f79b9e816e8dff8cae91802dab}{dst\_ip}};}
-\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].src\_port\ =\ packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a313ee406fe5125167a8e52d88fcdc39e}{src\_port}};}
-\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].dst\_port\ =\ packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a649716a53d4762f4ecbe8877832d2e84}{dst\_port}};}
-\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].protocol\ =\ packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a18d5af3ab811cd9b2b1dc76559f7df7d}{protocol}};}
-\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].\mbox{\hyperlink{classoperator___uni_attr_ac59e6740acb08ee1bf5bc87978f0f275}{packet\_count}}>=\mbox{\hyperlink{flow_uni_attr_8h_ad52458ad252bca8ae1982f6034e5d5eb}{MAX\_SIZE\_PAC\_LEN}})\ \textcolor{comment}{//一条流超过了需要的个数，就不处理了}}
-\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
-\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
-\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].packet\_count++;}
-\DoxyCodeLine{00103\ }
-\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].packet\_len\ \ \ \ \ \ \ \ \ \ .push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a6ce1dd36d4c23bba5ca8fc9e5841f2cb}{packet\_len}});}
-\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].tv\_sec\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ .push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a4debb273b71c24458a506dcd6ae3815e}{tv\_sec}});}
-\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].tv\_nsec\ \ \ \ \ \ \ \ \ \ .push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_ac71408e237075d0bd362c1b336718567}{tv\_nsec}});}
-\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].ttl\ \ \ \ \ \ \ \ \ \ .push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a7f07aee281801515a545e7c1dcb266ef}{ttl}});}
-\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].tos\ \ \ \ \ \ \ \ \ \ .push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a771ecdec4f79611ed49df996c8f28ebf}{tos}});}
-\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].id\ \ \ \ \ \ \ \ \ \ .push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_ad96cabadd8ca6f92cca3123f51f6851e}{id}});}
-\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].offset\ \ \ \ \ \ \ \ \ \ .push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_ae98096a7113f62873b6bac60882e3e61}{offset}});}
-\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].protocol\_ip\ \ \ \ \ \ \ \ \ \ .push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a35cea9a1cbef5fe69c8ed3f32ce7217a}{protocol\_ip}});}
-\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].len\_load\ \ \ \ \ \ \ \ \ \ .push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a11fa837aac587df420d12a40b5576d87}{len\_load}});}
-\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].ack\_num\ \ \ \ \ \ \ \ \ \ .push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a2a0cebec705baaa0641f474a13fb9e30}{ack\_num}});}
-\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].seq\_num\ \ \ \ \ \ \ \ \ \ .push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_ad413916a9c7a5059cc30f9bbdc44fa30}{seq\_num}});}
-\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].flag\ \ \ \ \ \ \ \ \ \ .push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_aa67240db040ff0c8ec5a44bf54a69dfe}{flag}});}
-\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].window\ \ \ \ \ \ \ \ \ \ .push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_aac46fe91da16dd29f203806738713f1e}{window}});}
-\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].len\_udp\ \ \ \ \ \ \ \ \ \ .push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_aa1784b177225f83a16b39095a6f5a75d}{len\_udp}});}
-\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].icmp\_type\ \ \ \ \ \ \ \ \ \ .push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a1ea2318912eb2692e0a1d6f7fb287bb5}{icmp\_type}});}
-\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].icmp\_code\ \ \ \ \ \ \ \ \ \ .push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a38e8617978568c8f7cd9173252932546}{icmp\_code}});}
-\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00121\ }
-\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classoperator___uni_attr_aca3657db8d439220a243639c7de2bed6}{to\_csv}}(std::ofstream\&\ outputFile,\ \textcolor{keyword}{const}\ std::string\&\ tag)}
-\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \{\ \ \ \textcolor{comment}{//写入文件}}
-\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \ \ \ \ std::vector<flowUniAttr>\ attr\_l;}
-\DoxyCodeLine{00125\ }
-\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\&\ pair\ :\ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}})\ \{}
-\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pair.second.packet\_count>=\mbox{\hyperlink{flow_uni_attr_8h_ad52458ad252bca8ae1982f6034e5d5eb}{MAX\_SIZE\_PAC\_LEN}})\ \textcolor{comment}{//超短流不做处理}}
-\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
-\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pair.second.resize();}
-\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ attr\_l.push\_back(pair.second);}
-\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 遍历unordered\_map并写入每个值}}
-\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ item\ :\ attr\_l)\ \{}
-\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 写入hash和五元组}}
-\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ outputFile\ <<\ item.hash\_val\ <<\ \textcolor{charliteral}{','};}
-\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ outputFile\ <<\ item.src\_ip\ <<\ \textcolor{charliteral}{','};}
-\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ outputFile\ <<\ item.dst\_ip\ <<\ \textcolor{charliteral}{','};}
-\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ outputFile\ <<\ item.src\_port\ <<\ \textcolor{charliteral}{','};}
-\DoxyCodeLine{00142\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ outputFile\ <<\ item.dst\_port\ <<\ \textcolor{charliteral}{','};}
-\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ outputFile\ <<\ item.protocol\ <<\ \textcolor{charliteral}{','};}
-\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.packet\_len\ ,outputFile);}
-\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.tv\_sec\ \ \ \ \ ,outputFile);}
-\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.tv\_nsec\ \ \ \ ,outputFile);}
-\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.ttl\ \ \ \ \ \ \ \ ,outputFile);}
-\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.tos\ \ \ \ \ \ \ \ ,outputFile);}
-\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.id\ \ \ \ \ \ \ \ \ ,outputFile);}
-\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.offset\ \ \ \ \ ,outputFile);}
-\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.protocol\_ip,outputFile);}
-\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.len\_load\ \ \ ,outputFile);}
-\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.ack\_num\ \ \ \ ,outputFile);}
-\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.seq\_num\ \ \ \ ,outputFile);}
-\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.flag\ \ \ \ \ \ \ ,outputFile);}
-\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.window\ \ \ \ \ ,outputFile);}
-\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.len\_udp\ \ \ \ ,outputFile);}
-\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.icmp\_type\ \ ,outputFile);}
-\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.icmp\_code\ \ ,outputFile);}
-\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ outputFile\ <<\ tag\ <<\ \textcolor{charliteral}{'\(\backslash\)n'};\ \textcolor{comment}{//every\ row\ ends\ with\ no\ common.}}
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{structflow_uni_attr_afa222275823dcda0fd25facb83d2262d}{resize}}()}
+\DoxyCodeLine{00096\ \ \ \ \ \{}
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ TODO:\ 截断长度超过MAX\_SIZE\_PAC\_LEN的数组并用零填充}}
+\DoxyCodeLine{00098\ \ \ \ \ \}}
+\DoxyCodeLine{00099\ \};}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00108\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00109\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(\textcolor{keyword}{const}\ std::vector<T>\&\ seq,\ std::ofstream\&\ outputF)\ \{}
+\DoxyCodeLine{00110\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ val\ :\ seq)\ \{}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ outputF\ <<\ val\ <<\ \textcolor{charliteral}{','};}
+\DoxyCodeLine{00112\ \ \ \ \ \}}
+\DoxyCodeLine{00113\ \}}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00121\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classoperator___uni_attr}{operator\_UniAttr}}}
+\DoxyCodeLine{00122\ \{\ \ \ }
+\DoxyCodeLine{00123\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ std::unordered\_map<uint32\_t,\ flowUniAttr>\ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}};}
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{classoperator___uni_attr_ac59e6740acb08ee1bf5bc87978f0f275}{packet\_count}}\ =\ 0;}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classoperator___uni_attr_aaf9db55b3a6bba13e42383f29c57be6c}{handle\_packet}}(pcpp::Packet*\ packet)}
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 根据包的五元组计算会话ID}}
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_ac59e6740acb08ee1bf5bc87978f0f275}{packet\_count}}++;}
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr}{unifiedPacketAttr}}\ packet\_attr(packet);\ \ \textcolor{comment}{//\ 解析包以获取统一属性}}
+\DoxyCodeLine{00149\ }
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ hashVal\ =\ packet\_attr.\mbox{\hyperlink{classunified_packet_attr_ade72e5cbff90299685cb803d49a6a2a2}{hash\_val}};}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}.find(hashVal)\ ==\ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}.end())\ \ \ \textcolor{comment}{//\ 新会话\ -\/\ 流的第一个包}}
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \ \ \ \ \{\ \ \ }
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].clear();}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 用五元组信息初始化流}}
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].hash\_val\ =\ hashVal;}
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].src\_ip\ =\ packet\_attr.\mbox{\hyperlink{classunified_packet_attr_ac33300a44f993a473ec80c9cb999b8a1}{src\_ip}}\ ;}
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].dst\_ip\ =\ packet\_attr.\mbox{\hyperlink{classunified_packet_attr_aa9c151f79b9e816e8dff8cae91802dab}{dst\_ip}};}
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].src\_port\ =\ packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a313ee406fe5125167a8e52d88fcdc39e}{src\_port}};}
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].dst\_port\ =\ packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a649716a53d4762f4ecbe8877832d2e84}{dst\_port}};}
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].protocol\ =\ packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a18d5af3ab811cd9b2b1dc76559f7df7d}{protocol}};}
 \DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00164\ \};}
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 如果流已达到最大包数，则跳过处理}}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].\mbox{\hyperlink{classoperator___uni_attr_ac59e6740acb08ee1bf5bc87978f0f275}{packet\_count}}\ >=\ \mbox{\hyperlink{flow_uni_attr_8h_ad52458ad252bca8ae1982f6034e5d5eb}{MAX\_SIZE\_PAC\_LEN}})}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 用包属性更新流统计信息}}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].packet\_count++;}
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].packet\_len.push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a6ce1dd36d4c23bba5ca8fc9e5841f2cb}{packet\_len}});}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].tv\_sec.push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a4debb273b71c24458a506dcd6ae3815e}{tv\_sec}});}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].tv\_nsec.push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_ac71408e237075d0bd362c1b336718567}{tv\_nsec}});}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].ttl.push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a7f07aee281801515a545e7c1dcb266ef}{ttl}});}
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].tos.push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a771ecdec4f79611ed49df996c8f28ebf}{tos}});}
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].id.push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_ad96cabadd8ca6f92cca3123f51f6851e}{id}});}
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].offset.push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_ae98096a7113f62873b6bac60882e3e61}{offset}});}
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].protocol\_ip.push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a35cea9a1cbef5fe69c8ed3f32ce7217a}{protocol\_ip}});}
+\DoxyCodeLine{00181\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].len\_load.push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a11fa837aac587df420d12a40b5576d87}{len\_load}});}
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].ack\_num.push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a2a0cebec705baaa0641f474a13fb9e30}{ack\_num}});}
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].seq\_num.push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_ad413916a9c7a5059cc30f9bbdc44fa30}{seq\_num}});}
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].flag.push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_aa67240db040ff0c8ec5a44bf54a69dfe}{flag}});}
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].window.push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_aac46fe91da16dd29f203806738713f1e}{window}});}
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].len\_udp.push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_aa1784b177225f83a16b39095a6f5a75d}{len\_udp}});}
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].icmp\_type.push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a1ea2318912eb2692e0a1d6f7fb287bb5}{icmp\_type}});}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}}[hashVal].icmp\_code.push\_back(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a38e8617978568c8f7cd9173252932546}{icmp\_code}});}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00190\ }
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classoperator___uni_attr_aca3657db8d439220a243639c7de2bed6}{to\_csv}}(std::ofstream\&\ outputFile,\ \textcolor{keyword}{const}\ std::string\&\ tag)}
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 收集满足最小包数要求的流}}
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ \ \ \ \ std::vector<flowUniAttr>\ attr\_l;}
+\DoxyCodeLine{00203\ }
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\&\ pair\ :\ \mbox{\hyperlink{classoperator___uni_attr_a79bb2d9ba1754f341e79aeeb3a1b0cba}{m\_FlowTable}})\ \{}
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pair.second.packet\_count\ >=\ \mbox{\hyperlink{flow_uni_attr_8h_ad52458ad252bca8ae1982f6034e5d5eb}{MAX\_SIZE\_PAC\_LEN}})\ \textcolor{comment}{//\ 过滤掉非常短的流}}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pair.second.resize();}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ attr\_l.push\_back(pair.second);}
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00210\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 将每个符合条件的流写入CSV}}
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ item\ :\ attr\_l)\ \{}
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 写入哈希值和五元组}}
+\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ outputFile\ <<\ item.hash\_val\ <<\ \textcolor{charliteral}{','};}
+\DoxyCodeLine{00216\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ outputFile\ <<\ item.src\_ip\ <<\ \textcolor{charliteral}{','};}
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ outputFile\ <<\ item.dst\_ip\ <<\ \textcolor{charliteral}{','};}
+\DoxyCodeLine{00218\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ outputFile\ <<\ item.src\_port\ <<\ \textcolor{charliteral}{','};}
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ outputFile\ <<\ item.dst\_port\ <<\ \textcolor{charliteral}{','};}
+\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ outputFile\ <<\ item.protocol\ <<\ \textcolor{charliteral}{','};}
+\DoxyCodeLine{00221\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00222\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 写入所有属性序列}}
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.packet\_len,\ outputFile);}
+\DoxyCodeLine{00224\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.tv\_sec,\ outputFile);}
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.tv\_nsec,\ outputFile);}
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.ttl,\ outputFile);}
+\DoxyCodeLine{00227\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.tos,\ outputFile);}
+\DoxyCodeLine{00228\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.id,\ outputFile);}
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.offset,\ outputFile);}
+\DoxyCodeLine{00230\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.protocol\_ip,\ outputFile);}
+\DoxyCodeLine{00231\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.len\_load,\ outputFile);}
+\DoxyCodeLine{00232\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.ack\_num,\ outputFile);}
+\DoxyCodeLine{00233\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.seq\_num,\ outputFile);}
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.flag,\ outputFile);}
+\DoxyCodeLine{00235\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.window,\ outputFile);}
+\DoxyCodeLine{00236\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.len\_udp,\ outputFile);}
+\DoxyCodeLine{00237\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.icmp\_type,\ outputFile);}
+\DoxyCodeLine{00238\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{flow_uni_attr_8h_a1a53f160f613c4f65c7ed999ecb592f5}{sequence\_to\_csv}}(item.icmp\_code,\ outputFile);}
+\DoxyCodeLine{00239\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ outputFile\ <<\ tag\ <<\ \textcolor{charliteral}{'\(\backslash\)n'};\ \textcolor{comment}{//\ 每行以标签和换行符结束}}
+\DoxyCodeLine{00240\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00241\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00242\ \};}
 
 \end{DoxyCode}

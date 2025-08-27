@@ -2,48 +2,65 @@
 \hypertarget{struct_http_request_stats}{}\label{struct_http_request_stats}\index{HttpRequestStats@{HttpRequestStats}}
 
 
+用于收集所有\+HTTP请求统计信息的结构体  
+
+
+
+
 {\ttfamily \#include $<$Http\+Stats\+Collector.\+h$>$}
 
 
 
-Inheritance diagram for Http\+Request\+Stats\+:
-% FIG 0
+Inheritance diagram for Http\+Request\+Stats\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=178pt]{struct_http_request_stats__inherit__graph}
+\end{center}
+\end{figure}
 
 
-Collaboration diagram for Http\+Request\+Stats\+:
-% FIG 1
+Collaboration diagram for Http\+Request\+Stats\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=196pt]{struct_http_request_stats__coll__graph}
+\end{center}
+\end{figure}
 \doxysubsubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
 void \mbox{\hyperlink{struct_http_request_stats_afd48b2cf61fca43b458d8a56186b7840}{clear}} ()
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 清空请求统计数据 \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{struct_http_message_stats}{Http\+Message\+Stats}}}
 \begin{DoxyCompactItemize}
 \item 
 virtual \mbox{\hyperlink{struct_http_message_stats_a08655ddc1d06dfb8bb235564520a2a4a}{\texorpdfstring{$\sim$}{\string~}\+Http\+Message\+Stats}} ()
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 虚析构函数 \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Public Attributes}
 \begin{DoxyCompactItemize}
 \item 
 std\+::map$<$ pcpp\+::\+Http\+Request\+Layer\+::\+Http\+Method, int $>$ \mbox{\hyperlink{struct_http_request_stats_adce02c8297759f698cfcf5cfed44e958}{method\+Count}}
-\item 
+\begin{DoxyCompactList}\small\item\em 统计流量中不同\+HTTP方法的映射表 \end{DoxyCompactList}\item 
 std\+::map$<$ std\+::string, int $>$ \mbox{\hyperlink{struct_http_request_stats_a293b49d0ce24ed8b90bdf7a2e9382b18}{hostname\+Count}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 统计流量中主机名的映射表 \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsection*{Public Attributes inherited from \mbox{\hyperlink{struct_http_message_stats}{Http\+Message\+Stats}}}
 \begin{DoxyCompactItemize}
 \item 
 int \mbox{\hyperlink{struct_http_message_stats_a62189a252deb81148091759cacdae8bc}{num\+Of\+Messages}}
-\item 
+\begin{DoxyCompactList}\small\item\em 该类型\+HTTP消息的总数（请求/响应） \end{DoxyCompactList}\item 
 \mbox{\hyperlink{struct_rate}{Rate}} \mbox{\hyperlink{struct_http_message_stats_a2f7b4d6a97a3ea83f50cfc5fe72a3c83}{message\+Rate}}
-\item 
+\begin{DoxyCompactList}\small\item\em 该类型\+HTTP消息的速率 \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{struct_http_message_stats_a911b95ea79a393f88a4861247fb3403c}{total\+Message\+Header\+Size}}
-\item 
+\begin{DoxyCompactList}\small\item\em 消息头的总大小（字节） \end{DoxyCompactList}\item 
 double \mbox{\hyperlink{struct_http_message_stats_a8b75f68b6888a4f9f1de99d3f53412ac}{average\+Message\+Header\+Size}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 平均消息头大小 \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
-A struct for collecting stats on all HTTP requests 
+用于收集所有\+HTTP请求统计信息的结构体 
+
+继承自\+Http\+Message\+Stats，添加了\+HTTP方法和主机名的统计功能 
 
 \label{doc-func-members}
 \Hypertarget{struct_http_request_stats_doc-func-members}
@@ -55,6 +72,10 @@ A struct for collecting stats on all HTTP requests
 void Http\+Request\+Stats\+::clear (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
 
 
+
+清空请求统计数据 
+
+清空基类数据并重置方法和主机名统计 
 
 Reimplemented from \mbox{\hyperlink{struct_http_message_stats_a0bf277a1bec75c8a949703fe24ba9e77}{Http\+Message\+Stats}}.
 
@@ -69,11 +90,19 @@ Reimplemented from \mbox{\hyperlink{struct_http_message_stats_a0bf277a1bec75c8a9
 {\footnotesize\ttfamily \label{struct_http_request_stats_a293b49d0ce24ed8b90bdf7a2e9382b18} 
 std\+::map$<$std\+::string, int$>$ Http\+Request\+Stats\+::hostname\+Count}
 
+
+
+统计流量中主机名的映射表 
+
 \Hypertarget{struct_http_request_stats_adce02c8297759f698cfcf5cfed44e958}\index{HttpRequestStats@{HttpRequestStats}!methodCount@{methodCount}}
 \index{methodCount@{methodCount}!HttpRequestStats@{HttpRequestStats}}
 \doxysubsubsection{\texorpdfstring{methodCount}{methodCount}}
 {\footnotesize\ttfamily \label{struct_http_request_stats_adce02c8297759f698cfcf5cfed44e958} 
 std\+::map$<$pcpp\+::\+Http\+Request\+Layer\+::\+Http\+Method, int$>$ Http\+Request\+Stats\+::method\+Count}
+
+
+
+统计流量中不同\+HTTP方法的映射表 
 
 
 

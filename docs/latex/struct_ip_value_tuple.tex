@@ -2,24 +2,34 @@
 \hypertarget{struct_ip_value_tuple}{}\label{struct_ip_value_tuple}\index{IpValueTuple@{IpValueTuple}}
 
 
+用来计算一个\+IP地址的价值度元组  
+
+
+
+
 {\ttfamily \#include $<$Packet\+Stats.\+h$>$}
 
 \doxysubsubsection*{Public Attributes}
 \begin{DoxyCompactItemize}
 \item 
 double \mbox{\hyperlink{struct_ip_value_tuple_aac56ee3c15f2d5478bd03eebc9b619e6}{ip\+Value\+Score}}
-\item 
+\begin{DoxyCompactList}\small\item\em IP价值度分数 \end{DoxyCompactList}\item 
 \mbox{\hyperlink{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453}{Ip\+Value}} \mbox{\hyperlink{struct_ip_value_tuple_a205f82525c5a871f7023d92c5851b202}{ip\+Value}}
-\item 
+\begin{DoxyCompactList}\small\item\em IP地址价值度等级 \end{DoxyCompactList}\item 
 double \mbox{\hyperlink{struct_ip_value_tuple_a04fd10a080037ffb69fb4b523941d685}{GB}}
-\item 
+\begin{DoxyCompactList}\small\item\em 数据量（\+GB） \end{DoxyCompactList}\item 
 int64\+\_\+t \mbox{\hyperlink{struct_ip_value_tuple_ad2c923945a45471678291afcbb053e6c}{packet\+\_\+count}}
-\item 
+\begin{DoxyCompactList}\small\item\em 包数 \end{DoxyCompactList}\item 
 std\+::set$<$ uint32\+\_\+t $>$ \mbox{\hyperlink{struct_ip_value_tuple_a050fb285f75f4635e5f09865360b9fe6}{session\+\_\+ids}}
-\item 
+\begin{DoxyCompactList}\small\item\em 会话\+ID集合 \end{DoxyCompactList}\item 
 int64\+\_\+t \mbox{\hyperlink{struct_ip_value_tuple_a96a148da27cc1fecbd40d72e67ec3943}{session\+\_\+count}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 通联会话数 \end{DoxyCompactList}\end{DoxyCompactItemize}
 
+
+\doxysubsection{Detailed Description}
+用来计算一个\+IP地址的价值度元组 
+
+包含\+IP地址的各种统计指标，用于评估\+IP地址的重要性和活跃度 
 
 \label{doc-variable-members}
 \Hypertarget{struct_ip_value_tuple_doc-variable-members}
@@ -30,11 +40,19 @@ int64\+\_\+t \mbox{\hyperlink{struct_ip_value_tuple_a96a148da27cc1fecbd40d72e67e
 {\footnotesize\ttfamily \label{struct_ip_value_tuple_a04fd10a080037ffb69fb4b523941d685} 
 double Ip\+Value\+Tuple\+::\+GB}
 
+
+
+数据量（\+GB） 
+
 \Hypertarget{struct_ip_value_tuple_a205f82525c5a871f7023d92c5851b202}\index{IpValueTuple@{IpValueTuple}!ipValue@{ipValue}}
 \index{ipValue@{ipValue}!IpValueTuple@{IpValueTuple}}
 \doxysubsubsection{\texorpdfstring{ipValue}{ipValue}}
 {\footnotesize\ttfamily \label{struct_ip_value_tuple_a205f82525c5a871f7023d92c5851b202} 
 \mbox{\hyperlink{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453}{Ip\+Value}} Ip\+Value\+Tuple\+::ip\+Value}
+
+
+
+IP地址价值度等级 
 
 \Hypertarget{struct_ip_value_tuple_aac56ee3c15f2d5478bd03eebc9b619e6}\index{IpValueTuple@{IpValueTuple}!ipValueScore@{ipValueScore}}
 \index{ipValueScore@{ipValueScore}!IpValueTuple@{IpValueTuple}}
@@ -42,11 +60,19 @@ double Ip\+Value\+Tuple\+::\+GB}
 {\footnotesize\ttfamily \label{struct_ip_value_tuple_aac56ee3c15f2d5478bd03eebc9b619e6} 
 double Ip\+Value\+Tuple\+::ip\+Value\+Score}
 
+
+
+IP价值度分数 
+
 \Hypertarget{struct_ip_value_tuple_ad2c923945a45471678291afcbb053e6c}\index{IpValueTuple@{IpValueTuple}!packet\_count@{packet\_count}}
 \index{packet\_count@{packet\_count}!IpValueTuple@{IpValueTuple}}
 \doxysubsubsection{\texorpdfstring{packet\_count}{packet\_count}}
 {\footnotesize\ttfamily \label{struct_ip_value_tuple_ad2c923945a45471678291afcbb053e6c} 
 int64\+\_\+t Ip\+Value\+Tuple\+::packet\+\_\+count}
+
+
+
+包数 
 
 \Hypertarget{struct_ip_value_tuple_a96a148da27cc1fecbd40d72e67ec3943}\index{IpValueTuple@{IpValueTuple}!session\_count@{session\_count}}
 \index{session\_count@{session\_count}!IpValueTuple@{IpValueTuple}}
@@ -54,11 +80,19 @@ int64\+\_\+t Ip\+Value\+Tuple\+::packet\+\_\+count}
 {\footnotesize\ttfamily \label{struct_ip_value_tuple_a96a148da27cc1fecbd40d72e67ec3943} 
 int64\+\_\+t Ip\+Value\+Tuple\+::session\+\_\+count}
 
+
+
+通联会话数 
+
 \Hypertarget{struct_ip_value_tuple_a050fb285f75f4635e5f09865360b9fe6}\index{IpValueTuple@{IpValueTuple}!session\_ids@{session\_ids}}
 \index{session\_ids@{session\_ids}!IpValueTuple@{IpValueTuple}}
 \doxysubsubsection{\texorpdfstring{session\_ids}{session\_ids}}
 {\footnotesize\ttfamily \label{struct_ip_value_tuple_a050fb285f75f4635e5f09865360b9fe6} 
 std\+::set$<$uint32\+\_\+t$>$ Ip\+Value\+Tuple\+::session\+\_\+ids}
+
+
+
+会话\+ID集合 
 
 
 

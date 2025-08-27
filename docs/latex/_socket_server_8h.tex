@@ -1,31 +1,60 @@
 \doxysection{headers/\+Socket\+Server.h File Reference}
 \hypertarget{_socket_server_8h}{}\label{_socket_server_8h}\index{headers/SocketServer.h@{headers/SocketServer.h}}
+
+
+TCP套接字服务器类  
+
+
 {\ttfamily \#include $<$iostream$>$}\newline
 {\ttfamily \#include $<$cstring$>$}\newline
 {\ttfamily \#include $<$sys/socket.\+h$>$}\newline
 {\ttfamily \#include $<$arpa/inet.\+h$>$}\newline
 {\ttfamily \#include $<$unistd.\+h$>$}\newline
 {\ttfamily \#include $<$sys/ioctl.\+h$>$}\newline
-Include dependency graph for Socket\+Server.\+h\+:
-% FIG 0
-This graph shows which files directly or indirectly include this file\+:
-% FIG 1
+Include dependency graph for Socket\+Server.\+h\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{_socket_server_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=226pt]{_socket_server_8h__dep__incl}
+\end{center}
+\end{figure}
 \doxysubsubsection*{Classes}
 \begin{DoxyCompactItemize}
 \item 
 class \mbox{\hyperlink{class_socket_server}{Socket\+Server}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em TCP套接字服务器类 \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Macros}
 \begin{DoxyCompactItemize}
 \item 
 \#define \mbox{\hyperlink{_socket_server_8h_a614217d263be1fb1a5f76e2ff7be19a2}{PORT}}~8888
-\item 
+\begin{DoxyCompactList}\small\item\em 服务器监听端口号 \end{DoxyCompactList}\item 
 \#define \mbox{\hyperlink{_socket_server_8h_a6b20d41d6252e9871430c242cb1a56e7}{BUFFER\+\_\+\+SIZE}}~1024
-\item 
+\begin{DoxyCompactList}\small\item\em 缓冲区大小 \end{DoxyCompactList}\item 
 \#define \mbox{\hyperlink{_socket_server_8h_a916d8294e955ac2924e0f2635942785f}{MAX\+\_\+\+RETRY\+\_\+\+ATTEMPTS}}~3
-\item 
+\begin{DoxyCompactList}\small\item\em 最大重试次数 \end{DoxyCompactList}\item 
 \#define \mbox{\hyperlink{_socket_server_8h_ab5aa8e705170d968a0b82a8e498b0afa}{RETRY\+\_\+\+DELAY\+\_\+\+MS}}~1000
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 重试延迟时间 \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+TCP套接字服务器类 
+
+此文件定义了一个\+TCP套接字服务器类，用于与\+Python客户端进行通信。 提供连接管理、数据发送接收、自动重连等功能。 \begin{DoxyAuthor}{Author}
+网络流量分析团队 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+2024 
+\end{DoxyDate}
+\begin{DoxyVersion}{Version}
+1.\+0 
+\end{DoxyVersion}
 
 
 \label{doc-define-members}
@@ -37,21 +66,38 @@ class \mbox{\hyperlink{class_socket_server}{Socket\+Server}}
 {\footnotesize\ttfamily \label{_socket_server_8h_a6b20d41d6252e9871430c242cb1a56e7} 
 \#define BUFFER\+\_\+\+SIZE~1024}
 
-\Hypertarget{_socket_server_8h_a916d8294e955ac2924e0f2635942785f}\index{SocketServer.h@{SocketServer.h}!MAX\_RETRY\_ATTEMPTS@{MAX\_RETRY\_ATTEMPTS}}
+
+
+缓冲区大小 
+
+用于接收数据的缓冲区大小，单位为字节 \Hypertarget{_socket_server_8h_a916d8294e955ac2924e0f2635942785f}\index{SocketServer.h@{SocketServer.h}!MAX\_RETRY\_ATTEMPTS@{MAX\_RETRY\_ATTEMPTS}}
 \index{MAX\_RETRY\_ATTEMPTS@{MAX\_RETRY\_ATTEMPTS}!SocketServer.h@{SocketServer.h}}
 \doxysubsubsection{\texorpdfstring{MAX\_RETRY\_ATTEMPTS}{MAX\_RETRY\_ATTEMPTS}}
 {\footnotesize\ttfamily \label{_socket_server_8h_a916d8294e955ac2924e0f2635942785f} 
 \#define MAX\+\_\+\+RETRY\+\_\+\+ATTEMPTS~3}
 
-\Hypertarget{_socket_server_8h_a614217d263be1fb1a5f76e2ff7be19a2}\index{SocketServer.h@{SocketServer.h}!PORT@{PORT}}
+
+
+最大重试次数 
+
+当发送失败时的最大重试次数 \Hypertarget{_socket_server_8h_a614217d263be1fb1a5f76e2ff7be19a2}\index{SocketServer.h@{SocketServer.h}!PORT@{PORT}}
 \index{PORT@{PORT}!SocketServer.h@{SocketServer.h}}
 \doxysubsubsection{\texorpdfstring{PORT}{PORT}}
 {\footnotesize\ttfamily \label{_socket_server_8h_a614217d263be1fb1a5f76e2ff7be19a2} 
 \#define PORT~8888}
 
-\Hypertarget{_socket_server_8h_ab5aa8e705170d968a0b82a8e498b0afa}\index{SocketServer.h@{SocketServer.h}!RETRY\_DELAY\_MS@{RETRY\_DELAY\_MS}}
+
+
+服务器监听端口号 
+
+默认监听8888端口 \Hypertarget{_socket_server_8h_ab5aa8e705170d968a0b82a8e498b0afa}\index{SocketServer.h@{SocketServer.h}!RETRY\_DELAY\_MS@{RETRY\_DELAY\_MS}}
 \index{RETRY\_DELAY\_MS@{RETRY\_DELAY\_MS}!SocketServer.h@{SocketServer.h}}
 \doxysubsubsection{\texorpdfstring{RETRY\_DELAY\_MS}{RETRY\_DELAY\_MS}}
 {\footnotesize\ttfamily \label{_socket_server_8h_ab5aa8e705170d968a0b82a8e498b0afa} 
 \#define RETRY\+\_\+\+DELAY\+\_\+\+MS~1000}
 
+
+
+重试延迟时间 
+
+重试之间的延迟时间，单位为毫秒 

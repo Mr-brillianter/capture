@@ -1,0 +1,7 @@
+<map id="PacketStats" name="PacketStats">
+<area shape="rect" id="Node000001" title="用于收集包统计信息的共享结构体" alt="" coords="25,203,119,229"/>
+<area shape="rect" id="Node000002" href="$class_hash_table_manager.html" title="维护哈希表的类" alt="" coords="5,104,139,131"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="75,146,75,202,69,202,69,146"/>
+<area shape="rect" id="Node000003" href="$class_socket_server.html" title="TCP套接字服务器类" alt="" coords="22,5,122,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="75,48,75,104,69,104,69,48"/>
+</map>

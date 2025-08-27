@@ -28,6 +28,7 @@
   <td id="projectalign">
    <div id="projectname">capture<span id="projectnumber">&#160;1.2.0</span>
    </div>
+   <div id="projectbrief">这是一个基于 PcapPlusPlus、PF_RING 和 ClickHouse 构建的高性能网络流量分析系统，专注于实时流量捕获、解析与存储。</div>
   </td>
  </tr>
  </tbody>
@@ -91,6 +92,9 @@ $(function(){initNavTree('flow_uni_attr_8h.html','',''); });
   <div class="headertitle"><div class="title">flowUniAttr.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>网络流量分析的流统一属性  
+<a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;vector&gt;</code><br />
 <code>#include &lt;unordered_map&gt;</code><br />
 <code>#include &lt;functional&gt;</code><br />
@@ -107,12 +111,12 @@ $(function(){initNavTree('flow_uni_attr_8h.html','',''); });
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for flowUniAttr.h:</div>
 <div class="dyncontent">
-<div class="center"><!-- SVG 0 --></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="flow_uni_attr_8h__incl.svg" width="1742" height="187"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><!-- SVG 1 --></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="flow_uni_attr_8h__dep__incl.svg" width="159" height="112"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="flow_uni_attr_8h_source.html">Go to the source code of this file.</a></p>
@@ -120,18 +124,27 @@ This graph shows which files directly or indirectly include this file:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:flowUniAttr" id="r_flowUniAttr"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structflow_uni_attr.html">flowUniAttr</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">存储网络流统一属性的结构体  <a href="structflow_uni_attr.html#details">More...</a><br /></td></tr>
 <tr class="memitem:operator_5FUniAttr" id="r_operator_5FUniAttr"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoperator___uni_attr.html">operator_UniAttr</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">处理网络包并提取流级属性的类  <a href="classoperator___uni_attr.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
 <tr class="memitem:ad52458ad252bca8ae1982f6034e5d5eb" id="r_ad52458ad252bca8ae1982f6034e5d5eb"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad52458ad252bca8ae1982f6034e5d5eb">MAX_SIZE_PAC_LEN</a>&#160;&#160;&#160;100</td></tr>
+<tr class="memdesc:ad52458ad252bca8ae1982f6034e5d5eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">每个流会话的最大包数  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a1a53f160f613c4f65c7ed999ecb592f5" id="r_a1a53f160f613c4f65c7ed999ecb592f5"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a1a53f160f613c4f65c7ed999ecb592f5 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a53f160f613c4f65c7ed999ecb592f5">sequence_to_csv</a> (const std::vector&lt; T &gt; &amp;seq, std::ofstream &amp;outputF)</td></tr>
+<tr class="memdesc:a1a53f160f613c4f65c7ed999ecb592f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">将向量序列转换为CSV格式的模板函数  <br /></td></tr>
 </table>
-<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>网络流量分析的流统一属性 </p>
+<p>从分支all_flow_level operatorUniAttr.h修改而来。此文件定义了以统一方式处理网络流属性的结构和类。 它提供了从网络包中提取、存储和导出流级统计信息的功能。 </p><dl class="section author"><dt>Author</dt><dd>网络流量分析团队 </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2024 </dd></dl>
+<dl class="section version"><dt>Version</dt><dd>1.0 </dd></dl>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
 <a id="ad52458ad252bca8ae1982f6034e5d5eb" name="ad52458ad252bca8ae1982f6034e5d5eb"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad52458ad252bca8ae1982f6034e5d5eb">&#9670;&#160;</a></span>MAX_SIZE_PAC_LEN</h2>
 
@@ -143,6 +156,9 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>每个流会话的最大包数 </p>
+<p>定义单个网络流可以存储的包数量上限，以防止过度内存使用 </p>
 
 </div>
 </div>
@@ -167,6 +183,22 @@ template&lt;typename T&gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>将向量序列转换为CSV格式的模板函数 </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>向量中元素的类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">seq</td><td>要转换的向量序列 </td></tr>
+    <tr><td class="paramname">outputF</td><td>写入CSV数据的输出文件流</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>将向量的每个元素后跟逗号写入输出流 </p>
 
 </div>
 </div>

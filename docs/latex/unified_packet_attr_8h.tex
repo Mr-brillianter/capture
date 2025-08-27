@@ -1,5 +1,10 @@
 \doxysection{headers/unified\+Packet\+Attr.h File Reference}
 \hypertarget{unified_packet_attr_8h}{}\label{unified_packet_attr_8h}\index{headers/unifiedPacketAttr.h@{headers/unifiedPacketAttr.h}}
+
+
+统一包属性类  
+
+
 {\ttfamily \#include $<$vector$>$}\newline
 {\ttfamily \#include $<$queue$>$}\newline
 {\ttfamily \#include $<$unordered\+\_\+map$>$}\newline
@@ -16,20 +21,44 @@
 {\ttfamily \#include $<$fstream$>$}\newline
 {\ttfamily \#include $<$curl/curl.\+h$>$}\newline
 {\ttfamily \#include $<$clickhouse/client.\+h$>$}\newline
-Include dependency graph for unified\+Packet\+Attr.\+h\+:
-% FIG 0
-This graph shows which files directly or indirectly include this file\+:
-% FIG 1
+Include dependency graph for unified\+Packet\+Attr.\+h\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{unified_packet_attr_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{unified_packet_attr_8h__dep__incl}
+\end{center}
+\end{figure}
 \doxysubsubsection*{Classes}
 \begin{DoxyCompactItemize}
 \item 
 class \mbox{\hyperlink{classunified_packet_attr}{unified\+Packet\+Attr}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 包统一属性基类，表征了\+IPv4的\+IP到传输层大多数有用的属性 \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Macros}
 \begin{DoxyCompactItemize}
 \item 
 \#define \mbox{\hyperlink{unified_packet_attr_8h_a984a1fb71ddc8e691fb1255072d2ec46}{MAX\+\_\+\+QUEUE\+\_\+\+LENGTH}}~20000
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 最大队列长度（调整以获得最佳速度） \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+统一包属性类 
+
+此文件定义了统一包属性类，用于从网络包中提取和存储各层协议的属性信息。 包括\+IPv4层、传输层（\+TCP/\+UDP/\+ICMP）的各种字段信息。 \begin{DoxyAuthor}{Author}
+网络流量分析团队 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+2024 
+\end{DoxyDate}
+\begin{DoxyVersion}{Version}
+1.\+0 
+\end{DoxyVersion}
 
 
 \label{doc-define-members}
@@ -41,3 +70,8 @@ class \mbox{\hyperlink{classunified_packet_attr}{unified\+Packet\+Attr}}
 {\footnotesize\ttfamily \label{unified_packet_attr_8h_a984a1fb71ddc8e691fb1255072d2ec46} 
 \#define MAX\+\_\+\+QUEUE\+\_\+\+LENGTH~20000}
 
+
+
+最大队列长度（调整以获得最佳速度） 
+
+定义处理队列的最大长度，用于优化处理性能 

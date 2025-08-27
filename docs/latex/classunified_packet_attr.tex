@@ -2,67 +2,77 @@
 \hypertarget{classunified_packet_attr}{}\label{classunified_packet_attr}\index{unifiedPacketAttr@{unifiedPacketAttr}}
 
 
+包统一属性基类，表征了\+IPv4的\+IP到传输层大多数有用的属性  
+
+
+
+
 {\ttfamily \#include $<$unified\+Packet\+Attr.\+h$>$}
 
 \doxysubsubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
 \mbox{\hyperlink{classunified_packet_attr_a59f73e632cb0c66495918c6d28c048ac}{unified\+Packet\+Attr}} (pcpp\+::\+Packet \texorpdfstring{$\ast$}{*}packet)
-\item 
+\begin{DoxyCompactList}\small\item\em 构造函数 \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classunified_packet_attr_afc094ed0a6726bb25b7923d2d66d59f8}{\texorpdfstring{$\sim$}{\string~}unified\+Packet\+Attr}} ()
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 析构函数 \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Public Attributes}
 \begin{DoxyCompactItemize}
 \item 
 uint32\+\_\+t \mbox{\hyperlink{classunified_packet_attr_ade72e5cbff90299685cb803d49a6a2a2}{hash\+\_\+val}}
-\item 
+\begin{DoxyCompactList}\small\item\em 五元组计算的流\+ID \end{DoxyCompactList}\item 
 uint32\+\_\+t \mbox{\hyperlink{classunified_packet_attr_a6ce1dd36d4c23bba5ca8fc9e5841f2cb}{packet\+\_\+len}}
-\item 
+\begin{DoxyCompactList}\small\item\em 包长度 \end{DoxyCompactList}\item 
 uint32\+\_\+t \mbox{\hyperlink{classunified_packet_attr_a4debb273b71c24458a506dcd6ae3815e}{tv\+\_\+sec}}
-\item 
+\begin{DoxyCompactList}\small\item\em 时间戳（秒） \end{DoxyCompactList}\item 
 uint32\+\_\+t \mbox{\hyperlink{classunified_packet_attr_ac71408e237075d0bd362c1b336718567}{tv\+\_\+nsec}}
-\item 
+\begin{DoxyCompactList}\small\item\em 时间戳（纳秒） \end{DoxyCompactList}\item 
 std\+::string \mbox{\hyperlink{classunified_packet_attr_ac33300a44f993a473ec80c9cb999b8a1}{src\+\_\+ip}}
-\item 
+\begin{DoxyCompactList}\small\item\em 源\+IP地址 \end{DoxyCompactList}\item 
 std\+::string \mbox{\hyperlink{classunified_packet_attr_aa9c151f79b9e816e8dff8cae91802dab}{dst\+\_\+ip}}
-\item 
+\begin{DoxyCompactList}\small\item\em 目的\+IP地址 \end{DoxyCompactList}\item 
 uint8\+\_\+t \mbox{\hyperlink{classunified_packet_attr_a7f07aee281801515a545e7c1dcb266ef}{ttl}}
-\item 
+\begin{DoxyCompactList}\small\item\em 生存时间（\+Time To Live） \end{DoxyCompactList}\item 
 uint8\+\_\+t \mbox{\hyperlink{classunified_packet_attr_a771ecdec4f79611ed49df996c8f28ebf}{tos}}
-\item 
+\begin{DoxyCompactList}\small\item\em 服务类型（\+Type of Service） \end{DoxyCompactList}\item 
 uint16\+\_\+t \mbox{\hyperlink{classunified_packet_attr_ad96cabadd8ca6f92cca3123f51f6851e}{id}}
-\item 
+\begin{DoxyCompactList}\small\item\em IP标识字段 \end{DoxyCompactList}\item 
 uint16\+\_\+t \mbox{\hyperlink{classunified_packet_attr_ae98096a7113f62873b6bac60882e3e61}{offset}}
-\item 
+\begin{DoxyCompactList}\small\item\em 片偏移字段 \end{DoxyCompactList}\item 
 uint16\+\_\+t \mbox{\hyperlink{classunified_packet_attr_a1bad74e83a348388f92771313c84afcf}{len\+\_\+ip}}
-\item 
+\begin{DoxyCompactList}\small\item\em IP段总长度 \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{classunified_packet_attr_a2ff58b3c4d751aa05e6b322dcaf04d83}{ip\+\_\+version}}
-\item 
+\begin{DoxyCompactList}\small\item\em IP版本号，0\+:IPv4, 1\+:IPv6. \end{DoxyCompactList}\item 
 uint8\+\_\+t \mbox{\hyperlink{classunified_packet_attr_a35cea9a1cbef5fe69c8ed3f32ce7217a}{protocol\+\_\+ip}}
-\item 
+\begin{DoxyCompactList}\small\item\em IP协议类型字段 \end{DoxyCompactList}\item 
 uint8\+\_\+t \mbox{\hyperlink{classunified_packet_attr_a18d5af3ab811cd9b2b1dc76559f7df7d}{protocol}}
-\item 
+\begin{DoxyCompactList}\small\item\em 传输层协议类型：\+TCP=0, UDP=1, ICMP=2 \end{DoxyCompactList}\item 
 uint16\+\_\+t \mbox{\hyperlink{classunified_packet_attr_a11fa837aac587df420d12a40b5576d87}{len\+\_\+load}}
-\item 
+\begin{DoxyCompactList}\small\item\em 负载长度 \end{DoxyCompactList}\item 
 uint16\+\_\+t \mbox{\hyperlink{classunified_packet_attr_a313ee406fe5125167a8e52d88fcdc39e}{src\+\_\+port}}
-\item 
+\begin{DoxyCompactList}\small\item\em 源端口（\+ICMP无此字段） \end{DoxyCompactList}\item 
 uint16\+\_\+t \mbox{\hyperlink{classunified_packet_attr_a649716a53d4762f4ecbe8877832d2e84}{dst\+\_\+port}}
-\item 
+\begin{DoxyCompactList}\small\item\em 目的端口（\+ICMP无此字段） \end{DoxyCompactList}\item 
 uint32\+\_\+t \mbox{\hyperlink{classunified_packet_attr_a2a0cebec705baaa0641f474a13fb9e30}{ack\+\_\+num}}
-\item 
+\begin{DoxyCompactList}\small\item\em 确认号（\+UDP无此字段） \end{DoxyCompactList}\item 
 uint32\+\_\+t \mbox{\hyperlink{classunified_packet_attr_ad413916a9c7a5059cc30f9bbdc44fa30}{seq\+\_\+num}}
-\item 
+\begin{DoxyCompactList}\small\item\em 序列号（\+UDP无此字段） \end{DoxyCompactList}\item 
 uint16\+\_\+t \mbox{\hyperlink{classunified_packet_attr_aa67240db040ff0c8ec5a44bf54a69dfe}{flag}}
-\item 
+\begin{DoxyCompactList}\small\item\em TCP标志位 \end{DoxyCompactList}\item 
 uint16\+\_\+t \mbox{\hyperlink{classunified_packet_attr_aac46fe91da16dd29f203806738713f1e}{window}}
-\item 
+\begin{DoxyCompactList}\small\item\em TCP窗口大小 \end{DoxyCompactList}\item 
 uint16\+\_\+t \mbox{\hyperlink{classunified_packet_attr_aa1784b177225f83a16b39095a6f5a75d}{len\+\_\+udp}}
-\item 
+\begin{DoxyCompactList}\small\item\em UDP长度字段 \end{DoxyCompactList}\item 
 uint8\+\_\+t \mbox{\hyperlink{classunified_packet_attr_a1ea2318912eb2692e0a1d6f7fb287bb5}{icmp\+\_\+type}}
-\item 
+\begin{DoxyCompactList}\small\item\em ICMP类型 \end{DoxyCompactList}\item 
 uint8\+\_\+t \mbox{\hyperlink{classunified_packet_attr_a38e8617978568c8f7cd9173252932546}{icmp\+\_\+code}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em ICMP代码 \end{DoxyCompactList}\end{DoxyCompactItemize}
 
+
+\doxysubsection{Detailed Description}
+包统一属性基类，表征了\+IPv4的\+IP到传输层大多数有用的属性 
+
+从网络包中提取各层协议的关键属性，包括五元组信息、时间戳、 IPv4层属性、传输层属性等，为后续分析提供统一的数据结构。 
 
 \label{doc-constructors}
 \Hypertarget{classunified_packet_attr_doc-constructors}
@@ -73,13 +83,36 @@ uint8\+\_\+t \mbox{\hyperlink{classunified_packet_attr_a38e8617978568c8f7cd91732
 {\footnotesize\ttfamily \label{classunified_packet_attr_a59f73e632cb0c66495918c6d28c048ac} 
 unified\+Packet\+Attr\+::unified\+Packet\+Attr (\begin{DoxyParamCaption}\item[{pcpp\+::\+Packet \texorpdfstring{$\ast$}{*}}]{packet}{}\end{DoxyParamCaption})}
 
-\Hypertarget{classunified_packet_attr_afc094ed0a6726bb25b7923d2d66d59f8}\index{unifiedPacketAttr@{unifiedPacketAttr}!````~unifiedPacketAttr@{\texorpdfstring{$\sim$}{\string~}unifiedPacketAttr}}
+
+
+构造函数 
+
+构造函数实现
+
+
+\begin{DoxyParams}{Parameters}
+{\em packet} & 要解析的网络包指针\\
+\hline
+\end{DoxyParams}
+从给定的网络包中提取各层协议的属性信息
+
+解析网络包的各层协议信息：
+\begin{DoxyEnumerate}
+\item 计算五元组哈希值作为流\+ID
+\item 提取包长度和时间戳
+\item 解析\+IPv4层属性
+\item 根据协议类型解析传输层属性（\+TCP/\+UDP/\+ICMP） 
+\end{DoxyEnumerate}\Hypertarget{classunified_packet_attr_afc094ed0a6726bb25b7923d2d66d59f8}\index{unifiedPacketAttr@{unifiedPacketAttr}!````~unifiedPacketAttr@{\texorpdfstring{$\sim$}{\string~}unifiedPacketAttr}}
 \index{````~unifiedPacketAttr@{\texorpdfstring{$\sim$}{\string~}unifiedPacketAttr}!unifiedPacketAttr@{unifiedPacketAttr}}
 \doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}unifiedPacketAttr()}{\string~unifiedPacketAttr()}}
 {\footnotesize\ttfamily \label{classunified_packet_attr_afc094ed0a6726bb25b7923d2d66d59f8} 
 unified\+Packet\+Attr\+::\texorpdfstring{$\sim$}{\string~}unified\+Packet\+Attr (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 
+
+析构函数 
+
+清理资源 
 
 \label{doc-variable-members}
 \Hypertarget{classunified_packet_attr_doc-variable-members}
@@ -90,11 +123,19 @@ unified\+Packet\+Attr\+::\texorpdfstring{$\sim$}{\string~}unified\+Packet\+Attr 
 {\footnotesize\ttfamily \label{classunified_packet_attr_a2a0cebec705baaa0641f474a13fb9e30} 
 uint32\+\_\+t unified\+Packet\+Attr\+::ack\+\_\+num}
 
+
+
+确认号（\+UDP无此字段） 
+
 \Hypertarget{classunified_packet_attr_aa9c151f79b9e816e8dff8cae91802dab}\index{unifiedPacketAttr@{unifiedPacketAttr}!dst\_ip@{dst\_ip}}
 \index{dst\_ip@{dst\_ip}!unifiedPacketAttr@{unifiedPacketAttr}}
 \doxysubsubsection{\texorpdfstring{dst\_ip}{dst\_ip}}
 {\footnotesize\ttfamily \label{classunified_packet_attr_aa9c151f79b9e816e8dff8cae91802dab} 
 std\+::string unified\+Packet\+Attr\+::dst\+\_\+ip}
+
+
+
+目的\+IP地址 
 
 \Hypertarget{classunified_packet_attr_a649716a53d4762f4ecbe8877832d2e84}\index{unifiedPacketAttr@{unifiedPacketAttr}!dst\_port@{dst\_port}}
 \index{dst\_port@{dst\_port}!unifiedPacketAttr@{unifiedPacketAttr}}
@@ -102,11 +143,19 @@ std\+::string unified\+Packet\+Attr\+::dst\+\_\+ip}
 {\footnotesize\ttfamily \label{classunified_packet_attr_a649716a53d4762f4ecbe8877832d2e84} 
 uint16\+\_\+t unified\+Packet\+Attr\+::dst\+\_\+port}
 
+
+
+目的端口（\+ICMP无此字段） 
+
 \Hypertarget{classunified_packet_attr_aa67240db040ff0c8ec5a44bf54a69dfe}\index{unifiedPacketAttr@{unifiedPacketAttr}!flag@{flag}}
 \index{flag@{flag}!unifiedPacketAttr@{unifiedPacketAttr}}
 \doxysubsubsection{\texorpdfstring{flag}{flag}}
 {\footnotesize\ttfamily \label{classunified_packet_attr_aa67240db040ff0c8ec5a44bf54a69dfe} 
 uint16\+\_\+t unified\+Packet\+Attr\+::flag}
+
+
+
+TCP标志位 
 
 \Hypertarget{classunified_packet_attr_ade72e5cbff90299685cb803d49a6a2a2}\index{unifiedPacketAttr@{unifiedPacketAttr}!hash\_val@{hash\_val}}
 \index{hash\_val@{hash\_val}!unifiedPacketAttr@{unifiedPacketAttr}}
@@ -114,11 +163,19 @@ uint16\+\_\+t unified\+Packet\+Attr\+::flag}
 {\footnotesize\ttfamily \label{classunified_packet_attr_ade72e5cbff90299685cb803d49a6a2a2} 
 uint32\+\_\+t unified\+Packet\+Attr\+::hash\+\_\+val}
 
+
+
+五元组计算的流\+ID 
+
 \Hypertarget{classunified_packet_attr_a38e8617978568c8f7cd9173252932546}\index{unifiedPacketAttr@{unifiedPacketAttr}!icmp\_code@{icmp\_code}}
 \index{icmp\_code@{icmp\_code}!unifiedPacketAttr@{unifiedPacketAttr}}
 \doxysubsubsection{\texorpdfstring{icmp\_code}{icmp\_code}}
 {\footnotesize\ttfamily \label{classunified_packet_attr_a38e8617978568c8f7cd9173252932546} 
 uint8\+\_\+t unified\+Packet\+Attr\+::icmp\+\_\+code}
+
+
+
+ICMP代码 
 
 \Hypertarget{classunified_packet_attr_a1ea2318912eb2692e0a1d6f7fb287bb5}\index{unifiedPacketAttr@{unifiedPacketAttr}!icmp\_type@{icmp\_type}}
 \index{icmp\_type@{icmp\_type}!unifiedPacketAttr@{unifiedPacketAttr}}
@@ -126,11 +183,19 @@ uint8\+\_\+t unified\+Packet\+Attr\+::icmp\+\_\+code}
 {\footnotesize\ttfamily \label{classunified_packet_attr_a1ea2318912eb2692e0a1d6f7fb287bb5} 
 uint8\+\_\+t unified\+Packet\+Attr\+::icmp\+\_\+type}
 
+
+
+ICMP类型 
+
 \Hypertarget{classunified_packet_attr_ad96cabadd8ca6f92cca3123f51f6851e}\index{unifiedPacketAttr@{unifiedPacketAttr}!id@{id}}
 \index{id@{id}!unifiedPacketAttr@{unifiedPacketAttr}}
 \doxysubsubsection{\texorpdfstring{id}{id}}
 {\footnotesize\ttfamily \label{classunified_packet_attr_ad96cabadd8ca6f92cca3123f51f6851e} 
 uint16\+\_\+t unified\+Packet\+Attr\+::id}
+
+
+
+IP标识字段 
 
 \Hypertarget{classunified_packet_attr_a2ff58b3c4d751aa05e6b322dcaf04d83}\index{unifiedPacketAttr@{unifiedPacketAttr}!ip\_version@{ip\_version}}
 \index{ip\_version@{ip\_version}!unifiedPacketAttr@{unifiedPacketAttr}}
@@ -138,11 +203,19 @@ uint16\+\_\+t unified\+Packet\+Attr\+::id}
 {\footnotesize\ttfamily \label{classunified_packet_attr_a2ff58b3c4d751aa05e6b322dcaf04d83} 
 bool unified\+Packet\+Attr\+::ip\+\_\+version}
 
+
+
+IP版本号，0\+:IPv4, 1\+:IPv6. 
+
 \Hypertarget{classunified_packet_attr_a1bad74e83a348388f92771313c84afcf}\index{unifiedPacketAttr@{unifiedPacketAttr}!len\_ip@{len\_ip}}
 \index{len\_ip@{len\_ip}!unifiedPacketAttr@{unifiedPacketAttr}}
 \doxysubsubsection{\texorpdfstring{len\_ip}{len\_ip}}
 {\footnotesize\ttfamily \label{classunified_packet_attr_a1bad74e83a348388f92771313c84afcf} 
 uint16\+\_\+t unified\+Packet\+Attr\+::len\+\_\+ip}
+
+
+
+IP段总长度 
 
 \Hypertarget{classunified_packet_attr_a11fa837aac587df420d12a40b5576d87}\index{unifiedPacketAttr@{unifiedPacketAttr}!len\_load@{len\_load}}
 \index{len\_load@{len\_load}!unifiedPacketAttr@{unifiedPacketAttr}}
@@ -150,11 +223,19 @@ uint16\+\_\+t unified\+Packet\+Attr\+::len\+\_\+ip}
 {\footnotesize\ttfamily \label{classunified_packet_attr_a11fa837aac587df420d12a40b5576d87} 
 uint16\+\_\+t unified\+Packet\+Attr\+::len\+\_\+load}
 
+
+
+负载长度 
+
 \Hypertarget{classunified_packet_attr_aa1784b177225f83a16b39095a6f5a75d}\index{unifiedPacketAttr@{unifiedPacketAttr}!len\_udp@{len\_udp}}
 \index{len\_udp@{len\_udp}!unifiedPacketAttr@{unifiedPacketAttr}}
 \doxysubsubsection{\texorpdfstring{len\_udp}{len\_udp}}
 {\footnotesize\ttfamily \label{classunified_packet_attr_aa1784b177225f83a16b39095a6f5a75d} 
 uint16\+\_\+t unified\+Packet\+Attr\+::len\+\_\+udp}
+
+
+
+UDP长度字段 
 
 \Hypertarget{classunified_packet_attr_ae98096a7113f62873b6bac60882e3e61}\index{unifiedPacketAttr@{unifiedPacketAttr}!offset@{offset}}
 \index{offset@{offset}!unifiedPacketAttr@{unifiedPacketAttr}}
@@ -162,11 +243,19 @@ uint16\+\_\+t unified\+Packet\+Attr\+::len\+\_\+udp}
 {\footnotesize\ttfamily \label{classunified_packet_attr_ae98096a7113f62873b6bac60882e3e61} 
 uint16\+\_\+t unified\+Packet\+Attr\+::offset}
 
+
+
+片偏移字段 
+
 \Hypertarget{classunified_packet_attr_a6ce1dd36d4c23bba5ca8fc9e5841f2cb}\index{unifiedPacketAttr@{unifiedPacketAttr}!packet\_len@{packet\_len}}
 \index{packet\_len@{packet\_len}!unifiedPacketAttr@{unifiedPacketAttr}}
 \doxysubsubsection{\texorpdfstring{packet\_len}{packet\_len}}
 {\footnotesize\ttfamily \label{classunified_packet_attr_a6ce1dd36d4c23bba5ca8fc9e5841f2cb} 
 uint32\+\_\+t unified\+Packet\+Attr\+::packet\+\_\+len}
+
+
+
+包长度 
 
 \Hypertarget{classunified_packet_attr_a18d5af3ab811cd9b2b1dc76559f7df7d}\index{unifiedPacketAttr@{unifiedPacketAttr}!protocol@{protocol}}
 \index{protocol@{protocol}!unifiedPacketAttr@{unifiedPacketAttr}}
@@ -174,11 +263,19 @@ uint32\+\_\+t unified\+Packet\+Attr\+::packet\+\_\+len}
 {\footnotesize\ttfamily \label{classunified_packet_attr_a18d5af3ab811cd9b2b1dc76559f7df7d} 
 uint8\+\_\+t unified\+Packet\+Attr\+::protocol}
 
+
+
+传输层协议类型：\+TCP=0, UDP=1, ICMP=2 
+
 \Hypertarget{classunified_packet_attr_a35cea9a1cbef5fe69c8ed3f32ce7217a}\index{unifiedPacketAttr@{unifiedPacketAttr}!protocol\_ip@{protocol\_ip}}
 \index{protocol\_ip@{protocol\_ip}!unifiedPacketAttr@{unifiedPacketAttr}}
 \doxysubsubsection{\texorpdfstring{protocol\_ip}{protocol\_ip}}
 {\footnotesize\ttfamily \label{classunified_packet_attr_a35cea9a1cbef5fe69c8ed3f32ce7217a} 
 uint8\+\_\+t unified\+Packet\+Attr\+::protocol\+\_\+ip}
+
+
+
+IP协议类型字段 
 
 \Hypertarget{classunified_packet_attr_ad413916a9c7a5059cc30f9bbdc44fa30}\index{unifiedPacketAttr@{unifiedPacketAttr}!seq\_num@{seq\_num}}
 \index{seq\_num@{seq\_num}!unifiedPacketAttr@{unifiedPacketAttr}}
@@ -186,11 +283,19 @@ uint8\+\_\+t unified\+Packet\+Attr\+::protocol\+\_\+ip}
 {\footnotesize\ttfamily \label{classunified_packet_attr_ad413916a9c7a5059cc30f9bbdc44fa30} 
 uint32\+\_\+t unified\+Packet\+Attr\+::seq\+\_\+num}
 
+
+
+序列号（\+UDP无此字段） 
+
 \Hypertarget{classunified_packet_attr_ac33300a44f993a473ec80c9cb999b8a1}\index{unifiedPacketAttr@{unifiedPacketAttr}!src\_ip@{src\_ip}}
 \index{src\_ip@{src\_ip}!unifiedPacketAttr@{unifiedPacketAttr}}
 \doxysubsubsection{\texorpdfstring{src\_ip}{src\_ip}}
 {\footnotesize\ttfamily \label{classunified_packet_attr_ac33300a44f993a473ec80c9cb999b8a1} 
 std\+::string unified\+Packet\+Attr\+::src\+\_\+ip}
+
+
+
+源\+IP地址 
 
 \Hypertarget{classunified_packet_attr_a313ee406fe5125167a8e52d88fcdc39e}\index{unifiedPacketAttr@{unifiedPacketAttr}!src\_port@{src\_port}}
 \index{src\_port@{src\_port}!unifiedPacketAttr@{unifiedPacketAttr}}
@@ -198,11 +303,19 @@ std\+::string unified\+Packet\+Attr\+::src\+\_\+ip}
 {\footnotesize\ttfamily \label{classunified_packet_attr_a313ee406fe5125167a8e52d88fcdc39e} 
 uint16\+\_\+t unified\+Packet\+Attr\+::src\+\_\+port}
 
+
+
+源端口（\+ICMP无此字段） 
+
 \Hypertarget{classunified_packet_attr_a771ecdec4f79611ed49df996c8f28ebf}\index{unifiedPacketAttr@{unifiedPacketAttr}!tos@{tos}}
 \index{tos@{tos}!unifiedPacketAttr@{unifiedPacketAttr}}
 \doxysubsubsection{\texorpdfstring{tos}{tos}}
 {\footnotesize\ttfamily \label{classunified_packet_attr_a771ecdec4f79611ed49df996c8f28ebf} 
 uint8\+\_\+t unified\+Packet\+Attr\+::tos}
+
+
+
+服务类型（\+Type of Service） 
 
 \Hypertarget{classunified_packet_attr_a7f07aee281801515a545e7c1dcb266ef}\index{unifiedPacketAttr@{unifiedPacketAttr}!ttl@{ttl}}
 \index{ttl@{ttl}!unifiedPacketAttr@{unifiedPacketAttr}}
@@ -210,11 +323,19 @@ uint8\+\_\+t unified\+Packet\+Attr\+::tos}
 {\footnotesize\ttfamily \label{classunified_packet_attr_a7f07aee281801515a545e7c1dcb266ef} 
 uint8\+\_\+t unified\+Packet\+Attr\+::ttl}
 
+
+
+生存时间（\+Time To Live） 
+
 \Hypertarget{classunified_packet_attr_ac71408e237075d0bd362c1b336718567}\index{unifiedPacketAttr@{unifiedPacketAttr}!tv\_nsec@{tv\_nsec}}
 \index{tv\_nsec@{tv\_nsec}!unifiedPacketAttr@{unifiedPacketAttr}}
 \doxysubsubsection{\texorpdfstring{tv\_nsec}{tv\_nsec}}
 {\footnotesize\ttfamily \label{classunified_packet_attr_ac71408e237075d0bd362c1b336718567} 
 uint32\+\_\+t unified\+Packet\+Attr\+::tv\+\_\+nsec}
+
+
+
+时间戳（纳秒） 
 
 \Hypertarget{classunified_packet_attr_a4debb273b71c24458a506dcd6ae3815e}\index{unifiedPacketAttr@{unifiedPacketAttr}!tv\_sec@{tv\_sec}}
 \index{tv\_sec@{tv\_sec}!unifiedPacketAttr@{unifiedPacketAttr}}
@@ -222,11 +343,19 @@ uint32\+\_\+t unified\+Packet\+Attr\+::tv\+\_\+nsec}
 {\footnotesize\ttfamily \label{classunified_packet_attr_a4debb273b71c24458a506dcd6ae3815e} 
 uint32\+\_\+t unified\+Packet\+Attr\+::tv\+\_\+sec}
 
+
+
+时间戳（秒） 
+
 \Hypertarget{classunified_packet_attr_aac46fe91da16dd29f203806738713f1e}\index{unifiedPacketAttr@{unifiedPacketAttr}!window@{window}}
 \index{window@{window}!unifiedPacketAttr@{unifiedPacketAttr}}
 \doxysubsubsection{\texorpdfstring{window}{window}}
 {\footnotesize\ttfamily \label{classunified_packet_attr_aac46fe91da16dd29f203806738713f1e} 
 uint16\+\_\+t unified\+Packet\+Attr\+::window}
+
+
+
+TCP窗口大小 
 
 
 

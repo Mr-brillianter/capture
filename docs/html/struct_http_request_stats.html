@@ -28,6 +28,7 @@
   <td id="projectalign">
    <div id="projectname">capture<span id="projectnumber">&#160;1.2.0</span>
    </div>
+   <div id="projectbrief">这是一个基于 PcapPlusPlus、PF_RING 和 ClickHouse 构建的高性能网络流量分析系统，专注于实时流量捕获、解析与存储。</div>
   </td>
  </tr>
  </tbody>
@@ -92,36 +93,48 @@ $(function(){initNavTree('struct_http_request_stats.html','','struct_http_reques
 </div><!--header-->
 <div class="contents">
 
+<p>用于收集所有HTTP请求统计信息的结构体  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="_http_stats_collector_8h_source.html">HttpStatsCollector.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for HttpRequestStats:</div>
 <div class="dyncontent">
-<div class="center"><!-- SVG 0 --></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="struct_http_request_stats__inherit__graph.svg" width="142" height="112"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <div class="dynheader">
 Collaboration diagram for HttpRequestStats:</div>
 <div class="dyncontent">
-<div class="center"><!-- SVG 1 --></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="struct_http_request_stats__coll__graph.svg" width="166" height="212"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:afd48b2cf61fca43b458d8a56186b7840" id="r_afd48b2cf61fca43b458d8a56186b7840"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afd48b2cf61fca43b458d8a56186b7840">clear</a> ()</td></tr>
+<tr class="memdesc:afd48b2cf61fca43b458d8a56186b7840"><td class="mdescLeft">&#160;</td><td class="mdescRight">清空请求统计数据  <br /></td></tr>
 <tr class="inherit_header pub_methods_struct_http_message_stats"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_struct_http_message_stats')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="struct_http_message_stats.html">HttpMessageStats</a></td></tr>
 <tr class="memitem:a08655ddc1d06dfb8bb235564520a2a4a inherit pub_methods_struct_http_message_stats" id="r_a08655ddc1d06dfb8bb235564520a2a4a"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_http_message_stats.html#a08655ddc1d06dfb8bb235564520a2a4a">~HttpMessageStats</a> ()</td></tr>
+<tr class="memdesc:a08655ddc1d06dfb8bb235564520a2a4a inherit pub_methods_struct_http_message_stats"><td class="mdescLeft">&#160;</td><td class="mdescRight">虚析构函数  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:adce02c8297759f698cfcf5cfed44e958" id="r_adce02c8297759f698cfcf5cfed44e958"><td class="memItemLeft" align="right" valign="top">std::map&lt; pcpp::HttpRequestLayer::HttpMethod, int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adce02c8297759f698cfcf5cfed44e958">methodCount</a></td></tr>
+<tr class="memdesc:adce02c8297759f698cfcf5cfed44e958"><td class="mdescLeft">&#160;</td><td class="mdescRight">统计流量中不同HTTP方法的映射表  <br /></td></tr>
 <tr class="memitem:a293b49d0ce24ed8b90bdf7a2e9382b18" id="r_a293b49d0ce24ed8b90bdf7a2e9382b18"><td class="memItemLeft" align="right" valign="top">std::map&lt; std::string, int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a293b49d0ce24ed8b90bdf7a2e9382b18">hostnameCount</a></td></tr>
+<tr class="memdesc:a293b49d0ce24ed8b90bdf7a2e9382b18"><td class="mdescLeft">&#160;</td><td class="mdescRight">统计流量中主机名的映射表  <br /></td></tr>
 <tr class="inherit_header pub_attribs_struct_http_message_stats"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_attribs_struct_http_message_stats')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Attributes inherited from <a class="el" href="struct_http_message_stats.html">HttpMessageStats</a></td></tr>
 <tr class="memitem:a62189a252deb81148091759cacdae8bc inherit pub_attribs_struct_http_message_stats" id="r_a62189a252deb81148091759cacdae8bc"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_http_message_stats.html#a62189a252deb81148091759cacdae8bc">numOfMessages</a></td></tr>
+<tr class="memdesc:a62189a252deb81148091759cacdae8bc inherit pub_attribs_struct_http_message_stats"><td class="mdescLeft">&#160;</td><td class="mdescRight">该类型HTTP消息的总数（请求/响应）  <br /></td></tr>
 <tr class="memitem:a2f7b4d6a97a3ea83f50cfc5fe72a3c83 inherit pub_attribs_struct_http_message_stats" id="r_a2f7b4d6a97a3ea83f50cfc5fe72a3c83"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_rate.html">Rate</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_http_message_stats.html#a2f7b4d6a97a3ea83f50cfc5fe72a3c83">messageRate</a></td></tr>
+<tr class="memdesc:a2f7b4d6a97a3ea83f50cfc5fe72a3c83 inherit pub_attribs_struct_http_message_stats"><td class="mdescLeft">&#160;</td><td class="mdescRight">该类型HTTP消息的速率  <br /></td></tr>
 <tr class="memitem:a911b95ea79a393f88a4861247fb3403c inherit pub_attribs_struct_http_message_stats" id="r_a911b95ea79a393f88a4861247fb3403c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_http_message_stats.html#a911b95ea79a393f88a4861247fb3403c">totalMessageHeaderSize</a></td></tr>
+<tr class="memdesc:a911b95ea79a393f88a4861247fb3403c inherit pub_attribs_struct_http_message_stats"><td class="mdescLeft">&#160;</td><td class="mdescRight">消息头的总大小（字节）  <br /></td></tr>
 <tr class="memitem:a8b75f68b6888a4f9f1de99d3f53412ac inherit pub_attribs_struct_http_message_stats" id="r_a8b75f68b6888a4f9f1de99d3f53412ac"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_http_message_stats.html#a8b75f68b6888a4f9f1de99d3f53412ac">averageMessageHeaderSize</a></td></tr>
+<tr class="memdesc:a8b75f68b6888a4f9f1de99d3f53412ac inherit pub_attribs_struct_http_message_stats"><td class="mdescLeft">&#160;</td><td class="mdescRight">平均消息头大小  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>A struct for collecting stats on all HTTP requests </p>
+<div class="textblock"><p>用于收集所有HTTP请求统计信息的结构体 </p>
+<p>继承自HttpMessageStats，添加了HTTP方法和主机名的统计功能 </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="afd48b2cf61fca43b458d8a56186b7840" name="afd48b2cf61fca43b458d8a56186b7840"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afd48b2cf61fca43b458d8a56186b7840">&#9670;&#160;</a></span>clear()</h2>
@@ -146,6 +159,9 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>清空请求统计数据 </p>
+<p>清空基类数据并重置方法和主机名统计 </p>
+
 <p>Reimplemented from <a class="el" href="struct_http_message_stats.html#a0bf277a1bec75c8a949703fe24ba9e77">HttpMessageStats</a>.</p>
 
 </div>
@@ -163,6 +179,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>统计流量中主机名的映射表 </p>
+
 </div>
 </div>
 <a id="adce02c8297759f698cfcf5cfed44e958" name="adce02c8297759f698cfcf5cfed44e958"></a>
@@ -176,6 +194,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>统计流量中不同HTTP方法的映射表 </p>
 
 </div>
 </div>

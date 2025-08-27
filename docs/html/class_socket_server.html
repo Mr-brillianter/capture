@@ -28,6 +28,7 @@
   <td id="projectalign">
    <div id="projectname">capture<span id="projectnumber">&#160;1.2.0</span>
    </div>
+   <div id="projectbrief">这是一个基于 PcapPlusPlus、PF_RING 和 ClickHouse 构建的高性能网络流量分析系统，专注于实时流量捕获、解析与存储。</div>
   </td>
  </tr>
  </tbody>
@@ -92,29 +93,49 @@ $(function(){initNavTree('class_socket_server.html','','class_socket_server-memb
 </div><!--header-->
 <div class="contents">
 
+<p>TCP套接字服务器类  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="_socket_server_8h_source.html">SocketServer.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a262ba93dc8ad71b260fb75124b3453ee" id="r_a262ba93dc8ad71b260fb75124b3453ee"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a262ba93dc8ad71b260fb75124b3453ee">SocketServer</a> ()</td></tr>
+<tr class="memdesc:a262ba93dc8ad71b260fb75124b3453ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
 <tr class="memitem:ab3e815f59093106a05807859810968bc" id="r_ab3e815f59093106a05807859810968bc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab3e815f59093106a05807859810968bc">init</a> ()</td></tr>
+<tr class="memdesc:ab3e815f59093106a05807859810968bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">初始化服务器  <br /></td></tr>
 <tr class="memitem:a9e8d4fbc6e05208988cf59fe8a02e332" id="r_a9e8d4fbc6e05208988cf59fe8a02e332"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9e8d4fbc6e05208988cf59fe8a02e332">accept_connection</a> ()</td></tr>
+<tr class="memdesc:a9e8d4fbc6e05208988cf59fe8a02e332"><td class="mdescLeft">&#160;</td><td class="mdescRight">接受客户端连接（阻塞等待）  <br /></td></tr>
 <tr class="memitem:a9eae3debfdaeba42b114d4a1eb5f7c45" id="r_a9eae3debfdaeba42b114d4a1eb5f7c45"><td class="memItemLeft" align="right" valign="top">ssize_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9eae3debfdaeba42b114d4a1eb5f7c45">receive</a> (char *buffer, size_t buffer_size)</td></tr>
+<tr class="memdesc:a9eae3debfdaeba42b114d4a1eb5f7c45"><td class="mdescLeft">&#160;</td><td class="mdescRight">接收消息  <br /></td></tr>
 <tr class="memitem:a4df37abe200d3fafd1723ac07970c6ca" id="r_a4df37abe200d3fafd1723ac07970c6ca"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4df37abe200d3fafd1723ac07970c6ca">reconnect</a> ()</td></tr>
+<tr class="memdesc:a4df37abe200d3fafd1723ac07970c6ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">重新连接  <br /></td></tr>
 <tr class="memitem:a84bb13537dbfbb983cde8693175bc3b6" id="r_a84bb13537dbfbb983cde8693175bc3b6"><td class="memItemLeft" align="right" valign="top">ssize_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a84bb13537dbfbb983cde8693175bc3b6">send</a> (const char *message)</td></tr>
+<tr class="memdesc:a84bb13537dbfbb983cde8693175bc3b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送消息（带重试机制）  <br /></td></tr>
 <tr class="memitem:a598a4d53b94ce641c9fd7fb840b7d645" id="r_a598a4d53b94ce641c9fd7fb840b7d645"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a598a4d53b94ce641c9fd7fb840b7d645">send_vector</a> (const std::vector&lt; uint32_t &gt; &amp;data)</td></tr>
+<tr class="memdesc:a598a4d53b94ce641c9fd7fb840b7d645"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送uint32_t向量数据（带重试机制）  <br /></td></tr>
 <tr class="memitem:a1e673e526a459bdb3ca92e103ec212ae" id="r_a1e673e526a459bdb3ca92e103ec212ae"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1e673e526a459bdb3ca92e103ec212ae">close</a> ()</td></tr>
+<tr class="memdesc:a1e673e526a459bdb3ca92e103ec212ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">关闭连接  <br /></td></tr>
 <tr class="memitem:af0e595690e453ef4b8e8da174069aba9" id="r_af0e595690e453ef4b8e8da174069aba9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af0e595690e453ef4b8e8da174069aba9">~SocketServer</a> ()</td></tr>
+<tr class="memdesc:af0e595690e453ef4b8e8da174069aba9"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构函数  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
 <tr class="memitem:ae0d0d2c5217ac4fb45e39e35b943b432" id="r_ae0d0d2c5217ac4fb45e39e35b943b432"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae0d0d2c5217ac4fb45e39e35b943b432">server_fd</a></td></tr>
+<tr class="memdesc:ae0d0d2c5217ac4fb45e39e35b943b432"><td class="mdescLeft">&#160;</td><td class="mdescRight">服务器套接字文件描述符  <br /></td></tr>
 <tr class="memitem:a5dfc995d7265718e7de7da7eeca08c16" id="r_a5dfc995d7265718e7de7da7eeca08c16"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a></td></tr>
+<tr class="memdesc:a5dfc995d7265718e7de7da7eeca08c16"><td class="mdescLeft">&#160;</td><td class="mdescRight">客户端连接套接字文件描述符  <br /></td></tr>
 <tr class="memitem:a69c0b81a1eb96e0262a836efb89288e9" id="r_a69c0b81a1eb96e0262a836efb89288e9"><td class="memItemLeft" align="right" valign="top">struct sockaddr_in&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a69c0b81a1eb96e0262a836efb89288e9">address</a></td></tr>
+<tr class="memdesc:a69c0b81a1eb96e0262a836efb89288e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">服务器地址结构  <br /></td></tr>
 <tr class="memitem:aad6d88f038cb1bda18155d2aa99fe49a" id="r_aad6d88f038cb1bda18155d2aa99fe49a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aad6d88f038cb1bda18155d2aa99fe49a">addrlen</a></td></tr>
+<tr class="memdesc:aad6d88f038cb1bda18155d2aa99fe49a"><td class="mdescLeft">&#160;</td><td class="mdescRight">地址结构长度  <br /></td></tr>
 <tr class="memitem:a33d1291bea153a655340c0b2690c8435" id="r_a33d1291bea153a655340c0b2690c8435"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a33d1291bea153a655340c0b2690c8435">is_connect</a></td></tr>
+<tr class="memdesc:a33d1291bea153a655340c0b2690c8435"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接状态标志  <br /></td></tr>
 </table>
-<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>TCP套接字服务器类 </p>
+<p>提供TCP服务器功能，包括初始化、连接管理、数据传输等。 支持自动重连和错误处理机制。 </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a262ba93dc8ad71b260fb75124b3453ee" name="a262ba93dc8ad71b260fb75124b3453ee"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a262ba93dc8ad71b260fb75124b3453ee">&#9670;&#160;</a></span>SocketServer()</h2>
 
@@ -137,6 +158,9 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>构造函数 </p>
+<p>初始化套接字服务器的各种参数和状态 </p>
 
 </div>
 </div>
@@ -162,6 +186,9 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>析构函数 </p>
+<p>自动关闭所有连接 </p>
 
 </div>
 </div>
@@ -189,6 +216,10 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>接受客户端连接（阻塞等待） </p>
+<dl class="section return"><dt>Returns</dt><dd>成功返回true，失败返回false</dd></dl>
+<p>阻塞等待客户端连接，成功后更新连接状态 </p>
+
 </div>
 </div>
 <a id="a1e673e526a459bdb3ca92e103ec212ae" name="a1e673e526a459bdb3ca92e103ec212ae"></a>
@@ -214,6 +245,9 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>关闭连接 </p>
+<p>等待所有数据发送完成后关闭客户端和服务器套接字 </p>
+
 </div>
 </div>
 <a id="ab3e815f59093106a05807859810968bc" name="ab3e815f59093106a05807859810968bc"></a>
@@ -238,6 +272,10 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>初始化服务器 </p>
+<dl class="section return"><dt>Returns</dt><dd>成功返回true，失败返回false</dd></dl>
+<p>创建套接字、设置选项、绑定地址端口、开始监听 </p>
 
 </div>
 </div>
@@ -268,6 +306,17 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>接收消息 </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">buffer</td><td>接收缓冲区 </td></tr>
+    <tr><td class="paramname">buffer_size</td><td>缓冲区大小 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>接收到的字节数，失败返回-1</dd></dl>
+<p>从客户端接收数据到指定缓冲区 </p>
+
 </div>
 </div>
 <a id="a4df37abe200d3fafd1723ac07970c6ca" name="a4df37abe200d3fafd1723ac07970c6ca"></a>
@@ -292,6 +341,10 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>重新连接 </p>
+<dl class="section return"><dt>Returns</dt><dd>成功返回true，失败返回false</dd></dl>
+<p>关闭现有连接并重新等待客户端连接 </p>
 
 </div>
 </div>
@@ -318,6 +371,16 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>发送消息（带重试机制） </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">message</td><td>要发送的消息 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>发送的字节数，失败返回-1</dd></dl>
+<p>向客户端发送字符串消息，支持自动重连和重试 </p>
+
 </div>
 </div>
 <a id="a598a4d53b94ce641c9fd7fb840b7d645" name="a598a4d53b94ce641c9fd7fb840b7d645"></a>
@@ -343,6 +406,16 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>发送uint32_t向量数据（带重试机制） </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>要发送的uint32_t向量 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>成功返回true，失败返回false</dd></dl>
+<p>先发送数据大小，再发送数据内容。支持自动重连和重试机制。 </p>
+
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
@@ -366,6 +439,8 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>服务器地址结构 </p>
+
 </div>
 </div>
 <a id="aad6d88f038cb1bda18155d2aa99fe49a" name="aad6d88f038cb1bda18155d2aa99fe49a"></a>
@@ -387,6 +462,8 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>地址结构长度 </p>
 
 </div>
 </div>
@@ -410,6 +487,8 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>连接状态标志 </p>
+
 </div>
 </div>
 <a id="a5dfc995d7265718e7de7da7eeca08c16" name="a5dfc995d7265718e7de7da7eeca08c16"></a>
@@ -432,6 +511,8 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>客户端连接套接字文件描述符 </p>
+
 </div>
 </div>
 <a id="ae0d0d2c5217ac4fb45e39e35b943b432" name="ae0d0d2c5217ac4fb45e39e35b943b432"></a>
@@ -453,6 +534,8 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>服务器套接字文件描述符 </p>
 
 </div>
 </div>

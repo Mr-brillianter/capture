@@ -2,24 +2,31 @@
 \hypertarget{struct_rate}{}\label{struct_rate}\index{Rate@{Rate}}
 
 
+用于封装速率统计的辅助结构体  
+
+
+
+
 {\ttfamily \#include $<$Http\+Stats\+Collector.\+h$>$}
 
 \doxysubsubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
 void \mbox{\hyperlink{struct_rate_aec3a22faf22764f4c73a5e0f7faf57cf}{clear}} ()
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 清空速率统计数据 \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Public Attributes}
 \begin{DoxyCompactItemize}
 \item 
 double \mbox{\hyperlink{struct_rate_a4057e9077f4e2eca14ccc600ec54d8d4}{current\+Rate}}
-\item 
+\begin{DoxyCompactList}\small\item\em 周期性速率 \end{DoxyCompactList}\item 
 double \mbox{\hyperlink{struct_rate_abeac9c4b22c4f2f6616af0700ace723a}{total\+Rate}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 总体速率 \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
-An auxiliary struct for encapsulating rate stats 
+用于封装速率统计的辅助结构体 
+
+包含当前周期速率和总体速率的统计信息 
 
 \label{doc-func-members}
 \Hypertarget{struct_rate_doc-func-members}
@@ -32,6 +39,10 @@ void Rate\+::clear (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0
 
 
 
+清空速率统计数据 
+
+将当前速率和总体速率重置为0 
+
 \label{doc-variable-members}
 \Hypertarget{struct_rate_doc-variable-members}
 \doxysubsection{Member Data Documentation}
@@ -41,11 +52,19 @@ void Rate\+::clear (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0
 {\footnotesize\ttfamily \label{struct_rate_a4057e9077f4e2eca14ccc600ec54d8d4} 
 double Rate\+::current\+Rate}
 
+
+
+周期性速率 
+
 \Hypertarget{struct_rate_abeac9c4b22c4f2f6616af0700ace723a}\index{Rate@{Rate}!totalRate@{totalRate}}
 \index{totalRate@{totalRate}!Rate@{Rate}}
 \doxysubsubsection{\texorpdfstring{totalRate}{totalRate}}
 {\footnotesize\ttfamily \label{struct_rate_abeac9c4b22c4f2f6616af0700ace723a} 
 double Rate\+::total\+Rate}
+
+
+
+总体速率 
 
 
 

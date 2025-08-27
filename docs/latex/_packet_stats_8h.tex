@@ -1,5 +1,10 @@
 \doxysection{headers/\+Packet\+Stats.h File Reference}
 \hypertarget{_packet_stats_8h}{}\label{_packet_stats_8h}\index{headers/PacketStats.h@{headers/PacketStats.h}}
+
+
+网络包统计信息收集器  
+
+
 {\ttfamily \#include $<$iostream$>$}\newline
 {\ttfamily \#include $<$vector$>$}\newline
 {\ttfamily \#include $<$thread$>$}\newline
@@ -17,22 +22,32 @@
 {\ttfamily \#include $<$set$>$}\newline
 {\ttfamily \#include $<$unordered\+\_\+set$>$}\newline
 {\ttfamily \#include $<$headers/\+Hash\+Table\+Manager.\+h$>$}\newline
-Include dependency graph for Packet\+Stats.\+h\+:
-% FIG 0
-This graph shows which files directly or indirectly include this file\+:
-% FIG 1
+Include dependency graph for Packet\+Stats.\+h\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{_packet_stats_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=205pt]{_packet_stats_8h__dep__incl}
+\end{center}
+\end{figure}
 \doxysubsubsection*{Classes}
 \begin{DoxyCompactItemize}
 \item 
 struct \mbox{\hyperlink{struct_ip_value_tuple}{Ip\+Value\+Tuple}}
-\item 
+\begin{DoxyCompactList}\small\item\em 用来计算一个\+IP地址的价值度元组 \end{DoxyCompactList}\item 
 struct \mbox{\hyperlink{struct_packet_stats}{Packet\+Stats}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 用于收集包统计信息的共享结构体 \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Macros}
 \begin{DoxyCompactItemize}
 \item 
 \#define \mbox{\hyperlink{_packet_stats_8h_a9d0702a3796fad5979c2b6d56fb16333}{START\+\_\+\+SERVER}}~1
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 控制是否启用 \doxylink{class_hash_table_manager}{Hash\+Table\+Manager} \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Enumerations}
 \begin{DoxyCompactItemize}
 \item 
@@ -44,12 +59,26 @@ enum \mbox{\hyperlink{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453}{Ip\+Va
 , \newline
 \mbox{\hyperlink{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453a072cda28ee95ba7816dda6daf236b84d}{EXTRALOW}}
  \}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em IP地址价值度枚举 \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
 std\+::string \mbox{\hyperlink{_packet_stats_8h_aa4d3573ec03dd825ea9bc8b064615f20}{ip\+Value\+To\+String}} (\mbox{\hyperlink{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453}{Ip\+Value}} value)
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 将枚举值转换为字符串 \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+网络包统计信息收集器 
+
+此文件定义了用于收集和分析网络包统计信息的结构和枚举， 包括\+IP价值度评估、协议统计、流量分析等功能。 \begin{DoxyAuthor}{Author}
+网络流量分析团队 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+2024 
+\end{DoxyDate}
+\begin{DoxyVersion}{Version}
+1.\+0 
+\end{DoxyVersion}
 
 
 \label{doc-define-members}
@@ -63,6 +92,10 @@ std\+::string \mbox{\hyperlink{_packet_stats_8h_aa4d3573ec03dd825ea9bc8b064615f2
 
 
 
+控制是否启用 \doxylink{class_hash_table_manager}{Hash\+Table\+Manager} 
+
+编译时开关，用于控制是否包含哈希表管理器功能 
+
 \label{doc-enum-members}
 \Hypertarget{_packet_stats_8h_doc-enum-members}
 \doxysubsection{Enumeration Type Documentation}
@@ -72,25 +105,29 @@ std\+::string \mbox{\hyperlink{_packet_stats_8h_aa4d3573ec03dd825ea9bc8b064615f2
 {\footnotesize\ttfamily \label{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453} 
 enum \mbox{\hyperlink{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453}{Ip\+Value}}}
 
-\begin{DoxyEnumFields}[2]{Enumerator}
+
+
+IP地址价值度枚举 
+
+定义\+IP地址的价值等级，用于网络流量分析中的重要性评估 \begin{DoxyEnumFields}[2]{Enumerator}
 \raisebox{\heightof{T}}[0pt][0pt]{\index{EXTRAHIGH@{EXTRAHIGH}!PacketStats.h@{PacketStats.h}}\index{PacketStats.h@{PacketStats.h}!EXTRAHIGH@{EXTRAHIGH}}}\Hypertarget{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453ae5e238124a48b3205f955c1b1d918963}\label{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453ae5e238124a48b3205f955c1b1d918963} 
-EXTRAHIGH&\\
+EXTRAHIGH&很高价值 \\
 \hline
 
 \raisebox{\heightof{T}}[0pt][0pt]{\index{HIGH@{HIGH}!PacketStats.h@{PacketStats.h}}\index{PacketStats.h@{PacketStats.h}!HIGH@{HIGH}}}\Hypertarget{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453a0c3a1dacf94061154b3ee354359c5893}\label{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453a0c3a1dacf94061154b3ee354359c5893} 
-HIGH&\\
+HIGH&较高价值 \\
 \hline
 
 \raisebox{\heightof{T}}[0pt][0pt]{\index{MEDIUM@{MEDIUM}!PacketStats.h@{PacketStats.h}}\index{PacketStats.h@{PacketStats.h}!MEDIUM@{MEDIUM}}}\Hypertarget{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453a5340ec7ecef6cc3886684a3bd3450d64}\label{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453a5340ec7ecef6cc3886684a3bd3450d64} 
-MEDIUM&\\
+MEDIUM&中等价值 \\
 \hline
 
 \raisebox{\heightof{T}}[0pt][0pt]{\index{LOW@{LOW}!PacketStats.h@{PacketStats.h}}\index{PacketStats.h@{PacketStats.h}!LOW@{LOW}}}\Hypertarget{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453a6a226f4143ca3b18999551694cdb72a8}\label{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453a6a226f4143ca3b18999551694cdb72a8} 
-LOW&\\
+LOW&较低价值 \\
 \hline
 
 \raisebox{\heightof{T}}[0pt][0pt]{\index{EXTRALOW@{EXTRALOW}!PacketStats.h@{PacketStats.h}}\index{PacketStats.h@{PacketStats.h}!EXTRALOW@{EXTRALOW}}}\Hypertarget{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453a072cda28ee95ba7816dda6daf236b84d}\label{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453a072cda28ee95ba7816dda6daf236b84d} 
-EXTRALOW&\\
+EXTRALOW&很低价值 \\
 \hline
 
 \end{DoxyEnumFields}
@@ -105,3 +142,16 @@ EXTRALOW&\\
 {\footnotesize\ttfamily \label{_packet_stats_8h_aa4d3573ec03dd825ea9bc8b064615f20} 
 std\+::string ip\+Value\+To\+String (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453}{Ip\+Value}}}]{value}{}\end{DoxyParamCaption})}
 
+
+
+将枚举值转换为字符串 
+
+
+\begin{DoxyParams}{Parameters}
+{\em value} & IP价值度枚举值 \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+对应的中文字符串描述
+\end{DoxyReturn}
+提供\+IP价值度枚举到中文字符串的转换功能 

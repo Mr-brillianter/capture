@@ -28,6 +28,7 @@
   <td id="projectalign">
    <div id="projectname">capture<span id="projectnumber">&#160;1.2.0</span>
    </div>
+   <div id="projectbrief">这是一个基于 PcapPlusPlus、PF_RING 和 ClickHouse 构建的高性能网络流量分析系统，专注于实时流量捕获、解析与存储。</div>
   </td>
  </tr>
  </tbody>
@@ -91,274 +92,248 @@ $(function(){initNavTree('_socket_server_8h_source.html','',''); });
   <div class="headertitle"><div class="title">SocketServer.h</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="_socket_server_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &lt;iostream&gt;</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#include &lt;cstring&gt;</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;sys/socket.h&gt;</span></div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;arpa/inet.h&gt;</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;unistd.h&gt;</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;sys/ioctl.h&gt;</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno"><a class="line" href="_socket_server_8h.html#a614217d263be1fb1a5f76e2ff7be19a2">    8</a></span><span class="preprocessor">#define PORT 8888</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno"><a class="line" href="_socket_server_8h.html#a6b20d41d6252e9871430c242cb1a56e7">    9</a></span><span class="preprocessor">#define BUFFER_SIZE 1024</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno"><a class="line" href="_socket_server_8h.html#a916d8294e955ac2924e0f2635942785f">   10</a></span><span class="preprocessor">#define MAX_RETRY_ATTEMPTS 3</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="_socket_server_8h.html#ab5aa8e705170d968a0b82a8e498b0afa">   11</a></span><span class="preprocessor">#define RETRY_DELAY_MS 1000</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
-<div class="foldopen" id="foldopen00013" data-start="{" data-end="};">
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="class_socket_server.html">   13</a></span><span class="keyword">class </span><a class="code hl_function" href="class_socket_server.html#a262ba93dc8ad71b260fb75124b3453ee">SocketServer</a> {</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="class_socket_server.html#ae0d0d2c5217ac4fb45e39e35b943b432">   15</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="class_socket_server.html#ae0d0d2c5217ac4fb45e39e35b943b432">server_fd</a>;</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">   16</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a>;</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="class_socket_server.html#a69c0b81a1eb96e0262a836efb89288e9">   17</a></span>    <span class="keyword">struct </span>sockaddr_in <a class="code hl_variable" href="class_socket_server.html#a69c0b81a1eb96e0262a836efb89288e9">address</a>;</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="class_socket_server.html#aad6d88f038cb1bda18155d2aa99fe49a">   18</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="class_socket_server.html#aad6d88f038cb1bda18155d2aa99fe49a">addrlen</a>;</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="class_socket_server.html#a33d1291bea153a655340c0b2690c8435">   19</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="class_socket_server.html#a33d1291bea153a655340c0b2690c8435">is_connect</a>;</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="keyword">public</span>:</div>
-<div class="foldopen" id="foldopen00022" data-start="{" data-end="}">
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="class_socket_server.html#a262ba93dc8ad71b260fb75124b3453ee">   22</a></span>    <a class="code hl_function" href="class_socket_server.html#a262ba93dc8ad71b260fb75124b3453ee">SocketServer</a>() : <a class="code hl_variable" href="class_socket_server.html#ae0d0d2c5217ac4fb45e39e35b943b432">server_fd</a>(-1), <a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a>(-1), <a class="code hl_variable" href="class_socket_server.html#aad6d88f038cb1bda18155d2aa99fe49a">addrlen</a>(sizeof(<a class="code hl_variable" href="class_socket_server.html#a69c0b81a1eb96e0262a836efb89288e9">address</a>)),<a class="code hl_variable" href="class_socket_server.html#a33d1291bea153a655340c0b2690c8435">is_connect</a>(0) {</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        memset(&amp;<a class="code hl_variable" href="class_socket_server.html#a69c0b81a1eb96e0262a836efb89288e9">address</a>, 0, <span class="keyword">sizeof</span>(<a class="code hl_variable" href="class_socket_server.html#a69c0b81a1eb96e0262a836efb89288e9">address</a>));</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    }</div>
+<a href="_socket_server_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;cstring&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;sys/socket.h&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;arpa/inet.h&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;unistd.h&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;sys/ioctl.h&gt;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="_socket_server_8h.html#a614217d263be1fb1a5f76e2ff7be19a2">   23</a></span><span class="preprocessor">#define PORT 8888</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="_socket_server_8h.html#a6b20d41d6252e9871430c242cb1a56e7">   30</a></span><span class="preprocessor">#define BUFFER_SIZE 1024</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="_socket_server_8h.html#a916d8294e955ac2924e0f2635942785f">   37</a></span><span class="preprocessor">#define MAX_RETRY_ATTEMPTS 3</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="_socket_server_8h.html#ab5aa8e705170d968a0b82a8e498b0afa">   44</a></span><span class="preprocessor">#define RETRY_DELAY_MS 1000</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span></div>
+<div class="foldopen" id="foldopen00052" data-start="{" data-end="};">
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="class_socket_server.html">   52</a></span><span class="keyword">class </span><a class="code hl_function" href="class_socket_server.html#a262ba93dc8ad71b260fb75124b3453ee">SocketServer</a> {</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="class_socket_server.html#ae0d0d2c5217ac4fb45e39e35b943b432">   54</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="class_socket_server.html#ae0d0d2c5217ac4fb45e39e35b943b432">server_fd</a>;              </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">   55</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a>;             </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="class_socket_server.html#a69c0b81a1eb96e0262a836efb89288e9">   56</a></span>    <span class="keyword">struct </span>sockaddr_in <a class="code hl_variable" href="class_socket_server.html#a69c0b81a1eb96e0262a836efb89288e9">address</a>; </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="class_socket_server.html#aad6d88f038cb1bda18155d2aa99fe49a">   57</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="class_socket_server.html#aad6d88f038cb1bda18155d2aa99fe49a">addrlen</a>;                </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="class_socket_server.html#a33d1291bea153a655340c0b2690c8435">   58</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="class_socket_server.html#a33d1291bea153a655340c0b2690c8435">is_connect</a>;             </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00065" data-start="{" data-end="}">
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="class_socket_server.html#a262ba93dc8ad71b260fb75124b3453ee">   65</a></span>    <a class="code hl_function" href="class_socket_server.html#a262ba93dc8ad71b260fb75124b3453ee">SocketServer</a>() : <a class="code hl_variable" href="class_socket_server.html#ae0d0d2c5217ac4fb45e39e35b943b432">server_fd</a>(-1), <a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a>(-1), <a class="code hl_variable" href="class_socket_server.html#aad6d88f038cb1bda18155d2aa99fe49a">addrlen</a>(sizeof(<a class="code hl_variable" href="class_socket_server.html#a69c0b81a1eb96e0262a836efb89288e9">address</a>)),<a class="code hl_variable" href="class_socket_server.html#a33d1291bea153a655340c0b2690c8435">is_connect</a>(0) {</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        memset(&amp;<a class="code hl_variable" href="class_socket_server.html#a69c0b81a1eb96e0262a836efb89288e9">address</a>, 0, <span class="keyword">sizeof</span>(<a class="code hl_variable" href="class_socket_server.html#a69c0b81a1eb96e0262a836efb89288e9">address</a>));</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    }</div>
 </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="comment">// 初始化服务器</span></div>
-<div class="foldopen" id="foldopen00027" data-start="{" data-end="}">
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="class_socket_server.html#ab3e815f59093106a05807859810968bc">   27</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_socket_server.html#ab3e815f59093106a05807859810968bc">init</a>() {</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>        <span class="keywordtype">int</span> opt = 1;</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;开始初始化服务器...&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        <span class="comment">// 创建套接字文件描述符</span></div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        <span class="keywordflow">if</span> ((<a class="code hl_variable" href="class_socket_server.html#ae0d0d2c5217ac4fb45e39e35b943b432">server_fd</a> = socket(AF_INET, SOCK_STREAM, 0)) == 0) {</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>            std::cerr &lt;&lt; <span class="stringliteral">&quot;创建套接字失败: &quot;</span> &lt;&lt; strerror(errno) &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        }</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;套接字创建成功 (fd=&quot;</span> &lt;&lt; <a class="code hl_variable" href="class_socket_server.html#ae0d0d2c5217ac4fb45e39e35b943b432">server_fd</a> &lt;&lt; <span class="stringliteral">&quot;)&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        <span class="comment">// 设置套接字选项</span></div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        <span class="keywordflow">if</span> (setsockopt(<a class="code hl_variable" href="class_socket_server.html#ae0d0d2c5217ac4fb45e39e35b943b432">server_fd</a>, SOL_SOCKET, SO_REUSEADDR | SO_REUSEPORT, &amp;opt, <span class="keyword">sizeof</span>(opt))) {</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>            std::cerr &lt;&lt; <span class="stringliteral">&quot;设置套接字选项失败: &quot;</span> &lt;&lt; strerror(errno) &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        }</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;套接字选项设置成功&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        <a class="code hl_variable" href="class_socket_server.html#a69c0b81a1eb96e0262a836efb89288e9">address</a>.sin_family = AF_INET;</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        <a class="code hl_variable" href="class_socket_server.html#a69c0b81a1eb96e0262a836efb89288e9">address</a>.sin_addr.s_addr = INADDR_ANY;</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        <a class="code hl_variable" href="class_socket_server.html#a69c0b81a1eb96e0262a836efb89288e9">address</a>.sin_port = htons(<a class="code hl_define" href="_socket_server_8h.html#a614217d263be1fb1a5f76e2ff7be19a2">PORT</a>);</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        <span class="comment">// 绑定套接字到指定地址和端口</span></div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        <span class="keywordflow">if</span> (bind(<a class="code hl_variable" href="class_socket_server.html#ae0d0d2c5217ac4fb45e39e35b943b432">server_fd</a>, (<span class="keyword">struct</span> sockaddr *)&amp;<a class="code hl_variable" href="class_socket_server.html#a69c0b81a1eb96e0262a836efb89288e9">address</a>, <span class="keyword">sizeof</span>(<a class="code hl_variable" href="class_socket_server.html#a69c0b81a1eb96e0262a836efb89288e9">address</a>)) &lt; 0) {</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>            std::cerr &lt;&lt; <span class="stringliteral">&quot;绑定地址和端口失败: &quot;</span> &lt;&lt; strerror(errno) &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        }</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;成功绑定到端口 &quot;</span> &lt;&lt; <a class="code hl_define" href="_socket_server_8h.html#a614217d263be1fb1a5f76e2ff7be19a2">PORT</a> &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        <span class="comment">// 监听连接</span></div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        <span class="keywordflow">if</span> (listen(<a class="code hl_variable" href="class_socket_server.html#ae0d0d2c5217ac4fb45e39e35b943b432">server_fd</a>, 3) &lt; 0) {</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>            std::cerr &lt;&lt; <span class="stringliteral">&quot;监听失败: &quot;</span> &lt;&lt; strerror(errno) &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        }</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;服务器初始化完成，正在监听端口 &quot;</span> &lt;&lt; <a class="code hl_define" href="_socket_server_8h.html#a614217d263be1fb1a5f76e2ff7be19a2">PORT</a> &lt;&lt; <span class="stringliteral">&quot; (最大等待队列: 3)&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    }</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span></div>
+<div class="foldopen" id="foldopen00074" data-start="{" data-end="}">
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="class_socket_server.html#ab3e815f59093106a05807859810968bc">   74</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_socket_server.html#ab3e815f59093106a05807859810968bc">init</a>() {</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        <span class="keywordtype">int</span> opt = 1;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;开始初始化服务器...&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        <span class="comment">// 创建套接字文件描述符</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        <span class="keywordflow">if</span> ((<a class="code hl_variable" href="class_socket_server.html#ae0d0d2c5217ac4fb45e39e35b943b432">server_fd</a> = socket(AF_INET, SOCK_STREAM, 0)) == 0) {</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>            std::cerr &lt;&lt; <span class="stringliteral">&quot;创建套接字失败: &quot;</span> &lt;&lt; strerror(errno) &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        }</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;套接字创建成功 (fd=&quot;</span> &lt;&lt; <a class="code hl_variable" href="class_socket_server.html#ae0d0d2c5217ac4fb45e39e35b943b432">server_fd</a> &lt;&lt; <span class="stringliteral">&quot;)&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        <span class="comment">// 设置套接字选项</span></div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <span class="keywordflow">if</span> (setsockopt(<a class="code hl_variable" href="class_socket_server.html#ae0d0d2c5217ac4fb45e39e35b943b432">server_fd</a>, SOL_SOCKET, SO_REUSEADDR | SO_REUSEPORT, &amp;opt, <span class="keyword">sizeof</span>(opt))) {</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>            std::cerr &lt;&lt; <span class="stringliteral">&quot;设置套接字选项失败: &quot;</span> &lt;&lt; strerror(errno) &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        }</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;套接字选项设置成功&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        <a class="code hl_variable" href="class_socket_server.html#a69c0b81a1eb96e0262a836efb89288e9">address</a>.sin_family = AF_INET;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        <a class="code hl_variable" href="class_socket_server.html#a69c0b81a1eb96e0262a836efb89288e9">address</a>.sin_addr.s_addr = INADDR_ANY;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        <a class="code hl_variable" href="class_socket_server.html#a69c0b81a1eb96e0262a836efb89288e9">address</a>.sin_port = htons(<a class="code hl_define" href="_socket_server_8h.html#a614217d263be1fb1a5f76e2ff7be19a2">PORT</a>);</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        <span class="comment">// 绑定套接字到指定地址和端口</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        <span class="keywordflow">if</span> (bind(<a class="code hl_variable" href="class_socket_server.html#ae0d0d2c5217ac4fb45e39e35b943b432">server_fd</a>, (<span class="keyword">struct</span> sockaddr *)&amp;<a class="code hl_variable" href="class_socket_server.html#a69c0b81a1eb96e0262a836efb89288e9">address</a>, <span class="keyword">sizeof</span>(<a class="code hl_variable" href="class_socket_server.html#a69c0b81a1eb96e0262a836efb89288e9">address</a>)) &lt; 0) {</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>            std::cerr &lt;&lt; <span class="stringliteral">&quot;绑定地址和端口失败: &quot;</span> &lt;&lt; strerror(errno) &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>        }</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;成功绑定到端口 &quot;</span> &lt;&lt; <a class="code hl_define" href="_socket_server_8h.html#a614217d263be1fb1a5f76e2ff7be19a2">PORT</a> &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        <span class="comment">// 监听连接</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        <span class="keywordflow">if</span> (listen(<a class="code hl_variable" href="class_socket_server.html#ae0d0d2c5217ac4fb45e39e35b943b432">server_fd</a>, 3) &lt; 0) {</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>            std::cerr &lt;&lt; <span class="stringliteral">&quot;监听失败: &quot;</span> &lt;&lt; strerror(errno) &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        }</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;服务器初始化完成，正在监听端口 &quot;</span> &lt;&lt; <a class="code hl_define" href="_socket_server_8h.html#a614217d263be1fb1a5f76e2ff7be19a2">PORT</a> &lt;&lt; <span class="stringliteral">&quot; (最大等待队列: 3)&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    }</div>
 </div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="comment">// 接受连接（阻塞等待）</span></div>
-<div class="foldopen" id="foldopen00066" data-start="{" data-end="}">
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="class_socket_server.html#a9e8d4fbc6e05208988cf59fe8a02e332">   66</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_socket_server.html#a9e8d4fbc6e05208988cf59fe8a02e332">accept_connection</a>() {</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keywordflow">if</span> ((<a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a> = accept(<a class="code hl_variable" href="class_socket_server.html#ae0d0d2c5217ac4fb45e39e35b943b432">server_fd</a>, (<span class="keyword">struct</span> sockaddr *)&amp;<a class="code hl_variable" href="class_socket_server.html#a69c0b81a1eb96e0262a836efb89288e9">address</a>, (socklen_t*)&amp;<a class="code hl_variable" href="class_socket_server.html#aad6d88f038cb1bda18155d2aa99fe49a">addrlen</a>)) &lt; 0) {</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>            std::cerr &lt;&lt; <span class="stringliteral">&quot;接受连接失败: &quot;</span> &lt;&lt; strerror(errno) &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>            <a class="code hl_variable" href="class_socket_server.html#a33d1291bea153a655340c0b2690c8435">is_connect</a> = 0;</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        }</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        <a class="code hl_variable" href="class_socket_server.html#a33d1291bea153a655340c0b2690c8435">is_connect</a> = 1;</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    }</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span></div>
+<div class="foldopen" id="foldopen00117" data-start="{" data-end="}">
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="class_socket_server.html#a9e8d4fbc6e05208988cf59fe8a02e332">  117</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_socket_server.html#a9e8d4fbc6e05208988cf59fe8a02e332">accept_connection</a>() {</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        <span class="keywordflow">if</span> ((<a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a> = accept(<a class="code hl_variable" href="class_socket_server.html#ae0d0d2c5217ac4fb45e39e35b943b432">server_fd</a>, (<span class="keyword">struct</span> sockaddr *)&amp;<a class="code hl_variable" href="class_socket_server.html#a69c0b81a1eb96e0262a836efb89288e9">address</a>, (socklen_t*)&amp;<a class="code hl_variable" href="class_socket_server.html#aad6d88f038cb1bda18155d2aa99fe49a">addrlen</a>)) &lt; 0) {</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>            std::cerr &lt;&lt; <span class="stringliteral">&quot;接受连接失败: &quot;</span> &lt;&lt; strerror(errno) &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>            <a class="code hl_variable" href="class_socket_server.html#a33d1291bea153a655340c0b2690c8435">is_connect</a> = 0;</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        }</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        <a class="code hl_variable" href="class_socket_server.html#a33d1291bea153a655340c0b2690c8435">is_connect</a> = 1;</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    }</div>
 </div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="comment">// 接收消息</span></div>
-<div class="foldopen" id="foldopen00077" data-start="{" data-end="}">
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="class_socket_server.html#a9eae3debfdaeba42b114d4a1eb5f7c45">   77</a></span>    ssize_t <a class="code hl_function" href="class_socket_server.html#a9eae3debfdaeba42b114d4a1eb5f7c45">receive</a>(<span class="keywordtype">char</span> *buffer, <span class="keywordtype">size_t</span> buffer_size) {</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        <span class="keywordflow">return</span> recv(<a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a>, buffer, buffer_size, 0);</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    }</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span></div>
+<div class="foldopen" id="foldopen00134" data-start="{" data-end="}">
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno"><a class="line" href="class_socket_server.html#a9eae3debfdaeba42b114d4a1eb5f7c45">  134</a></span>    ssize_t <a class="code hl_function" href="class_socket_server.html#a9eae3debfdaeba42b114d4a1eb5f7c45">receive</a>(<span class="keywordtype">char</span> *buffer, <span class="keywordtype">size_t</span> buffer_size) {</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        <span class="keywordflow">return</span> recv(<a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a>, buffer, buffer_size, 0);</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    }</div>
 </div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="comment">// 重新连接</span></div>
-<div class="foldopen" id="foldopen00082" data-start="{" data-end="}">
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="class_socket_server.html#a4df37abe200d3fafd1723ac07970c6ca">   82</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_socket_server.html#a4df37abe200d3fafd1723ac07970c6ca">reconnect</a>() {</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        <span class="comment">// 关闭现有连接</span></div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a> != -1) {</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>            <a class="code hl_function" href="class_socket_server.html#a1e673e526a459bdb3ca92e103ec212ae">::close</a>(<a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a>);</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>            <a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a> = -1;</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>            <a class="code hl_variable" href="class_socket_server.html#a33d1291bea153a655340c0b2690c8435">is_connect</a> = 0;</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        }</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        <span class="comment">// 重新接受连接</span></div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;尝试重新连接...&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="class_socket_server.html#a9e8d4fbc6e05208988cf59fe8a02e332">accept_connection</a>();</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    }</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span></div>
+<div class="foldopen" id="foldopen00143" data-start="{" data-end="}">
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno"><a class="line" href="class_socket_server.html#a4df37abe200d3fafd1723ac07970c6ca">  143</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_socket_server.html#a4df37abe200d3fafd1723ac07970c6ca">reconnect</a>() {</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        <span class="comment">// 关闭现有连接</span></div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a> != -1) {</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>            <a class="code hl_function" href="class_socket_server.html#a1e673e526a459bdb3ca92e103ec212ae">::close</a>(<a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a>);</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>            <a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a> = -1;</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>            <a class="code hl_variable" href="class_socket_server.html#a33d1291bea153a655340c0b2690c8435">is_connect</a> = 0;</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>        }</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span> </div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        <span class="comment">// 重新接受连接</span></div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;尝试重新连接...&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="class_socket_server.html#a9e8d4fbc6e05208988cf59fe8a02e332">accept_connection</a>();</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    }</div>
 </div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <span class="comment">// 发送消息（带重试）</span></div>
-<div class="foldopen" id="foldopen00096" data-start="{" data-end="}">
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno"><a class="line" href="class_socket_server.html#a84bb13537dbfbb983cde8693175bc3b6">   96</a></span>    ssize_t <a class="code hl_function" href="class_socket_server.html#a84bb13537dbfbb983cde8693175bc3b6">send</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *message) {</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        <span class="keywordtype">size_t</span> len = strlen(message);</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        <span class="keywordtype">int</span> retry_count = 0;</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>        <span class="keywordflow">while</span> (retry_count &lt; <a class="code hl_define" href="_socket_server_8h.html#a916d8294e955ac2924e0f2635942785f">MAX_RETRY_ATTEMPTS</a>) {</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>            ssize_t sent = <a class="code hl_function" href="class_socket_server.html#a84bb13537dbfbb983cde8693175bc3b6">::send</a>(<a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a>, message, len, 0);</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>            <span class="keywordflow">if</span> (sent == <span class="keyword">static_cast&lt;</span>ssize_t<span class="keyword">&gt;</span>(len)) {</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>                <span class="keywordflow">return</span> sent; <span class="comment">// 发送成功</span></div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>            }</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>            <span class="keywordflow">if</span> (sent == -1) {</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>                std::cerr &lt;&lt; <span class="stringliteral">&quot;发送失败，错误: &quot;</span> &lt;&lt; strerror(errno) &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>                <span class="keywordflow">if</span> (errno == ECONNRESET || errno == EPIPE) {</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>                    std::cout &lt;&lt; <span class="stringliteral">&quot;连接断开，尝试重连 (尝试 &quot;</span> &lt;&lt; retry_count + 1 &lt;&lt; <span class="stringliteral">&quot;/&quot;</span> &lt;&lt; <a class="code hl_define" href="_socket_server_8h.html#a916d8294e955ac2924e0f2635942785f">MAX_RETRY_ATTEMPTS</a> &lt;&lt; <span class="stringliteral">&quot;)&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>                    <span class="keywordflow">if</span> (<a class="code hl_function" href="class_socket_server.html#a4df37abe200d3fafd1723ac07970c6ca">reconnect</a>()) {</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>                        retry_count++;</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>                        usleep(<a class="code hl_define" href="_socket_server_8h.html#ab5aa8e705170d968a0b82a8e498b0afa">RETRY_DELAY_MS</a> * 1000); <span class="comment">// 等待一段时间再重试</span></div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>                        <span class="keywordflow">continue</span>;</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>                    }</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>                }</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>            }</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>            retry_count++;</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>            usleep(<a class="code hl_define" href="_socket_server_8h.html#ab5aa8e705170d968a0b82a8e498b0afa">RETRY_DELAY_MS</a> * 1000);</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        }</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span> </div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        std::cerr &lt;&lt; <span class="stringliteral">&quot;达到最大重试次数，发送失败&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        <span class="keywordflow">return</span> -1;</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    }</div>
-</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> </div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <span class="comment">// 发送 std::vector&lt;uint32_t&gt; 数据（带重试）</span></div>
-<div class="foldopen" id="foldopen00126" data-start="{" data-end="}">
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno"><a class="line" href="class_socket_server.html#a598a4d53b94ce641c9fd7fb840b7d645">  126</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_socket_server.html#a598a4d53b94ce641c9fd7fb840b7d645">send_vector</a>(<span class="keyword">const</span> std::vector&lt;uint32_t&gt;&amp; data) {</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        <span class="keywordtype">size_t</span> size = data.size();</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        <span class="keywordtype">int</span> retry_count = 0;</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span> </div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        <span class="keywordflow">while</span> (retry_count &lt; <a class="code hl_define" href="_socket_server_8h.html#a916d8294e955ac2924e0f2635942785f">MAX_RETRY_ATTEMPTS</a>) {</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>            <span class="keywordflow">try</span> {</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>                <span class="comment">// 先发送数据大小</span></div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>                ssize_t size_sent = <a class="code hl_function" href="class_socket_server.html#a84bb13537dbfbb983cde8693175bc3b6">::send</a>(<a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a>, &amp;size, <span class="keyword">sizeof</span>(size), 0);</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>                <span class="keywordflow">if</span> (size_sent != <span class="keyword">static_cast&lt;</span>ssize_t<span class="keyword">&gt;</span>(<span class="keyword">sizeof</span>(size))) {</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>                    <span class="keywordflow">if</span> (size_sent == -1 &amp;&amp; (errno == ECONNRESET || errno == EPIPE)) {</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>                        std::cout &lt;&lt; <span class="stringliteral">&quot;发送大小信息时连接断开，尝试重连 (尝试 &quot;</span> &lt;&lt; retry_count + 1 &lt;&lt; <span class="stringliteral">&quot;/&quot;</span> &lt;&lt; <a class="code hl_define" href="_socket_server_8h.html#a916d8294e955ac2924e0f2635942785f">MAX_RETRY_ATTEMPTS</a> &lt;&lt; <span class="stringliteral">&quot;)&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>                        <span class="keywordflow">if</span> (<a class="code hl_function" href="class_socket_server.html#a4df37abe200d3fafd1723ac07970c6ca">reconnect</a>()) {</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>                            retry_count++;</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>                            usleep(<a class="code hl_define" href="_socket_server_8h.html#ab5aa8e705170d968a0b82a8e498b0afa">RETRY_DELAY_MS</a> * 1000);</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>                            <span class="keywordflow">continue</span>;</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>                        }</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>                    }</div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>                    std::cerr &lt;&lt; <span class="stringliteral">&quot;发送向量大小失败: &quot;</span> &lt;&lt; strerror(errno) &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>                    retry_count++;</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>                    usleep(<a class="code hl_define" href="_socket_server_8h.html#ab5aa8e705170d968a0b82a8e498b0afa">RETRY_DELAY_MS</a> * 1000);</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>                    <span class="keywordflow">continue</span>;</div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>                }</div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span> </div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>                <span class="comment">// 再发送数据内容</span></div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>                ssize_t data_sent = <a class="code hl_function" href="class_socket_server.html#a84bb13537dbfbb983cde8693175bc3b6">::send</a>(<a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a>, data.data(), size * <span class="keyword">sizeof</span>(uint32_t), 0);</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>                <span class="keywordflow">if</span> (data_sent != <span class="keyword">static_cast&lt;</span>ssize_t<span class="keyword">&gt;</span>(size * <span class="keyword">sizeof</span>(uint32_t))) {</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>                    <span class="keywordflow">if</span> (data_sent == -1 &amp;&amp; (errno == ECONNRESET || errno == EPIPE)) {</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>                        std::cout &lt;&lt; <span class="stringliteral">&quot;发送数据时连接断开，尝试重连 (尝试 &quot;</span> &lt;&lt; retry_count + 1 &lt;&lt; <span class="stringliteral">&quot;/&quot;</span> &lt;&lt; <a class="code hl_define" href="_socket_server_8h.html#a916d8294e955ac2924e0f2635942785f">MAX_RETRY_ATTEMPTS</a> &lt;&lt; <span class="stringliteral">&quot;)&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>                        <span class="keywordflow">if</span> (<a class="code hl_function" href="class_socket_server.html#a4df37abe200d3fafd1723ac07970c6ca">reconnect</a>()) {</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>                            retry_count++;</div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>                            usleep(<a class="code hl_define" href="_socket_server_8h.html#ab5aa8e705170d968a0b82a8e498b0afa">RETRY_DELAY_MS</a> * 1000);</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>                            <span class="keywordflow">continue</span>;</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>                        }</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>                    }</div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>                    std::cerr &lt;&lt; <span class="stringliteral">&quot;发送向量数据失败: &quot;</span> &lt;&lt; strerror(errno) &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>                    retry_count++;</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>                    usleep(<a class="code hl_define" href="_socket_server_8h.html#ab5aa8e705170d968a0b82a8e498b0afa">RETRY_DELAY_MS</a> * 1000);</div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>                    <span class="keywordflow">continue</span>;</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>                }</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span></div>
+<div class="foldopen" id="foldopen00162" data-start="{" data-end="}">
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno"><a class="line" href="class_socket_server.html#a84bb13537dbfbb983cde8693175bc3b6">  162</a></span>    ssize_t <a class="code hl_function" href="class_socket_server.html#a84bb13537dbfbb983cde8693175bc3b6">send</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *message) {</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>        <span class="keywordtype">size_t</span> len = strlen(message);</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>        <span class="keywordtype">int</span> retry_count = 0;</div>
 <div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span> </div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>                <span class="keywordflow">return</span> <span class="keyword">true</span>; <span class="comment">// 发送成功</span></div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>            }</div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>            <span class="keywordflow">catch</span>(<span class="keyword">const</span> std::exception&amp; e) {</div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>                std::cerr &lt;&lt; <span class="stringliteral">&quot;发送异常: &quot;</span> &lt;&lt; e.what() &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>                retry_count++;</div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>                <span class="keywordflow">if</span> (retry_count &lt; <a class="code hl_define" href="_socket_server_8h.html#a916d8294e955ac2924e0f2635942785f">MAX_RETRY_ATTEMPTS</a>) {</div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>                    std::cout &lt;&lt; <span class="stringliteral">&quot;将在&quot;</span> &lt;&lt; <a class="code hl_define" href="_socket_server_8h.html#ab5aa8e705170d968a0b82a8e498b0afa">RETRY_DELAY_MS</a> &lt;&lt; <span class="stringliteral">&quot;ms后重试&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>                    usleep(<a class="code hl_define" href="_socket_server_8h.html#ab5aa8e705170d968a0b82a8e498b0afa">RETRY_DELAY_MS</a> * 1000);</div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>                }</div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>            }</div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>        }</div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span> </div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>        std::cerr &lt;&lt; <span class="stringliteral">&quot;达到最大重试次数，发送失败&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    }</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>        <span class="keywordflow">while</span> (retry_count &lt; <a class="code hl_define" href="_socket_server_8h.html#a916d8294e955ac2924e0f2635942785f">MAX_RETRY_ATTEMPTS</a>) {</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>            ssize_t sent = <a class="code hl_function" href="class_socket_server.html#a84bb13537dbfbb983cde8693175bc3b6">::send</a>(<a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a>, message, len, 0);</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>            <span class="keywordflow">if</span> (sent == <span class="keyword">static_cast&lt;</span>ssize_t<span class="keyword">&gt;</span>(len)) {</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>                <span class="keywordflow">return</span> sent; <span class="comment">// 发送成功</span></div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>            }</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span> </div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>            <span class="keywordflow">if</span> (sent == -1) {</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>                std::cerr &lt;&lt; <span class="stringliteral">&quot;发送失败，错误: &quot;</span> &lt;&lt; strerror(errno) &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>                <span class="keywordflow">if</span> (errno == ECONNRESET || errno == EPIPE) {</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>                    std::cout &lt;&lt; <span class="stringliteral">&quot;连接断开，尝试重连 (尝试 &quot;</span> &lt;&lt; retry_count + 1 &lt;&lt; <span class="stringliteral">&quot;/&quot;</span> &lt;&lt; <a class="code hl_define" href="_socket_server_8h.html#a916d8294e955ac2924e0f2635942785f">MAX_RETRY_ATTEMPTS</a> &lt;&lt; <span class="stringliteral">&quot;)&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>                    <span class="keywordflow">if</span> (<a class="code hl_function" href="class_socket_server.html#a4df37abe200d3fafd1723ac07970c6ca">reconnect</a>()) {</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>                        retry_count++;</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>                        usleep(<a class="code hl_define" href="_socket_server_8h.html#ab5aa8e705170d968a0b82a8e498b0afa">RETRY_DELAY_MS</a> * 1000); <span class="comment">// 等待一段时间再重试</span></div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>                        <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>                    }</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>                }</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>            }</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>            retry_count++;</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>            usleep(<a class="code hl_define" href="_socket_server_8h.html#ab5aa8e705170d968a0b82a8e498b0afa">RETRY_DELAY_MS</a> * 1000);</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>        }</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span> </div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>        std::cerr &lt;&lt; <span class="stringliteral">&quot;达到最大重试次数，发送失败&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>        <span class="keywordflow">return</span> -1;</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    }</div>
 </div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span> </div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    <span class="comment">// 关闭连接</span></div>
-<div class="foldopen" id="foldopen00183" data-start="{" data-end="}">
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno"><a class="line" href="class_socket_server.html#a1e673e526a459bdb3ca92e103ec212ae">  183</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_socket_server.html#a1e673e526a459bdb3ca92e103ec212ae">close</a>() {</div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a> != -1) {</div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>            <span class="comment">// 等待所有数据发送完成</span></div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>            <span class="keywordtype">int</span> pending = 0;</div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>            <span class="keywordflow">do</span> {</div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>                ioctl(<a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a>, TIOCOUTQ, &amp;pending);</div>
-<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>                <span class="keywordflow">if</span> (pending &gt; 0) {</div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>                    usleep(1000); <span class="comment">// 等待1ms</span></div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>                }</div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>            } <span class="keywordflow">while</span> (pending &gt; 0);</div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span> </div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>            <a class="code hl_function" href="class_socket_server.html#a1e673e526a459bdb3ca92e103ec212ae">::close</a>(<a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a>);</div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>            <a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a> = -1;</div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>        }</div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_socket_server.html#ae0d0d2c5217ac4fb45e39e35b943b432">server_fd</a> != -1) {</div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>            <a class="code hl_function" href="class_socket_server.html#a1e673e526a459bdb3ca92e103ec212ae">::close</a>(<a class="code hl_variable" href="class_socket_server.html#ae0d0d2c5217ac4fb45e39e35b943b432">server_fd</a>);</div>
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>            <a class="code hl_variable" href="class_socket_server.html#ae0d0d2c5217ac4fb45e39e35b943b432">server_fd</a> = -1;</div>
-<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>        }</div>
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;Connection closed&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>    }</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span></div>
+<div class="foldopen" id="foldopen00197" data-start="{" data-end="}">
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno"><a class="line" href="class_socket_server.html#a598a4d53b94ce641c9fd7fb840b7d645">  197</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_socket_server.html#a598a4d53b94ce641c9fd7fb840b7d645">send_vector</a>(<span class="keyword">const</span> std::vector&lt;uint32_t&gt;&amp; data) {</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>        <span class="keywordtype">size_t</span> size = data.size();</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>        <span class="keywordtype">int</span> retry_count = 0;</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span> </div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>        <span class="keywordflow">while</span> (retry_count &lt; <a class="code hl_define" href="_socket_server_8h.html#a916d8294e955ac2924e0f2635942785f">MAX_RETRY_ATTEMPTS</a>) {</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>            <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>                <span class="comment">// 先发送数据大小</span></div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>                ssize_t size_sent = <a class="code hl_function" href="class_socket_server.html#a84bb13537dbfbb983cde8693175bc3b6">::send</a>(<a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a>, &amp;size, <span class="keyword">sizeof</span>(size), 0);</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>                <span class="keywordflow">if</span> (size_sent != <span class="keyword">static_cast&lt;</span>ssize_t<span class="keyword">&gt;</span>(<span class="keyword">sizeof</span>(size))) {</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>                    <span class="keywordflow">if</span> (size_sent == -1 &amp;&amp; (errno == ECONNRESET || errno == EPIPE)) {</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>                        std::cout &lt;&lt; <span class="stringliteral">&quot;发送大小信息时连接断开，尝试重连 (尝试 &quot;</span> &lt;&lt; retry_count + 1 &lt;&lt; <span class="stringliteral">&quot;/&quot;</span> &lt;&lt; <a class="code hl_define" href="_socket_server_8h.html#a916d8294e955ac2924e0f2635942785f">MAX_RETRY_ATTEMPTS</a> &lt;&lt; <span class="stringliteral">&quot;)&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>                        <span class="keywordflow">if</span> (<a class="code hl_function" href="class_socket_server.html#a4df37abe200d3fafd1723ac07970c6ca">reconnect</a>()) {</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>                            retry_count++;</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>                            usleep(<a class="code hl_define" href="_socket_server_8h.html#ab5aa8e705170d968a0b82a8e498b0afa">RETRY_DELAY_MS</a> * 1000);</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>                            <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>                        }</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>                    }</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>                    std::cerr &lt;&lt; <span class="stringliteral">&quot;发送向量大小失败: &quot;</span> &lt;&lt; strerror(errno) &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>                    retry_count++;</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>                    usleep(<a class="code hl_define" href="_socket_server_8h.html#ab5aa8e705170d968a0b82a8e498b0afa">RETRY_DELAY_MS</a> * 1000);</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>                    <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>                }</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span> </div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>                <span class="comment">// 再发送数据内容</span></div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>                ssize_t data_sent = <a class="code hl_function" href="class_socket_server.html#a84bb13537dbfbb983cde8693175bc3b6">::send</a>(<a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a>, data.data(), size * <span class="keyword">sizeof</span>(uint32_t), 0);</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>                <span class="keywordflow">if</span> (data_sent != <span class="keyword">static_cast&lt;</span>ssize_t<span class="keyword">&gt;</span>(size * <span class="keyword">sizeof</span>(uint32_t))) {</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>                    <span class="keywordflow">if</span> (data_sent == -1 &amp;&amp; (errno == ECONNRESET || errno == EPIPE)) {</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>                        std::cout &lt;&lt; <span class="stringliteral">&quot;发送数据时连接断开，尝试重连 (尝试 &quot;</span> &lt;&lt; retry_count + 1 &lt;&lt; <span class="stringliteral">&quot;/&quot;</span> &lt;&lt; <a class="code hl_define" href="_socket_server_8h.html#a916d8294e955ac2924e0f2635942785f">MAX_RETRY_ATTEMPTS</a> &lt;&lt; <span class="stringliteral">&quot;)&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>                        <span class="keywordflow">if</span> (<a class="code hl_function" href="class_socket_server.html#a4df37abe200d3fafd1723ac07970c6ca">reconnect</a>()) {</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>                            retry_count++;</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>                            usleep(<a class="code hl_define" href="_socket_server_8h.html#ab5aa8e705170d968a0b82a8e498b0afa">RETRY_DELAY_MS</a> * 1000);</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>                            <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>                        }</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>                    }</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>                    std::cerr &lt;&lt; <span class="stringliteral">&quot;发送向量数据失败: &quot;</span> &lt;&lt; strerror(errno) &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>                    retry_count++;</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>                    usleep(<a class="code hl_define" href="_socket_server_8h.html#ab5aa8e705170d968a0b82a8e498b0afa">RETRY_DELAY_MS</a> * 1000);</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>                    <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>                }</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span> </div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>                <span class="keywordflow">return</span> <span class="keyword">true</span>; <span class="comment">// 发送成功</span></div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>            }</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>            <span class="keywordflow">catch</span>(<span class="keyword">const</span> std::exception&amp; e) {</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>                std::cerr &lt;&lt; <span class="stringliteral">&quot;发送异常: &quot;</span> &lt;&lt; e.what() &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>                retry_count++;</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>                <span class="keywordflow">if</span> (retry_count &lt; <a class="code hl_define" href="_socket_server_8h.html#a916d8294e955ac2924e0f2635942785f">MAX_RETRY_ATTEMPTS</a>) {</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>                    std::cout &lt;&lt; <span class="stringliteral">&quot;将在&quot;</span> &lt;&lt; <a class="code hl_define" href="_socket_server_8h.html#ab5aa8e705170d968a0b82a8e498b0afa">RETRY_DELAY_MS</a> &lt;&lt; <span class="stringliteral">&quot;ms后重试&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>                    usleep(<a class="code hl_define" href="_socket_server_8h.html#ab5aa8e705170d968a0b82a8e498b0afa">RETRY_DELAY_MS</a> * 1000);</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>                }</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>            }</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>        }</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span> </div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>        std::cerr &lt;&lt; <span class="stringliteral">&quot;达到最大重试次数，发送失败&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>    }</div>
 </div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span> </div>
-<div class="foldopen" id="foldopen00204" data-start="{" data-end="}">
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno"><a class="line" href="class_socket_server.html#af0e595690e453ef4b8e8da174069aba9">  204</a></span>    <a class="code hl_function" href="class_socket_server.html#af0e595690e453ef4b8e8da174069aba9">~SocketServer</a>() {</div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>        <span class="comment">// 自动关闭连接</span></div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>        <a class="code hl_function" href="class_socket_server.html#a1e673e526a459bdb3ca92e103ec212ae">close</a>();</div>
-<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    }</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span></div>
+<div class="foldopen" id="foldopen00257" data-start="{" data-end="}">
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno"><a class="line" href="class_socket_server.html#a1e673e526a459bdb3ca92e103ec212ae">  257</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_socket_server.html#a1e673e526a459bdb3ca92e103ec212ae">close</a>() {</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a> != -1) {</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>            <span class="comment">// 等待所有数据发送完成</span></div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>            <span class="keywordtype">int</span> pending = 0;</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>            <span class="keywordflow">do</span> {</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>                ioctl(<a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a>, TIOCOUTQ, &amp;pending);</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>                <span class="keywordflow">if</span> (pending &gt; 0) {</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>                    usleep(1000); <span class="comment">// 等待1ms</span></div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>                }</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>            } <span class="keywordflow">while</span> (pending &gt; 0);</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span> </div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>            <a class="code hl_function" href="class_socket_server.html#a1e673e526a459bdb3ca92e103ec212ae">::close</a>(<a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a>);</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>            <a class="code hl_variable" href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">new_socket</a> = -1;</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>        }</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_socket_server.html#ae0d0d2c5217ac4fb45e39e35b943b432">server_fd</a> != -1) {</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>            <a class="code hl_function" href="class_socket_server.html#a1e673e526a459bdb3ca92e103ec212ae">::close</a>(<a class="code hl_variable" href="class_socket_server.html#ae0d0d2c5217ac4fb45e39e35b943b432">server_fd</a>);</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>            <a class="code hl_variable" href="class_socket_server.html#ae0d0d2c5217ac4fb45e39e35b943b432">server_fd</a> = -1;</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>        }</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;Connection closed&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>    }</div>
 </div>
-<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>};</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span></div>
+<div class="foldopen" id="foldopen00282" data-start="{" data-end="}">
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno"><a class="line" href="class_socket_server.html#af0e595690e453ef4b8e8da174069aba9">  282</a></span>    <a class="code hl_function" href="class_socket_server.html#af0e595690e453ef4b8e8da174069aba9">~SocketServer</a>() {</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>        <a class="code hl_function" href="class_socket_server.html#a1e673e526a459bdb3ca92e103ec212ae">close</a>();</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>    }</div>
 </div>
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span> </div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span> </div>
-<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span> </div>
-<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span><span class="comment">// int main() {</span></div>
-<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span><span class="comment">//     SocketServer server;</span></div>
-<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span><span class="comment">//     if (!server.init()) {</span></div>
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span><span class="comment">//         return 1;</span></div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span><span class="comment">//     }</span></div>
-<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span><span class="comment">//     if (!server.accept_connection()) {</span></div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span><span class="comment">//         return 1;</span></div>
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span><span class="comment">//     }</span></div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span><span class="comment">//     char buffer[BUFFER_SIZE] = {0};</span></div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span><span class="comment">//     // 接收消息</span></div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span><span class="comment">//     ssize_t bytes_received = server.receive(buffer, BUFFER_SIZE);</span></div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span><span class="comment">//     if (bytes_received &gt; 0) {</span></div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span><span class="comment">//         std::cout &lt;&lt; &quot;Received from client: &quot; &lt;&lt; buffer &lt;&lt; std::endl;</span></div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span><span class="comment">//     }</span></div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span><span class="comment">//     // 发送消息</span></div>
-<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span><span class="comment">//     const char *response = &quot;Hello from C++ server!&quot;;</span></div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span><span class="comment">//     server.send(response);</span></div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span><span class="comment">//     return 0;</span></div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span><span class="comment">// }</span></div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>    </div>
-<div class="ttc" id="a_socket_server_8h_html_a614217d263be1fb1a5f76e2ff7be19a2"><div class="ttname"><a href="_socket_server_8h.html#a614217d263be1fb1a5f76e2ff7be19a2">PORT</a></div><div class="ttdeci">#define PORT</div><div class="ttdef"><b>Definition</b> SocketServer.h:8</div></div>
-<div class="ttc" id="a_socket_server_8h_html_a916d8294e955ac2924e0f2635942785f"><div class="ttname"><a href="_socket_server_8h.html#a916d8294e955ac2924e0f2635942785f">MAX_RETRY_ATTEMPTS</a></div><div class="ttdeci">#define MAX_RETRY_ATTEMPTS</div><div class="ttdef"><b>Definition</b> SocketServer.h:10</div></div>
-<div class="ttc" id="a_socket_server_8h_html_ab5aa8e705170d968a0b82a8e498b0afa"><div class="ttname"><a href="_socket_server_8h.html#ab5aa8e705170d968a0b82a8e498b0afa">RETRY_DELAY_MS</a></div><div class="ttdeci">#define RETRY_DELAY_MS</div><div class="ttdef"><b>Definition</b> SocketServer.h:11</div></div>
-<div class="ttc" id="aclass_socket_server_html_a1e673e526a459bdb3ca92e103ec212ae"><div class="ttname"><a href="class_socket_server.html#a1e673e526a459bdb3ca92e103ec212ae">SocketServer::close</a></div><div class="ttdeci">void close()</div><div class="ttdef"><b>Definition</b> SocketServer.h:183</div></div>
-<div class="ttc" id="aclass_socket_server_html_a262ba93dc8ad71b260fb75124b3453ee"><div class="ttname"><a href="class_socket_server.html#a262ba93dc8ad71b260fb75124b3453ee">SocketServer::SocketServer</a></div><div class="ttdeci">SocketServer()</div><div class="ttdef"><b>Definition</b> SocketServer.h:22</div></div>
-<div class="ttc" id="aclass_socket_server_html_a33d1291bea153a655340c0b2690c8435"><div class="ttname"><a href="class_socket_server.html#a33d1291bea153a655340c0b2690c8435">SocketServer::is_connect</a></div><div class="ttdeci">int is_connect</div><div class="ttdef"><b>Definition</b> SocketServer.h:19</div></div>
-<div class="ttc" id="aclass_socket_server_html_a4df37abe200d3fafd1723ac07970c6ca"><div class="ttname"><a href="class_socket_server.html#a4df37abe200d3fafd1723ac07970c6ca">SocketServer::reconnect</a></div><div class="ttdeci">bool reconnect()</div><div class="ttdef"><b>Definition</b> SocketServer.h:82</div></div>
-<div class="ttc" id="aclass_socket_server_html_a598a4d53b94ce641c9fd7fb840b7d645"><div class="ttname"><a href="class_socket_server.html#a598a4d53b94ce641c9fd7fb840b7d645">SocketServer::send_vector</a></div><div class="ttdeci">bool send_vector(const std::vector&lt; uint32_t &gt; &amp;data)</div><div class="ttdef"><b>Definition</b> SocketServer.h:126</div></div>
-<div class="ttc" id="aclass_socket_server_html_a5dfc995d7265718e7de7da7eeca08c16"><div class="ttname"><a href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">SocketServer::new_socket</a></div><div class="ttdeci">int new_socket</div><div class="ttdef"><b>Definition</b> SocketServer.h:16</div></div>
-<div class="ttc" id="aclass_socket_server_html_a69c0b81a1eb96e0262a836efb89288e9"><div class="ttname"><a href="class_socket_server.html#a69c0b81a1eb96e0262a836efb89288e9">SocketServer::address</a></div><div class="ttdeci">struct sockaddr_in address</div><div class="ttdef"><b>Definition</b> SocketServer.h:17</div></div>
-<div class="ttc" id="aclass_socket_server_html_a84bb13537dbfbb983cde8693175bc3b6"><div class="ttname"><a href="class_socket_server.html#a84bb13537dbfbb983cde8693175bc3b6">SocketServer::send</a></div><div class="ttdeci">ssize_t send(const char *message)</div><div class="ttdef"><b>Definition</b> SocketServer.h:96</div></div>
-<div class="ttc" id="aclass_socket_server_html_a9e8d4fbc6e05208988cf59fe8a02e332"><div class="ttname"><a href="class_socket_server.html#a9e8d4fbc6e05208988cf59fe8a02e332">SocketServer::accept_connection</a></div><div class="ttdeci">bool accept_connection()</div><div class="ttdef"><b>Definition</b> SocketServer.h:66</div></div>
-<div class="ttc" id="aclass_socket_server_html_a9eae3debfdaeba42b114d4a1eb5f7c45"><div class="ttname"><a href="class_socket_server.html#a9eae3debfdaeba42b114d4a1eb5f7c45">SocketServer::receive</a></div><div class="ttdeci">ssize_t receive(char *buffer, size_t buffer_size)</div><div class="ttdef"><b>Definition</b> SocketServer.h:77</div></div>
-<div class="ttc" id="aclass_socket_server_html_aad6d88f038cb1bda18155d2aa99fe49a"><div class="ttname"><a href="class_socket_server.html#aad6d88f038cb1bda18155d2aa99fe49a">SocketServer::addrlen</a></div><div class="ttdeci">int addrlen</div><div class="ttdef"><b>Definition</b> SocketServer.h:18</div></div>
-<div class="ttc" id="aclass_socket_server_html_ab3e815f59093106a05807859810968bc"><div class="ttname"><a href="class_socket_server.html#ab3e815f59093106a05807859810968bc">SocketServer::init</a></div><div class="ttdeci">bool init()</div><div class="ttdef"><b>Definition</b> SocketServer.h:27</div></div>
-<div class="ttc" id="aclass_socket_server_html_ae0d0d2c5217ac4fb45e39e35b943b432"><div class="ttname"><a href="class_socket_server.html#ae0d0d2c5217ac4fb45e39e35b943b432">SocketServer::server_fd</a></div><div class="ttdeci">int server_fd</div><div class="ttdef"><b>Definition</b> SocketServer.h:15</div></div>
-<div class="ttc" id="aclass_socket_server_html_af0e595690e453ef4b8e8da174069aba9"><div class="ttname"><a href="class_socket_server.html#af0e595690e453ef4b8e8da174069aba9">SocketServer::~SocketServer</a></div><div class="ttdeci">~SocketServer()</div><div class="ttdef"><b>Definition</b> SocketServer.h:204</div></div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>};</div>
+</div>
+<div class="ttc" id="a_socket_server_8h_html_a614217d263be1fb1a5f76e2ff7be19a2"><div class="ttname"><a href="_socket_server_8h.html#a614217d263be1fb1a5f76e2ff7be19a2">PORT</a></div><div class="ttdeci">#define PORT</div><div class="ttdoc">服务器监听端口号</div><div class="ttdef"><b>Definition</b> SocketServer.h:23</div></div>
+<div class="ttc" id="a_socket_server_8h_html_a916d8294e955ac2924e0f2635942785f"><div class="ttname"><a href="_socket_server_8h.html#a916d8294e955ac2924e0f2635942785f">MAX_RETRY_ATTEMPTS</a></div><div class="ttdeci">#define MAX_RETRY_ATTEMPTS</div><div class="ttdoc">最大重试次数</div><div class="ttdef"><b>Definition</b> SocketServer.h:37</div></div>
+<div class="ttc" id="a_socket_server_8h_html_ab5aa8e705170d968a0b82a8e498b0afa"><div class="ttname"><a href="_socket_server_8h.html#ab5aa8e705170d968a0b82a8e498b0afa">RETRY_DELAY_MS</a></div><div class="ttdeci">#define RETRY_DELAY_MS</div><div class="ttdoc">重试延迟时间</div><div class="ttdef"><b>Definition</b> SocketServer.h:44</div></div>
+<div class="ttc" id="aclass_socket_server_html_a1e673e526a459bdb3ca92e103ec212ae"><div class="ttname"><a href="class_socket_server.html#a1e673e526a459bdb3ca92e103ec212ae">SocketServer::close</a></div><div class="ttdeci">void close()</div><div class="ttdoc">关闭连接</div><div class="ttdef"><b>Definition</b> SocketServer.h:257</div></div>
+<div class="ttc" id="aclass_socket_server_html_a262ba93dc8ad71b260fb75124b3453ee"><div class="ttname"><a href="class_socket_server.html#a262ba93dc8ad71b260fb75124b3453ee">SocketServer::SocketServer</a></div><div class="ttdeci">SocketServer()</div><div class="ttdoc">构造函数</div><div class="ttdef"><b>Definition</b> SocketServer.h:65</div></div>
+<div class="ttc" id="aclass_socket_server_html_a33d1291bea153a655340c0b2690c8435"><div class="ttname"><a href="class_socket_server.html#a33d1291bea153a655340c0b2690c8435">SocketServer::is_connect</a></div><div class="ttdeci">int is_connect</div><div class="ttdoc">连接状态标志</div><div class="ttdef"><b>Definition</b> SocketServer.h:58</div></div>
+<div class="ttc" id="aclass_socket_server_html_a4df37abe200d3fafd1723ac07970c6ca"><div class="ttname"><a href="class_socket_server.html#a4df37abe200d3fafd1723ac07970c6ca">SocketServer::reconnect</a></div><div class="ttdeci">bool reconnect()</div><div class="ttdoc">重新连接</div><div class="ttdef"><b>Definition</b> SocketServer.h:143</div></div>
+<div class="ttc" id="aclass_socket_server_html_a598a4d53b94ce641c9fd7fb840b7d645"><div class="ttname"><a href="class_socket_server.html#a598a4d53b94ce641c9fd7fb840b7d645">SocketServer::send_vector</a></div><div class="ttdeci">bool send_vector(const std::vector&lt; uint32_t &gt; &amp;data)</div><div class="ttdoc">发送uint32_t向量数据（带重试机制）</div><div class="ttdef"><b>Definition</b> SocketServer.h:197</div></div>
+<div class="ttc" id="aclass_socket_server_html_a5dfc995d7265718e7de7da7eeca08c16"><div class="ttname"><a href="class_socket_server.html#a5dfc995d7265718e7de7da7eeca08c16">SocketServer::new_socket</a></div><div class="ttdeci">int new_socket</div><div class="ttdoc">客户端连接套接字文件描述符</div><div class="ttdef"><b>Definition</b> SocketServer.h:55</div></div>
+<div class="ttc" id="aclass_socket_server_html_a69c0b81a1eb96e0262a836efb89288e9"><div class="ttname"><a href="class_socket_server.html#a69c0b81a1eb96e0262a836efb89288e9">SocketServer::address</a></div><div class="ttdeci">struct sockaddr_in address</div><div class="ttdoc">服务器地址结构</div><div class="ttdef"><b>Definition</b> SocketServer.h:56</div></div>
+<div class="ttc" id="aclass_socket_server_html_a84bb13537dbfbb983cde8693175bc3b6"><div class="ttname"><a href="class_socket_server.html#a84bb13537dbfbb983cde8693175bc3b6">SocketServer::send</a></div><div class="ttdeci">ssize_t send(const char *message)</div><div class="ttdoc">发送消息（带重试机制）</div><div class="ttdef"><b>Definition</b> SocketServer.h:162</div></div>
+<div class="ttc" id="aclass_socket_server_html_a9e8d4fbc6e05208988cf59fe8a02e332"><div class="ttname"><a href="class_socket_server.html#a9e8d4fbc6e05208988cf59fe8a02e332">SocketServer::accept_connection</a></div><div class="ttdeci">bool accept_connection()</div><div class="ttdoc">接受客户端连接（阻塞等待）</div><div class="ttdef"><b>Definition</b> SocketServer.h:117</div></div>
+<div class="ttc" id="aclass_socket_server_html_a9eae3debfdaeba42b114d4a1eb5f7c45"><div class="ttname"><a href="class_socket_server.html#a9eae3debfdaeba42b114d4a1eb5f7c45">SocketServer::receive</a></div><div class="ttdeci">ssize_t receive(char *buffer, size_t buffer_size)</div><div class="ttdoc">接收消息</div><div class="ttdef"><b>Definition</b> SocketServer.h:134</div></div>
+<div class="ttc" id="aclass_socket_server_html_aad6d88f038cb1bda18155d2aa99fe49a"><div class="ttname"><a href="class_socket_server.html#aad6d88f038cb1bda18155d2aa99fe49a">SocketServer::addrlen</a></div><div class="ttdeci">int addrlen</div><div class="ttdoc">地址结构长度</div><div class="ttdef"><b>Definition</b> SocketServer.h:57</div></div>
+<div class="ttc" id="aclass_socket_server_html_ab3e815f59093106a05807859810968bc"><div class="ttname"><a href="class_socket_server.html#ab3e815f59093106a05807859810968bc">SocketServer::init</a></div><div class="ttdeci">bool init()</div><div class="ttdoc">初始化服务器</div><div class="ttdef"><b>Definition</b> SocketServer.h:74</div></div>
+<div class="ttc" id="aclass_socket_server_html_ae0d0d2c5217ac4fb45e39e35b943b432"><div class="ttname"><a href="class_socket_server.html#ae0d0d2c5217ac4fb45e39e35b943b432">SocketServer::server_fd</a></div><div class="ttdeci">int server_fd</div><div class="ttdoc">服务器套接字文件描述符</div><div class="ttdef"><b>Definition</b> SocketServer.h:54</div></div>
+<div class="ttc" id="aclass_socket_server_html_af0e595690e453ef4b8e8da174069aba9"><div class="ttname"><a href="class_socket_server.html#af0e595690e453ef4b8e8da174069aba9">SocketServer::~SocketServer</a></div><div class="ttdeci">~SocketServer()</div><div class="ttdoc">析构函数</div><div class="ttdef"><b>Definition</b> SocketServer.h:282</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

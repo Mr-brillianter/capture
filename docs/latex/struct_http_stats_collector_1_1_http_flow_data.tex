@@ -1,27 +1,34 @@
 \doxysection{Http\+Stats\+Collector\+::Http\+Flow\+Data Struct Reference}
 \hypertarget{struct_http_stats_collector_1_1_http_flow_data}{}\label{struct_http_stats_collector_1_1_http_flow_data}\index{HttpStatsCollector::HttpFlowData@{HttpStatsCollector::HttpFlowData}}
+
+
+为每个流收集的辅助数据，用于帮助计算该流的统计信息  
+
+
 \doxysubsubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
 void \mbox{\hyperlink{struct_http_stats_collector_1_1_http_flow_data_a901aec742955a6b5c8f13830ca954e06}{clear}} ()
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 清空流数据 \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Public Attributes}
 \begin{DoxyCompactItemize}
 \item 
 int \mbox{\hyperlink{struct_http_stats_collector_1_1_http_flow_data_a81f05109a88820bf18537c2166c71905}{num\+Of\+Open\+Transactions}}
-\item 
+\begin{DoxyCompactList}\small\item\em 已开始但尚未关闭的事务数（请求已到达但响应尚未到达） \end{DoxyCompactList}\item 
 pcpp\+::\+Protocol\+Type \mbox{\hyperlink{struct_http_stats_collector_1_1_http_flow_data_a674a3068a47bb2b460c105ba8453224c}{last\+Seen\+Message}}
-\item 
+\begin{DoxyCompactList}\small\item\em 此流上最后看到的\+HTTP消息（请求、响应或都不是）。用于识别\+HTTP管道化 \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{struct_http_stats_collector_1_1_http_flow_data_a612ddf09735cb66751a518efa4332337}{http\+Pipelining\+Flow}}
-\item 
+\begin{DoxyCompactList}\small\item\em 此流上是否识别出\+HTTP管道化 \end{DoxyCompactList}\item 
 uint32\+\_\+t \mbox{\hyperlink{struct_http_stats_collector_1_1_http_flow_data_abf595fcd9585a74736d4636f7b644a6d}{cur\+Seq\+Number\+Requests}}
-\item 
+\begin{DoxyCompactList}\small\item\em 从客户端到服务器的当前\+TCP序列号。用于识别\+TCP重传 \end{DoxyCompactList}\item 
 uint32\+\_\+t \mbox{\hyperlink{struct_http_stats_collector_1_1_http_flow_data_ac59f9859b50509594e0b035e83f8254c}{cur\+Seq\+Number\+Responses}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em 从服务器到客户端的当前\+TCP序列号。用于识别\+TCP重传 \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
-Auxiliary data collected for each flow for help calculating stats on this flow 
+为每个流收集的辅助数据，用于帮助计算该流的统计信息 
+
+跟踪流的事务状态、管道化检测和序列号信息 
 
 \label{doc-func-members}
 \Hypertarget{struct_http_stats_collector_1_1_http_flow_data_doc-func-members}
@@ -34,6 +41,10 @@ void Http\+Stats\+Collector\+::\+Http\+Flow\+Data\+::clear (\begin{DoxyParamCapt
 
 
 
+清空流数据 
+
+重置所有流相关的统计信息 
+
 \label{doc-variable-members}
 \Hypertarget{struct_http_stats_collector_1_1_http_flow_data_doc-variable-members}
 \doxysubsection{Member Data Documentation}
@@ -43,11 +54,19 @@ void Http\+Stats\+Collector\+::\+Http\+Flow\+Data\+::clear (\begin{DoxyParamCapt
 {\footnotesize\ttfamily \label{struct_http_stats_collector_1_1_http_flow_data_abf595fcd9585a74736d4636f7b644a6d} 
 uint32\+\_\+t Http\+Stats\+Collector\+::\+Http\+Flow\+Data\+::cur\+Seq\+Number\+Requests}
 
+
+
+从客户端到服务器的当前\+TCP序列号。用于识别\+TCP重传 
+
 \Hypertarget{struct_http_stats_collector_1_1_http_flow_data_ac59f9859b50509594e0b035e83f8254c}\index{HttpStatsCollector::HttpFlowData@{HttpStatsCollector::HttpFlowData}!curSeqNumberResponses@{curSeqNumberResponses}}
 \index{curSeqNumberResponses@{curSeqNumberResponses}!HttpStatsCollector::HttpFlowData@{HttpStatsCollector::HttpFlowData}}
 \doxysubsubsection{\texorpdfstring{curSeqNumberResponses}{curSeqNumberResponses}}
 {\footnotesize\ttfamily \label{struct_http_stats_collector_1_1_http_flow_data_ac59f9859b50509594e0b035e83f8254c} 
 uint32\+\_\+t Http\+Stats\+Collector\+::\+Http\+Flow\+Data\+::cur\+Seq\+Number\+Responses}
+
+
+
+从服务器到客户端的当前\+TCP序列号。用于识别\+TCP重传 
 
 \Hypertarget{struct_http_stats_collector_1_1_http_flow_data_a612ddf09735cb66751a518efa4332337}\index{HttpStatsCollector::HttpFlowData@{HttpStatsCollector::HttpFlowData}!httpPipeliningFlow@{httpPipeliningFlow}}
 \index{httpPipeliningFlow@{httpPipeliningFlow}!HttpStatsCollector::HttpFlowData@{HttpStatsCollector::HttpFlowData}}
@@ -55,17 +74,29 @@ uint32\+\_\+t Http\+Stats\+Collector\+::\+Http\+Flow\+Data\+::cur\+Seq\+Number\+
 {\footnotesize\ttfamily \label{struct_http_stats_collector_1_1_http_flow_data_a612ddf09735cb66751a518efa4332337} 
 bool Http\+Stats\+Collector\+::\+Http\+Flow\+Data\+::http\+Pipelining\+Flow}
 
+
+
+此流上是否识别出\+HTTP管道化 
+
 \Hypertarget{struct_http_stats_collector_1_1_http_flow_data_a674a3068a47bb2b460c105ba8453224c}\index{HttpStatsCollector::HttpFlowData@{HttpStatsCollector::HttpFlowData}!lastSeenMessage@{lastSeenMessage}}
 \index{lastSeenMessage@{lastSeenMessage}!HttpStatsCollector::HttpFlowData@{HttpStatsCollector::HttpFlowData}}
 \doxysubsubsection{\texorpdfstring{lastSeenMessage}{lastSeenMessage}}
 {\footnotesize\ttfamily \label{struct_http_stats_collector_1_1_http_flow_data_a674a3068a47bb2b460c105ba8453224c} 
 pcpp\+::\+Protocol\+Type Http\+Stats\+Collector\+::\+Http\+Flow\+Data\+::last\+Seen\+Message}
 
+
+
+此流上最后看到的\+HTTP消息（请求、响应或都不是）。用于识别\+HTTP管道化 
+
 \Hypertarget{struct_http_stats_collector_1_1_http_flow_data_a81f05109a88820bf18537c2166c71905}\index{HttpStatsCollector::HttpFlowData@{HttpStatsCollector::HttpFlowData}!numOfOpenTransactions@{numOfOpenTransactions}}
 \index{numOfOpenTransactions@{numOfOpenTransactions}!HttpStatsCollector::HttpFlowData@{HttpStatsCollector::HttpFlowData}}
 \doxysubsubsection{\texorpdfstring{numOfOpenTransactions}{numOfOpenTransactions}}
 {\footnotesize\ttfamily \label{struct_http_stats_collector_1_1_http_flow_data_a81f05109a88820bf18537c2166c71905} 
 int Http\+Stats\+Collector\+::\+Http\+Flow\+Data\+::num\+Of\+Open\+Transactions}
+
+
+
+已开始但尚未关闭的事务数（请求已到达但响应尚未到达） 
 
 
 

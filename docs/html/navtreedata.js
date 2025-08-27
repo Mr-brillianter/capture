@@ -25,6 +25,7 @@
 var NAVTREE =
 [
   [ "capture", "index.html", [
+    [ "高性能网络流量分析系统", "index.html", "index" ],
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],
       [ "Class Index", "classes.html", null ],
@@ -52,7 +53,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "_hash_table_manager_8h.html",
-"struct_ip_value_tuple.html"
+"struct_http_general_stats.html#a5ed17841985d721e32b6548592f84340"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

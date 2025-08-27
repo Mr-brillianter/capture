@@ -1,3 +1,13 @@
+/**
+ * @file PacketStats.h
+ * @brief 网络包统计信息收集器
+ * @details 此文件定义了用于收集和分析网络包统计信息的结构和枚举，
+ *          包括IP价值度评估、协议统计、流量分析等功能。
+ * @author 网络流量分析团队
+ * @date 2024
+ * @version 1.0
+ */
+
 #include <iostream>
 #include <vector>
 #include <thread>
@@ -6,33 +16,49 @@
 #include "SystemUtils.h"
 
 #include <pcap.h>
-#include <chrono>//获取日期
+#include <chrono>    // 获取日期
 #include <mutex>
 
 #include <iostream>
 #include <fstream>
 #include <string>
 
-#include <iomanip>//格式化当前日期
+#include <iomanip>   // 格式化当前日期
 #include <sstream> 
 #include <unordered_map>
 #include <set>
 #include <unordered_set>
 
-#define START_SERVER 1  // 控制是否启用 HashTableManager
+/**
+ * @def START_SERVER
+ * @brief 控制是否启用 HashTableManager
+ * @details 编译时开关，用于控制是否包含哈希表管理器功能
+ */
+#define START_SERVER 1
 
 #if START_SERVER
 #include <headers/HashTableManager.h>
 #endif
 
+/**
+ * @enum IpValue
+ * @brief IP地址价值度枚举
+ * @details 定义IP地址的价值等级，用于网络流量分析中的重要性评估
+ */
 enum IpValue {
-    EXTRAHIGH,
-    HIGH,
-    MEDIUM,
-    LOW,
-    EXTRALOW
+    EXTRAHIGH,  /**< @brief 很高价值 */
+    HIGH,       /**< @brief 较高价值 */
+    MEDIUM,     /**< @brief 中等价值 */
+    LOW,        /**< @brief 较低价值 */
+    EXTRALOW    /**< @brief 很低价值 */
 };
-// 将枚举值转换为字符串
+
+/**
+ * @brief 将枚举值转换为字符串
+ * @param value IP价值度枚举值
+ * @return 对应的中文字符串描述
+ * @details 提供IP价值度枚举到中文字符串的转换功能
+ */
 std::string ipValueToString(IpValue value) {
     switch (value) {
         case IpValue::EXTRALOW: return "很低";
@@ -44,69 +70,79 @@ std::string ipValueToString(IpValue value) {
     }
 }
 
-/* 用来计算一个ip地址的价值度元组
+/**
+ * @struct IpValueTuple
+ * @brief 用来计算一个IP地址的价值度元组
+ * @details 包含IP地址的各种统计指标，用于评估IP地址的重要性和活跃度
  */
 struct IpValueTuple
 {
-    double ipValueScore;
-    IpValue ipValue; // ip地址价值度
+    double ipValueScore;                /**< @brief IP价值度分数 */
+    IpValue ipValue;                    /**< @brief IP地址价值度等级 */
 
-    double GB; // 数据量
-    int64_t packet_count; //包数
+    double GB;                          /**< @brief 数据量（GB） */
+    int64_t packet_count;               /**< @brief 包数 */
 
-    std::set<uint32_t> session_ids; // 会话id集合
-    int64_t session_count; //通联会话数
-
+    std::set<uint32_t> session_ids;     /**< @brief 会话ID集合 */
+    int64_t session_count;              /**< @brief 通联会话数 */
 };
 
-
 /**
- * A struct shared for collecting packet statistics
+ * @struct PacketStats
+ * @brief 用于收集包统计信息的共享结构体
+ * @details 包含各种网络协议的统计信息、流量分析、时间序列数据等，
+ *          支持多线程安全的统计数据收集和分析功能
  */
 struct PacketStats
 { 
-    int ipv4PacketCount = 0;
-    int ipv6PacketCount = 0;
-    uint64_t tcpPacketCount = 0;
-    int udpPacketCount = 0;
-    int dnsPacketCount = 0;
-    int httpPacketCount = 0;
-    int sslPacketCount = 0;
-    uint64_t unknownTcpPacketCount = 0;
+    // 协议统计计数器
+    int ipv4PacketCount = 0;            /**< @brief IPv4包计数 */
+    int ipv6PacketCount = 0;            /**< @brief IPv6包计数 */
+    uint64_t tcpPacketCount = 0;        /**< @brief TCP包计数 */
+    int udpPacketCount = 0;             /**< @brief UDP包计数 */
+    int dnsPacketCount = 0;             /**< @brief DNS包计数 */
+    int httpPacketCount = 0;            /**< @brief HTTP包计数 */
+    int sslPacketCount = 0;             /**< @brief SSL包计数 */
+    uint64_t unknownTcpPacketCount = 0; /**< @brief 未知TCP包计数 */
 
-    long long totalBits = 0; // 总比特数
-    // long long totalPacketCounts = 0; // 总包数
-    // long long totalSessionCount = 0; // 总会话数
-    double totalTime = 0.0; // 总传输时间（秒）
-    // double averageRate = 0.0;//平均速率
-    std::chrono::time_point<std::chrono::system_clock> lastPacketTime; // 上一个数据包的时间
-    bool firstPacket = true; // 标记是否为第一个数据包
-    std::array<long long, 24 * 12> packetSize5minute = {0};    // 数据量（字节）
-    std::array<long long, 24 * 12> averageRate5minute = {0};   // 平均速率（字节/秒）
-    std::array<long long, 24 * 12> requestCount5minute = {0};  // 请求数量（基于流的统计）
-    std::array<long long, 24 * 12> periodStartTimestamp = {0}; // 每个时间段的起始时间戳
+    // 流量统计
+    long long totalBits = 0;            /**< @brief 总比特数 */
+    double totalTime = 0.0;             /**< @brief 总传输时间（秒） */
+    std::chrono::time_point<std::chrono::system_clock> lastPacketTime; /**< @brief 上一个数据包的时间 */
+    bool firstPacket = true;            /**< @brief 标记是否为第一个数据包 */
     
-    std::array<std::unordered_set<uint32_t>, 24 * 12> activeFlows;// 用于记录当前时间段的活跃流（五元组哈希值）
-    std::vector<int64_t> packetCount5minute; // 每五分钟的包计数
-    std::vector<int64_t> packetCounts; // 每两个小时的包计数
-    std::vector<int64_t>packetCountsBits; // 每两个小时的包比特数
-    std::unordered_map<std::string, IpValueTuple> Ip2IpValueTuple; // IP地址和价值度元组的映射
-    std::mutex mutex; // 保护共享资源的互斥锁
+    // 时间序列统计数组（5分钟粒度，24小时*12个5分钟）
+    std::array<long long, 24 * 12> packetSize5minute = {0};    /**< @brief 数据量（字节） */
+    std::array<long long, 24 * 12> averageRate5minute = {0};   /**< @brief 平均速率（字节/秒） */
+    std::array<long long, 24 * 12> requestCount5minute = {0};  /**< @brief 请求数量（基于流的统计） */
+    std::array<long long, 24 * 12> periodStartTimestamp = {0}; /**< @brief 每个时间段的起始时间戳 */
+    
+    std::array<std::unordered_set<uint32_t>, 24 * 12> activeFlows; /**< @brief 用于记录当前时间段的活跃流（五元组哈希值） */
+    std::vector<int64_t> packetCount5minute;   /**< @brief 每五分钟的包计数 */
+    std::vector<int64_t> packetCounts;         /**< @brief 每两个小时的包计数 */
+    std::vector<int64_t> packetCountsBits;     /**< @brief 每两个小时的包比特数 */
+    std::unordered_map<std::string, IpValueTuple> Ip2IpValueTuple; /**< @brief IP地址和价值度元组的映射 */
+    std::mutex mutex;                          /**< @brief 保护共享资源的互斥锁 */
 
-    std::vector<int> tcpHeartbeatCounts; //每两个小时的异常包数
+    std::vector<int> tcpHeartbeatCounts;       /**< @brief 每两个小时的异常包数 */
 
     #if START_SERVER
-        HashTableManager manager;  // 条件编译: 启用服务器功能
+        HashTableManager manager;              /**< @brief 条件编译: 启用服务器功能 */
     #endif
 
-    // 统计指定端口的总流量（单位：字节）
-    std::unordered_map<uint16_t, uint64_t> portTrafficMap;
-    // 初始化
-    PacketStats() : packetCount5minute(24*12,0),packetCounts(12, 0),packetCountsBits(12,0),lastPacketTime(std::chrono::system_clock::now()) {
+    std::unordered_map<uint16_t, uint64_t> portTrafficMap; /**< @brief 统计指定端口的总流量（单位：字节） */
 
+    /**
+     * @brief 构造函数 - 初始化统计结构
+     * @details 初始化各种统计向量和时间戳
+     */
+    PacketStats() : packetCount5minute(24*12,0),packetCounts(12, 0),packetCountsBits(12,0),lastPacketTime(std::chrono::system_clock::now()) {
     } 
 
-     // 已知TCP端口白名单
+    /**
+     * @brief 已知TCP端口白名单
+     * @details 定义常见的TCP服务端口，用于识别已知协议
+     */
     const std::unordered_set<uint16_t> KNOWN_TCP_PORTS = {
         80,    // HTTP
         443,   // HTTPS
@@ -117,8 +153,15 @@ struct PacketStats
         3389,  // RDP
         3306   // MySQL
     };
-    const size_t MAX_LINES = 10000; // 你可以根据需求调整
 
+    const size_t MAX_LINES = 10000;    /**< @brief CSV文件最大行数限制 */
+
+    /**
+     * @brief 限制CSV文件行数
+     * @param filename 文件名
+     * @param max_lines 最大行数
+     * @details 当CSV文件超过最大行数时，保留表头和最新的数据，删除最旧的数据
+     */
     void limit_csv_lines(const std::string& filename, size_t max_lines) {
         std::ifstream infile(filename);
         std::vector<std::string> lines;
@@ -140,43 +183,11 @@ struct PacketStats
         }
     }
 
-    // // 输出 CSV 文件
-    // void outHeartbeatFile() {
-    //     const std::string filename = "/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/heartbeat.csv";
-    //     bool needHeader = true;
-    //     std::ifstream fin(filename);
-    //     if (fin.is_open()) {
-    //         std::string hdr;
-    //         if (std::getline(fin, hdr))
-    //         {
-    //             if (hdr.rfind("DateTime", 0) == 0)
-    //                 needHeader = false;
-    //         }
-    //         fin.close();
-    //     }
-    //     std::ofstream out(filename, std::ios::app);
-    //     if (!out.is_open()) { std::cerr << "无法打开文件: " << filename << std::endl; return; }
-    //     std::lock_guard<std::mutex> guard(mutex);
-    //     if (needHeader) {
-    //         out << "DateTime";
-    //         for (size_t i = 0; i < tcpHeartbeatCounts.size(); ++i)
-    //             out << ",Interval " << i*2 << " - " << i*2+2 << " hours";
-    //         out << std::endl;
-    //     }
-
-    //     // 输出数据行
-    //     auto now = std::chrono::system_clock::now();
-    //     std::time_t t = std::chrono::system_clock::to_time_t(now);
-    //     std::tm* tm = std::gmtime(&t);
-    //     tm->tm_hour += 8; std::mktime(tm);
-    //     char buf[64]; std::strftime(buf, sizeof(buf), "%Y-%m-%d %H:%M:%S", tm);
-    //     out << buf;
-    //     for (auto cnt : tcpHeartbeatCounts) out << "," << cnt;
-    //     out << std::endl;
-    //     out.close();
-    //     limit_csv_lines(filename, MAX_HEARTBEAT_LINES);
-    // }
-
+    /**
+     * @brief 消费包的端口流量统计
+     * @param packet 网络包引用
+     * @details 统计特定端口的流量，包括TCP和UDP协议
+     */
     void consumePacketPortTraffic(pcpp::Packet& packet)
     {
         static const std::unordered_set<uint16_t> ports = {80, 443, 8080, 465, 21, 22};
@@ -201,6 +212,11 @@ struct PacketStats
         }
     }
 
+    /**
+     * @brief 打印端口流量统计
+     * @param out 输出流
+     * @details 将端口流量统计信息格式化输出到指定流
+     */
     void printPortTraffic(std::ostream& out)
     {
         // 端口列表
@@ -227,9 +243,14 @@ struct PacketStats
             out << "," << portTrafficMap[port];
         out << std::endl;
     }
+
+    /**
+     * @brief 输出端口统计到文件
+     * @details 将端口流量统计信息追加写入到CSV文件，并限制文件最大行数
+     */
     void out_port_file()
     {
-        std::ofstream out("/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/port_count.csv", std::ios::app); // 追加到文件末尾
+        std::ofstream out("/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/port_count.csv", std::ios::app);
         if (out.is_open())
         {
             // 加锁以确保线程安全
@@ -246,10 +267,21 @@ struct PacketStats
         }
     }
 
+    /**
+     * @brief 检测心跳包
+     * @param packet 网络包引用
+     * @details 检测网络中的心跳包模式（当前为空实现）
+     */
     void detectHeartbeat(pcpp::Packet& packet)
     {
-
+        // TODO: 实现心跳包检测逻辑
     }
+
+    /**
+     * @brief 消费包的协议统计
+     * @param packet 网络包引用
+     * @details 统计各种网络协议的包数量，包括已知和未知协议的识别
+     */
     void consumePacketProtocol(pcpp::Packet& packet)
     {        
         if (packet.isPacketOfType(pcpp::IPv4))
@@ -291,19 +323,24 @@ struct PacketStats
         if (packet.isPacketOfType(pcpp::SSL))
             sslPacketCount++;
     }
-    // 更新流量统计
+
+    /**
+     * @brief 更新会话统计
+     * @param packet 网络包引用
+     * @param totalPacketCounts 总包数
+     * @details 更新网络流的会话统计信息，使用哈希表管理器跟踪流状态
+     */
     void updateSessionStats(pcpp::Packet& packet,const long long& totalPacketCounts)
     {
         #if START_SERVER
             uint32_t flowId = pcpp::hash5Tuple(&packet);
-           long long SessionCount =  manager.updatePacketCount(flowId); //更新某个会话的总包数
+           long long SessionCount =  manager.updatePacketCount(flowId); // 更新某个会话的总包数
         #endif
     }
 
-    
-
     /**
-     * Clear all stats
+     * @brief 清空所有统计信息
+     * @details 重置所有统计计数器到初始状态，线程安全操作
      */
     void clear()
     {
@@ -313,7 +350,9 @@ struct PacketStats
     }
 
     /**
-     * Collect stats from a packet
+     * @brief 收集5分钟粒度的包统计信息
+     * @param packet 网络包引用
+     * @details 按5分钟时间段收集包统计信息，包括包数量、数据大小、流统计等
      */
     void consumePacket5minute(pcpp::Packet& packet)
     {
@@ -334,7 +373,6 @@ struct PacketStats
         // 累计数据包大小
         packetSize5minute[index] += packetSize;
         int elapsedSeconds = seconds - periodStartTimestamp[index];
-        // int elapsedSeconds = seconds - currentPeriodStart;
         if (elapsedSeconds > 0)
         {
             averageRate5minute[index] = packetSize5minute[index] / elapsedSeconds;
@@ -343,7 +381,7 @@ struct PacketStats
         {
             averageRate5minute[index] = 0; // 无法计算速率时设置为 0
         }
-        //计算哈希统计请求数
+        // 计算哈希统计请求数
         // 如果时间段更新，则清理过期的流记录
         if (periodStartTimestamp[index] != currentPeriodStart)
         {
@@ -363,10 +401,14 @@ struct PacketStats
             activeFlows[index].insert(flowId);
             requestCount5minute[index]++;
         }
-
     }
     
-    // 将时间戳转换为格式化字符串（例如：2024-12-24 14:30:00）
+    /**
+     * @brief 将时间戳转换为格式化字符串
+     * @param timestamp Unix时间戳
+     * @return 格式化的时间字符串（例如：2024-12-24 14:30:00）
+     * @details 将Unix时间戳转换为可读的日期时间格式
+     */
     std::string formatTimestamp(int timestamp)
     {
         std::time_t t = timestamp;
@@ -378,25 +420,21 @@ struct PacketStats
 
     /**
      * @brief 输出流量统计到CSV文件：[时间],[数据量KB],[包数量],[请求数],[平均速率KB/s]
-     * 
-     * 该函数每12秒执行一次，将5分钟粒度的流量统计数据写入CSV文件。
-     * 处理逻辑：
-     * 1. 读取现有CSV文件内容到内存(map结构)
-     * 2. 更新内存中的统计数据
-     * 3. 将更新后的数据写回文件
-     * 
-     * 特性：
-     * - 线程安全：使用mutex保护共享资源
-     * - 空文件处理：当没有数据时写入全0的一行
-     * - 数据更新：保留历史数据，只更新变化的部分
-     * 
      * @param filename 输出文件路径，默认为"./backend-demo/stats/trafficDetails.csv"
+     * @details 该函数每12秒执行一次，将5分钟粒度的流量统计数据写入CSV文件。
+     *          处理逻辑：
+     *          1. 读取现有CSV文件内容到内存(map结构)
+     *          2. 更新内存中的统计数据
+     *          3. 将更新后的数据写回文件
      * 
-     * 输出格式：
-     * Time Period,Data Size,Packet Count,Request Count,Average Rate
-     * [时间],[数据量KB],[包数量],[请求数],[平均速率KB/s]
+     *          特性：
+     *          - 线程安全：使用mutex保护共享资源
+     *          - 空文件处理：当没有数据时写入全0的一行
+     *          - 数据更新：保留历史数据，只更新变化的部分
      * 
-     * @note 文件路径是硬编码的，如需变更路径需要修改代码
+     *          输出格式：
+     *          Time Period,Data Size,Packet Count,Request Count,Average Rate
+     *          [时间],[数据量KB],[包数量],[请求数],[平均速率KB/s]
      */
     void out_5min_file(const std::string& filename = "/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/trafficDetails.csv")
     {
@@ -459,19 +497,16 @@ struct PacketStats
 
     /**
      * @brief 输出协议统计信息到CSV文件
+     * @details 该函数将协议类型的统计信息(如TCP/UDP/ICMP等)追加写入到protocol_stats.csv文件
+     *          每12秒执行一次，记录各协议的包数量占比情况
      * 
-     * 该函数将协议类型的统计信息(如TCP/UDP/ICMP等)追加写入到protocol_stats.csv文件
-     * 每12秒执行一次，记录各协议的包数量占比情况
+     *          特性：
+     *          - 线程安全：使用mutex保护共享资源
+     *          - 文件追加模式：不会覆盖已有数据
+     *          - 行数限制：自动维护文件最大行数(MAX_LINES)
      * 
-     * 特性：
-     * - 线程安全：使用mutex保护共享资源
-     * - 文件追加模式：不会覆盖已有数据
-     * - 行数限制：自动维护文件最大行数(MAX_LINES)
-     * 
-     * 输出格式：
-     * [时间戳],[协议类型1:数量],[协议类型2:数量],...
-     * 
-     * @note 文件路径硬编码为：/home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/protocol_stats.csv
+     *          输出格式：
+     *          [时间戳],[协议类型1:数量],[协议类型2:数量],...
      */
     void out_protocol_file()
     {
@@ -529,76 +564,4 @@ struct PacketStats
             std::cerr << "无法打开文件: /home/njust/program/pcapplusplus-23.09-ubuntu-20.04-gcc-9.4.0-x86_64/backend-demo/stats/protocol_stats.csv" <<std::endl;
         }
     }
-
-    
-    
-    // 改成每两个小时去请求数据库统计 包数和比特量（行数和packet_len列和）写入到CSV文件
-    // 平均速率同上，有没有求和的免重复计算
-    // void consumePacket(pcpp::Packet& packet)
-    // {
-    //     auto now = std::chrono::system_clock::now();
-    //     auto seconds = std::chrono::duration_cast<std::chrono::seconds>(now.time_since_epoch()).count();
-    //     seconds += 28800; // CST = UTC + 8 hours
-    //     int index = (seconds / 3600) % 24 / 2; // 每两个小时一个时间段
-        
-    //     {
-    //         std::lock_guard<std::mutex> guard(mutex);
-    //         packetCounts[index]++;
-    //         totalPacketCounts++;
-    //         // 获取数据包的字节大小
-    //         size_t packetSizeBytes = packet.getRawPacket()->getRawDataLen();
-    //         //std::cout << packetSizeBytes << std::endl;
-    //         packetCountsBits[index] += packetSizeBytes*8;
-    //         // 更新总比特数
-    //         totalBits += packetSizeBytes*8; // 转换为bit
-    //     }
-
-    //      // 计算时间差并更新总时间
-    //     if (firstPacket) 
-    //     {
-    //         firstPacket = false; // 第一个数据包处理,在处理第一个数据包时不更新 totalTime，确保只有在有数据包被处理后才计算速率。
-    //         lastPacketTime = now; // 记录第一个数据包时间
-    //     } 
-    //     else 
-    //     {
-    //         double timeDiff = std::chrono::duration<double>(now - lastPacketTime).count(); // 计算时间差（秒）
-    //         totalTime += timeDiff;
-    //     }
-    //     lastPacketTime = now; // 更新最后一个数据包时间
-        
-    //     // 更新平均速率
-    //     if (totalTime > 0) 
-    //     {
-    //         averageRate = totalBits / totalTime; // 比特每秒
-    //     }
-    // }
-
-   
-    // // 获取当前日期字符串并且输出传输速率
-    // std::string getCurrentDate()
-    // {
-    //     auto now = std::chrono::system_clock::now();
-    //     auto time_t_now = std::chrono::system_clock::to_time_t(now);
-    //     std::tm local_tm = *std::localtime(&time_t_now);
-        
-    //     // 格式化日期字符串
-    //     std::ostringstream dateStream;
-    //     dateStream << std::put_time(&local_tm, "%Y-%m-%d %H:%M:%S"); // 格式化为 "YYYY-MM-DD HH:MM:SS"
-
-    //     // 输出平均传输速率
-        
-    //     // if (totalTime > 0)
-    //     // {
-    //     //     averageRate = totalBits / totalTime; // 比特每秒
-    //     //     // std::cout << "totalBits: " << totalBits/1024/1024 << "mb" << std::endl;
-    //     //     // std::cout << "totalTime: " << totalTime << "second" << std::endl;
-    //     //     // std::cout << "Average transmission rate: " << averageRate/1024/1024 << " mb/second" << std::endl;
-    //     // }
-    //     // else 
-    //     // {
-    //     //     std::cout << "No data processed yet." << std::endl;
-    //     // }
-    //     return dateStream.str();
-    // }
-
 };

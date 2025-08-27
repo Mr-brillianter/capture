@@ -28,6 +28,7 @@
   <td id="projectalign">
    <div id="projectname">capture<span id="projectnumber">&#160;1.2.0</span>
    </div>
+   <div id="projectbrief">这是一个基于 PcapPlusPlus、PF_RING 和 ClickHouse 构建的高性能网络流量分析系统，专注于实时流量捕获、解析与存储。</div>
   </td>
  </tr>
  </tbody>
@@ -92,19 +93,26 @@ $(function(){initNavTree('struct_rate.html','','struct_rate-members'); });
 </div><!--header-->
 <div class="contents">
 
+<p>用于封装速率统计的辅助结构体  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="_http_stats_collector_8h_source.html">HttpStatsCollector.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aec3a22faf22764f4c73a5e0f7faf57cf" id="r_aec3a22faf22764f4c73a5e0f7faf57cf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec3a22faf22764f4c73a5e0f7faf57cf">clear</a> ()</td></tr>
+<tr class="memdesc:aec3a22faf22764f4c73a5e0f7faf57cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">清空速率统计数据  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a4057e9077f4e2eca14ccc600ec54d8d4" id="r_a4057e9077f4e2eca14ccc600ec54d8d4"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4057e9077f4e2eca14ccc600ec54d8d4">currentRate</a></td></tr>
+<tr class="memdesc:a4057e9077f4e2eca14ccc600ec54d8d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">周期性速率  <br /></td></tr>
 <tr class="memitem:abeac9c4b22c4f2f6616af0700ace723a" id="r_abeac9c4b22c4f2f6616af0700ace723a"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abeac9c4b22c4f2f6616af0700ace723a">totalRate</a></td></tr>
+<tr class="memdesc:abeac9c4b22c4f2f6616af0700ace723a"><td class="mdescLeft">&#160;</td><td class="mdescRight">总体速率  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>An auxiliary struct for encapsulating rate stats </p>
+<div class="textblock"><p>用于封装速率统计的辅助结构体 </p>
+<p>包含当前周期速率和总体速率的统计信息 </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="aec3a22faf22764f4c73a5e0f7faf57cf" name="aec3a22faf22764f4c73a5e0f7faf57cf"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aec3a22faf22764f4c73a5e0f7faf57cf">&#9670;&#160;</a></span>clear()</h2>
@@ -129,6 +137,9 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>清空速率统计数据 </p>
+<p>将当前速率和总体速率重置为0 </p>
+
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
@@ -144,6 +155,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>周期性速率 </p>
+
 </div>
 </div>
 <a id="abeac9c4b22c4f2f6616af0700ace723a" name="abeac9c4b22c4f2f6616af0700ace723a"></a>
@@ -157,6 +170,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>总体速率 </p>
 
 </div>
 </div>

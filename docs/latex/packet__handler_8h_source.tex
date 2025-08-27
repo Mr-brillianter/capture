@@ -2,292 +2,299 @@
 \hypertarget{packet__handler_8h_source}{}\label{packet__handler_8h_source}\index{headers/packet\_handler.h@{headers/packet\_handler.h}}
 \mbox{\hyperlink{packet__handler_8h}{Go to the documentation of this file.}}
 \begin{DoxyCode}{0}
-\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
-\DoxyCodeLine{00002\ }
-\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <vector>}}
-\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <queue>}}
-\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
-\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <functional>}}
-\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <sstream>}}
-\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}TcpLayer.h"{}}}
-\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <UdpLayer.h>}}
-\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <IcmpLayer.h>}}
-\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}IPv4Layer.h"{}}}
-\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}PayloadLayer.h"{}}}
-\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}PacketUtils.h"{}}}
-\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}SystemUtils.h"{}}}
-\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <ctime>}}
-\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <fstream>}}
-\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <curl/curl.h>}}
-\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include<string>}}
-\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ <clickhouse/client.h>}}
-\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{unified_packet_attr_8h}{headers/unifiedPacketAttr.h}}>}}
-\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_http_stats_collector_8h}{headers/HttpStatsCollector.h}}>}}
-\DoxyCodeLine{00022\ }
-\DoxyCodeLine{00023\ \textcolor{comment}{//\ 最大队列长度（调整以获得最佳速度）}}
-\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#define\ MAX\_QUEUE\_LENGTH\ 20000}}
-\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#define\ WRITE\_STAT\_LINE(description,\ counter,\ measurement)\ \(\backslash\)}}
-\DoxyCodeLine{00026\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ file<<\ description\ \(\backslash\)}}
-\DoxyCodeLine{00027\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ <<\ ','\(\backslash\)}}
-\DoxyCodeLine{00028\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ <<\ counter\ \(\backslash\)}}
-\DoxyCodeLine{00029\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ <<\ ','\(\backslash\)}}
-\DoxyCodeLine{00030\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ <<measurement<<\ std::endl;}}
-\DoxyCodeLine{00031\ }
-\DoxyCodeLine{00032\ \textcolor{keyword}{using\ namespace\ }clickhouse;}
-\DoxyCodeLine{00033\ }
-\DoxyCodeLine{00034\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{packet__handler_8h_a4205cb338c61c46202707d688ddc5cd3}{StatsSummary2File}}(\mbox{\hyperlink{class_http_stats_collector}{HttpStatsCollector}}\&\ collector,std::string\ filename)}
-\DoxyCodeLine{00035\ \ \ \ \ \{}
-\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ std::ofstream\ file(filename);}
-\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!file.is\_open())\ \{}
-\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \ \ \ \ std::cerr\ <<\ \textcolor{stringliteral}{"{}Failed\ to\ open\ file:\ "{}}\ <<\ filename\ <<\ std::endl;}
-\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \ \ \ \ exit\ ;}
-\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Sample\ time"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_a9d065c37502bef6a32142af92d218794}{getGeneralStats}}().\mbox{\hyperlink{struct_http_general_stats_a494d7947c60ed4d865678bde09dd7d4f}{sampleTime}},\ \textcolor{stringliteral}{"{}Seconds"{}});}
-\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Number\ of\ HTTP\ packets"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_a9d065c37502bef6a32142af92d218794}{getGeneralStats}}().\mbox{\hyperlink{struct_http_general_stats_a176ec30b3f0abd733c6f48aa8889448b}{numOfHttpPackets}},\ \textcolor{stringliteral}{"{}Packets"{}});}
-\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Rate\ of\ HTTP\ packets"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_a9d065c37502bef6a32142af92d218794}{getGeneralStats}}().\mbox{\hyperlink{struct_http_general_stats_ac516ff1be5c60bf6d39a86342e7f7c6e}{httpPacketRate}}.\mbox{\hyperlink{struct_rate_abeac9c4b22c4f2f6616af0700ace723a}{totalRate}},\ \textcolor{stringliteral}{"{}Packets/sec"{}});}
-\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Number\ of\ HTTP\ flows"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_a9d065c37502bef6a32142af92d218794}{getGeneralStats}}().\mbox{\hyperlink{struct_http_general_stats_a85c11adfe4410a3a6ec0f654db27e788}{numOfHttpFlows}},\ \textcolor{stringliteral}{"{}Flows"{}});}
-\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Rate\ of\ HTTP\ flows"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_a9d065c37502bef6a32142af92d218794}{getGeneralStats}}().\mbox{\hyperlink{struct_http_general_stats_a5ed17841985d721e32b6548592f84340}{httpFlowRate}}.\mbox{\hyperlink{struct_rate_abeac9c4b22c4f2f6616af0700ace723a}{totalRate}},\ \textcolor{stringliteral}{"{}Flows/sec"{}});}
-\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Number\ of\ HTTP\ pipelining\ flows"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_a9d065c37502bef6a32142af92d218794}{getGeneralStats}}().\mbox{\hyperlink{struct_http_general_stats_a8757d644e495aa974de04612b869727e}{numOfHttpPipeliningFlows}},\ \textcolor{stringliteral}{"{}Flows"{}});}
-\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Number\ of\ HTTP\ transactions"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_a9d065c37502bef6a32142af92d218794}{getGeneralStats}}().\mbox{\hyperlink{struct_http_general_stats_a79ace6e33e68f0ac196660a69a6bcd38}{numOfHttpTransactions}},\ \textcolor{stringliteral}{"{}Transactions"{}});}
-\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Rate\ of\ HTTP\ transactions"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_a9d065c37502bef6a32142af92d218794}{getGeneralStats}}().\mbox{\hyperlink{struct_http_general_stats_aab6182aeae78923eb0db28126f733a45}{httpTransactionsRate}}.\mbox{\hyperlink{struct_rate_abeac9c4b22c4f2f6616af0700ace723a}{totalRate}},\ \textcolor{stringliteral}{"{}Transactions/sec"{}});}
-\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Total\ HTTP\ data"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_a9d065c37502bef6a32142af92d218794}{getGeneralStats}}().\mbox{\hyperlink{struct_http_general_stats_a6abb50fc3ca51d8b1a8b74d1a9912f35}{amountOfHttpTraffic}},\ \textcolor{stringliteral}{"{}Bytes"{}});}
-\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Rate\ of\ HTTP\ data"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_a9d065c37502bef6a32142af92d218794}{getGeneralStats}}().\mbox{\hyperlink{struct_http_general_stats_ab1f970085cdf4a65e9ce3f6da77e3f40}{httpTrafficRate}}.\mbox{\hyperlink{struct_rate_abeac9c4b22c4f2f6616af0700ace723a}{totalRate}},\ \textcolor{stringliteral}{"{}Bytes/sec"{}});}
-\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Average\ packets\ per\ flow"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_a9d065c37502bef6a32142af92d218794}{getGeneralStats}}().\mbox{\hyperlink{struct_http_general_stats_af49ee1bc1e2595f52e5225c359bd7594}{averageNumOfPacketsPerFlow}},\ \textcolor{stringliteral}{"{}Packets"{}});}
-\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Average\ transactions\ per\ flow"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_a9d065c37502bef6a32142af92d218794}{getGeneralStats}}().\mbox{\hyperlink{struct_http_general_stats_a33ceb9e6a3a95a5db59d488671442284}{averageNumOfHttpTransactionsPerFlow}},\ \textcolor{stringliteral}{"{}Transactions"{}});}
-\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Average\ data\ per\ flow"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_a9d065c37502bef6a32142af92d218794}{getGeneralStats}}().\mbox{\hyperlink{struct_http_general_stats_a27fb898edf3ab87b375895f4a52be42e}{averageAmountOfDataPerFlow}},\ \textcolor{stringliteral}{"{}Bytes"{}});}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <queue>}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <functional>}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <sstream>}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ "{}TcpLayer.h"{}}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ <UdpLayer.h>}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ <IcmpLayer.h>}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ "{}IPv4Layer.h"{}}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ "{}PayloadLayer.h"{}}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ "{}PacketUtils.h"{}}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#include\ "{}SystemUtils.h"{}}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ <ctime>}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#include\ <curl/curl.h>}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#include<string>}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#include\ <clickhouse/client.h>}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{unified_packet_attr_8h}{headers/unifiedPacketAttr.h}}>}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_http_stats_collector_8h}{headers/HttpStatsCollector.h}}>}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#define\ MAX\_QUEUE\_LENGTH\ 20000}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#define\ WRITE\_STAT\_LINE(description,\ counter,\ measurement)\ \(\backslash\)}}
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ file<<\ description\ \(\backslash\)}}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ <<\ ','\(\backslash\)}}
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ <<\ counter\ \(\backslash\)}}
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ <<\ ','\(\backslash\)}}
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ <<measurement<<\ std::endl;}}
 \DoxyCodeLine{00054\ }
-\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Number\ of\ HTTP\ requests"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_ae76955316e5ea8e23fbcc3448ac51f85}{getRequestStats}}().\mbox{\hyperlink{struct_http_message_stats_a62189a252deb81148091759cacdae8bc}{numOfMessages}},\ \textcolor{stringliteral}{"{}Requests"{}});}
-\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Rate\ of\ HTTP\ requests"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_ae76955316e5ea8e23fbcc3448ac51f85}{getRequestStats}}().\mbox{\hyperlink{struct_http_message_stats_a2f7b4d6a97a3ea83f50cfc5fe72a3c83}{messageRate}}.\mbox{\hyperlink{struct_rate_abeac9c4b22c4f2f6616af0700ace723a}{totalRate}},\ \textcolor{stringliteral}{"{}Requests/sec"{}});}
-\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Total\ data\ in\ headers"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_ae76955316e5ea8e23fbcc3448ac51f85}{getRequestStats}}().\mbox{\hyperlink{struct_http_message_stats_a911b95ea79a393f88a4861247fb3403c}{totalMessageHeaderSize}},\ \textcolor{stringliteral}{"{}Bytes"{}});}
-\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Average\ header\ size"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_ae76955316e5ea8e23fbcc3448ac51f85}{getRequestStats}}().\mbox{\hyperlink{struct_http_message_stats_a8b75f68b6888a4f9f1de99d3f53412ac}{averageMessageHeaderSize}},\ \textcolor{stringliteral}{"{}Bytes"{}});}
-\DoxyCodeLine{00059\ }
-\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Number\ of\ HTTP\ responses"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_ab3e083ec040471d6df45279f25c444b5}{getResponseStats}}().\mbox{\hyperlink{struct_http_message_stats_a62189a252deb81148091759cacdae8bc}{numOfMessages}},\ \textcolor{stringliteral}{"{}Responses"{}});}
-\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Rate\ of\ HTTP\ responses"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_ab3e083ec040471d6df45279f25c444b5}{getResponseStats}}().\mbox{\hyperlink{struct_http_message_stats_a2f7b4d6a97a3ea83f50cfc5fe72a3c83}{messageRate}}.\mbox{\hyperlink{struct_rate_abeac9c4b22c4f2f6616af0700ace723a}{totalRate}},\ \textcolor{stringliteral}{"{}Responses/sec"{}});}
-\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Total\ data\ in\ headers"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_ab3e083ec040471d6df45279f25c444b5}{getResponseStats}}().\mbox{\hyperlink{struct_http_message_stats_a911b95ea79a393f88a4861247fb3403c}{totalMessageHeaderSize}},\ \textcolor{stringliteral}{"{}Bytes"{}});}
-\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Average\ header\ size"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_ab3e083ec040471d6df45279f25c444b5}{getResponseStats}}().\mbox{\hyperlink{struct_http_message_stats_a8b75f68b6888a4f9f1de99d3f53412ac}{averageMessageHeaderSize}},\ \textcolor{stringliteral}{"{}Bytes"{}});}
-\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Num\ of\ responses\ with\ content-\/length"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_ab3e083ec040471d6df45279f25c444b5}{getResponseStats}}().\mbox{\hyperlink{struct_http_response_stats_a07889f60176150ea20f443e8bd6f1a3a}{numOfMessagesWithContentLength}},\ \textcolor{stringliteral}{"{}Responses"{}});}
-\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Total\ body\ size\ (may\ be\ compressed)"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_ab3e083ec040471d6df45279f25c444b5}{getResponseStats}}().\mbox{\hyperlink{struct_http_response_stats_abc3c71ed22c543ab80b46ee43db5e45c}{totalContentLengthSize}},\ \textcolor{stringliteral}{"{}Bytes"{}});}
-\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Average\ body\ size"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_ab3e083ec040471d6df45279f25c444b5}{getResponseStats}}().\mbox{\hyperlink{struct_http_response_stats_a38d73ad2bfaaeafbc8d7e5cd8df0ebc2}{averageContentLengthSize}},\ \textcolor{stringliteral}{"{}Bytes"{}});}
-\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ file.close();}
-\DoxyCodeLine{00068\ \ \ \ \ \}}
-\DoxyCodeLine{00069\ }
-\DoxyCodeLine{00070\ }
-\DoxyCodeLine{00071\ \textcolor{comment}{//\ 包处理类回调：统计、批量存入}}
-\DoxyCodeLine{00072\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classpacket__handler_a143cfc8cc608528318c12a4f5f8027be}{packet\_handler}}}
-\DoxyCodeLine{00073\ \{}
-\DoxyCodeLine{00074\ \textcolor{keyword}{private}:}
-\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classpacket__handler_a65f41ae8ff78be39a8906981cdd2ac23}{queue\_len}};\ }
-\DoxyCodeLine{00076\ \ \ \ \ std::string\ \mbox{\hyperlink{classpacket__handler_af2c6b5c4b2475b667c482f4af5c5fff8}{table\_prefix}};}
-\DoxyCodeLine{00077\ \ \ \ \ Client\ \mbox{\hyperlink{classpacket__handler_ad2fb0e936184e292a97575148d5b900b}{client}};}
-\DoxyCodeLine{00078\ \ \ \ \ std::shared\_ptr<ColumnUInt32>\ \mbox{\hyperlink{classpacket__handler_a03f3c4c0d482e2fb9eaa2a6c1a9ebed7}{col\_hash\_val}};}
-\DoxyCodeLine{00079\ \ \ \ \ std::shared\_ptr<ColumnInt32>\ \mbox{\hyperlink{classpacket__handler_ab2ab4f1ea8966fcb75760a8133e16647}{col\_packet\_len}};\textcolor{comment}{//type\ to\ be\ confirmed}}
-\DoxyCodeLine{00080\ \ \ \ \ std::shared\_ptr<ColumnUInt32>\ \mbox{\hyperlink{classpacket__handler_aa2c2d8b5113394cbdb8d5e2ddbd10244}{col\_tv\_sec}};\ \ \ \ \ \ \ \textcolor{comment}{//type\ to\ be\ confirmed}}
-\DoxyCodeLine{00081\ \ \ \ \ std::shared\_ptr<ColumnUInt32>\ \mbox{\hyperlink{classpacket__handler_aca39debe9e89245416a873e432061ca5}{col\_tv\_nsec}};}
-\DoxyCodeLine{00082\ \ \ \ \ std::shared\_ptr<ColumnString>\ \mbox{\hyperlink{classpacket__handler_a1f2fd497f22432f859c05f027fc627d5}{col\_src\_ip}};}
-\DoxyCodeLine{00083\ \ \ \ \ std::shared\_ptr<ColumnString>\ \mbox{\hyperlink{classpacket__handler_aa99ee33b8bff8a16ff0c4dbe32b44740}{col\_dst\_ip}};}
-\DoxyCodeLine{00084\ \ \ \ \ std::shared\_ptr<ColumnUInt8>\ \mbox{\hyperlink{classpacket__handler_abb6eb8cceb84c3b3437dff4be6941811}{col\_ttl}};}
-\DoxyCodeLine{00085\ \ \ \ \ std::shared\_ptr<ColumnUInt8>\ \mbox{\hyperlink{classpacket__handler_a9a5242ee6ebbc652c6a0fa4686b75961}{col\_tos}};}
-\DoxyCodeLine{00086\ \ \ \ \ std::shared\_ptr<ColumnUInt16>\ \mbox{\hyperlink{classpacket__handler_afd19db0611b47cfb36bc9c63f9353e87}{col\_id}};}
-\DoxyCodeLine{00087\ \ \ \ \ std::shared\_ptr<ColumnUInt16>\ \mbox{\hyperlink{classpacket__handler_a61d0eda3707bbaa38c58b0e5b341e926}{col\_offset}};}
-\DoxyCodeLine{00088\ \ \ \ \ std::shared\_ptr<ColumnUInt8>\ \mbox{\hyperlink{classpacket__handler_ae3999f9aee4b0be544c59773d54e45ae}{col\_protocol\_ip}};}
-\DoxyCodeLine{00089\ \ \ \ \ std::shared\_ptr<ColumnUInt8>\ \mbox{\hyperlink{classpacket__handler_aa3d750f31c9f38dad7bca02f180b580b}{col\_protocol}};}
-\DoxyCodeLine{00090\ \ \ \ \ std::shared\_ptr<ColumnUInt16>\ \mbox{\hyperlink{classpacket__handler_a950e36585841571a912ae0ae34e0d51f}{col\_len\_load}};}
-\DoxyCodeLine{00091\ \ \ \ \ std::shared\_ptr<ColumnUInt16>\ \mbox{\hyperlink{classpacket__handler_a9dfc89e2162700a5d9c6c63083a0aec0}{col\_src\_port}};}
-\DoxyCodeLine{00092\ \ \ \ \ std::shared\_ptr<ColumnUInt16>\ \mbox{\hyperlink{classpacket__handler_a6cb27d00be1a38981c7cea4c4b355822}{col\_dst\_port}};}
-\DoxyCodeLine{00093\ \ \ \ \ std::shared\_ptr<ColumnUInt32>\ \mbox{\hyperlink{classpacket__handler_aaad8358445dc81996ba2a366cb65da4b}{col\_ack\_num}};}
-\DoxyCodeLine{00094\ \ \ \ \ std::shared\_ptr<ColumnUInt32>\ \mbox{\hyperlink{classpacket__handler_a43f8a0008bfb4fb6e308c1243dbd6da9}{col\_seq\_num}};}
-\DoxyCodeLine{00095\ \ \ \ \ std::shared\_ptr<ColumnUInt16>\ \mbox{\hyperlink{classpacket__handler_a028263f1ea5952878d539cdf71260c16}{col\_flag}};}
-\DoxyCodeLine{00096\ \ \ \ \ std::shared\_ptr<ColumnUInt16>\ \mbox{\hyperlink{classpacket__handler_a8ef418924330735d80d41fd16a1abd15}{col\_window}};}
-\DoxyCodeLine{00097\ \ \ \ \ std::shared\_ptr<ColumnUInt16>\ \mbox{\hyperlink{classpacket__handler_acb51915a85da000f611848a2d8caedd7}{col\_len\_udp}};}
-\DoxyCodeLine{00098\ \ \ \ \ std::shared\_ptr<ColumnUInt8>\ \mbox{\hyperlink{classpacket__handler_ae181a5aad2bfb6e9afecaa6ddd6bfeea}{col\_icmp\_type}};}
-\DoxyCodeLine{00099\ \ \ \ \ std::shared\_ptr<ColumnUInt8>\ \mbox{\hyperlink{classpacket__handler_abf6bf3a4978f6c2de8f535dcd5d5cfa5}{col\_icmp\_code}};}
-\DoxyCodeLine{00100\ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector}{HttpStatsCollector}}\ \mbox{\hyperlink{classpacket__handler_aadc1821c30b87f44089ac45f976d5c29}{collector}};}
-\DoxyCodeLine{00101\ }
-\DoxyCodeLine{00102\ \textcolor{keyword}{public}:}
-\DoxyCodeLine{00103\ \ \ \ \ \textcolor{comment}{//\ long\ long\ packet\_count;\ //\ 已处理的包个数}}
-\DoxyCodeLine{00104\ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a143cfc8cc608528318c12a4f5f8027be}{packet\_handler}}(std::string\ tb\_prefix\ =\ \textcolor{stringliteral}{"{}"{}}):\mbox{\hyperlink{classpacket__handler_af2c6b5c4b2475b667c482f4af5c5fff8}{table\_prefix}}(tb\_prefix),\mbox{\hyperlink{classpacket__handler_ad2fb0e936184e292a97575148d5b900b}{client}}((ClientOptions().SetHost(\textcolor{stringliteral}{"{}localhost"{}})))\textcolor{comment}{//构造函数}}
-\DoxyCodeLine{00105\ \ \ \ \ \{}
-\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a03f3c4c0d482e2fb9eaa2a6c1a9ebed7}{col\_hash\_val}}\ \ \ \ =\ std::make\_shared<ColumnUInt32>();}
-\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ab2ab4f1ea8966fcb75760a8133e16647}{col\_packet\_len}}\ \ =std::make\_shared<ColumnInt32>();}
-\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aa2c2d8b5113394cbdb8d5e2ddbd10244}{col\_tv\_sec}}\ \ \ \ \ \ =\ std::make\_shared<ColumnUInt32>();}
-\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aca39debe9e89245416a873e432061ca5}{col\_tv\_nsec}}\ \ \ \ \ =std::make\_shared<ColumnUInt32>();}
-\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a1f2fd497f22432f859c05f027fc627d5}{col\_src\_ip}}\ \ \ \ \ \ =std::make\_shared<ColumnString>();}
-\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aa99ee33b8bff8a16ff0c4dbe32b44740}{col\_dst\_ip}}\ \ \ \ \ \ =std::make\_shared<ColumnString>();}
-\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_abb6eb8cceb84c3b3437dff4be6941811}{col\_ttl}}\ \ \ \ \ \ \ \ \ =std::make\_shared<ColumnUInt8>();}
-\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a9a5242ee6ebbc652c6a0fa4686b75961}{col\_tos}}\ \ \ \ \ \ \ \ \ =std::make\_shared<ColumnUInt8>();}
-\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_afd19db0611b47cfb36bc9c63f9353e87}{col\_id}}\ \ \ \ \ \ \ \ \ \ =std::make\_shared<ColumnUInt16>();}
-\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a61d0eda3707bbaa38c58b0e5b341e926}{col\_offset}}\ \ \ \ \ \ =std::make\_shared<ColumnUInt16>();}
-\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ae3999f9aee4b0be544c59773d54e45ae}{col\_protocol\_ip}}\ =std::make\_shared<ColumnUInt8>();}
-\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aa3d750f31c9f38dad7bca02f180b580b}{col\_protocol}}\ \ \ \ \ =std::make\_shared<ColumnUInt8>();}
-\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a950e36585841571a912ae0ae34e0d51f}{col\_len\_load}}\ \ \ \ \ =std::make\_shared<ColumnUInt16>();}
-\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a9dfc89e2162700a5d9c6c63083a0aec0}{col\_src\_port}}\ \ \ \ \ =std::make\_shared<ColumnUInt16>();}
-\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a6cb27d00be1a38981c7cea4c4b355822}{col\_dst\_port}}\ \ \ \ \ =std::make\_shared<ColumnUInt16>();}
-\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aaad8358445dc81996ba2a366cb65da4b}{col\_ack\_num}}\ \ \ \ \ =std::make\_shared<ColumnUInt32>();}
-\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a43f8a0008bfb4fb6e308c1243dbd6da9}{col\_seq\_num}}\ \ \ \ \ =std::make\_shared<ColumnUInt32>();}
-\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a028263f1ea5952878d539cdf71260c16}{col\_flag}}\ \ \ \ \ \ \ =std::make\_shared<ColumnUInt16>();}
-\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a8ef418924330735d80d41fd16a1abd15}{col\_window}}\ \ \ \ \ =std::make\_shared<ColumnUInt16>();}
-\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_acb51915a85da000f611848a2d8caedd7}{col\_len\_udp}}\ \ \ \ =std::make\_shared<ColumnUInt16>();}
-\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ae181a5aad2bfb6e9afecaa6ddd6bfeea}{col\_icmp\_type}}\ \ =std::make\_shared<ColumnUInt8>();}
-\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_abf6bf3a4978f6c2de8f535dcd5d5cfa5}{col\_icmp\_code}}\ \ =std::make\_shared<ColumnUInt8>();}
-\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector}{HttpStatsCollector}}\ \mbox{\hyperlink{classpacket__handler_aadc1821c30b87f44089ac45f976d5c29}{collector}}();}
-\DoxyCodeLine{00129\ \ \ \ \ \};}
-\DoxyCodeLine{00130\ \ \ \ \ \mbox{\hyperlink{classpacket__handler_abb94d1d763dde65ccf46de14cb2847ae}{\string~packet\_handler}}()\ \{}
-\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(\mbox{\hyperlink{classpacket__handler_a65f41ae8ff78be39a8906981cdd2ac23}{queue\_len}}!=0)\ \mbox{\hyperlink{classpacket__handler_a7dc53348befc911d388bcc953b653d4e}{send2db}}();\ \ \textcolor{comment}{//\ 线程池销毁时执行}}
-\DoxyCodeLine{00132\ \ \ \ \ \}}
-\DoxyCodeLine{00133\ \ \ \ \ \textcolor{comment}{//处理函数}}
-\DoxyCodeLine{00134\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classpacket__handler_af929c43f941e31bafce844f2e7d9bcdd}{handle\_packet}}(pcpp::Packet\ *packet)}
-\DoxyCodeLine{00135\ \ \ \ \ \{}
-\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ packet\_count++;}}
-\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a65f41ae8ff78be39a8906981cdd2ac23}{queue\_len}}++;}
-\DoxyCodeLine{00138\ }
-\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr}{unifiedPacketAttr}}\ packet\_attr(packet);}
-\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a03f3c4c0d482e2fb9eaa2a6c1a9ebed7}{col\_hash\_val}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_ade72e5cbff90299685cb803d49a6a2a2}{hash\_val}});}
-\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ab2ab4f1ea8966fcb75760a8133e16647}{col\_packet\_len}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a6ce1dd36d4c23bba5ca8fc9e5841f2cb}{packet\_len}});}
-\DoxyCodeLine{00142\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aa2c2d8b5113394cbdb8d5e2ddbd10244}{col\_tv\_sec}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a4debb273b71c24458a506dcd6ae3815e}{tv\_sec}});}
-\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aca39debe9e89245416a873e432061ca5}{col\_tv\_nsec}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_ac71408e237075d0bd362c1b336718567}{tv\_nsec}});}
-\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a1f2fd497f22432f859c05f027fc627d5}{col\_src\_ip}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_ac33300a44f993a473ec80c9cb999b8a1}{src\_ip}});}
-\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aa99ee33b8bff8a16ff0c4dbe32b44740}{col\_dst\_ip}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_aa9c151f79b9e816e8dff8cae91802dab}{dst\_ip}});}
-\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_abb6eb8cceb84c3b3437dff4be6941811}{col\_ttl}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a7f07aee281801515a545e7c1dcb266ef}{ttl}});}
-\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a9a5242ee6ebbc652c6a0fa4686b75961}{col\_tos}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a771ecdec4f79611ed49df996c8f28ebf}{tos}});}
-\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_afd19db0611b47cfb36bc9c63f9353e87}{col\_id}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_ad96cabadd8ca6f92cca3123f51f6851e}{id}});}
-\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a61d0eda3707bbaa38c58b0e5b341e926}{col\_offset}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_ae98096a7113f62873b6bac60882e3e61}{offset}});}
-\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ae3999f9aee4b0be544c59773d54e45ae}{col\_protocol\_ip}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a35cea9a1cbef5fe69c8ed3f32ce7217a}{protocol\_ip}});}
-\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aa3d750f31c9f38dad7bca02f180b580b}{col\_protocol}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a18d5af3ab811cd9b2b1dc76559f7df7d}{protocol}});}
-\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a950e36585841571a912ae0ae34e0d51f}{col\_len\_load}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a11fa837aac587df420d12a40b5576d87}{len\_load}});}
-\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a9dfc89e2162700a5d9c6c63083a0aec0}{col\_src\_port}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a313ee406fe5125167a8e52d88fcdc39e}{src\_port}});}
-\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a6cb27d00be1a38981c7cea4c4b355822}{col\_dst\_port}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a649716a53d4762f4ecbe8877832d2e84}{dst\_port}});}
-\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aaad8358445dc81996ba2a366cb65da4b}{col\_ack\_num}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a2a0cebec705baaa0641f474a13fb9e30}{ack\_num}});}
-\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a43f8a0008bfb4fb6e308c1243dbd6da9}{col\_seq\_num}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_ad413916a9c7a5059cc30f9bbdc44fa30}{seq\_num}});}
-\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a028263f1ea5952878d539cdf71260c16}{col\_flag}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_aa67240db040ff0c8ec5a44bf54a69dfe}{flag}});}
-\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a8ef418924330735d80d41fd16a1abd15}{col\_window}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_aac46fe91da16dd29f203806738713f1e}{window}});}
-\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_acb51915a85da000f611848a2d8caedd7}{col\_len\_udp}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_aa1784b177225f83a16b39095a6f5a75d}{len\_udp}});}
-\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ae181a5aad2bfb6e9afecaa6ddd6bfeea}{col\_icmp\_type}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a1ea2318912eb2692e0a1d6f7fb287bb5}{icmp\_type}});}
-\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_abf6bf3a4978f6c2de8f535dcd5d5cfa5}{col\_icmp\_code}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a38e8617978568c8f7cd9173252932546}{icmp\_code}});}
-\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aadc1821c30b87f44089ac45f976d5c29}{collector}}.collectStats(packet);}
-\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classpacket__handler_a65f41ae8ff78be39a8906981cdd2ac23}{queue\_len}}\ >=\ \mbox{\hyperlink{packet__handler_8h_a984a1fb71ddc8e691fb1255072d2ec46}{MAX\_QUEUE\_LENGTH}})\ \textcolor{comment}{//\ 如果达到一定数量，就批量存入db}}
-\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \{}
-\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a7dc53348befc911d388bcc953b653d4e}{send2db}}();}
-\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a9429280f6e60a184074611cd0ea259a4}{flush}}();}
-\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a65f41ae8ff78be39a8906981cdd2ac23}{queue\_len}}\ =\ 0;}
-\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_a4205cb338c61c46202707d688ddc5cd3}{StatsSummary2File}}(\mbox{\hyperlink{classpacket__handler_aadc1821c30b87f44089ac45f976d5c29}{collector}},\textcolor{stringliteral}{"{}/home/njust/program/example-\/app/stats.txt"{}});}
-\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aadc1821c30b87f44089ac45f976d5c29}{collector}}.clear();}
-\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00172\ \ \ \ \ \}}
-\DoxyCodeLine{00173\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classpacket__handler_a9429280f6e60a184074611cd0ea259a4}{flush}}()}
-\DoxyCodeLine{00174\ \ \ \ \ \{}
-\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a03f3c4c0d482e2fb9eaa2a6c1a9ebed7}{col\_hash\_val}}\ \ \ -\/>Clear();}
-\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ab2ab4f1ea8966fcb75760a8133e16647}{col\_packet\_len}}\ -\/>Clear();}
-\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aa2c2d8b5113394cbdb8d5e2ddbd10244}{col\_tv\_sec}}\ \ \ \ \ -\/>Clear();}
-\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aca39debe9e89245416a873e432061ca5}{col\_tv\_nsec}}\ \ \ \ -\/>Clear();}
-\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a1f2fd497f22432f859c05f027fc627d5}{col\_src\_ip}}\ \ \ \ \ -\/>Clear();}
-\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aa99ee33b8bff8a16ff0c4dbe32b44740}{col\_dst\_ip}}\ \ \ \ \ -\/>Clear();}
-\DoxyCodeLine{00181\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_abb6eb8cceb84c3b3437dff4be6941811}{col\_ttl}}\ \ \ \ \ \ \ \ -\/>Clear();}
-\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a9a5242ee6ebbc652c6a0fa4686b75961}{col\_tos}}\ \ \ \ \ \ \ \ -\/>Clear();}
-\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_afd19db0611b47cfb36bc9c63f9353e87}{col\_id}}\ \ \ \ \ \ \ \ \ -\/>Clear();}
-\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a61d0eda3707bbaa38c58b0e5b341e926}{col\_offset}}\ \ \ \ \ -\/>Clear();}
-\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ae3999f9aee4b0be544c59773d54e45ae}{col\_protocol\_ip}}-\/>Clear();}
-\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aa3d750f31c9f38dad7bca02f180b580b}{col\_protocol}}\ \ \ -\/>Clear();}
-\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a950e36585841571a912ae0ae34e0d51f}{col\_len\_load}}\ \ \ -\/>Clear();}
-\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a9dfc89e2162700a5d9c6c63083a0aec0}{col\_src\_port}}\ \ \ -\/>Clear();}
-\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a6cb27d00be1a38981c7cea4c4b355822}{col\_dst\_port}}\ \ \ -\/>Clear();}
-\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aaad8358445dc81996ba2a366cb65da4b}{col\_ack\_num}}\ \ \ \ -\/>Clear();}
-\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a43f8a0008bfb4fb6e308c1243dbd6da9}{col\_seq\_num}}\ \ \ \ -\/>Clear();}
-\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a028263f1ea5952878d539cdf71260c16}{col\_flag}}\ \ \ \ \ \ \ -\/>Clear();}
-\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a8ef418924330735d80d41fd16a1abd15}{col\_window}}\ \ \ \ \ -\/>Clear();}
-\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_acb51915a85da000f611848a2d8caedd7}{col\_len\_udp}}\ \ \ \ -\/>Clear();}
-\DoxyCodeLine{00195\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ae181a5aad2bfb6e9afecaa6ddd6bfeea}{col\_icmp\_type}}\ \ -\/>Clear();}
-\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_abf6bf3a4978f6c2de8f535dcd5d5cfa5}{col\_icmp\_code}}\ \ -\/>Clear();}
-\DoxyCodeLine{00197\ \ \ \ \ \};}
-\DoxyCodeLine{00198\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classpacket__handler_a7dc53348befc911d388bcc953b653d4e}{send2db}}()}
-\DoxyCodeLine{00199\ \ \ \ \ \{\ \textcolor{comment}{//\ 送到数据库}}
-\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ Block\ block;}
-\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}hashVal"{}},\ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a03f3c4c0d482e2fb9eaa2a6c1a9ebed7}{col\_hash\_val}}\ \ \ );}
-\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}packetLen"{}},\ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ab2ab4f1ea8966fcb75760a8133e16647}{col\_packet\_len}}\ );}
-\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}tvSec"{}},\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aa2c2d8b5113394cbdb8d5e2ddbd10244}{col\_tv\_sec}}\ \ \ \ \ );}
-\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}tvNsec"{}},\ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aca39debe9e89245416a873e432061ca5}{col\_tv\_nsec}}\ \ \ \ );}
-\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}srcIp"{}},\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a1f2fd497f22432f859c05f027fc627d5}{col\_src\_ip}}\ \ \ \ \ );}
-\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}dstIp"{}},\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aa99ee33b8bff8a16ff0c4dbe32b44740}{col\_dst\_ip}}\ \ \ \ \ );}
-\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}ttl"{}},\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_abb6eb8cceb84c3b3437dff4be6941811}{col\_ttl}}\ \ \ \ \ \ \ \ );}
-\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}tos"{}},\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a9a5242ee6ebbc652c6a0fa4686b75961}{col\_tos}}\ \ \ \ \ \ \ \ );}
-\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}id"{}},\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_afd19db0611b47cfb36bc9c63f9353e87}{col\_id}}\ \ \ \ \ \ \ \ \ );}
-\DoxyCodeLine{00210\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}offset"{}},\ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a61d0eda3707bbaa38c58b0e5b341e926}{col\_offset}}\ \ \ \ \ );}
-\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}protocolIP"{}},\ \ \ \ \mbox{\hyperlink{classpacket__handler_ae3999f9aee4b0be544c59773d54e45ae}{col\_protocol\_ip}});}
-\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}protocol"{}},\ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aa3d750f31c9f38dad7bca02f180b580b}{col\_protocol}}\ \ \ );}
-\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}lenLoad"{}},\ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a950e36585841571a912ae0ae34e0d51f}{col\_len\_load}}\ \ \ );}
-\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}srcPort"{}},\ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a9dfc89e2162700a5d9c6c63083a0aec0}{col\_src\_port}}\ \ \ );}
-\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}dstPort"{}},\ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a6cb27d00be1a38981c7cea4c4b355822}{col\_dst\_port}}\ \ \ );}
-\DoxyCodeLine{00216\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}ackNum"{}},\ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aaad8358445dc81996ba2a366cb65da4b}{col\_ack\_num}}\ \ \ \ );}
-\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}seqNum"{}},\ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a43f8a0008bfb4fb6e308c1243dbd6da9}{col\_seq\_num}}\ \ \ \ );}
-\DoxyCodeLine{00218\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}flag"{}},\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a028263f1ea5952878d539cdf71260c16}{col\_flag}}\ \ \ \ \ \ \ );}
-\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}window"{}},\ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a8ef418924330735d80d41fd16a1abd15}{col\_window}}\ \ \ \ \ );}
-\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}lenUdp"{}},\ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_acb51915a85da000f611848a2d8caedd7}{col\_len\_udp}}\ \ \ \ );}
-\DoxyCodeLine{00221\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}icmpType"{}},\ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ae181a5aad2bfb6e9afecaa6ddd6bfeea}{col\_icmp\_type}}\ \ );}
-\DoxyCodeLine{00222\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}icmpCode"{}},\ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_abf6bf3a4978f6c2de8f535dcd5d5cfa5}{col\_icmp\_code}}\ \ );}
-\DoxyCodeLine{00223\ }
-\DoxyCodeLine{00224\ \ \ \ \ \ \ \ \ \textcolor{comment}{//其他表}}
-\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ Block\ block\_src\_ip;}
-\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ block\_src\_ip.AppendColumn(\textcolor{stringliteral}{"{}srcIp"{}},\mbox{\hyperlink{classpacket__handler_a1f2fd497f22432f859c05f027fc627d5}{col\_src\_ip}});}
-\DoxyCodeLine{00227\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ //block\_ip.AppendColumn("{}Ip"{},col\_dst\_ip);}}
-\DoxyCodeLine{00228\ \ \ \ \ \ \ \ \ block\_src\_ip.AppendColumn(\textcolor{stringliteral}{"{}hashVal"{}},\mbox{\hyperlink{classpacket__handler_a03f3c4c0d482e2fb9eaa2a6c1a9ebed7}{col\_hash\_val}});}
-\DoxyCodeLine{00229\ }
-\DoxyCodeLine{00230\ \ \ \ \ \ \ \ \ Block\ block\_protocol;}
-\DoxyCodeLine{00231\ \ \ \ \ \ \ \ \ block\_protocol.AppendColumn(\textcolor{stringliteral}{"{}protocol"{}},\mbox{\hyperlink{classpacket__handler_aa3d750f31c9f38dad7bca02f180b580b}{col\_protocol}});}
-\DoxyCodeLine{00232\ \ \ \ \ \ \ \ \ block\_protocol.AppendColumn(\textcolor{stringliteral}{"{}hashVal"{}},\mbox{\hyperlink{classpacket__handler_a03f3c4c0d482e2fb9eaa2a6c1a9ebed7}{col\_hash\_val}});}
-\DoxyCodeLine{00233\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}}
-\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ \{}
-\DoxyCodeLine{00235\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ad2fb0e936184e292a97575148d5b900b}{client}}.Insert(\textcolor{stringliteral}{"{}default."{}}+\mbox{\hyperlink{classpacket__handler_af2c6b5c4b2475b667c482f4af5c5fff8}{table\_prefix}}+\textcolor{stringliteral}{"{}\_packets"{}},\ block);}
-\DoxyCodeLine{00236\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00237\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}(\textcolor{keyword}{const}\ std::exception\&\ e)}
-\DoxyCodeLine{00238\ \ \ \ \ \ \ \ \ \{}
-\DoxyCodeLine{00239\ \ \ \ \ \ \ \ \ \ \ \ \ std::cerr\ <<\textcolor{stringliteral}{"{}Insert\ failue.retrying...\ error\ msg:"{}}\ <<e.what()\ <<\ \textcolor{charliteral}{'\(\backslash\)n'};}
-\DoxyCodeLine{00240\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}}
-\DoxyCodeLine{00241\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
-\DoxyCodeLine{00242\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ad2fb0e936184e292a97575148d5b900b}{client}}.ResetConnection();}
-\DoxyCodeLine{00243\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ad2fb0e936184e292a97575148d5b900b}{client}}.Insert(\textcolor{stringliteral}{"{}default."{}}+\mbox{\hyperlink{classpacket__handler_af2c6b5c4b2475b667c482f4af5c5fff8}{table\_prefix}}+\textcolor{stringliteral}{"{}\_packets"{}},\ block);}
-\DoxyCodeLine{00244\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00245\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}(\textcolor{keyword}{const}\ std::exception\&\ e)\ \{}
-\DoxyCodeLine{00246\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::cerr<<\textcolor{stringliteral}{"{}insert\ block\ failed!"{}}<<std::endl;}
-\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00248\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}}
-\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \{}
-\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ad2fb0e936184e292a97575148d5b900b}{client}}.Insert(\textcolor{stringliteral}{"{}\_src\_ip\_hash\_table"{}},\ block\_src\_ip);}
-\DoxyCodeLine{00252\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}(\textcolor{keyword}{const}\ std::exception\&\ e)}
-\DoxyCodeLine{00254\ \ \ \ \ \ \ \ \ \{}
-\DoxyCodeLine{00255\ \ \ \ \ \ \ \ \ \ \ \ \ std::cerr\ <<\textcolor{stringliteral}{"{}Insert\ failue.retrying...\ error\ msg:"{}}\ <<e.what()\ <<\ \textcolor{charliteral}{'\(\backslash\)n'};}
-\DoxyCodeLine{00256\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}}
-\DoxyCodeLine{00257\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
-\DoxyCodeLine{00258\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ad2fb0e936184e292a97575148d5b900b}{client}}.ResetConnection();}
-\DoxyCodeLine{00259\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ad2fb0e936184e292a97575148d5b900b}{client}}.Insert(\textcolor{stringliteral}{"{}\_src\_ip\_hash\_table"{}},\ block\_src\_ip);}
-\DoxyCodeLine{00260\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00261\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}(\textcolor{keyword}{const}\ std::exception\&\ e)}
-\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
-\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ std::this\_thread::sleep\_for(std::chrono::milliseconds(5));}}
-\DoxyCodeLine{00264\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::cerr\ <<\textcolor{stringliteral}{"{}Insert\ failue\ and\ drop\ .error\ msg:"{}}\ <<e.what()\ <<\ \textcolor{charliteral}{'\(\backslash\)n'};}
-\DoxyCodeLine{00265\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00266\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00267\ }
-\DoxyCodeLine{00268\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}}
-\DoxyCodeLine{00269\ \ \ \ \ \ \ \ \ \{}
-\DoxyCodeLine{00270\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ad2fb0e936184e292a97575148d5b900b}{client}}.Insert(\textcolor{stringliteral}{"{}\_protocol\_hash\_table"{}},\ block\_protocol);}
-\DoxyCodeLine{00271\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00272\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}(\textcolor{keyword}{const}\ std::exception\&\ e)}
-\DoxyCodeLine{00273\ \ \ \ \ \ \ \ \ \{}
-\DoxyCodeLine{00274\ \ \ \ \ \ \ \ \ \ \ \ \ std::cerr\ <<\textcolor{stringliteral}{"{}Insert\ failue.retrying...\ error\ msg:"{}}\ <<e.what()\ <<\ \textcolor{charliteral}{'\(\backslash\)n'};}
-\DoxyCodeLine{00275\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}}
-\DoxyCodeLine{00276\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
-\DoxyCodeLine{00277\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ad2fb0e936184e292a97575148d5b900b}{client}}.ResetConnection();}
-\DoxyCodeLine{00278\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ad2fb0e936184e292a97575148d5b900b}{client}}.Insert(\textcolor{stringliteral}{"{}\_protocol\_hash\_table"{}},\ block\_protocol);}
-\DoxyCodeLine{00279\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00280\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}(\textcolor{keyword}{const}\ std::exception\&\ e)}
-\DoxyCodeLine{00281\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
-\DoxyCodeLine{00282\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ std::this\_thread::sleep\_for(std::chrono::milliseconds(5));}}
-\DoxyCodeLine{00283\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::cerr\ <<\textcolor{stringliteral}{"{}Insert\ failue\ and\ drop\ .error\ msg:"{}}\ <<e.what()\ <<\ \textcolor{charliteral}{'\(\backslash\)n'};}
-\DoxyCodeLine{00284\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00285\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00286\ \ \ \ \ \};}
-\DoxyCodeLine{00287\ \};}
+\DoxyCodeLine{00055\ \textcolor{keyword}{using\ namespace\ }clickhouse;}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00064\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{packet__handler_8h_a4205cb338c61c46202707d688ddc5cd3}{StatsSummary2File}}(\mbox{\hyperlink{class_http_stats_collector}{HttpStatsCollector}}\&\ collector,std::string\ filename)}
+\DoxyCodeLine{00065\ \{}
+\DoxyCodeLine{00066\ \ \ \ \ std::ofstream\ file(filename);}
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordflow}{if}\ (!file.is\_open())\ \{}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ std::cerr\ <<\ \textcolor{stringliteral}{"{}Failed\ to\ open\ file:\ "{}}\ <<\ filename\ <<\ std::endl;}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ exit\ ;}
+\DoxyCodeLine{00070\ \ \ \ \ \}}
+\DoxyCodeLine{00071\ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Sample\ time"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_a9d065c37502bef6a32142af92d218794}{getGeneralStats}}().\mbox{\hyperlink{struct_http_general_stats_a494d7947c60ed4d865678bde09dd7d4f}{sampleTime}},\ \textcolor{stringliteral}{"{}Seconds"{}});}
+\DoxyCodeLine{00072\ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Number\ of\ HTTP\ packets"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_a9d065c37502bef6a32142af92d218794}{getGeneralStats}}().\mbox{\hyperlink{struct_http_general_stats_a176ec30b3f0abd733c6f48aa8889448b}{numOfHttpPackets}},\ \textcolor{stringliteral}{"{}Packets"{}});}
+\DoxyCodeLine{00073\ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Rate\ of\ HTTP\ packets"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_a9d065c37502bef6a32142af92d218794}{getGeneralStats}}().\mbox{\hyperlink{struct_http_general_stats_ac516ff1be5c60bf6d39a86342e7f7c6e}{httpPacketRate}}.\mbox{\hyperlink{struct_rate_abeac9c4b22c4f2f6616af0700ace723a}{totalRate}},\ \textcolor{stringliteral}{"{}Packets/sec"{}});}
+\DoxyCodeLine{00074\ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Number\ of\ HTTP\ flows"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_a9d065c37502bef6a32142af92d218794}{getGeneralStats}}().\mbox{\hyperlink{struct_http_general_stats_a85c11adfe4410a3a6ec0f654db27e788}{numOfHttpFlows}},\ \textcolor{stringliteral}{"{}Flows"{}});}
+\DoxyCodeLine{00075\ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Rate\ of\ HTTP\ flows"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_a9d065c37502bef6a32142af92d218794}{getGeneralStats}}().\mbox{\hyperlink{struct_http_general_stats_a5ed17841985d721e32b6548592f84340}{httpFlowRate}}.\mbox{\hyperlink{struct_rate_abeac9c4b22c4f2f6616af0700ace723a}{totalRate}},\ \textcolor{stringliteral}{"{}Flows/sec"{}});}
+\DoxyCodeLine{00076\ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Number\ of\ HTTP\ pipelining\ flows"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_a9d065c37502bef6a32142af92d218794}{getGeneralStats}}().\mbox{\hyperlink{struct_http_general_stats_a8757d644e495aa974de04612b869727e}{numOfHttpPipeliningFlows}},\ \textcolor{stringliteral}{"{}Flows"{}});}
+\DoxyCodeLine{00077\ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Number\ of\ HTTP\ transactions"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_a9d065c37502bef6a32142af92d218794}{getGeneralStats}}().\mbox{\hyperlink{struct_http_general_stats_a79ace6e33e68f0ac196660a69a6bcd38}{numOfHttpTransactions}},\ \textcolor{stringliteral}{"{}Transactions"{}});}
+\DoxyCodeLine{00078\ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Rate\ of\ HTTP\ transactions"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_a9d065c37502bef6a32142af92d218794}{getGeneralStats}}().\mbox{\hyperlink{struct_http_general_stats_aab6182aeae78923eb0db28126f733a45}{httpTransactionsRate}}.\mbox{\hyperlink{struct_rate_abeac9c4b22c4f2f6616af0700ace723a}{totalRate}},\ \textcolor{stringliteral}{"{}Transactions/sec"{}});}
+\DoxyCodeLine{00079\ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Total\ HTTP\ data"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_a9d065c37502bef6a32142af92d218794}{getGeneralStats}}().\mbox{\hyperlink{struct_http_general_stats_a6abb50fc3ca51d8b1a8b74d1a9912f35}{amountOfHttpTraffic}},\ \textcolor{stringliteral}{"{}Bytes"{}});}
+\DoxyCodeLine{00080\ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Rate\ of\ HTTP\ data"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_a9d065c37502bef6a32142af92d218794}{getGeneralStats}}().\mbox{\hyperlink{struct_http_general_stats_ab1f970085cdf4a65e9ce3f6da77e3f40}{httpTrafficRate}}.\mbox{\hyperlink{struct_rate_abeac9c4b22c4f2f6616af0700ace723a}{totalRate}},\ \textcolor{stringliteral}{"{}Bytes/sec"{}});}
+\DoxyCodeLine{00081\ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Average\ packets\ per\ flow"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_a9d065c37502bef6a32142af92d218794}{getGeneralStats}}().\mbox{\hyperlink{struct_http_general_stats_af49ee1bc1e2595f52e5225c359bd7594}{averageNumOfPacketsPerFlow}},\ \textcolor{stringliteral}{"{}Packets"{}});}
+\DoxyCodeLine{00082\ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Average\ transactions\ per\ flow"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_a9d065c37502bef6a32142af92d218794}{getGeneralStats}}().\mbox{\hyperlink{struct_http_general_stats_a33ceb9e6a3a95a5db59d488671442284}{averageNumOfHttpTransactionsPerFlow}},\ \textcolor{stringliteral}{"{}Transactions"{}});}
+\DoxyCodeLine{00083\ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Average\ data\ per\ flow"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_a9d065c37502bef6a32142af92d218794}{getGeneralStats}}().\mbox{\hyperlink{struct_http_general_stats_a27fb898edf3ab87b375895f4a52be42e}{averageAmountOfDataPerFlow}},\ \textcolor{stringliteral}{"{}Bytes"{}});}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Number\ of\ HTTP\ requests"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_ae76955316e5ea8e23fbcc3448ac51f85}{getRequestStats}}().\mbox{\hyperlink{struct_http_message_stats_a62189a252deb81148091759cacdae8bc}{numOfMessages}},\ \textcolor{stringliteral}{"{}Requests"{}});}
+\DoxyCodeLine{00086\ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Rate\ of\ HTTP\ requests"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_ae76955316e5ea8e23fbcc3448ac51f85}{getRequestStats}}().\mbox{\hyperlink{struct_http_message_stats_a2f7b4d6a97a3ea83f50cfc5fe72a3c83}{messageRate}}.\mbox{\hyperlink{struct_rate_abeac9c4b22c4f2f6616af0700ace723a}{totalRate}},\ \textcolor{stringliteral}{"{}Requests/sec"{}});}
+\DoxyCodeLine{00087\ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Total\ data\ in\ headers"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_ae76955316e5ea8e23fbcc3448ac51f85}{getRequestStats}}().\mbox{\hyperlink{struct_http_message_stats_a911b95ea79a393f88a4861247fb3403c}{totalMessageHeaderSize}},\ \textcolor{stringliteral}{"{}Bytes"{}});}
+\DoxyCodeLine{00088\ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Average\ header\ size"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_ae76955316e5ea8e23fbcc3448ac51f85}{getRequestStats}}().\mbox{\hyperlink{struct_http_message_stats_a8b75f68b6888a4f9f1de99d3f53412ac}{averageMessageHeaderSize}},\ \textcolor{stringliteral}{"{}Bytes"{}});}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Number\ of\ HTTP\ responses"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_ab3e083ec040471d6df45279f25c444b5}{getResponseStats}}().\mbox{\hyperlink{struct_http_message_stats_a62189a252deb81148091759cacdae8bc}{numOfMessages}},\ \textcolor{stringliteral}{"{}Responses"{}});}
+\DoxyCodeLine{00091\ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Rate\ of\ HTTP\ responses"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_ab3e083ec040471d6df45279f25c444b5}{getResponseStats}}().\mbox{\hyperlink{struct_http_message_stats_a2f7b4d6a97a3ea83f50cfc5fe72a3c83}{messageRate}}.\mbox{\hyperlink{struct_rate_abeac9c4b22c4f2f6616af0700ace723a}{totalRate}},\ \textcolor{stringliteral}{"{}Responses/sec"{}});}
+\DoxyCodeLine{00092\ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Total\ data\ in\ headers"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_ab3e083ec040471d6df45279f25c444b5}{getResponseStats}}().\mbox{\hyperlink{struct_http_message_stats_a911b95ea79a393f88a4861247fb3403c}{totalMessageHeaderSize}},\ \textcolor{stringliteral}{"{}Bytes"{}});}
+\DoxyCodeLine{00093\ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Average\ header\ size"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_ab3e083ec040471d6df45279f25c444b5}{getResponseStats}}().\mbox{\hyperlink{struct_http_message_stats_a8b75f68b6888a4f9f1de99d3f53412ac}{averageMessageHeaderSize}},\ \textcolor{stringliteral}{"{}Bytes"{}});}
+\DoxyCodeLine{00094\ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Num\ of\ responses\ with\ content-\/length"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_ab3e083ec040471d6df45279f25c444b5}{getResponseStats}}().\mbox{\hyperlink{struct_http_response_stats_a07889f60176150ea20f443e8bd6f1a3a}{numOfMessagesWithContentLength}},\ \textcolor{stringliteral}{"{}Responses"{}});}
+\DoxyCodeLine{00095\ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Total\ body\ size\ (may\ be\ compressed)"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_ab3e083ec040471d6df45279f25c444b5}{getResponseStats}}().\mbox{\hyperlink{struct_http_response_stats_abc3c71ed22c543ab80b46ee43db5e45c}{totalContentLengthSize}},\ \textcolor{stringliteral}{"{}Bytes"{}});}
+\DoxyCodeLine{00096\ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\_STAT\_LINE}}(\textcolor{stringliteral}{"{}Average\ body\ size"{}},\ collector.\mbox{\hyperlink{class_http_stats_collector_ab3e083ec040471d6df45279f25c444b5}{getResponseStats}}().\mbox{\hyperlink{struct_http_response_stats_a38d73ad2bfaaeafbc8d7e5cd8df0ebc2}{averageContentLengthSize}},\ \textcolor{stringliteral}{"{}Bytes"{}});}
+\DoxyCodeLine{00097\ \ \ \ \ file.close();}
+\DoxyCodeLine{00098\ \}}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00106\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classpacket__handler_a143cfc8cc608528318c12a4f5f8027be}{packet\_handler}}}
+\DoxyCodeLine{00107\ \{}
+\DoxyCodeLine{00108\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00109\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classpacket__handler_a65f41ae8ff78be39a8906981cdd2ac23}{queue\_len}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00110\ \ \ \ \ std::string\ \mbox{\hyperlink{classpacket__handler_af2c6b5c4b2475b667c482f4af5c5fff8}{table\_prefix}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00111\ \ \ \ \ Client\ \mbox{\hyperlink{classpacket__handler_ad2fb0e936184e292a97575148d5b900b}{client}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00112\ \ \ \ \ }
+\DoxyCodeLine{00113\ \ \ \ \ \textcolor{comment}{//\ ClickHouse数据列定义}}
+\DoxyCodeLine{00114\ \ \ \ \ std::shared\_ptr<ColumnUInt32>\ \mbox{\hyperlink{classpacket__handler_a03f3c4c0d482e2fb9eaa2a6c1a9ebed7}{col\_hash\_val}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00115\ \ \ \ \ std::shared\_ptr<ColumnInt32>\ \mbox{\hyperlink{classpacket__handler_ab2ab4f1ea8966fcb75760a8133e16647}{col\_packet\_len}};\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00116\ \ \ \ \ std::shared\_ptr<ColumnUInt32>\ \mbox{\hyperlink{classpacket__handler_aa2c2d8b5113394cbdb8d5e2ddbd10244}{col\_tv\_sec}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00117\ \ \ \ \ std::shared\_ptr<ColumnUInt32>\ \mbox{\hyperlink{classpacket__handler_aca39debe9e89245416a873e432061ca5}{col\_tv\_nsec}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00118\ \ \ \ \ std::shared\_ptr<ColumnString>\ \mbox{\hyperlink{classpacket__handler_a1f2fd497f22432f859c05f027fc627d5}{col\_src\_ip}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00119\ \ \ \ \ std::shared\_ptr<ColumnString>\ \mbox{\hyperlink{classpacket__handler_aa99ee33b8bff8a16ff0c4dbe32b44740}{col\_dst\_ip}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00120\ \ \ \ \ std::shared\_ptr<ColumnUInt8>\ \mbox{\hyperlink{classpacket__handler_abb6eb8cceb84c3b3437dff4be6941811}{col\_ttl}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00121\ \ \ \ \ std::shared\_ptr<ColumnUInt8>\ \mbox{\hyperlink{classpacket__handler_a9a5242ee6ebbc652c6a0fa4686b75961}{col\_tos}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00122\ \ \ \ \ std::shared\_ptr<ColumnUInt16>\ \mbox{\hyperlink{classpacket__handler_afd19db0611b47cfb36bc9c63f9353e87}{col\_id}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00123\ \ \ \ \ std::shared\_ptr<ColumnUInt16>\ \mbox{\hyperlink{classpacket__handler_a61d0eda3707bbaa38c58b0e5b341e926}{col\_offset}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00124\ \ \ \ \ std::shared\_ptr<ColumnUInt8>\ \mbox{\hyperlink{classpacket__handler_ae3999f9aee4b0be544c59773d54e45ae}{col\_protocol\_ip}};\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00125\ \ \ \ \ std::shared\_ptr<ColumnUInt8>\ \mbox{\hyperlink{classpacket__handler_aa3d750f31c9f38dad7bca02f180b580b}{col\_protocol}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00126\ \ \ \ \ std::shared\_ptr<ColumnUInt16>\ \mbox{\hyperlink{classpacket__handler_a950e36585841571a912ae0ae34e0d51f}{col\_len\_load}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00127\ \ \ \ \ std::shared\_ptr<ColumnUInt16>\ \mbox{\hyperlink{classpacket__handler_a9dfc89e2162700a5d9c6c63083a0aec0}{col\_src\_port}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00128\ \ \ \ \ std::shared\_ptr<ColumnUInt16>\ \mbox{\hyperlink{classpacket__handler_a6cb27d00be1a38981c7cea4c4b355822}{col\_dst\_port}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00129\ \ \ \ \ std::shared\_ptr<ColumnUInt32>\ \mbox{\hyperlink{classpacket__handler_aaad8358445dc81996ba2a366cb65da4b}{col\_ack\_num}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00130\ \ \ \ \ std::shared\_ptr<ColumnUInt32>\ \mbox{\hyperlink{classpacket__handler_a43f8a0008bfb4fb6e308c1243dbd6da9}{col\_seq\_num}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00131\ \ \ \ \ std::shared\_ptr<ColumnUInt16>\ \mbox{\hyperlink{classpacket__handler_a028263f1ea5952878d539cdf71260c16}{col\_flag}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00132\ \ \ \ \ std::shared\_ptr<ColumnUInt16>\ \mbox{\hyperlink{classpacket__handler_a8ef418924330735d80d41fd16a1abd15}{col\_window}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00133\ \ \ \ \ std::shared\_ptr<ColumnUInt16>\ \mbox{\hyperlink{classpacket__handler_acb51915a85da000f611848a2d8caedd7}{col\_len\_udp}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00134\ \ \ \ \ std::shared\_ptr<ColumnUInt8>\ \mbox{\hyperlink{classpacket__handler_ae181a5aad2bfb6e9afecaa6ddd6bfeea}{col\_icmp\_type}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00135\ \ \ \ \ std::shared\_ptr<ColumnUInt8>\ \mbox{\hyperlink{classpacket__handler_abf6bf3a4978f6c2de8f535dcd5d5cfa5}{col\_icmp\_code}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00136\ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector}{HttpStatsCollector}}\ \mbox{\hyperlink{classpacket__handler_aadc1821c30b87f44089ac45f976d5c29}{collector}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00138\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00145\ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a143cfc8cc608528318c12a4f5f8027be}{packet\_handler}}(std::string\ tb\_prefix\ =\ \textcolor{stringliteral}{"{}"{}}):\mbox{\hyperlink{classpacket__handler_af2c6b5c4b2475b667c482f4af5c5fff8}{table\_prefix}}(tb\_prefix),\mbox{\hyperlink{classpacket__handler_ad2fb0e936184e292a97575148d5b900b}{client}}((ClientOptions().SetHost(\textcolor{stringliteral}{"{}localhost"{}})))}
+\DoxyCodeLine{00146\ \ \ \ \ \{}
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a03f3c4c0d482e2fb9eaa2a6c1a9ebed7}{col\_hash\_val}}\ \ \ \ =\ std::make\_shared<ColumnUInt32>();}
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ab2ab4f1ea8966fcb75760a8133e16647}{col\_packet\_len}}\ \ =std::make\_shared<ColumnInt32>();}
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aa2c2d8b5113394cbdb8d5e2ddbd10244}{col\_tv\_sec}}\ \ \ \ \ \ =\ std::make\_shared<ColumnUInt32>();}
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aca39debe9e89245416a873e432061ca5}{col\_tv\_nsec}}\ \ \ \ \ =std::make\_shared<ColumnUInt32>();}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a1f2fd497f22432f859c05f027fc627d5}{col\_src\_ip}}\ \ \ \ \ \ =std::make\_shared<ColumnString>();}
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aa99ee33b8bff8a16ff0c4dbe32b44740}{col\_dst\_ip}}\ \ \ \ \ \ =std::make\_shared<ColumnString>();}
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_abb6eb8cceb84c3b3437dff4be6941811}{col\_ttl}}\ \ \ \ \ \ \ \ \ =std::make\_shared<ColumnUInt8>();}
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a9a5242ee6ebbc652c6a0fa4686b75961}{col\_tos}}\ \ \ \ \ \ \ \ \ =std::make\_shared<ColumnUInt8>();}
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_afd19db0611b47cfb36bc9c63f9353e87}{col\_id}}\ \ \ \ \ \ \ \ \ \ =std::make\_shared<ColumnUInt16>();}
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a61d0eda3707bbaa38c58b0e5b341e926}{col\_offset}}\ \ \ \ \ \ =std::make\_shared<ColumnUInt16>();}
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ae3999f9aee4b0be544c59773d54e45ae}{col\_protocol\_ip}}\ =std::make\_shared<ColumnUInt8>();}
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aa3d750f31c9f38dad7bca02f180b580b}{col\_protocol}}\ \ \ \ \ =std::make\_shared<ColumnUInt8>();}
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a950e36585841571a912ae0ae34e0d51f}{col\_len\_load}}\ \ \ \ \ =std::make\_shared<ColumnUInt16>();}
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a9dfc89e2162700a5d9c6c63083a0aec0}{col\_src\_port}}\ \ \ \ \ =std::make\_shared<ColumnUInt16>();}
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a6cb27d00be1a38981c7cea4c4b355822}{col\_dst\_port}}\ \ \ \ \ =std::make\_shared<ColumnUInt16>();}
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aaad8358445dc81996ba2a366cb65da4b}{col\_ack\_num}}\ \ \ \ \ =std::make\_shared<ColumnUInt32>();}
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a43f8a0008bfb4fb6e308c1243dbd6da9}{col\_seq\_num}}\ \ \ \ \ =std::make\_shared<ColumnUInt32>();}
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a028263f1ea5952878d539cdf71260c16}{col\_flag}}\ \ \ \ \ \ \ =std::make\_shared<ColumnUInt16>();}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a8ef418924330735d80d41fd16a1abd15}{col\_window}}\ \ \ \ \ =std::make\_shared<ColumnUInt16>();}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_acb51915a85da000f611848a2d8caedd7}{col\_len\_udp}}\ \ \ \ =std::make\_shared<ColumnUInt16>();}
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ae181a5aad2bfb6e9afecaa6ddd6bfeea}{col\_icmp\_type}}\ \ =std::make\_shared<ColumnUInt8>();}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_abf6bf3a4978f6c2de8f535dcd5d5cfa5}{col\_icmp\_code}}\ \ =std::make\_shared<ColumnUInt8>();}
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector}{HttpStatsCollector}}\ \mbox{\hyperlink{classpacket__handler_aadc1821c30b87f44089ac45f976d5c29}{collector}}();}
+\DoxyCodeLine{00170\ \ \ \ \ \};}
+\DoxyCodeLine{00171\ }
+\DoxyCodeLine{00176\ \ \ \ \ \mbox{\hyperlink{classpacket__handler_abb94d1d763dde65ccf46de14cb2847ae}{\string~packet\_handler}}()\ \{}
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(\mbox{\hyperlink{classpacket__handler_a65f41ae8ff78be39a8906981cdd2ac23}{queue\_len}}!=0)\ \mbox{\hyperlink{classpacket__handler_a7dc53348befc911d388bcc953b653d4e}{send2db}}();\ \ \textcolor{comment}{//\ 线程池销毁时执行}}
+\DoxyCodeLine{00178\ \ \ \ \ \}}
+\DoxyCodeLine{00179\ }
+\DoxyCodeLine{00186\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classpacket__handler_af929c43f941e31bafce844f2e7d9bcdd}{handle\_packet}}(pcpp::Packet\ *packet)}
+\DoxyCodeLine{00187\ \ \ \ \ \{}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a65f41ae8ff78be39a8906981cdd2ac23}{queue\_len}}++;}
+\DoxyCodeLine{00189\ }
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr}{unifiedPacketAttr}}\ packet\_attr(packet);}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a03f3c4c0d482e2fb9eaa2a6c1a9ebed7}{col\_hash\_val}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_ade72e5cbff90299685cb803d49a6a2a2}{hash\_val}});}
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ab2ab4f1ea8966fcb75760a8133e16647}{col\_packet\_len}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a6ce1dd36d4c23bba5ca8fc9e5841f2cb}{packet\_len}});}
+\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aa2c2d8b5113394cbdb8d5e2ddbd10244}{col\_tv\_sec}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a4debb273b71c24458a506dcd6ae3815e}{tv\_sec}});}
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aca39debe9e89245416a873e432061ca5}{col\_tv\_nsec}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_ac71408e237075d0bd362c1b336718567}{tv\_nsec}});}
+\DoxyCodeLine{00195\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a1f2fd497f22432f859c05f027fc627d5}{col\_src\_ip}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_ac33300a44f993a473ec80c9cb999b8a1}{src\_ip}});}
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aa99ee33b8bff8a16ff0c4dbe32b44740}{col\_dst\_ip}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_aa9c151f79b9e816e8dff8cae91802dab}{dst\_ip}});}
+\DoxyCodeLine{00197\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_abb6eb8cceb84c3b3437dff4be6941811}{col\_ttl}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a7f07aee281801515a545e7c1dcb266ef}{ttl}});}
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a9a5242ee6ebbc652c6a0fa4686b75961}{col\_tos}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a771ecdec4f79611ed49df996c8f28ebf}{tos}});}
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_afd19db0611b47cfb36bc9c63f9353e87}{col\_id}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_ad96cabadd8ca6f92cca3123f51f6851e}{id}});}
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a61d0eda3707bbaa38c58b0e5b341e926}{col\_offset}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_ae98096a7113f62873b6bac60882e3e61}{offset}});}
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ae3999f9aee4b0be544c59773d54e45ae}{col\_protocol\_ip}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a35cea9a1cbef5fe69c8ed3f32ce7217a}{protocol\_ip}});}
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aa3d750f31c9f38dad7bca02f180b580b}{col\_protocol}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a18d5af3ab811cd9b2b1dc76559f7df7d}{protocol}});}
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a950e36585841571a912ae0ae34e0d51f}{col\_len\_load}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a11fa837aac587df420d12a40b5576d87}{len\_load}});}
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a9dfc89e2162700a5d9c6c63083a0aec0}{col\_src\_port}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a313ee406fe5125167a8e52d88fcdc39e}{src\_port}});}
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a6cb27d00be1a38981c7cea4c4b355822}{col\_dst\_port}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a649716a53d4762f4ecbe8877832d2e84}{dst\_port}});}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aaad8358445dc81996ba2a366cb65da4b}{col\_ack\_num}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a2a0cebec705baaa0641f474a13fb9e30}{ack\_num}});}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a43f8a0008bfb4fb6e308c1243dbd6da9}{col\_seq\_num}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_ad413916a9c7a5059cc30f9bbdc44fa30}{seq\_num}});}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a028263f1ea5952878d539cdf71260c16}{col\_flag}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_aa67240db040ff0c8ec5a44bf54a69dfe}{flag}});}
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a8ef418924330735d80d41fd16a1abd15}{col\_window}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_aac46fe91da16dd29f203806738713f1e}{window}});}
+\DoxyCodeLine{00210\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_acb51915a85da000f611848a2d8caedd7}{col\_len\_udp}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_aa1784b177225f83a16b39095a6f5a75d}{len\_udp}});}
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ae181a5aad2bfb6e9afecaa6ddd6bfeea}{col\_icmp\_type}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a1ea2318912eb2692e0a1d6f7fb287bb5}{icmp\_type}});}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_abf6bf3a4978f6c2de8f535dcd5d5cfa5}{col\_icmp\_code}}-\/>Append(packet\_attr.\mbox{\hyperlink{classunified_packet_attr_a38e8617978568c8f7cd9173252932546}{icmp\_code}});}
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aadc1821c30b87f44089ac45f976d5c29}{collector}}.collectStats(packet);}
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classpacket__handler_a65f41ae8ff78be39a8906981cdd2ac23}{queue\_len}}\ >=\ \mbox{\hyperlink{packet__handler_8h_a984a1fb71ddc8e691fb1255072d2ec46}{MAX\_QUEUE\_LENGTH}})\ \textcolor{comment}{//\ 如果达到一定数量，就批量存入db}}
+\DoxyCodeLine{00216\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a7dc53348befc911d388bcc953b653d4e}{send2db}}();}
+\DoxyCodeLine{00218\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a9429280f6e60a184074611cd0ea259a4}{flush}}();}
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a65f41ae8ff78be39a8906981cdd2ac23}{queue\_len}}\ =\ 0;}
+\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{packet__handler_8h_a4205cb338c61c46202707d688ddc5cd3}{StatsSummary2File}}(\mbox{\hyperlink{classpacket__handler_aadc1821c30b87f44089ac45f976d5c29}{collector}},\textcolor{stringliteral}{"{}/home/njust/program/example-\/app/stats.txt"{}});}
+\DoxyCodeLine{00221\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aadc1821c30b87f44089ac45f976d5c29}{collector}}.clear();}
+\DoxyCodeLine{00222\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00223\ \ \ \ \ \}}
+\DoxyCodeLine{00224\ }
+\DoxyCodeLine{00229\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classpacket__handler_a9429280f6e60a184074611cd0ea259a4}{flush}}()}
+\DoxyCodeLine{00230\ \ \ \ \ \{}
+\DoxyCodeLine{00231\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a03f3c4c0d482e2fb9eaa2a6c1a9ebed7}{col\_hash\_val}}\ \ \ -\/>Clear();}
+\DoxyCodeLine{00232\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ab2ab4f1ea8966fcb75760a8133e16647}{col\_packet\_len}}\ -\/>Clear();}
+\DoxyCodeLine{00233\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aa2c2d8b5113394cbdb8d5e2ddbd10244}{col\_tv\_sec}}\ \ \ \ \ -\/>Clear();}
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aca39debe9e89245416a873e432061ca5}{col\_tv\_nsec}}\ \ \ \ -\/>Clear();}
+\DoxyCodeLine{00235\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a1f2fd497f22432f859c05f027fc627d5}{col\_src\_ip}}\ \ \ \ \ -\/>Clear();}
+\DoxyCodeLine{00236\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aa99ee33b8bff8a16ff0c4dbe32b44740}{col\_dst\_ip}}\ \ \ \ \ -\/>Clear();}
+\DoxyCodeLine{00237\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_abb6eb8cceb84c3b3437dff4be6941811}{col\_ttl}}\ \ \ \ \ \ \ \ -\/>Clear();}
+\DoxyCodeLine{00238\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a9a5242ee6ebbc652c6a0fa4686b75961}{col\_tos}}\ \ \ \ \ \ \ \ -\/>Clear();}
+\DoxyCodeLine{00239\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_afd19db0611b47cfb36bc9c63f9353e87}{col\_id}}\ \ \ \ \ \ \ \ \ -\/>Clear();}
+\DoxyCodeLine{00240\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a61d0eda3707bbaa38c58b0e5b341e926}{col\_offset}}\ \ \ \ \ -\/>Clear();}
+\DoxyCodeLine{00241\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ae3999f9aee4b0be544c59773d54e45ae}{col\_protocol\_ip}}-\/>Clear();}
+\DoxyCodeLine{00242\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aa3d750f31c9f38dad7bca02f180b580b}{col\_protocol}}\ \ \ -\/>Clear();}
+\DoxyCodeLine{00243\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a950e36585841571a912ae0ae34e0d51f}{col\_len\_load}}\ \ \ -\/>Clear();}
+\DoxyCodeLine{00244\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a9dfc89e2162700a5d9c6c63083a0aec0}{col\_src\_port}}\ \ \ -\/>Clear();}
+\DoxyCodeLine{00245\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a6cb27d00be1a38981c7cea4c4b355822}{col\_dst\_port}}\ \ \ -\/>Clear();}
+\DoxyCodeLine{00246\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aaad8358445dc81996ba2a366cb65da4b}{col\_ack\_num}}\ \ \ \ -\/>Clear();}
+\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a43f8a0008bfb4fb6e308c1243dbd6da9}{col\_seq\_num}}\ \ \ \ -\/>Clear();}
+\DoxyCodeLine{00248\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a028263f1ea5952878d539cdf71260c16}{col\_flag}}\ \ \ \ \ \ \ -\/>Clear();}
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a8ef418924330735d80d41fd16a1abd15}{col\_window}}\ \ \ \ \ -\/>Clear();}
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_acb51915a85da000f611848a2d8caedd7}{col\_len\_udp}}\ \ \ \ -\/>Clear();}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ae181a5aad2bfb6e9afecaa6ddd6bfeea}{col\_icmp\_type}}\ \ -\/>Clear();}
+\DoxyCodeLine{00252\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_abf6bf3a4978f6c2de8f535dcd5d5cfa5}{col\_icmp\_code}}\ \ -\/>Clear();}
+\DoxyCodeLine{00253\ \ \ \ \ \};}
+\DoxyCodeLine{00254\ }
+\DoxyCodeLine{00260\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classpacket__handler_a7dc53348befc911d388bcc953b653d4e}{send2db}}()}
+\DoxyCodeLine{00261\ \ \ \ \ \{\ }
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 构建主数据块}}
+\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ Block\ block;}
+\DoxyCodeLine{00264\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}hashVal"{}},\ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a03f3c4c0d482e2fb9eaa2a6c1a9ebed7}{col\_hash\_val}}\ \ \ );}
+\DoxyCodeLine{00265\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}packetLen"{}},\ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ab2ab4f1ea8966fcb75760a8133e16647}{col\_packet\_len}}\ );}
+\DoxyCodeLine{00266\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}tvSec"{}},\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aa2c2d8b5113394cbdb8d5e2ddbd10244}{col\_tv\_sec}}\ \ \ \ \ );}
+\DoxyCodeLine{00267\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}tvNsec"{}},\ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aca39debe9e89245416a873e432061ca5}{col\_tv\_nsec}}\ \ \ \ );}
+\DoxyCodeLine{00268\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}srcIp"{}},\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a1f2fd497f22432f859c05f027fc627d5}{col\_src\_ip}}\ \ \ \ \ );}
+\DoxyCodeLine{00269\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}dstIp"{}},\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aa99ee33b8bff8a16ff0c4dbe32b44740}{col\_dst\_ip}}\ \ \ \ \ );}
+\DoxyCodeLine{00270\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}ttl"{}},\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_abb6eb8cceb84c3b3437dff4be6941811}{col\_ttl}}\ \ \ \ \ \ \ \ );}
+\DoxyCodeLine{00271\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}tos"{}},\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a9a5242ee6ebbc652c6a0fa4686b75961}{col\_tos}}\ \ \ \ \ \ \ \ );}
+\DoxyCodeLine{00272\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}id"{}},\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_afd19db0611b47cfb36bc9c63f9353e87}{col\_id}}\ \ \ \ \ \ \ \ \ );}
+\DoxyCodeLine{00273\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}offset"{}},\ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a61d0eda3707bbaa38c58b0e5b341e926}{col\_offset}}\ \ \ \ \ );}
+\DoxyCodeLine{00274\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}protocolIP"{}},\ \ \ \ \mbox{\hyperlink{classpacket__handler_ae3999f9aee4b0be544c59773d54e45ae}{col\_protocol\_ip}});}
+\DoxyCodeLine{00275\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}protocol"{}},\ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aa3d750f31c9f38dad7bca02f180b580b}{col\_protocol}}\ \ \ );}
+\DoxyCodeLine{00276\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}lenLoad"{}},\ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a950e36585841571a912ae0ae34e0d51f}{col\_len\_load}}\ \ \ );}
+\DoxyCodeLine{00277\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}srcPort"{}},\ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a9dfc89e2162700a5d9c6c63083a0aec0}{col\_src\_port}}\ \ \ );}
+\DoxyCodeLine{00278\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}dstPort"{}},\ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a6cb27d00be1a38981c7cea4c4b355822}{col\_dst\_port}}\ \ \ );}
+\DoxyCodeLine{00279\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}ackNum"{}},\ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_aaad8358445dc81996ba2a366cb65da4b}{col\_ack\_num}}\ \ \ \ );}
+\DoxyCodeLine{00280\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}seqNum"{}},\ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a43f8a0008bfb4fb6e308c1243dbd6da9}{col\_seq\_num}}\ \ \ \ );}
+\DoxyCodeLine{00281\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}flag"{}},\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a028263f1ea5952878d539cdf71260c16}{col\_flag}}\ \ \ \ \ \ \ );}
+\DoxyCodeLine{00282\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}window"{}},\ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_a8ef418924330735d80d41fd16a1abd15}{col\_window}}\ \ \ \ \ );}
+\DoxyCodeLine{00283\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}lenUdp"{}},\ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_acb51915a85da000f611848a2d8caedd7}{col\_len\_udp}}\ \ \ \ );}
+\DoxyCodeLine{00284\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}icmpType"{}},\ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ae181a5aad2bfb6e9afecaa6ddd6bfeea}{col\_icmp\_type}}\ \ );}
+\DoxyCodeLine{00285\ \ \ \ \ \ \ \ \ block.AppendColumn(\textcolor{stringliteral}{"{}icmpCode"{}},\ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_abf6bf3a4978f6c2de8f535dcd5d5cfa5}{col\_icmp\_code}}\ \ );}
+\DoxyCodeLine{00286\ }
+\DoxyCodeLine{00287\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 构建源IP表数据块}}
+\DoxyCodeLine{00288\ \ \ \ \ \ \ \ \ Block\ block\_src\_ip;}
+\DoxyCodeLine{00289\ \ \ \ \ \ \ \ \ block\_src\_ip.AppendColumn(\textcolor{stringliteral}{"{}srcIp"{}},\mbox{\hyperlink{classpacket__handler_a1f2fd497f22432f859c05f027fc627d5}{col\_src\_ip}});}
+\DoxyCodeLine{00290\ \ \ \ \ \ \ \ \ block\_src\_ip.AppendColumn(\textcolor{stringliteral}{"{}hashVal"{}},\mbox{\hyperlink{classpacket__handler_a03f3c4c0d482e2fb9eaa2a6c1a9ebed7}{col\_hash\_val}});}
+\DoxyCodeLine{00291\ }
+\DoxyCodeLine{00292\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 构建协议表数据块}}
+\DoxyCodeLine{00293\ \ \ \ \ \ \ \ \ Block\ block\_protocol;}
+\DoxyCodeLine{00294\ \ \ \ \ \ \ \ \ block\_protocol.AppendColumn(\textcolor{stringliteral}{"{}protocol"{}},\mbox{\hyperlink{classpacket__handler_aa3d750f31c9f38dad7bca02f180b580b}{col\_protocol}});}
+\DoxyCodeLine{00295\ \ \ \ \ \ \ \ \ block\_protocol.AppendColumn(\textcolor{stringliteral}{"{}hashVal"{}},\mbox{\hyperlink{classpacket__handler_a03f3c4c0d482e2fb9eaa2a6c1a9ebed7}{col\_hash\_val}});}
+\DoxyCodeLine{00296\ }
+\DoxyCodeLine{00297\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 插入主包表}}
+\DoxyCodeLine{00298\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}}
+\DoxyCodeLine{00299\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00300\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ad2fb0e936184e292a97575148d5b900b}{client}}.Insert(\textcolor{stringliteral}{"{}default."{}}+\mbox{\hyperlink{classpacket__handler_af2c6b5c4b2475b667c482f4af5c5fff8}{table\_prefix}}+\textcolor{stringliteral}{"{}\_packets"{}},\ block);}
+\DoxyCodeLine{00301\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00302\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}(\textcolor{keyword}{const}\ std::exception\&\ e)}
+\DoxyCodeLine{00303\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00304\ \ \ \ \ \ \ \ \ \ \ \ \ std::cerr\ <<\textcolor{stringliteral}{"{}Insert\ failue.retrying...\ error\ msg:"{}}\ <<e.what()\ <<\ \textcolor{charliteral}{'\(\backslash\)n'};}
+\DoxyCodeLine{00305\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}}
+\DoxyCodeLine{00306\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00307\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ad2fb0e936184e292a97575148d5b900b}{client}}.ResetConnection();}
+\DoxyCodeLine{00308\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ad2fb0e936184e292a97575148d5b900b}{client}}.Insert(\textcolor{stringliteral}{"{}default."{}}+\mbox{\hyperlink{classpacket__handler_af2c6b5c4b2475b667c482f4af5c5fff8}{table\_prefix}}+\textcolor{stringliteral}{"{}\_packets"{}},\ block);}
+\DoxyCodeLine{00309\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00310\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}(\textcolor{keyword}{const}\ std::exception\&\ e)\ \{}
+\DoxyCodeLine{00311\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::cerr<<\textcolor{stringliteral}{"{}insert\ block\ failed!"{}}<<std::endl;}
+\DoxyCodeLine{00312\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00313\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00314\ }
+\DoxyCodeLine{00315\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 插入源IP哈希表}}
+\DoxyCodeLine{00316\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}}
+\DoxyCodeLine{00317\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00318\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ad2fb0e936184e292a97575148d5b900b}{client}}.Insert(\textcolor{stringliteral}{"{}\_src\_ip\_hash\_table"{}},\ block\_src\_ip);}
+\DoxyCodeLine{00319\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00320\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}(\textcolor{keyword}{const}\ std::exception\&\ e)}
+\DoxyCodeLine{00321\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00322\ \ \ \ \ \ \ \ \ \ \ \ \ std::cerr\ <<\textcolor{stringliteral}{"{}Insert\ failue.retrying...\ error\ msg:"{}}\ <<e.what()\ <<\ \textcolor{charliteral}{'\(\backslash\)n'};}
+\DoxyCodeLine{00323\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}}
+\DoxyCodeLine{00324\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00325\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ad2fb0e936184e292a97575148d5b900b}{client}}.ResetConnection();}
+\DoxyCodeLine{00326\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ad2fb0e936184e292a97575148d5b900b}{client}}.Insert(\textcolor{stringliteral}{"{}\_src\_ip\_hash\_table"{}},\ block\_src\_ip);}
+\DoxyCodeLine{00327\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00328\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}(\textcolor{keyword}{const}\ std::exception\&\ e)}
+\DoxyCodeLine{00329\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00330\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::cerr\ <<\textcolor{stringliteral}{"{}Insert\ failue\ and\ drop\ .error\ msg:"{}}\ <<e.what()\ <<\ \textcolor{charliteral}{'\(\backslash\)n'};}
+\DoxyCodeLine{00331\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00332\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00333\ }
+\DoxyCodeLine{00334\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 插入协议哈希表}}
+\DoxyCodeLine{00335\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}}
+\DoxyCodeLine{00336\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00337\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ad2fb0e936184e292a97575148d5b900b}{client}}.Insert(\textcolor{stringliteral}{"{}\_protocol\_hash\_table"{}},\ block\_protocol);}
+\DoxyCodeLine{00338\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00339\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}(\textcolor{keyword}{const}\ std::exception\&\ e)}
+\DoxyCodeLine{00340\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00341\ \ \ \ \ \ \ \ \ \ \ \ \ std::cerr\ <<\textcolor{stringliteral}{"{}Insert\ failue.retrying...\ error\ msg:"{}}\ <<e.what()\ <<\ \textcolor{charliteral}{'\(\backslash\)n'};}
+\DoxyCodeLine{00342\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}}
+\DoxyCodeLine{00343\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00344\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ad2fb0e936184e292a97575148d5b900b}{client}}.ResetConnection();}
+\DoxyCodeLine{00345\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classpacket__handler_ad2fb0e936184e292a97575148d5b900b}{client}}.Insert(\textcolor{stringliteral}{"{}\_protocol\_hash\_table"{}},\ block\_protocol);}
+\DoxyCodeLine{00346\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00347\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}(\textcolor{keyword}{const}\ std::exception\&\ e)}
+\DoxyCodeLine{00348\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00349\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::cerr\ <<\textcolor{stringliteral}{"{}Insert\ failue\ and\ drop\ .error\ msg:"{}}\ <<e.what()\ <<\ \textcolor{charliteral}{'\(\backslash\)n'};}
+\DoxyCodeLine{00350\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00351\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00352\ \ \ \ \ \};}
+\DoxyCodeLine{00353\ \};}
 
 \end{DoxyCode}

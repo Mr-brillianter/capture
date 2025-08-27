@@ -28,6 +28,7 @@
   <td id="projectalign">
    <div id="projectname">capture<span id="projectnumber">&#160;1.2.0</span>
    </div>
+   <div id="projectbrief">这是一个基于 PcapPlusPlus、PF_RING 和 ClickHouse 构建的高性能网络流量分析系统，专注于实时流量捕获、解析与存储。</div>
   </td>
  </tr>
  </tbody>
@@ -91,6 +92,9 @@ $(function(){initNavTree('_http_stats_collector_8h.html','',''); });
   <div class="headertitle"><div class="title">HttpStatsCollector.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>HTTP统计信息收集器  
+<a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;map&gt;</code><br />
 <code>#include &lt;sstream&gt;</code><br />
 <code>#include &quot;HttpLayer.h&quot;</code><br />
@@ -102,12 +106,12 @@ $(function(){initNavTree('_http_stats_collector_8h.html','',''); });
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for HttpStatsCollector.h:</div>
 <div class="dyncontent">
-<div class="center"><!-- SVG 0 --></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="_http_stats_collector_8h__incl.svg" width="876" height="112"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><!-- SVG 1 --></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="_http_stats_collector_8h__dep__incl.svg" width="376" height="187"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="_http_stats_collector_8h_source.html">Go to the source code of this file.</a></p>
@@ -115,14 +119,26 @@ This graph shows which files directly or indirectly include this file:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:Rate" id="r_Rate"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_rate.html">Rate</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">用于封装速率统计的辅助结构体  <a href="struct_rate.html#details">More...</a><br /></td></tr>
 <tr class="memitem:HttpGeneralStats" id="r_HttpGeneralStats"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_http_general_stats.html">HttpGeneralStats</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">用于收集HTTP通用统计信息的结构体  <a href="struct_http_general_stats.html#details">More...</a><br /></td></tr>
 <tr class="memitem:HttpMessageStats" id="r_HttpMessageStats"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_http_message_stats.html">HttpMessageStats</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">用于收集HTTP消息统计信息的基础结构体  <a href="struct_http_message_stats.html#details">More...</a><br /></td></tr>
 <tr class="memitem:HttpRequestStats" id="r_HttpRequestStats"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_http_request_stats.html">HttpRequestStats</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">用于收集所有HTTP请求统计信息的结构体  <a href="struct_http_request_stats.html#details">More...</a><br /></td></tr>
 <tr class="memitem:HttpResponseStats" id="r_HttpResponseStats"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_http_response_stats.html">HttpResponseStats</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">用于收集所有HTTP响应统计信息的结构体  <a href="struct_http_response_stats.html#details">More...</a><br /></td></tr>
 <tr class="memitem:HttpStatsCollector" id="r_HttpStatsCollector"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_http_stats_collector.html">HttpStatsCollector</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP统计信息收集器  <a href="class_http_stats_collector.html#details">More...</a><br /></td></tr>
 <tr class="memitem:HttpStatsCollector_3A_3AHttpFlowData" id="r_HttpStatsCollector_3A_3AHttpFlowData"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_http_stats_collector_1_1_http_flow_data.html">HttpStatsCollector::HttpFlowData</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">为每个流收集的辅助数据，用于帮助计算该流的统计信息  <a href="struct_http_stats_collector_1_1_http_flow_data.html#details">More...</a><br /></td></tr>
 </table>
-</div><!-- contents -->
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>HTTP统计信息收集器 </p>
+<p>从HttpStatsCollector.h修改而来。此文件定义了用于收集HTTP流量统计信息的结构和类， 包括HTTP请求、响应、流量速率等各种统计数据的收集和计算。 </p><dl class="section author"><dt>Author</dt><dd>网络流量分析团队 </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2024 </dd></dl>
+<dl class="section version"><dt>Version</dt><dd>1.0 </dd></dl>
+</div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>

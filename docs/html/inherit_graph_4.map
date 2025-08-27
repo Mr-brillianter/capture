@@ -1,0 +1,7 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$struct_http_message_stats.html" title="用于收集HTTP消息统计信息的基础结构体" alt="" coords="5,31,136,57"/>
+<area shape="rect" id="Node000001" href="$struct_http_request_stats.html" title="用于收集所有HTTP请求统计信息的结构体" alt="" coords="189,5,315,32"/>
+<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="150,30,188,25,189,30,151,35"/>
+<area shape="rect" id="Node000002" href="$struct_http_response_stats.html" title="用于收集所有HTTP响应统计信息的结构体" alt="" coords="184,56,320,83"/>
+<area shape="poly" id="edge2_Node000000_Node000002" title=" " alt="" coords="151,53,184,57,183,62,151,58"/>
+</map>

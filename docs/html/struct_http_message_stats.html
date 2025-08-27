@@ -28,6 +28,7 @@
   <td id="projectalign">
    <div id="projectname">capture<span id="projectnumber">&#160;1.2.0</span>
    </div>
+   <div id="projectbrief">这是一个基于 PcapPlusPlus、PF_RING 和 ClickHouse 构建的高性能网络流量分析系统，专注于实时流量捕获、解析与存储。</div>
   </td>
  </tr>
  </tbody>
@@ -92,32 +93,42 @@ $(function(){initNavTree('struct_http_message_stats.html','','struct_http_messag
 </div><!--header-->
 <div class="contents">
 
+<p>用于收集HTTP消息统计信息的基础结构体  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="_http_stats_collector_8h_source.html">HttpStatsCollector.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for HttpMessageStats:</div>
 <div class="dyncontent">
-<div class="center"><!-- SVG 0 --></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="struct_http_message_stats__inherit__graph.svg" width="299" height="112"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <div class="dynheader">
 Collaboration diagram for HttpMessageStats:</div>
 <div class="dyncontent">
-<div class="center"><!-- SVG 1 --></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="struct_http_message_stats__coll__graph.svg" width="166" height="136"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a08655ddc1d06dfb8bb235564520a2a4a" id="r_a08655ddc1d06dfb8bb235564520a2a4a"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a08655ddc1d06dfb8bb235564520a2a4a">~HttpMessageStats</a> ()</td></tr>
+<tr class="memdesc:a08655ddc1d06dfb8bb235564520a2a4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">虚析构函数  <br /></td></tr>
 <tr class="memitem:a0bf277a1bec75c8a949703fe24ba9e77" id="r_a0bf277a1bec75c8a949703fe24ba9e77"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0bf277a1bec75c8a949703fe24ba9e77">clear</a> ()</td></tr>
+<tr class="memdesc:a0bf277a1bec75c8a949703fe24ba9e77"><td class="mdescLeft">&#160;</td><td class="mdescRight">清空消息统计数据  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a62189a252deb81148091759cacdae8bc" id="r_a62189a252deb81148091759cacdae8bc"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a62189a252deb81148091759cacdae8bc">numOfMessages</a></td></tr>
+<tr class="memdesc:a62189a252deb81148091759cacdae8bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">该类型HTTP消息的总数（请求/响应）  <br /></td></tr>
 <tr class="memitem:a2f7b4d6a97a3ea83f50cfc5fe72a3c83" id="r_a2f7b4d6a97a3ea83f50cfc5fe72a3c83"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_rate.html">Rate</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2f7b4d6a97a3ea83f50cfc5fe72a3c83">messageRate</a></td></tr>
+<tr class="memdesc:a2f7b4d6a97a3ea83f50cfc5fe72a3c83"><td class="mdescLeft">&#160;</td><td class="mdescRight">该类型HTTP消息的速率  <br /></td></tr>
 <tr class="memitem:a911b95ea79a393f88a4861247fb3403c" id="r_a911b95ea79a393f88a4861247fb3403c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a911b95ea79a393f88a4861247fb3403c">totalMessageHeaderSize</a></td></tr>
+<tr class="memdesc:a911b95ea79a393f88a4861247fb3403c"><td class="mdescLeft">&#160;</td><td class="mdescRight">消息头的总大小（字节）  <br /></td></tr>
 <tr class="memitem:a8b75f68b6888a4f9f1de99d3f53412ac" id="r_a8b75f68b6888a4f9f1de99d3f53412ac"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8b75f68b6888a4f9f1de99d3f53412ac">averageMessageHeaderSize</a></td></tr>
+<tr class="memdesc:a8b75f68b6888a4f9f1de99d3f53412ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">平均消息头大小  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>A base struct for collecting stats on HTTP messages </p>
+<div class="textblock"><p>用于收集HTTP消息统计信息的基础结构体 </p>
+<p>提供HTTP消息（请求/响应）的基本统计信息收集功能 </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a08655ddc1d06dfb8bb235564520a2a4a" name="a08655ddc1d06dfb8bb235564520a2a4a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a08655ddc1d06dfb8bb235564520a2a4a">&#9670;&#160;</a></span>~HttpMessageStats()</h2>
@@ -141,6 +152,9 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>虚析构函数 </p>
+<p>确保派生类能够正确析构 </p>
 
 </div>
 </div>
@@ -168,6 +182,9 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>清空消息统计数据 </p>
+<p>将所有消息统计指标重置为初始值 </p>
+
 <p>Reimplemented in <a class="el" href="struct_http_request_stats.html#afd48b2cf61fca43b458d8a56186b7840">HttpRequestStats</a>, and <a class="el" href="struct_http_response_stats.html#a981fe9819e7c4f00b5fe2ba3594c4820">HttpResponseStats</a>.</p>
 
 </div>
@@ -185,6 +202,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>平均消息头大小 </p>
+
 </div>
 </div>
 <a id="a2f7b4d6a97a3ea83f50cfc5fe72a3c83" name="a2f7b4d6a97a3ea83f50cfc5fe72a3c83"></a>
@@ -198,6 +217,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>该类型HTTP消息的速率 </p>
 
 </div>
 </div>
@@ -213,6 +234,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>该类型HTTP消息的总数（请求/响应） </p>
+
 </div>
 </div>
 <a id="a911b95ea79a393f88a4861247fb3403c" name="a911b95ea79a393f88a4861247fb3403c"></a>
@@ -226,6 +249,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>消息头的总大小（字节） </p>
 
 </div>
 </div>
