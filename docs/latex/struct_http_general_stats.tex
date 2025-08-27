@@ -1,0 +1,146 @@
+\doxysection{Http\+General\+Stats Struct Reference}
+\hypertarget{struct_http_general_stats}{}\label{struct_http_general_stats}\index{HttpGeneralStats@{HttpGeneralStats}}
+
+
+{\ttfamily \#include $<$Http\+Stats\+Collector.\+h$>$}
+
+
+
+Collaboration diagram for Http\+General\+Stats\+:
+% FIG 0
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{struct_http_general_stats_aff3bd78bfe3a53ac2e883b5cc456731d}{clear}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{struct_http_general_stats_a85c11adfe4410a3a6ec0f654db27e788}{num\+Of\+Http\+Flows}}
+\item 
+\mbox{\hyperlink{struct_rate}{Rate}} \mbox{\hyperlink{struct_http_general_stats_a5ed17841985d721e32b6548592f84340}{http\+Flow\+Rate}}
+\item 
+int \mbox{\hyperlink{struct_http_general_stats_a8757d644e495aa974de04612b869727e}{num\+Of\+Http\+Pipelining\+Flows}}
+\item 
+int \mbox{\hyperlink{struct_http_general_stats_a79ace6e33e68f0ac196660a69a6bcd38}{num\+Of\+Http\+Transactions}}
+\item 
+\mbox{\hyperlink{struct_rate}{Rate}} \mbox{\hyperlink{struct_http_general_stats_aab6182aeae78923eb0db28126f733a45}{http\+Transactions\+Rate}}
+\item 
+double \mbox{\hyperlink{struct_http_general_stats_a33ceb9e6a3a95a5db59d488671442284}{average\+Num\+Of\+Http\+Transactions\+Per\+Flow}}
+\item 
+int \mbox{\hyperlink{struct_http_general_stats_a176ec30b3f0abd733c6f48aa8889448b}{num\+Of\+Http\+Packets}}
+\item 
+\mbox{\hyperlink{struct_rate}{Rate}} \mbox{\hyperlink{struct_http_general_stats_ac516ff1be5c60bf6d39a86342e7f7c6e}{http\+Packet\+Rate}}
+\item 
+double \mbox{\hyperlink{struct_http_general_stats_af49ee1bc1e2595f52e5225c359bd7594}{average\+Num\+Of\+Packets\+Per\+Flow}}
+\item 
+int \mbox{\hyperlink{struct_http_general_stats_a6abb50fc3ca51d8b1a8b74d1a9912f35}{amount\+Of\+Http\+Traffic}}
+\item 
+double \mbox{\hyperlink{struct_http_general_stats_a27fb898edf3ab87b375895f4a52be42e}{average\+Amount\+Of\+Data\+Per\+Flow}}
+\item 
+\mbox{\hyperlink{struct_rate}{Rate}} \mbox{\hyperlink{struct_http_general_stats_ab1f970085cdf4a65e9ce3f6da77e3f40}{http\+Traffic\+Rate}}
+\item 
+double \mbox{\hyperlink{struct_http_general_stats_a494d7947c60ed4d865678bde09dd7d4f}{sample\+Time}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A struct for collecting general HTTP stats 
+
+\label{doc-func-members}
+\Hypertarget{struct_http_general_stats_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{struct_http_general_stats_aff3bd78bfe3a53ac2e883b5cc456731d}\index{HttpGeneralStats@{HttpGeneralStats}!clear@{clear}}
+\index{clear@{clear}!HttpGeneralStats@{HttpGeneralStats}}
+\doxysubsubsection{\texorpdfstring{clear()}{clear()}}
+{\footnotesize\ttfamily \label{struct_http_general_stats_aff3bd78bfe3a53ac2e883b5cc456731d} 
+void Http\+General\+Stats\+::clear (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\label{doc-variable-members}
+\Hypertarget{struct_http_general_stats_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_http_general_stats_a6abb50fc3ca51d8b1a8b74d1a9912f35}\index{HttpGeneralStats@{HttpGeneralStats}!amountOfHttpTraffic@{amountOfHttpTraffic}}
+\index{amountOfHttpTraffic@{amountOfHttpTraffic}!HttpGeneralStats@{HttpGeneralStats}}
+\doxysubsubsection{\texorpdfstring{amountOfHttpTraffic}{amountOfHttpTraffic}}
+{\footnotesize\ttfamily \label{struct_http_general_stats_a6abb50fc3ca51d8b1a8b74d1a9912f35} 
+int Http\+General\+Stats\+::amount\+Of\+Http\+Traffic}
+
+\Hypertarget{struct_http_general_stats_a27fb898edf3ab87b375895f4a52be42e}\index{HttpGeneralStats@{HttpGeneralStats}!averageAmountOfDataPerFlow@{averageAmountOfDataPerFlow}}
+\index{averageAmountOfDataPerFlow@{averageAmountOfDataPerFlow}!HttpGeneralStats@{HttpGeneralStats}}
+\doxysubsubsection{\texorpdfstring{averageAmountOfDataPerFlow}{averageAmountOfDataPerFlow}}
+{\footnotesize\ttfamily \label{struct_http_general_stats_a27fb898edf3ab87b375895f4a52be42e} 
+double Http\+General\+Stats\+::average\+Amount\+Of\+Data\+Per\+Flow}
+
+\Hypertarget{struct_http_general_stats_a33ceb9e6a3a95a5db59d488671442284}\index{HttpGeneralStats@{HttpGeneralStats}!averageNumOfHttpTransactionsPerFlow@{averageNumOfHttpTransactionsPerFlow}}
+\index{averageNumOfHttpTransactionsPerFlow@{averageNumOfHttpTransactionsPerFlow}!HttpGeneralStats@{HttpGeneralStats}}
+\doxysubsubsection{\texorpdfstring{averageNumOfHttpTransactionsPerFlow}{averageNumOfHttpTransactionsPerFlow}}
+{\footnotesize\ttfamily \label{struct_http_general_stats_a33ceb9e6a3a95a5db59d488671442284} 
+double Http\+General\+Stats\+::average\+Num\+Of\+Http\+Transactions\+Per\+Flow}
+
+\Hypertarget{struct_http_general_stats_af49ee1bc1e2595f52e5225c359bd7594}\index{HttpGeneralStats@{HttpGeneralStats}!averageNumOfPacketsPerFlow@{averageNumOfPacketsPerFlow}}
+\index{averageNumOfPacketsPerFlow@{averageNumOfPacketsPerFlow}!HttpGeneralStats@{HttpGeneralStats}}
+\doxysubsubsection{\texorpdfstring{averageNumOfPacketsPerFlow}{averageNumOfPacketsPerFlow}}
+{\footnotesize\ttfamily \label{struct_http_general_stats_af49ee1bc1e2595f52e5225c359bd7594} 
+double Http\+General\+Stats\+::average\+Num\+Of\+Packets\+Per\+Flow}
+
+\Hypertarget{struct_http_general_stats_a5ed17841985d721e32b6548592f84340}\index{HttpGeneralStats@{HttpGeneralStats}!httpFlowRate@{httpFlowRate}}
+\index{httpFlowRate@{httpFlowRate}!HttpGeneralStats@{HttpGeneralStats}}
+\doxysubsubsection{\texorpdfstring{httpFlowRate}{httpFlowRate}}
+{\footnotesize\ttfamily \label{struct_http_general_stats_a5ed17841985d721e32b6548592f84340} 
+\mbox{\hyperlink{struct_rate}{Rate}} Http\+General\+Stats\+::http\+Flow\+Rate}
+
+\Hypertarget{struct_http_general_stats_ac516ff1be5c60bf6d39a86342e7f7c6e}\index{HttpGeneralStats@{HttpGeneralStats}!httpPacketRate@{httpPacketRate}}
+\index{httpPacketRate@{httpPacketRate}!HttpGeneralStats@{HttpGeneralStats}}
+\doxysubsubsection{\texorpdfstring{httpPacketRate}{httpPacketRate}}
+{\footnotesize\ttfamily \label{struct_http_general_stats_ac516ff1be5c60bf6d39a86342e7f7c6e} 
+\mbox{\hyperlink{struct_rate}{Rate}} Http\+General\+Stats\+::http\+Packet\+Rate}
+
+\Hypertarget{struct_http_general_stats_ab1f970085cdf4a65e9ce3f6da77e3f40}\index{HttpGeneralStats@{HttpGeneralStats}!httpTrafficRate@{httpTrafficRate}}
+\index{httpTrafficRate@{httpTrafficRate}!HttpGeneralStats@{HttpGeneralStats}}
+\doxysubsubsection{\texorpdfstring{httpTrafficRate}{httpTrafficRate}}
+{\footnotesize\ttfamily \label{struct_http_general_stats_ab1f970085cdf4a65e9ce3f6da77e3f40} 
+\mbox{\hyperlink{struct_rate}{Rate}} Http\+General\+Stats\+::http\+Traffic\+Rate}
+
+\Hypertarget{struct_http_general_stats_aab6182aeae78923eb0db28126f733a45}\index{HttpGeneralStats@{HttpGeneralStats}!httpTransactionsRate@{httpTransactionsRate}}
+\index{httpTransactionsRate@{httpTransactionsRate}!HttpGeneralStats@{HttpGeneralStats}}
+\doxysubsubsection{\texorpdfstring{httpTransactionsRate}{httpTransactionsRate}}
+{\footnotesize\ttfamily \label{struct_http_general_stats_aab6182aeae78923eb0db28126f733a45} 
+\mbox{\hyperlink{struct_rate}{Rate}} Http\+General\+Stats\+::http\+Transactions\+Rate}
+
+\Hypertarget{struct_http_general_stats_a85c11adfe4410a3a6ec0f654db27e788}\index{HttpGeneralStats@{HttpGeneralStats}!numOfHttpFlows@{numOfHttpFlows}}
+\index{numOfHttpFlows@{numOfHttpFlows}!HttpGeneralStats@{HttpGeneralStats}}
+\doxysubsubsection{\texorpdfstring{numOfHttpFlows}{numOfHttpFlows}}
+{\footnotesize\ttfamily \label{struct_http_general_stats_a85c11adfe4410a3a6ec0f654db27e788} 
+int Http\+General\+Stats\+::num\+Of\+Http\+Flows}
+
+\Hypertarget{struct_http_general_stats_a176ec30b3f0abd733c6f48aa8889448b}\index{HttpGeneralStats@{HttpGeneralStats}!numOfHttpPackets@{numOfHttpPackets}}
+\index{numOfHttpPackets@{numOfHttpPackets}!HttpGeneralStats@{HttpGeneralStats}}
+\doxysubsubsection{\texorpdfstring{numOfHttpPackets}{numOfHttpPackets}}
+{\footnotesize\ttfamily \label{struct_http_general_stats_a176ec30b3f0abd733c6f48aa8889448b} 
+int Http\+General\+Stats\+::num\+Of\+Http\+Packets}
+
+\Hypertarget{struct_http_general_stats_a8757d644e495aa974de04612b869727e}\index{HttpGeneralStats@{HttpGeneralStats}!numOfHttpPipeliningFlows@{numOfHttpPipeliningFlows}}
+\index{numOfHttpPipeliningFlows@{numOfHttpPipeliningFlows}!HttpGeneralStats@{HttpGeneralStats}}
+\doxysubsubsection{\texorpdfstring{numOfHttpPipeliningFlows}{numOfHttpPipeliningFlows}}
+{\footnotesize\ttfamily \label{struct_http_general_stats_a8757d644e495aa974de04612b869727e} 
+int Http\+General\+Stats\+::num\+Of\+Http\+Pipelining\+Flows}
+
+\Hypertarget{struct_http_general_stats_a79ace6e33e68f0ac196660a69a6bcd38}\index{HttpGeneralStats@{HttpGeneralStats}!numOfHttpTransactions@{numOfHttpTransactions}}
+\index{numOfHttpTransactions@{numOfHttpTransactions}!HttpGeneralStats@{HttpGeneralStats}}
+\doxysubsubsection{\texorpdfstring{numOfHttpTransactions}{numOfHttpTransactions}}
+{\footnotesize\ttfamily \label{struct_http_general_stats_a79ace6e33e68f0ac196660a69a6bcd38} 
+int Http\+General\+Stats\+::num\+Of\+Http\+Transactions}
+
+\Hypertarget{struct_http_general_stats_a494d7947c60ed4d865678bde09dd7d4f}\index{HttpGeneralStats@{HttpGeneralStats}!sampleTime@{sampleTime}}
+\index{sampleTime@{sampleTime}!HttpGeneralStats@{HttpGeneralStats}}
+\doxysubsubsection{\texorpdfstring{sampleTime}{sampleTime}}
+{\footnotesize\ttfamily \label{struct_http_general_stats_a494d7947c60ed4d865678bde09dd7d4f} 
+double Http\+General\+Stats\+::sample\+Time}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+headers/\mbox{\hyperlink{_http_stats_collector_8h}{Http\+Stats\+Collector.\+h}}\end{DoxyCompactItemize}

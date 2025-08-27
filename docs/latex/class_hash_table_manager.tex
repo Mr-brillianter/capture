@@ -1,0 +1,186 @@
+\doxysection{Hash\+Table\+Manager Class Reference}
+\hypertarget{class_hash_table_manager}{}\label{class_hash_table_manager}\index{HashTableManager@{HashTableManager}}
+
+
+{\ttfamily \#include $<$Hash\+Table\+Manager.\+h$>$}
+
+
+
+Collaboration diagram for Hash\+Table\+Manager\+:
+% FIG 0
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_hash_table_manager_a9c324854dce8cfabf6f34cb5d2401db2}{Hash\+Table\+Manager}} ()
+\item 
+\mbox{\hyperlink{class_hash_table_manager_af3a2995fca94774297bbdb92ff254e98}{\texorpdfstring{$\sim$}{\string~}\+Hash\+Table\+Manager}} ()
+\item 
+long long \mbox{\hyperlink{class_hash_table_manager_a43838c0e01799b6ebc1ac59395f3ae48}{update\+Packet\+Count}} (uint32\+\_\+t hash\+Val)
+\item 
+std\+::vector$<$ uint32\+\_\+t $>$ \mbox{\hyperlink{class_hash_table_manager_a37b534e0433967feb3e0dda7d3b93f99}{get\+Hashes\+To\+Infer}} ()
+\item 
+void \mbox{\hyperlink{class_hash_table_manager_a5bac21d8f7aff4403d46ed18b7a3efdc}{mark\+As\+Inferred}} (uint32\+\_\+t hash\+Val)
+\item 
+void \mbox{\hyperlink{class_hash_table_manager_aef216a59389e0c6c9217b1e3d8c8dc2c}{talk\+\_\+to\+\_\+python}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{class_hash_table_manager_ad9faa58bef14cc6559a254bf956eecac}{log}} (\mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9}{Log\+Level}} level, const std\+::string \&message)
+\item 
+void \mbox{\hyperlink{class_hash_table_manager_ab3db2e38172a622b14e1ae07820a25bc}{server\+\_\+routine}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::unordered\+\_\+map$<$ uint32\+\_\+t, \mbox{\hyperlink{struct_hash_entry}{Hash\+Entry}} $>$ \mbox{\hyperlink{class_hash_table_manager_a42203b2adc0564d37aa2d3663e7724ad}{hash\+Table}}
+\item 
+std\+::queue$<$ uint32\+\_\+t $>$ \mbox{\hyperlink{class_hash_table_manager_a6787c7939a146446c0ac445b14fe27ae}{inference\+Queue}}
+\item 
+\mbox{\hyperlink{class_socket_server}{Socket\+Server}} \mbox{\hyperlink{class_hash_table_manager_a65fab0f3d0a96ea7fd9c8fcc8c63ac8b}{server}}
+\item 
+std\+::thread \mbox{\hyperlink{class_hash_table_manager_afd4794438e81f15d534ca27933afa3af}{server\+\_\+thread}}
+\item 
+std\+::atomic$<$ bool $>$ \mbox{\hyperlink{class_hash_table_manager_a0e63d432b09aa66a96a2438d4500a898}{running}}
+\item 
+std\+::mutex \mbox{\hyperlink{class_hash_table_manager_ae9617aaed01aec1a75b8b898dfc80ec0}{hash\+Table\+\_\+mutex}}
+\item 
+std\+::mutex \mbox{\hyperlink{class_hash_table_manager_af8456f27f7a28127ab5d71ca060927f6}{queue\+\_\+mutex}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static constexpr size\+\_\+t \mbox{\hyperlink{class_hash_table_manager_adbb9439b82b434537ae72a0d8f8c6322}{MAX\+\_\+\+HASH\+\_\+\+TABLE\+\_\+\+SIZE}} = 1000000
+\item 
+static constexpr int \mbox{\hyperlink{class_hash_table_manager_a9e4dd90e8d94c5c1e6c38b64edac7f0e}{RECONNECT\+\_\+\+DELAY\+\_\+\+MS}} = 5000
+\item 
+static constexpr int \mbox{\hyperlink{class_hash_table_manager_a84803818e42f68c3b56b52900f095414}{PACKET\+\_\+\+THRESHOLD}} = 100
+\end{DoxyCompactItemize}
+
+
+\label{doc-constructors}
+\Hypertarget{class_hash_table_manager_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_hash_table_manager_a9c324854dce8cfabf6f34cb5d2401db2}\index{HashTableManager@{HashTableManager}!HashTableManager@{HashTableManager}}
+\index{HashTableManager@{HashTableManager}!HashTableManager@{HashTableManager}}
+\doxysubsubsection{\texorpdfstring{HashTableManager()}{HashTableManager()}}
+{\footnotesize\ttfamily \label{class_hash_table_manager_a9c324854dce8cfabf6f34cb5d2401db2} 
+Hash\+Table\+Manager\+::\+Hash\+Table\+Manager (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_hash_table_manager_af3a2995fca94774297bbdb92ff254e98}\index{HashTableManager@{HashTableManager}!````~HashTableManager@{\texorpdfstring{$\sim$}{\string~}HashTableManager}}
+\index{````~HashTableManager@{\texorpdfstring{$\sim$}{\string~}HashTableManager}!HashTableManager@{HashTableManager}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}HashTableManager()}{\string~HashTableManager()}}
+{\footnotesize\ttfamily \label{class_hash_table_manager_af3a2995fca94774297bbdb92ff254e98} 
+Hash\+Table\+Manager\+::\texorpdfstring{$\sim$}{\string~}\+Hash\+Table\+Manager (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\label{doc-func-members}
+\Hypertarget{class_hash_table_manager_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_hash_table_manager_a37b534e0433967feb3e0dda7d3b93f99}\index{HashTableManager@{HashTableManager}!getHashesToInfer@{getHashesToInfer}}
+\index{getHashesToInfer@{getHashesToInfer}!HashTableManager@{HashTableManager}}
+\doxysubsubsection{\texorpdfstring{getHashesToInfer()}{getHashesToInfer()}}
+{\footnotesize\ttfamily \label{class_hash_table_manager_a37b534e0433967feb3e0dda7d3b93f99} 
+std\+::vector$<$ uint32\+\_\+t $>$ Hash\+Table\+Manager\+::get\+Hashes\+To\+Infer (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_hash_table_manager_ad9faa58bef14cc6559a254bf956eecac}\index{HashTableManager@{HashTableManager}!log@{log}}
+\index{log@{log}!HashTableManager@{HashTableManager}}
+\doxysubsubsection{\texorpdfstring{log()}{log()}}
+{\footnotesize\ttfamily \label{class_hash_table_manager_ad9faa58bef14cc6559a254bf956eecac} 
+void Hash\+Table\+Manager\+::log (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9}{Log\+Level}}}]{level}{, }\item[{const std\+::string \&}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_hash_table_manager_a5bac21d8f7aff4403d46ed18b7a3efdc}\index{HashTableManager@{HashTableManager}!markAsInferred@{markAsInferred}}
+\index{markAsInferred@{markAsInferred}!HashTableManager@{HashTableManager}}
+\doxysubsubsection{\texorpdfstring{markAsInferred()}{markAsInferred()}}
+{\footnotesize\ttfamily \label{class_hash_table_manager_a5bac21d8f7aff4403d46ed18b7a3efdc} 
+void Hash\+Table\+Manager\+::mark\+As\+Inferred (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{hash\+Val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_hash_table_manager_ab3db2e38172a622b14e1ae07820a25bc}\index{HashTableManager@{HashTableManager}!server\_routine@{server\_routine}}
+\index{server\_routine@{server\_routine}!HashTableManager@{HashTableManager}}
+\doxysubsubsection{\texorpdfstring{server\_routine()}{server\_routine()}}
+{\footnotesize\ttfamily \label{class_hash_table_manager_ab3db2e38172a622b14e1ae07820a25bc} 
+void Hash\+Table\+Manager\+::server\+\_\+routine (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{class_hash_table_manager_aef216a59389e0c6c9217b1e3d8c8dc2c}\index{HashTableManager@{HashTableManager}!talk\_to\_python@{talk\_to\_python}}
+\index{talk\_to\_python@{talk\_to\_python}!HashTableManager@{HashTableManager}}
+\doxysubsubsection{\texorpdfstring{talk\_to\_python()}{talk\_to\_python()}}
+{\footnotesize\ttfamily \label{class_hash_table_manager_aef216a59389e0c6c9217b1e3d8c8dc2c} 
+void Hash\+Table\+Manager\+::talk\+\_\+to\+\_\+python (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_hash_table_manager_a43838c0e01799b6ebc1ac59395f3ae48}\index{HashTableManager@{HashTableManager}!updatePacketCount@{updatePacketCount}}
+\index{updatePacketCount@{updatePacketCount}!HashTableManager@{HashTableManager}}
+\doxysubsubsection{\texorpdfstring{updatePacketCount()}{updatePacketCount()}}
+{\footnotesize\ttfamily \label{class_hash_table_manager_a43838c0e01799b6ebc1ac59395f3ae48} 
+long long Hash\+Table\+Manager\+::update\+Packet\+Count (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{hash\+Val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\label{doc-variable-members}
+\Hypertarget{class_hash_table_manager_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_hash_table_manager_a42203b2adc0564d37aa2d3663e7724ad}\index{HashTableManager@{HashTableManager}!hashTable@{hashTable}}
+\index{hashTable@{hashTable}!HashTableManager@{HashTableManager}}
+\doxysubsubsection{\texorpdfstring{hashTable}{hashTable}}
+{\footnotesize\ttfamily \label{class_hash_table_manager_a42203b2adc0564d37aa2d3663e7724ad} 
+std\+::unordered\+\_\+map$<$uint32\+\_\+t, \mbox{\hyperlink{struct_hash_entry}{Hash\+Entry}}$>$ Hash\+Table\+Manager\+::hash\+Table\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_hash_table_manager_ae9617aaed01aec1a75b8b898dfc80ec0}\index{HashTableManager@{HashTableManager}!hashTable\_mutex@{hashTable\_mutex}}
+\index{hashTable\_mutex@{hashTable\_mutex}!HashTableManager@{HashTableManager}}
+\doxysubsubsection{\texorpdfstring{hashTable\_mutex}{hashTable\_mutex}}
+{\footnotesize\ttfamily \label{class_hash_table_manager_ae9617aaed01aec1a75b8b898dfc80ec0} 
+std\+::mutex Hash\+Table\+Manager\+::hash\+Table\+\_\+mutex\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_hash_table_manager_a6787c7939a146446c0ac445b14fe27ae}\index{HashTableManager@{HashTableManager}!inferenceQueue@{inferenceQueue}}
+\index{inferenceQueue@{inferenceQueue}!HashTableManager@{HashTableManager}}
+\doxysubsubsection{\texorpdfstring{inferenceQueue}{inferenceQueue}}
+{\footnotesize\ttfamily \label{class_hash_table_manager_a6787c7939a146446c0ac445b14fe27ae} 
+std\+::queue$<$uint32\+\_\+t$>$ Hash\+Table\+Manager\+::inference\+Queue\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_hash_table_manager_adbb9439b82b434537ae72a0d8f8c6322}\index{HashTableManager@{HashTableManager}!MAX\_HASH\_TABLE\_SIZE@{MAX\_HASH\_TABLE\_SIZE}}
+\index{MAX\_HASH\_TABLE\_SIZE@{MAX\_HASH\_TABLE\_SIZE}!HashTableManager@{HashTableManager}}
+\doxysubsubsection{\texorpdfstring{MAX\_HASH\_TABLE\_SIZE}{MAX\_HASH\_TABLE\_SIZE}}
+{\footnotesize\ttfamily \label{class_hash_table_manager_adbb9439b82b434537ae72a0d8f8c6322} 
+size\+\_\+t Hash\+Table\+Manager\+::\+MAX\+\_\+\+HASH\+\_\+\+TABLE\+\_\+\+SIZE = 1000000\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}, {\ttfamily [private]}}
+
+\Hypertarget{class_hash_table_manager_a84803818e42f68c3b56b52900f095414}\index{HashTableManager@{HashTableManager}!PACKET\_THRESHOLD@{PACKET\_THRESHOLD}}
+\index{PACKET\_THRESHOLD@{PACKET\_THRESHOLD}!HashTableManager@{HashTableManager}}
+\doxysubsubsection{\texorpdfstring{PACKET\_THRESHOLD}{PACKET\_THRESHOLD}}
+{\footnotesize\ttfamily \label{class_hash_table_manager_a84803818e42f68c3b56b52900f095414} 
+int Hash\+Table\+Manager\+::\+PACKET\+\_\+\+THRESHOLD = 100\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}, {\ttfamily [private]}}
+
+\Hypertarget{class_hash_table_manager_af8456f27f7a28127ab5d71ca060927f6}\index{HashTableManager@{HashTableManager}!queue\_mutex@{queue\_mutex}}
+\index{queue\_mutex@{queue\_mutex}!HashTableManager@{HashTableManager}}
+\doxysubsubsection{\texorpdfstring{queue\_mutex}{queue\_mutex}}
+{\footnotesize\ttfamily \label{class_hash_table_manager_af8456f27f7a28127ab5d71ca060927f6} 
+std\+::mutex Hash\+Table\+Manager\+::queue\+\_\+mutex\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_hash_table_manager_a9e4dd90e8d94c5c1e6c38b64edac7f0e}\index{HashTableManager@{HashTableManager}!RECONNECT\_DELAY\_MS@{RECONNECT\_DELAY\_MS}}
+\index{RECONNECT\_DELAY\_MS@{RECONNECT\_DELAY\_MS}!HashTableManager@{HashTableManager}}
+\doxysubsubsection{\texorpdfstring{RECONNECT\_DELAY\_MS}{RECONNECT\_DELAY\_MS}}
+{\footnotesize\ttfamily \label{class_hash_table_manager_a9e4dd90e8d94c5c1e6c38b64edac7f0e} 
+int Hash\+Table\+Manager\+::\+RECONNECT\+\_\+\+DELAY\+\_\+\+MS = 5000\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}, {\ttfamily [private]}}
+
+\Hypertarget{class_hash_table_manager_a0e63d432b09aa66a96a2438d4500a898}\index{HashTableManager@{HashTableManager}!running@{running}}
+\index{running@{running}!HashTableManager@{HashTableManager}}
+\doxysubsubsection{\texorpdfstring{running}{running}}
+{\footnotesize\ttfamily \label{class_hash_table_manager_a0e63d432b09aa66a96a2438d4500a898} 
+std\+::atomic$<$bool$>$ Hash\+Table\+Manager\+::running\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_hash_table_manager_a65fab0f3d0a96ea7fd9c8fcc8c63ac8b}\index{HashTableManager@{HashTableManager}!server@{server}}
+\index{server@{server}!HashTableManager@{HashTableManager}}
+\doxysubsubsection{\texorpdfstring{server}{server}}
+{\footnotesize\ttfamily \label{class_hash_table_manager_a65fab0f3d0a96ea7fd9c8fcc8c63ac8b} 
+\mbox{\hyperlink{class_socket_server}{Socket\+Server}} Hash\+Table\+Manager\+::server\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_hash_table_manager_afd4794438e81f15d534ca27933afa3af}\index{HashTableManager@{HashTableManager}!server\_thread@{server\_thread}}
+\index{server\_thread@{server\_thread}!HashTableManager@{HashTableManager}}
+\doxysubsubsection{\texorpdfstring{server\_thread}{server\_thread}}
+{\footnotesize\ttfamily \label{class_hash_table_manager_afd4794438e81f15d534ca27933afa3af} 
+std\+::thread Hash\+Table\+Manager\+::server\+\_\+thread\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+headers/\mbox{\hyperlink{_hash_table_manager_8h}{Hash\+Table\+Manager.\+h}}\end{DoxyCompactItemize}

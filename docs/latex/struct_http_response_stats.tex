@@ -1,0 +1,106 @@
+\doxysection{Http\+Response\+Stats Struct Reference}
+\hypertarget{struct_http_response_stats}{}\label{struct_http_response_stats}\index{HttpResponseStats@{HttpResponseStats}}
+
+
+{\ttfamily \#include $<$Http\+Stats\+Collector.\+h$>$}
+
+
+
+Inheritance diagram for Http\+Response\+Stats\+:
+% FIG 0
+
+
+Collaboration diagram for Http\+Response\+Stats\+:
+% FIG 1
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{struct_http_response_stats_a981fe9819e7c4f00b5fe2ba3594c4820}{clear}} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{struct_http_message_stats}{Http\+Message\+Stats}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual \mbox{\hyperlink{struct_http_message_stats_a08655ddc1d06dfb8bb235564520a2a4a}{\texorpdfstring{$\sim$}{\string~}\+Http\+Message\+Stats}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::map$<$ std\+::string, int $>$ \mbox{\hyperlink{struct_http_response_stats_a7b3bb8d54e51832daf88c849befe6d80}{status\+Code\+Count}}
+\item 
+std\+::map$<$ std\+::string, int $>$ \mbox{\hyperlink{struct_http_response_stats_ad48a5d1bf0f8ec5c4168416da86354bb}{content\+Type\+Count}}
+\item 
+int \mbox{\hyperlink{struct_http_response_stats_a07889f60176150ea20f443e8bd6f1a3a}{num\+Of\+Messages\+With\+Content\+Length}}
+\item 
+int \mbox{\hyperlink{struct_http_response_stats_abc3c71ed22c543ab80b46ee43db5e45c}{total\+Content\+Length\+Size}}
+\item 
+double \mbox{\hyperlink{struct_http_response_stats_a38d73ad2bfaaeafbc8d7e5cd8df0ebc2}{average\+Content\+Length\+Size}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes inherited from \mbox{\hyperlink{struct_http_message_stats}{Http\+Message\+Stats}}}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{struct_http_message_stats_a62189a252deb81148091759cacdae8bc}{num\+Of\+Messages}}
+\item 
+\mbox{\hyperlink{struct_rate}{Rate}} \mbox{\hyperlink{struct_http_message_stats_a2f7b4d6a97a3ea83f50cfc5fe72a3c83}{message\+Rate}}
+\item 
+int \mbox{\hyperlink{struct_http_message_stats_a911b95ea79a393f88a4861247fb3403c}{total\+Message\+Header\+Size}}
+\item 
+double \mbox{\hyperlink{struct_http_message_stats_a8b75f68b6888a4f9f1de99d3f53412ac}{average\+Message\+Header\+Size}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A struct for collecting stats on all HTTP responses 
+
+\label{doc-func-members}
+\Hypertarget{struct_http_response_stats_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{struct_http_response_stats_a981fe9819e7c4f00b5fe2ba3594c4820}\index{HttpResponseStats@{HttpResponseStats}!clear@{clear}}
+\index{clear@{clear}!HttpResponseStats@{HttpResponseStats}}
+\doxysubsubsection{\texorpdfstring{clear()}{clear()}}
+{\footnotesize\ttfamily \label{struct_http_response_stats_a981fe9819e7c4f00b5fe2ba3594c4820} 
+void Http\+Response\+Stats\+::clear (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{struct_http_message_stats_a0bf277a1bec75c8a949703fe24ba9e77}{Http\+Message\+Stats}}.
+
+
+
+\label{doc-variable-members}
+\Hypertarget{struct_http_response_stats_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_http_response_stats_a38d73ad2bfaaeafbc8d7e5cd8df0ebc2}\index{HttpResponseStats@{HttpResponseStats}!averageContentLengthSize@{averageContentLengthSize}}
+\index{averageContentLengthSize@{averageContentLengthSize}!HttpResponseStats@{HttpResponseStats}}
+\doxysubsubsection{\texorpdfstring{averageContentLengthSize}{averageContentLengthSize}}
+{\footnotesize\ttfamily \label{struct_http_response_stats_a38d73ad2bfaaeafbc8d7e5cd8df0ebc2} 
+double Http\+Response\+Stats\+::average\+Content\+Length\+Size}
+
+\Hypertarget{struct_http_response_stats_ad48a5d1bf0f8ec5c4168416da86354bb}\index{HttpResponseStats@{HttpResponseStats}!contentTypeCount@{contentTypeCount}}
+\index{contentTypeCount@{contentTypeCount}!HttpResponseStats@{HttpResponseStats}}
+\doxysubsubsection{\texorpdfstring{contentTypeCount}{contentTypeCount}}
+{\footnotesize\ttfamily \label{struct_http_response_stats_ad48a5d1bf0f8ec5c4168416da86354bb} 
+std\+::map$<$std\+::string, int$>$ Http\+Response\+Stats\+::content\+Type\+Count}
+
+\Hypertarget{struct_http_response_stats_a07889f60176150ea20f443e8bd6f1a3a}\index{HttpResponseStats@{HttpResponseStats}!numOfMessagesWithContentLength@{numOfMessagesWithContentLength}}
+\index{numOfMessagesWithContentLength@{numOfMessagesWithContentLength}!HttpResponseStats@{HttpResponseStats}}
+\doxysubsubsection{\texorpdfstring{numOfMessagesWithContentLength}{numOfMessagesWithContentLength}}
+{\footnotesize\ttfamily \label{struct_http_response_stats_a07889f60176150ea20f443e8bd6f1a3a} 
+int Http\+Response\+Stats\+::num\+Of\+Messages\+With\+Content\+Length}
+
+\Hypertarget{struct_http_response_stats_a7b3bb8d54e51832daf88c849befe6d80}\index{HttpResponseStats@{HttpResponseStats}!statusCodeCount@{statusCodeCount}}
+\index{statusCodeCount@{statusCodeCount}!HttpResponseStats@{HttpResponseStats}}
+\doxysubsubsection{\texorpdfstring{statusCodeCount}{statusCodeCount}}
+{\footnotesize\ttfamily \label{struct_http_response_stats_a7b3bb8d54e51832daf88c849befe6d80} 
+std\+::map$<$std\+::string, int$>$ Http\+Response\+Stats\+::status\+Code\+Count}
+
+\Hypertarget{struct_http_response_stats_abc3c71ed22c543ab80b46ee43db5e45c}\index{HttpResponseStats@{HttpResponseStats}!totalContentLengthSize@{totalContentLengthSize}}
+\index{totalContentLengthSize@{totalContentLengthSize}!HttpResponseStats@{HttpResponseStats}}
+\doxysubsubsection{\texorpdfstring{totalContentLengthSize}{totalContentLengthSize}}
+{\footnotesize\ttfamily \label{struct_http_response_stats_abc3c71ed22c543ab80b46ee43db5e45c} 
+int Http\+Response\+Stats\+::total\+Content\+Length\+Size}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+headers/\mbox{\hyperlink{_http_stats_collector_8h}{Http\+Stats\+Collector.\+h}}\end{DoxyCompactItemize}

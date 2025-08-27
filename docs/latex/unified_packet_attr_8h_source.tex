@@ -1,0 +1,146 @@
+\doxysection{unified\+Packet\+Attr.\+h}
+\hypertarget{unified_packet_attr_8h_source}{}\label{unified_packet_attr_8h_source}\index{headers/unifiedPacketAttr.h@{headers/unifiedPacketAttr.h}}
+\mbox{\hyperlink{unified_packet_attr_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <queue>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <functional>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <sstream>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}TcpLayer.h"{}}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <UdpLayer.h>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <IcmpLayer.h>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}IPv4Layer.h"{}}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}PayloadLayer.h"{}}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}PacketUtils.h"{}}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}SystemUtils.h"{}}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <ctime>}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <curl/curl.h>}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <clickhouse/client.h>}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{comment}{//\ 最大队列长度（调整以获得最佳速度）}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#define\ MAX\_QUEUE\_LENGTH\ 20000}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{keyword}{using\ namespace\ }clickhouse;}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \textcolor{comment}{//\ 包统一属性基类,表征了ipv4的IP到传输层大多好用的属性}}
+\DoxyCodeLine{00026\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classunified_packet_attr_a59f73e632cb0c66495918c6d28c048ac}{unifiedPacketAttr}}}
+\DoxyCodeLine{00027\ \{}
+\DoxyCodeLine{00028\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00029\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{classunified_packet_attr_ade72e5cbff90299685cb803d49a6a2a2}{hash\_val}};\ \ \textcolor{comment}{//\ 五元组计算的流ID}}
+\DoxyCodeLine{00030\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{classunified_packet_attr_a6ce1dd36d4c23bba5ca8fc9e5841f2cb}{packet\_len}};\ \ \ \ \ \textcolor{comment}{//\ 包长度}}
+\DoxyCodeLine{00031\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{classunified_packet_attr_a4debb273b71c24458a506dcd6ae3815e}{tv\_sec}};\ \ \ \ \textcolor{comment}{//\ 时间戳}}
+\DoxyCodeLine{00032\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{classunified_packet_attr_ac71408e237075d0bd362c1b336718567}{tv\_nsec}};}
+\DoxyCodeLine{00033\ \ \ \ \ std::string\ \mbox{\hyperlink{classunified_packet_attr_ac33300a44f993a473ec80c9cb999b8a1}{src\_ip}};\ \textcolor{comment}{//\ 源ip}}
+\DoxyCodeLine{00034\ \ \ \ \ std::string\ \mbox{\hyperlink{classunified_packet_attr_aa9c151f79b9e816e8dff8cae91802dab}{dst\_ip}};\ \textcolor{comment}{//\ 目的ip}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{comment}{//\ ipv4\ 属性}}
+\DoxyCodeLine{00037\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{classunified_packet_attr_a7f07aee281801515a545e7c1dcb266ef}{ttl}};\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 生存时间}}
+\DoxyCodeLine{00038\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{classunified_packet_attr_a771ecdec4f79611ed49df996c8f28ebf}{tos}};\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 服务类型}}
+\DoxyCodeLine{00039\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{classunified_packet_attr_ad96cabadd8ca6f92cca3123f51f6851e}{id}};\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 标识}}
+\DoxyCodeLine{00040\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{classunified_packet_attr_ae98096a7113f62873b6bac60882e3e61}{offset}};\ \ \ \ \ \textcolor{comment}{//\ 偏移}}
+\DoxyCodeLine{00041\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{classunified_packet_attr_a1bad74e83a348388f92771313c84afcf}{len\_ip}};\ \ \ \ \ \ \textcolor{comment}{//\ ip段总长度}}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classunified_packet_attr_a2ff58b3c4d751aa05e6b322dcaf04d83}{ip\_version}};\ \textcolor{comment}{//\ ip版本号,0:ipv4,1:ipv6}}
+\DoxyCodeLine{00043\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{classunified_packet_attr_a35cea9a1cbef5fe69c8ed3f32ce7217a}{protocol\_ip}};\ \textcolor{comment}{//\ ip数据类型}}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{comment}{//\ 传输层通用属性}}
+\DoxyCodeLine{00046\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{classunified_packet_attr_a18d5af3ab811cd9b2b1dc76559f7df7d}{protocol}};\ \ \ \ \ \ \ \textcolor{comment}{//\ 传输层协议类型tcp,udp,icmp,0,1,2}}
+\DoxyCodeLine{00047\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{classunified_packet_attr_a11fa837aac587df420d12a40b5576d87}{len\_load}};\ \ \ \ \ \ \textcolor{comment}{//\ 负载长度}}
+\DoxyCodeLine{00048\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{classunified_packet_attr_a313ee406fe5125167a8e52d88fcdc39e}{src\_port}};\ \ \ \ \ \ \textcolor{comment}{//\ 源端口,icmp没有}}
+\DoxyCodeLine{00049\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{classunified_packet_attr_a649716a53d4762f4ecbe8877832d2e84}{dst\_port}};\ \ \ \ \ \ \textcolor{comment}{//\ 目的端口,icmp没有}}
+\DoxyCodeLine{00050\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{classunified_packet_attr_a2a0cebec705baaa0641f474a13fb9e30}{ack\_num}};\ \ \ \ \ \ \ \textcolor{comment}{//\ 确认号，udp没有}}
+\DoxyCodeLine{00051\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{classunified_packet_attr_ad413916a9c7a5059cc30f9bbdc44fa30}{seq\_num}};\ \ \textcolor{comment}{//\ 序列号，udp没有}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{comment}{//\ tcp属性}}
+\DoxyCodeLine{00054\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{classunified_packet_attr_aa67240db040ff0c8ec5a44bf54a69dfe}{flag}};\ \ \ \ \ \ \ \ \textcolor{comment}{//\ 标志位}}
+\DoxyCodeLine{00055\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{classunified_packet_attr_aac46fe91da16dd29f203806738713f1e}{window}};\ \textcolor{comment}{//\ 窗口大小}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{comment}{//\ udp属性}}
+\DoxyCodeLine{00058\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{classunified_packet_attr_aa1784b177225f83a16b39095a6f5a75d}{len\_udp}};\textcolor{comment}{//\ udp长度}}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{comment}{//\ icmp属性}}
+\DoxyCodeLine{00061\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{classunified_packet_attr_a1ea2318912eb2692e0a1d6f7fb287bb5}{icmp\_type}};\ \textcolor{comment}{//\ icmp类型}}
+\DoxyCodeLine{00062\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{classunified_packet_attr_a38e8617978568c8f7cd9173252932546}{icmp\_code}};\ \textcolor{comment}{//\ icmp代码}}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_a59f73e632cb0c66495918c6d28c048ac}{unifiedPacketAttr}}(pcpp::Packet\ *packet);\ \textcolor{comment}{//\ 构造函数}}
+\DoxyCodeLine{00065\ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_afc094ed0a6726bb25b7923d2d66d59f8}{\string~unifiedPacketAttr}}()\{\};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 析构函数}}
+\DoxyCodeLine{00066\ \};}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \textcolor{comment}{//\ 构造函数}}
+\DoxyCodeLine{00069\ \mbox{\hyperlink{classunified_packet_attr_a59f73e632cb0c66495918c6d28c048ac}{unifiedPacketAttr::unifiedPacketAttr}}(pcpp::Packet\ *packet)}
+\DoxyCodeLine{00070\ \{}
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{comment}{//\ 根据一个包的五元组，计算流ID}}
+\DoxyCodeLine{00072\ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_ade72e5cbff90299685cb803d49a6a2a2}{hash\_val}}\ =\ pcpp::hash5Tuple(packet);}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{comment}{//\ 获取包长度int-\/>uint32\_t}}
+\DoxyCodeLine{00074\ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_a6ce1dd36d4c23bba5ca8fc9e5841f2cb}{packet\_len}}\ =\ \textcolor{keyword}{static\_cast<}uint32\_t\textcolor{keyword}{>}(packet-\/>getRawPacket()-\/>getRawDataLen());}
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{comment}{//\ 获取时间戳}}
+\DoxyCodeLine{00076\ \ \ \ \ timespec\ timestamp\ =\ packet-\/>getRawPacket()-\/>getPacketTimeStamp();}
+\DoxyCodeLine{00077\ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_a4debb273b71c24458a506dcd6ae3815e}{tv\_sec}}\ =\ timestamp.tv\_sec;}
+\DoxyCodeLine{00078\ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_ac71408e237075d0bd362c1b336718567}{tv\_nsec}}\ =\ timestamp.tv\_nsec;}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \ \ \ \ pcpp::IPv4Layer*\ ipv4layer\ =\ packet-\/>getLayerOfType<pcpp::IPv4Layer>();}
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{comment}{//\ 获取包的五元组，存起来便于检索}}
+\DoxyCodeLine{00082\ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_ac33300a44f993a473ec80c9cb999b8a1}{src\_ip}}\ =\ ipv4layer-\/>getSrcIPAddress().toString();}
+\DoxyCodeLine{00083\ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_aa9c151f79b9e816e8dff8cae91802dab}{dst\_ip}}\ =\ ipv4layer-\/>getDstIPAddress().toString();}
+\DoxyCodeLine{00084\ \ \ \ \ }
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{comment}{//\ 获取ipv4层属性}}
+\DoxyCodeLine{00086\ \ \ \ \ pcpp::iphdr*\ ipv4hdr\ =\ ipv4layer-\/>getIPv4Header();}
+\DoxyCodeLine{00087\ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_a771ecdec4f79611ed49df996c8f28ebf}{tos}}\ \ \ \ =\ ipv4hdr-\/>typeOfService;}
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordtype}{id}\ \ \ \ \ =\ ipv4hdr-\/>ipId;}
+\DoxyCodeLine{00089\ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_ae98096a7113f62873b6bac60882e3e61}{offset}}\ =\ ipv4hdr-\/>fragmentOffset;}
+\DoxyCodeLine{00090\ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_a1bad74e83a348388f92771313c84afcf}{len\_ip}}\ =\ ipv4hdr-\/>totalLength;}
+\DoxyCodeLine{00091\ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_a7f07aee281801515a545e7c1dcb266ef}{ttl}}\ \ \ \ =\ ipv4hdr-\/>timeToLive;}
+\DoxyCodeLine{00092\ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_a35cea9a1cbef5fe69c8ed3f32ce7217a}{protocol\_ip}}\ =\ ipv4hdr-\/>protocol;}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{keywordflow}{if}(ipv4hdr-\/>ipVersion==4)}
+\DoxyCodeLine{00095\ \ \ \ \ \{}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_a2ff58b3c4d751aa05e6b322dcaf04d83}{ip\_version}}\ =\ 0;}
+\DoxyCodeLine{00097\ \ \ \ \ \}}
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}(ipv4hdr-\/>ipVersion==6)}
+\DoxyCodeLine{00099\ \ \ \ \ \{}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_a2ff58b3c4d751aa05e6b322dcaf04d83}{ip\_version}}\ =\ 1;\textcolor{comment}{//其实传入已经判断过了}}
+\DoxyCodeLine{00101\ \ \ \ \ \}}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{keywordflow}{if}\ (packet-\/>isPacketOfType(pcpp::TCP))}
+\DoxyCodeLine{00104\ \ \ \ \ \{}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_a18d5af3ab811cd9b2b1dc76559f7df7d}{protocol}}\ =\ 0;}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ pcpp::TcpLayer\ *tcpLayer\ =\ packet-\/>getLayerOfType<pcpp::TcpLayer>();}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ pcpp::tcphdr\ *tcpHeader\ =\ tcpLayer-\/>getTcpHeader();}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_a313ee406fe5125167a8e52d88fcdc39e}{src\_port}}\ =\ packet-\/>getLayerOfType<pcpp::TcpLayer>()-\/>getSrcPort();}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_a649716a53d4762f4ecbe8877832d2e84}{dst\_port}}\ =\ packet-\/>getLayerOfType<pcpp::TcpLayer>()-\/>getDstPort();}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_aa67240db040ff0c8ec5a44bf54a69dfe}{flag}}\ =\ 0x00;}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_aa67240db040ff0c8ec5a44bf54a69dfe}{flag}}\ =\ (tcpHeader-\/>finFlag\ <<\ 7)\ |\ (tcpHeader-\/>synFlag\ <<\ 6)\ |\ (tcpHeader-\/>rstFlag\ <<\ 5)\ |\ (tcpHeader-\/>pshFlag\ <<\ 4)\ |\ (tcpHeader-\/>ackFlag\ <<\ 3)\ |\ (tcpHeader-\/>urgFlag\ <<\ 2)\ |\ (tcpHeader-\/>eceFlag\ <<\ 1)\ |\ (tcpHeader-\/>cwrFlag\ <<\ 0);}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_ad413916a9c7a5059cc30f9bbdc44fa30}{seq\_num}}\ =\ tcpHeader-\/>sequenceNumber;}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_a2a0cebec705baaa0641f474a13fb9e30}{ack\_num}}\ =\ tcpHeader-\/>ackNumber;}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_a11fa837aac587df420d12a40b5576d87}{len\_load}}\ =\ tcpLayer-\/>getLayerPayloadSize();}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_aac46fe91da16dd29f203806738713f1e}{window}}\ =\ tcpHeader-\/>windowSize;}
+\DoxyCodeLine{00116\ \ \ \ \ \}}
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (packet-\/>isPacketOfType(pcpp::UDP))}
+\DoxyCodeLine{00118\ \ \ \ \ \{}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_a313ee406fe5125167a8e52d88fcdc39e}{src\_port}}\ =\ packet-\/>getLayerOfType<pcpp::UdpLayer>()-\/>getSrcPort();}
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_a649716a53d4762f4ecbe8877832d2e84}{dst\_port}}\ =\ packet-\/>getLayerOfType<pcpp::UdpLayer>()-\/>getDstPort();}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_a18d5af3ab811cd9b2b1dc76559f7df7d}{protocol}}\ =\ 1;}
+\DoxyCodeLine{00122\ }
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ pcpp::UdpLayer\ *udpLayer\ =\ packet-\/>getLayerOfType<pcpp::UdpLayer>();}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ pcpp::udphdr\ *udpHeader\ =\ udpLayer-\/>getUdpHeader();}
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_aa1784b177225f83a16b39095a6f5a75d}{len\_udp}}\ =\ udpHeader-\/>length;}
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_a11fa837aac587df420d12a40b5576d87}{len\_load}}\ =\ udpLayer-\/>getLayerPayloadSize();\ \textcolor{comment}{//\ 放入负载长度}}
+\DoxyCodeLine{00127\ \ \ \ \ \}}
+\DoxyCodeLine{00128\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (packet-\/>isPacketOfType(pcpp::ICMP))}
+\DoxyCodeLine{00129\ \ \ \ \ \{}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ src\_port\ =\ 0;\ //\ no\ use}}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ dst\_port\ =\ 0;}}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_a18d5af3ab811cd9b2b1dc76559f7df7d}{protocol}}\ =\ 2;}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ pcpp::IcmpLayer\ *icmpLayer\ =\ packet-\/>getLayerOfType<pcpp::IcmpLayer>();}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ pcpp::icmphdr\ *icmpHeader\ =\ icmpLayer-\/>getIcmpHeader();}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_a38e8617978568c8f7cd9173252932546}{icmp\_code}}\ =\ icmpHeader-\/>code;}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classunified_packet_attr_a1ea2318912eb2692e0a1d6f7fb287bb5}{icmp\_type}}\ =\ icmpHeader-\/>type;}
+\DoxyCodeLine{00139\ \ \ \ \ \}}
+\DoxyCodeLine{00140\ \}}
+
+\end{DoxyCode}

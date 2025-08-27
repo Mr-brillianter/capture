@@ -1,0 +1,563 @@
+\doxysection{Packet\+Stats.\+h}
+\hypertarget{_packet_stats_8h_source}{}\label{_packet_stats_8h_source}\index{headers/PacketStats.h@{headers/PacketStats.h}}
+\mbox{\hyperlink{_packet_stats_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <thread>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <atomic>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}PcapLiveDeviceList.h"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}SystemUtils.h"{}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <pcap.h>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <chrono>}\textcolor{comment}{//获取日期}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <mutex>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <iomanip>}\textcolor{comment}{//格式化当前日期}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <sstream>}\ }
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ <set>}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ <unordered\_set>}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#define\ START\_SERVER\ 1\ \ }\textcolor{comment}{//\ 控制是否启用\ HashTableManager}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#if\ START\_SERVER}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_hash_table_manager_8h}{headers/HashTableManager.h}}>}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453}{IpValue}}\ \{}
+\DoxyCodeLine{00029\ \ \ \ \ \mbox{\hyperlink{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453ae5e238124a48b3205f955c1b1d918963}{EXTRAHIGH}},}
+\DoxyCodeLine{00030\ \ \ \ \ \mbox{\hyperlink{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453a0c3a1dacf94061154b3ee354359c5893}{HIGH}},}
+\DoxyCodeLine{00031\ \ \ \ \ \mbox{\hyperlink{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453a5340ec7ecef6cc3886684a3bd3450d64}{MEDIUM}},}
+\DoxyCodeLine{00032\ \ \ \ \ \mbox{\hyperlink{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453a6a226f4143ca3b18999551694cdb72a8}{LOW}},}
+\DoxyCodeLine{00033\ \ \ \ \ \mbox{\hyperlink{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453a072cda28ee95ba7816dda6daf236b84d}{EXTRALOW}}}
+\DoxyCodeLine{00034\ \};}
+\DoxyCodeLine{00035\ \textcolor{comment}{//\ 将枚举值转换为字符串}}
+\DoxyCodeLine{00036\ std::string\ \mbox{\hyperlink{_packet_stats_8h_aa4d3573ec03dd825ea9bc8b064615f20}{ipValueToString}}(\mbox{\hyperlink{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453}{IpValue}}\ value)\ \{}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordflow}{switch}\ (value)\ \{}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453a072cda28ee95ba7816dda6daf236b84d}{IpValue::EXTRALOW}}:\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}很低"{}};}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453a6a226f4143ca3b18999551694cdb72a8}{IpValue::LOW}}:\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}较低"{}};}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453a5340ec7ecef6cc3886684a3bd3450d64}{IpValue::MEDIUM}}:\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}中等"{}};}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453a0c3a1dacf94061154b3ee354359c5893}{IpValue::HIGH}}:\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}较高"{}};}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453ae5e238124a48b3205f955c1b1d918963}{IpValue::EXTRAHIGH}}:\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}很高"{}};}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}未知"{}};}
+\DoxyCodeLine{00044\ \ \ \ \ \}}
+\DoxyCodeLine{00045\ \}}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \textcolor{comment}{/*\ 用来计算一个ip地址的价值度元组}}
+\DoxyCodeLine{00048\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00049\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_ip_value_tuple}{IpValueTuple}}}
+\DoxyCodeLine{00050\ \{}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{struct_ip_value_tuple_aac56ee3c15f2d5478bd03eebc9b619e6}{ipValueScore}};}
+\DoxyCodeLine{00052\ \ \ \ \ \mbox{\hyperlink{_packet_stats_8h_a2555d2c401eba1b844f1191e826f0453}{IpValue}}\ \mbox{\hyperlink{struct_ip_value_tuple_a205f82525c5a871f7023d92c5851b202}{ipValue}};\ \textcolor{comment}{//\ ip地址价值度}}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{struct_ip_value_tuple_a04fd10a080037ffb69fb4b523941d685}{GB}};\ \textcolor{comment}{//\ 数据量}}
+\DoxyCodeLine{00055\ \ \ \ \ int64\_t\ \mbox{\hyperlink{struct_ip_value_tuple_ad2c923945a45471678291afcbb053e6c}{packet\_count}};\ \textcolor{comment}{//包数}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \ \ \ \ std::set<uint32\_t>\ \mbox{\hyperlink{struct_ip_value_tuple_a050fb285f75f4635e5f09865360b9fe6}{session\_ids}};\ \textcolor{comment}{//\ 会话id集合}}
+\DoxyCodeLine{00058\ \ \ \ \ int64\_t\ \mbox{\hyperlink{struct_ip_value_tuple_a96a148da27cc1fecbd40d72e67ec3943}{session\_count}};\ \textcolor{comment}{//通联会话数}}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \};}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00066\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_packet_stats_aa7b17eff35a5c36d9e32be9419c7af1d}{PacketStats}}}
+\DoxyCodeLine{00067\ \{\ }
+\DoxyCodeLine{00068\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_packet_stats_a24fe8f67652ba6ee3acf36a2d5ed4bdd}{ipv4PacketCount}}\ =\ 0;}
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_packet_stats_ae0bc057431d5aa0f3ffd8393c50e06c9}{ipv6PacketCount}}\ =\ 0;}
+\DoxyCodeLine{00070\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{struct_packet_stats_a96fbd8c5b05c74f38ca4410417891f2e}{tcpPacketCount}}\ =\ 0;}
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_packet_stats_a472e11c2d2e97ed36bc7e5329990fc40}{udpPacketCount}}\ =\ 0;}
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_packet_stats_af3efd235b58becc928319f277eded5c9}{dnsPacketCount}}\ =\ 0;}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_packet_stats_acd5d449cb26baaf748cbe2bfeb51ae48}{httpPacketCount}}\ =\ 0;}
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_packet_stats_a8cb42d95a404c1fc15fca4e60382bc00}{sslPacketCount}}\ =\ 0;}
+\DoxyCodeLine{00075\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{struct_packet_stats_a1edc0e086cc993eecee522f633c53c96}{unknownTcpPacketCount}}\ =\ 0;}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{struct_packet_stats_ac49307423238d42966dba02c7472f1b4}{totalBits}}\ =\ 0;\ \textcolor{comment}{//\ 总比特数}}
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{comment}{//\ long\ long\ totalPacketCounts\ =\ 0;\ //\ 总包数}}
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{comment}{//\ long\ long\ totalSessionCount\ =\ 0;\ //\ 总会话数}}
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{struct_packet_stats_adcdb058cd604f1dd401360438c838f8d}{totalTime}}\ =\ 0.0;\ \textcolor{comment}{//\ 总传输时间（秒）}}
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{comment}{//\ double\ averageRate\ =\ 0.0;//平均速率}}
+\DoxyCodeLine{00082\ \ \ \ \ std::chrono::time\_point<std::chrono::system\_clock>\ \mbox{\hyperlink{struct_packet_stats_a426231f579e10d4a581c176b44cfd69b}{lastPacketTime}};\ \textcolor{comment}{//\ 上一个数据包的时间}}
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{struct_packet_stats_ab5715268a7381746a2ad5a30f65bba3b}{firstPacket}}\ =\ \textcolor{keyword}{true};\ \textcolor{comment}{//\ 标记是否为第一个数据包}}
+\DoxyCodeLine{00084\ \ \ \ \ std::array<long\ long,\ 24\ *\ 12>\ \mbox{\hyperlink{struct_packet_stats_a262a7ab49c8265d585b89f4851dcb2f0}{packetSize5minute}}\ =\ \{0\};\ \ \ \ \textcolor{comment}{//\ 数据量（字节）}}
+\DoxyCodeLine{00085\ \ \ \ \ std::array<long\ long,\ 24\ *\ 12>\ \mbox{\hyperlink{struct_packet_stats_af67d7df0569c4dd1d6a0d6fa68a0f217}{averageRate5minute}}\ =\ \{0\};\ \ \ \textcolor{comment}{//\ 平均速率（字节/秒）}}
+\DoxyCodeLine{00086\ \ \ \ \ std::array<long\ long,\ 24\ *\ 12>\ \mbox{\hyperlink{struct_packet_stats_aae90702fb2d42f490ae189b68368b01d}{requestCount5minute}}\ =\ \{0\};\ \ \textcolor{comment}{//\ 请求数量（基于流的统计）}}
+\DoxyCodeLine{00087\ \ \ \ \ std::array<long\ long,\ 24\ *\ 12>\ \mbox{\hyperlink{struct_packet_stats_a92b449c4ddd0df1d5a2b6a1be1ff4d16}{periodStartTimestamp}}\ =\ \{0\};\ \textcolor{comment}{//\ 每个时间段的起始时间戳}}
+\DoxyCodeLine{00088\ \ \ \ \ }
+\DoxyCodeLine{00089\ \ \ \ \ std::array<std::unordered\_set<uint32\_t>,\ 24\ *\ 12>\ \mbox{\hyperlink{struct_packet_stats_a1a9c2a2f3cdc6ace60df09f95d2ad669}{activeFlows}};\textcolor{comment}{//\ 用于记录当前时间段的活跃流（五元组哈希值）}}
+\DoxyCodeLine{00090\ \ \ \ \ std::vector<int64\_t>\ \mbox{\hyperlink{struct_packet_stats_a6b7c39fd1f1cd42bce66b187368be25d}{packetCount5minute}};\ \textcolor{comment}{//\ 每五分钟的包计数}}
+\DoxyCodeLine{00091\ \ \ \ \ std::vector<int64\_t>\ \mbox{\hyperlink{struct_packet_stats_a497e9586b014ae5fd30c3bd157d3e6fb}{packetCounts}};\ \textcolor{comment}{//\ 每两个小时的包计数}}
+\DoxyCodeLine{00092\ \ \ \ \ std::vector<int64\_t>\mbox{\hyperlink{struct_packet_stats_a7b978d00e3340d8c44cd418528eb69da}{packetCountsBits}};\ \textcolor{comment}{//\ 每两个小时的包比特数}}
+\DoxyCodeLine{00093\ \ \ \ \ std::unordered\_map<std::string,\ IpValueTuple>\ \mbox{\hyperlink{struct_packet_stats_a0fdbd931114b2c7f542d3f454bc7b509}{Ip2IpValueTuple}};\ \textcolor{comment}{//\ IP地址和价值度元组的映射}}
+\DoxyCodeLine{00094\ \ \ \ \ std::mutex\ \mbox{\hyperlink{struct_packet_stats_a276bb03271c62713285e9934fc945b44}{mutex}};\ \textcolor{comment}{//\ 保护共享资源的互斥锁}}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ \ \ \ \ std::vector<int>\ \mbox{\hyperlink{struct_packet_stats_aeb0b30e2dfd4aa207c75d66564df1e19}{tcpHeartbeatCounts}};\ \textcolor{comment}{//每两个小时的异常包数}}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \textcolor{preprocessor}{\ \ \ \ \#if\ START\_SERVER}}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_hash_table_manager}{HashTableManager}}\ \mbox{\hyperlink{struct_packet_stats_a490604221b362fe5b444821555cdf808}{manager}};\ \ \textcolor{comment}{//\ 条件编译:\ 启用服务器功能}}
+\DoxyCodeLine{00100\ \textcolor{preprocessor}{\ \ \ \ \#endif}}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{comment}{//\ 统计指定端口的总流量（单位：字节）}}
+\DoxyCodeLine{00103\ \ \ \ \ std::unordered\_map<uint16\_t,\ uint64\_t>\ \mbox{\hyperlink{struct_packet_stats_a2904c7dfbf3d42e5b2f10c853eb79abc}{portTrafficMap}};}
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{comment}{//\ 初始化}}
+\DoxyCodeLine{00105\ \ \ \ \ \mbox{\hyperlink{struct_packet_stats_aa7b17eff35a5c36d9e32be9419c7af1d}{PacketStats}}()\ :\ \mbox{\hyperlink{struct_packet_stats_a6b7c39fd1f1cd42bce66b187368be25d}{packetCount5minute}}(24*12,0),\mbox{\hyperlink{struct_packet_stats_a497e9586b014ae5fd30c3bd157d3e6fb}{packetCounts}}(12,\ 0),\mbox{\hyperlink{struct_packet_stats_a7b978d00e3340d8c44cd418528eb69da}{packetCountsBits}}(12,0),\mbox{\hyperlink{struct_packet_stats_a426231f579e10d4a581c176b44cfd69b}{lastPacketTime}}(std::chrono::system\_clock::now())\ \{}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ \ \ \ \ \}\ }
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00109\ \ \ \ \ \ \textcolor{comment}{//\ 已知TCP端口白名单}}
+\DoxyCodeLine{00110\ \ \ \ \ \textcolor{keyword}{const}\ std::unordered\_set<uint16\_t>\ \mbox{\hyperlink{struct_packet_stats_a7d1f9b8d72fa5a946b865c4c2d5d660d}{KNOWN\_TCP\_PORTS}}\ =\ \{}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ 80,\ \ \ \ \textcolor{comment}{//\ HTTP}}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ 443,\ \ \ \textcolor{comment}{//\ HTTPS}}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ 22,\ \ \ \ \textcolor{comment}{//\ SSH}}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ 25,\ \ \ \ \textcolor{comment}{//\ SMTP}}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ 53,\ \ \ \ \textcolor{comment}{//\ DNS-\/over-\/TCP}}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ 21,\ \ \ \ \textcolor{comment}{//\ FTP}}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ 3389,\ \ \textcolor{comment}{//\ RDP}}
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ 3306\ \ \ \textcolor{comment}{//\ MySQL}}
+\DoxyCodeLine{00119\ \ \ \ \ \};}
+\DoxyCodeLine{00120\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{struct_packet_stats_a07d6f798bd93acad00c48895fe1d48db}{MAX\_LINES}}\ =\ 10000;\ \textcolor{comment}{//\ 你可以根据需求调整}}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{struct_packet_stats_a980a1cbf574a017ba291f146b34af874}{limit\_csv\_lines}}(\textcolor{keyword}{const}\ std::string\&\ filename,\ \textcolor{keywordtype}{size\_t}\ max\_lines)\ \{}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ std::ifstream\ infile(filename);}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ std::vector<std::string>\ lines;}
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ std::string\ line;}
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (std::getline(infile,\ line))\ \{}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \ \ \ \ lines.push\_back(line);}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ infile.close();}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 如果超出最大行数（包含表头），则删除多余的最旧数据}}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (lines.size()\ >\ max\_lines\ +\ 1)\ \{\ \textcolor{comment}{//\ +1\ 是表头}}
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 保留表头和最后的max\_lines条数据}}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \ \ \ \ std::vector<std::string>\ new\_lines;}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \ \ \ \ new\_lines.push\_back(lines[0]);}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \ \ \ \ new\_lines.insert(new\_lines.end(),\ lines.end()\ -\/\ max\_lines,\ lines.end());}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \ \ \ \ std::ofstream\ outfile(filename,\ std::ios::trunc);}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\&\ l\ :\ new\_lines)\ outfile\ <<\ l\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \ \ \ \ outfile.close();}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00141\ \ \ \ \ \}}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00143\ \ \ \ \ \textcolor{comment}{//\ //\ 输出\ CSV\ 文件}}
+\DoxyCodeLine{00144\ \ \ \ \ \textcolor{comment}{//\ void\ outHeartbeatFile()\ \{}}
+\DoxyCodeLine{00145\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ const\ std::string\ filename\ =\ "{}/home/njust/program/pcapplusplus-\/23.09-\/ubuntu-\/20.04-\/gcc-\/9.4.0-\/x86\_64/backend-\/demo/stats/heartbeat.csv"{};}}
+\DoxyCodeLine{00146\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ bool\ needHeader\ =\ true;}}
+\DoxyCodeLine{00147\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ std::ifstream\ fin(filename);}}
+\DoxyCodeLine{00148\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ if\ (fin.is\_open())\ \{}}
+\DoxyCodeLine{00149\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ std::string\ hdr;}}
+\DoxyCodeLine{00150\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ if\ (std::getline(fin,\ hdr))}}
+\DoxyCodeLine{00151\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \{}}
+\DoxyCodeLine{00152\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ if\ (hdr.rfind("{}DateTime"{},\ 0)\ ==\ 0)}}
+\DoxyCodeLine{00153\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ needHeader\ =\ false;}}
+\DoxyCodeLine{00154\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \}}}
+\DoxyCodeLine{00155\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ fin.close();}}
+\DoxyCodeLine{00156\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \}}}
+\DoxyCodeLine{00157\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ std::ofstream\ out(filename,\ std::ios::app);}}
+\DoxyCodeLine{00158\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ if\ (!out.is\_open())\ \{\ std::cerr\ <<\ "{}无法打开文件:\ "{}\ <<\ filename\ <<\ std::endl;\ return;\ \}}}
+\DoxyCodeLine{00159\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ std::lock\_guard<std::mutex>\ guard(mutex);}}
+\DoxyCodeLine{00160\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ if\ (needHeader)\ \{}}
+\DoxyCodeLine{00161\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ out\ <<\ "{}DateTime"{};}}
+\DoxyCodeLine{00162\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ for\ (size\_t\ i\ =\ 0;\ i\ <\ tcpHeartbeatCounts.size();\ ++i)}}
+\DoxyCodeLine{00163\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ out\ <<\ "{},Interval\ "{}\ <<\ i*2\ <<\ "{}\ -\/\ "{}\ <<\ i*2+2\ <<\ "{}\ hours"{};}}
+\DoxyCodeLine{00164\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ out\ <<\ std::endl;}}
+\DoxyCodeLine{00165\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \}}}
+\DoxyCodeLine{00166\ }
+\DoxyCodeLine{00167\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ //\ 输出数据行}}
+\DoxyCodeLine{00168\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ auto\ now\ =\ std::chrono::system\_clock::now();}}
+\DoxyCodeLine{00169\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ std::time\_t\ t\ =\ std::chrono::system\_clock::to\_time\_t(now);}}
+\DoxyCodeLine{00170\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ std::tm*\ tm\ =\ std::gmtime(\&t);}}
+\DoxyCodeLine{00171\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ tm-\/>tm\_hour\ +=\ 8;\ std::mktime(tm);}}
+\DoxyCodeLine{00172\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ char\ buf[64];\ std::strftime(buf,\ sizeof(buf),\ "{}\%Y-\/\%m-\/\%d\ \%H:\%M:\%S"{},\ tm);}}
+\DoxyCodeLine{00173\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ out\ <<\ buf;}}
+\DoxyCodeLine{00174\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ for\ (auto\ cnt\ :\ tcpHeartbeatCounts)\ out\ <<\ "{},"{}\ <<\ cnt;}}
+\DoxyCodeLine{00175\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ out\ <<\ std::endl;}}
+\DoxyCodeLine{00176\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ out.close();}}
+\DoxyCodeLine{00177\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ limit\_csv\_lines(filename,\ MAX\_HEARTBEAT\_LINES);}}
+\DoxyCodeLine{00178\ \ \ \ \ \textcolor{comment}{//\ \}}}
+\DoxyCodeLine{00179\ }
+\DoxyCodeLine{00180\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{struct_packet_stats_a66e4d826eeda0cbe4e01d60d78575a9d}{consumePacketPortTraffic}}(pcpp::Packet\&\ packet)}
+\DoxyCodeLine{00181\ \ \ \ \ \{}
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ std::unordered\_set<uint16\_t>\ ports\ =\ \{80,\ 443,\ 8080,\ 465,\ 21,\ 22\};}
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ uint16\_t\ dstPort\ =\ 0;}
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ payloadLen\ =\ 0;}
+\DoxyCodeLine{00185\ }
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 只要能获取端口号和负载长度即可}}
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ tcpLayer\ =\ packet.getLayerOfType<pcpp::TcpLayer>();}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (tcpLayer)\ \{}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \ \ \ \ dstPort\ =\ ntohs(tcpLayer-\/>getTcpHeader()-\/>portDst);}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \ \ \ \ payloadLen\ =\ tcpLayer-\/>getLayerPayloadSize();}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ udpLayer\ =\ packet.getLayerOfType<pcpp::UdpLayer>();}
+\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (udpLayer)\ \{}
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ \ \ \ \ dstPort\ =\ ntohs(udpLayer-\/>getUdpHeader()-\/>portDst);}
+\DoxyCodeLine{00195\ \ \ \ \ \ \ \ \ \ \ \ \ payloadLen\ =\ udpLayer-\/>getLayerPayloadSize();}
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00197\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 只要端口在目标集合里就统计}}
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (ports.count(dstPort))\ \{}
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \ \ \ \ std::lock\_guard<std::mutex>\ lock(\mbox{\hyperlink{struct_packet_stats_a276bb03271c62713285e9934fc945b44}{mutex}});}
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_packet_stats_a2904c7dfbf3d42e5b2f10c853eb79abc}{portTrafficMap}}[dstPort]\ +=\ payloadLen;}
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00202\ \ \ \ \ \}}
+\DoxyCodeLine{00203\ }
+\DoxyCodeLine{00204\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{struct_packet_stats_a8d38a89d1ac60333c58de14a8854c51c}{printPortTraffic}}(std::ostream\&\ out)}
+\DoxyCodeLine{00205\ \ \ \ \ \{}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 端口列表}}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ std::vector<uint16\_t>\ ports\ =\ \{80,\ 443,\ 8080,\ 465,\ 21,\ 22\};}
+\DoxyCodeLine{00208\ }
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 输出表头}}
+\DoxyCodeLine{00210\ \ \ \ \ \ \ \ \ out\ <<\ \textcolor{stringliteral}{"{}DateTime"{}};}
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ port\ :\ ports)}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ \ \ \ \ out\ <<\ \textcolor{stringliteral}{"{},Port\ "{}}\ <<\ port\ <<\ \textcolor{stringliteral}{"{}(Bytes)"{}};}
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ out\ <<\ std::endl;}
+\DoxyCodeLine{00214\ }
+\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 获取东八区时间}}
+\DoxyCodeLine{00216\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ now\ =\ std::chrono::system\_clock::now();}
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ std::time\_t\ now\_time\_t\ =\ std::chrono::system\_clock::to\_time\_t(now);}
+\DoxyCodeLine{00218\ \ \ \ \ \ \ \ \ std::tm*\ utc\_time\ =\ std::gmtime(\&now\_time\_t);}
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ utc\_time-\/>tm\_hour\ +=\ 8;}
+\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ std::mktime(utc\_time);}
+\DoxyCodeLine{00221\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ buffer[100];}
+\DoxyCodeLine{00222\ \ \ \ \ \ \ \ \ std::strftime(buffer,\ \textcolor{keyword}{sizeof}(buffer),\ \textcolor{stringliteral}{"{}\%Y-\/\%m-\/\%d\ \%H:\%M:\%S"{}},\ utc\_time);}
+\DoxyCodeLine{00223\ }
+\DoxyCodeLine{00224\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 输出数据}}
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ out\ <<\ buffer;}
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ port\ :\ ports)}
+\DoxyCodeLine{00227\ \ \ \ \ \ \ \ \ \ \ \ \ out\ <<\ \textcolor{stringliteral}{"{},"{}}\ <<\ \mbox{\hyperlink{struct_packet_stats_a2904c7dfbf3d42e5b2f10c853eb79abc}{portTrafficMap}}[port];}
+\DoxyCodeLine{00228\ \ \ \ \ \ \ \ \ out\ <<\ std::endl;}
+\DoxyCodeLine{00229\ \ \ \ \ \}}
+\DoxyCodeLine{00230\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{struct_packet_stats_a4593401bd2be8127ba6a1af4d0813ab4}{out\_port\_file}}()}
+\DoxyCodeLine{00231\ \ \ \ \ \{}
+\DoxyCodeLine{00232\ \ \ \ \ \ \ \ \ std::ofstream\ out(\textcolor{stringliteral}{"{}/home/njust/program/pcapplusplus-\/23.09-\/ubuntu-\/20.04-\/gcc-\/9.4.0-\/x86\_64/backend-\/demo/stats/port\_count.csv"{}},\ std::ios::app);\ \textcolor{comment}{//\ 追加到文件末尾}}
+\DoxyCodeLine{00233\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (out.is\_open())}
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00235\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 加锁以确保线程安全}}
+\DoxyCodeLine{00236\ \ \ \ \ \ \ \ \ \ \ \ \ std::lock\_guard<std::mutex>\ guard(\mbox{\hyperlink{struct_packet_stats_a276bb03271c62713285e9934fc945b44}{mutex}});}
+\DoxyCodeLine{00237\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_packet_stats_a8d38a89d1ac60333c58de14a8854c51c}{printPortTraffic}}(out);\ \textcolor{comment}{//\ 输出端口流量统计到文件}}
+\DoxyCodeLine{00238\ }
+\DoxyCodeLine{00239\ \ \ \ \ \ \ \ \ \ \ \ \ out.close();}
+\DoxyCodeLine{00240\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 限制最大行数}}
+\DoxyCodeLine{00241\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_packet_stats_a980a1cbf574a017ba291f146b34af874}{limit\_csv\_lines}}(\textcolor{stringliteral}{"{}/home/njust/program/pcapplusplus-\/23.09-\/ubuntu-\/20.04-\/gcc-\/9.4.0-\/x86\_64/backend-\/demo/stats/port\_count.csv"{}},\ \mbox{\hyperlink{struct_packet_stats_a07d6f798bd93acad00c48895fe1d48db}{MAX\_LINES}});}
+\DoxyCodeLine{00242\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00243\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00244\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00245\ \ \ \ \ \ \ \ \ \ \ \ \ std::cerr\ <<\ \textcolor{stringliteral}{"{}无法打开文件:\ /home/njust/program/pcapplusplus-\/23.09-\/ubuntu-\/20.04-\/gcc-\/9.4.0-\/x86\_64/backend-\/demo/stats/port\_count.csv"{}}\ <<\ std::endl;}
+\DoxyCodeLine{00246\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00247\ \ \ \ \ \}}
+\DoxyCodeLine{00248\ }
+\DoxyCodeLine{00249\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{struct_packet_stats_aece5055cece3180ac5bcc4d928df4dfc}{detectHeartbeat}}(pcpp::Packet\&\ packet)}
+\DoxyCodeLine{00250\ \ \ \ \ \{}
+\DoxyCodeLine{00251\ }
+\DoxyCodeLine{00252\ \ \ \ \ \}}
+\DoxyCodeLine{00253\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{struct_packet_stats_aa381d092fd96512a147282a3d959da27}{consumePacketProtocol}}(pcpp::Packet\&\ packet)}
+\DoxyCodeLine{00254\ \ \ \ \ \{\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00255\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (packet.isPacketOfType(pcpp::IPv4))}
+\DoxyCodeLine{00256\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_packet_stats_a24fe8f67652ba6ee3acf36a2d5ed4bdd}{ipv4PacketCount}}++;}
+\DoxyCodeLine{00257\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (packet.isPacketOfType(pcpp::IPv6))}
+\DoxyCodeLine{00258\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_packet_stats_ae0bc057431d5aa0f3ffd8393c50e06c9}{ipv6PacketCount}}++;}
+\DoxyCodeLine{00259\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (packet.isPacketOfType(pcpp::TCP))\ \{}
+\DoxyCodeLine{00260\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_packet_stats_a96fbd8c5b05c74f38ca4410417891f2e}{tcpPacketCount}}++;}
+\DoxyCodeLine{00261\ }
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ isKnown\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00264\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 检测应用层协议（HTTP/SSL等）}}
+\DoxyCodeLine{00265\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (packet.isPacketOfType(pcpp::HTTP)\ ||\ }
+\DoxyCodeLine{00266\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ packet.isPacketOfType(pcpp::SSL)\ \ ||\ }
+\DoxyCodeLine{00267\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ packet.isPacketOfType(pcpp::FTP))\ \{\ \textcolor{comment}{//\ 可根据需要扩展}}
+\DoxyCodeLine{00268\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ isKnown\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00269\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00270\ }
+\DoxyCodeLine{00271\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 若应用层未知，检查端口白名单}}
+\DoxyCodeLine{00272\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!isKnown)\ \{}
+\DoxyCodeLine{00273\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pcpp::TcpLayer*\ tcpLayer\ =\ packet.getLayerOfType<pcpp::TcpLayer>();}
+\DoxyCodeLine{00274\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (tcpLayer\ !=\ \textcolor{keyword}{nullptr})\ \{}
+\DoxyCodeLine{00275\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ destPort\ =\ ntohs(tcpLayer-\/>getTcpHeader()-\/>portDst);}
+\DoxyCodeLine{00276\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ isKnown\ =\ \mbox{\hyperlink{struct_packet_stats_a7d1f9b8d72fa5a946b865c4c2d5d660d}{KNOWN\_TCP\_PORTS}}.find(destPort)\ !=\ \mbox{\hyperlink{struct_packet_stats_a7d1f9b8d72fa5a946b865c4c2d5d660d}{KNOWN\_TCP\_PORTS}}.end();}
+\DoxyCodeLine{00277\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00278\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00279\ }
+\DoxyCodeLine{00280\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 双重判断均为未知则计数}}
+\DoxyCodeLine{00281\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!isKnown)\ \{}
+\DoxyCodeLine{00282\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_packet_stats_a1edc0e086cc993eecee522f633c53c96}{unknownTcpPacketCount}}++;}
+\DoxyCodeLine{00283\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00284\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00285\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (packet.isPacketOfType(pcpp::UDP))}
+\DoxyCodeLine{00286\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_packet_stats_a472e11c2d2e97ed36bc7e5329990fc40}{udpPacketCount}}++;}
+\DoxyCodeLine{00287\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (packet.isPacketOfType(pcpp::DNS))}
+\DoxyCodeLine{00288\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_packet_stats_af3efd235b58becc928319f277eded5c9}{dnsPacketCount}}++;}
+\DoxyCodeLine{00289\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (packet.isPacketOfType(pcpp::HTTP))}
+\DoxyCodeLine{00290\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_packet_stats_acd5d449cb26baaf748cbe2bfeb51ae48}{httpPacketCount}}++;}
+\DoxyCodeLine{00291\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (packet.isPacketOfType(pcpp::SSL))}
+\DoxyCodeLine{00292\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_packet_stats_a8cb42d95a404c1fc15fca4e60382bc00}{sslPacketCount}}++;}
+\DoxyCodeLine{00293\ \ \ \ \ \}}
+\DoxyCodeLine{00294\ \ \ \ \ \textcolor{comment}{//\ 更新流量统计}}
+\DoxyCodeLine{00295\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{struct_packet_stats_ae09666de76c28f0246a8da1b0b1ead09}{updateSessionStats}}(pcpp::Packet\&\ packet,\textcolor{keyword}{const}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\&\ totalPacketCounts)}
+\DoxyCodeLine{00296\ \ \ \ \ \{}
+\DoxyCodeLine{00297\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \#if\ START\_SERVER}}
+\DoxyCodeLine{00298\ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ flowId\ =\ pcpp::hash5Tuple(\&packet);}
+\DoxyCodeLine{00299\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ SessionCount\ =\ \ \mbox{\hyperlink{struct_packet_stats_a490604221b362fe5b444821555cdf808}{manager}}.updatePacketCount(flowId);\ \textcolor{comment}{//更新某个会话的总包数}}
+\DoxyCodeLine{00300\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \#endif}}
+\DoxyCodeLine{00301\ \ \ \ \ \}}
+\DoxyCodeLine{00302\ }
+\DoxyCodeLine{00303\ \ \ \ \ }
+\DoxyCodeLine{00304\ }
+\DoxyCodeLine{00308\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{struct_packet_stats_acc2e92efbf9508268900f49234570157}{clear}}()}
+\DoxyCodeLine{00309\ \ \ \ \ \{}
+\DoxyCodeLine{00310\ \ \ \ \ \ \ \ \ std::lock\_guard<std::mutex>\ guard(\mbox{\hyperlink{struct_packet_stats_a276bb03271c62713285e9934fc945b44}{mutex}});}
+\DoxyCodeLine{00311\ \ \ \ \ \ \ \ \ std::fill(\mbox{\hyperlink{struct_packet_stats_a497e9586b014ae5fd30c3bd157d3e6fb}{packetCounts}}.begin(),\ \mbox{\hyperlink{struct_packet_stats_a497e9586b014ae5fd30c3bd157d3e6fb}{packetCounts}}.end(),\ 0);}
+\DoxyCodeLine{00312\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_packet_stats_a24fe8f67652ba6ee3acf36a2d5ed4bdd}{ipv4PacketCount}}\ =\ \mbox{\hyperlink{struct_packet_stats_ae0bc057431d5aa0f3ffd8393c50e06c9}{ipv6PacketCount}}\ =\ \mbox{\hyperlink{struct_packet_stats_a96fbd8c5b05c74f38ca4410417891f2e}{tcpPacketCount}}\ =\ \mbox{\hyperlink{struct_packet_stats_a1edc0e086cc993eecee522f633c53c96}{unknownTcpPacketCount}}\ =\ \mbox{\hyperlink{struct_packet_stats_af3efd235b58becc928319f277eded5c9}{dnsPacketCount}}\ =\ \mbox{\hyperlink{struct_packet_stats_acd5d449cb26baaf748cbe2bfeb51ae48}{httpPacketCount}}\ =\ \mbox{\hyperlink{struct_packet_stats_a8cb42d95a404c1fc15fca4e60382bc00}{sslPacketCount}}\ =\ 0;}
+\DoxyCodeLine{00313\ \ \ \ \ \}}
+\DoxyCodeLine{00314\ }
+\DoxyCodeLine{00318\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{struct_packet_stats_aee4493c3e2a0e479e678ec8b43d442df}{consumePacket5minute}}(pcpp::Packet\&\ packet)}
+\DoxyCodeLine{00319\ \ \ \ \ \{}
+\DoxyCodeLine{00320\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ now\ =\ std::chrono::system\_clock::now();}
+\DoxyCodeLine{00321\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 将当前时间转换为当前时间戳（秒）}}
+\DoxyCodeLine{00322\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ seconds\ =\ std::chrono::duration\_cast<std::chrono::seconds>(now.time\_since\_epoch()).count();}
+\DoxyCodeLine{00323\ }
+\DoxyCodeLine{00324\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 加上28800秒（8小时）以转换为CST时间}}
+\DoxyCodeLine{00325\ \ \ \ \ \ \ \ \ seconds\ +=\ 28800;\ \textcolor{comment}{//\ CST\ =\ UTC\ +\ 8\ hours}}
+\DoxyCodeLine{00326\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ index\ =\ (seconds\ /\ 300)\ \%\ (24*12);\ \textcolor{comment}{//\ 每五分钟一个时间段}}
+\DoxyCodeLine{00327\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 获取当前时间段起始的时间戳}}
+\DoxyCodeLine{00328\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ currentPeriodStart\ =\ (seconds\ /\ 300)\ *\ 300;}
+\DoxyCodeLine{00329\ \ \ \ \ \ \ \ \ std::lock\_guard<std::mutex>\ guard(\mbox{\hyperlink{struct_packet_stats_a276bb03271c62713285e9934fc945b44}{mutex}});}
+\DoxyCodeLine{00330\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00331\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_packet_stats_a6b7c39fd1f1cd42bce66b187368be25d}{packetCount5minute}}[index]++;}
+\DoxyCodeLine{00332\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 获取当前数据包的大小}}
+\DoxyCodeLine{00333\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ packetSize\ =\ packet.getRawPacket()-\/>getRawDataLen();}
+\DoxyCodeLine{00334\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 累计数据包大小}}
+\DoxyCodeLine{00335\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_packet_stats_a262a7ab49c8265d585b89f4851dcb2f0}{packetSize5minute}}[index]\ +=\ packetSize;}
+\DoxyCodeLine{00336\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ elapsedSeconds\ =\ seconds\ -\/\ \mbox{\hyperlink{struct_packet_stats_a92b449c4ddd0df1d5a2b6a1be1ff4d16}{periodStartTimestamp}}[index];}
+\DoxyCodeLine{00337\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ int\ elapsedSeconds\ =\ seconds\ -\/\ currentPeriodStart;}}
+\DoxyCodeLine{00338\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (elapsedSeconds\ >\ 0)}
+\DoxyCodeLine{00339\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00340\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_packet_stats_af67d7df0569c4dd1d6a0d6fa68a0f217}{averageRate5minute}}[index]\ =\ \mbox{\hyperlink{struct_packet_stats_a262a7ab49c8265d585b89f4851dcb2f0}{packetSize5minute}}[index]\ /\ elapsedSeconds;}
+\DoxyCodeLine{00341\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00342\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00343\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00344\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_packet_stats_af67d7df0569c4dd1d6a0d6fa68a0f217}{averageRate5minute}}[index]\ =\ 0;\ \textcolor{comment}{//\ 无法计算速率时设置为\ 0}}
+\DoxyCodeLine{00345\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00346\ \ \ \ \ \ \ \ \ \textcolor{comment}{//计算哈希统计请求数}}
+\DoxyCodeLine{00347\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 如果时间段更新，则清理过期的流记录}}
+\DoxyCodeLine{00348\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{struct_packet_stats_a92b449c4ddd0df1d5a2b6a1be1ff4d16}{periodStartTimestamp}}[index]\ !=\ currentPeriodStart)}
+\DoxyCodeLine{00349\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00350\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_packet_stats_a92b449c4ddd0df1d5a2b6a1be1ff4d16}{periodStartTimestamp}}[index]\ =\ currentPeriodStart;}
+\DoxyCodeLine{00351\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_packet_stats_a1a9c2a2f3cdc6ace60df09f95d2ad669}{activeFlows}}[index].clear();\ \textcolor{comment}{//\ 清理上一个时间段的流记录}}
+\DoxyCodeLine{00352\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_packet_stats_aae90702fb2d42f490ae189b68368b01d}{requestCount5minute}}[index]\ =\ 0;\ \textcolor{comment}{//\ 重置请求数量}}
+\DoxyCodeLine{00353\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_packet_stats_af67d7df0569c4dd1d6a0d6fa68a0f217}{averageRate5minute}}[index]\ =\ 0;\ \ \textcolor{comment}{//\ 重置平均速率}}
+\DoxyCodeLine{00354\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00355\ }
+\DoxyCodeLine{00356\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 使用\ PcapPlusPlus\ 提供的\ hash5Tuple\ 计算五元组的哈希值}}
+\DoxyCodeLine{00357\ \ \ \ \ \ \ \ \ uint32\_t\ flowId\ =\ pcpp::hash5Tuple(\&packet);}
+\DoxyCodeLine{00358\ }
+\DoxyCodeLine{00359\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 统计请求数量（基于流）}}
+\DoxyCodeLine{00360\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{struct_packet_stats_a1a9c2a2f3cdc6ace60df09f95d2ad669}{activeFlows}}[index].find(flowId)\ ==\ \mbox{\hyperlink{struct_packet_stats_a1a9c2a2f3cdc6ace60df09f95d2ad669}{activeFlows}}[index].end())}
+\DoxyCodeLine{00361\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00362\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 如果当前流的哈希值不存在，则新增记录并增加请求计数}}
+\DoxyCodeLine{00363\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_packet_stats_a1a9c2a2f3cdc6ace60df09f95d2ad669}{activeFlows}}[index].insert(flowId);}
+\DoxyCodeLine{00364\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_packet_stats_aae90702fb2d42f490ae189b68368b01d}{requestCount5minute}}[index]++;}
+\DoxyCodeLine{00365\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00366\ }
+\DoxyCodeLine{00367\ \ \ \ \ \}}
+\DoxyCodeLine{00368\ \ \ \ \ }
+\DoxyCodeLine{00369\ \ \ \ \ \textcolor{comment}{//\ 将时间戳转换为格式化字符串（例如：2024-\/12-\/24\ 14:30:00）}}
+\DoxyCodeLine{00370\ \ \ \ \ std::string\ \mbox{\hyperlink{struct_packet_stats_adff04f359aa6fcec4d4499f826e2978e}{formatTimestamp}}(\textcolor{keywordtype}{int}\ timestamp)}
+\DoxyCodeLine{00371\ \ \ \ \ \{}
+\DoxyCodeLine{00372\ \ \ \ \ \ \ \ \ std::time\_t\ t\ =\ timestamp;}
+\DoxyCodeLine{00373\ \ \ \ \ \ \ \ \ std::tm*\ tm\ =\ std::gmtime(\&t);\ \textcolor{comment}{//\ 转为\ UTC\ 时间}}
+\DoxyCodeLine{00374\ \ \ \ \ \ \ \ \ std::stringstream\ ss;}
+\DoxyCodeLine{00375\ \ \ \ \ \ \ \ \ ss\ <<\ std::put\_time(tm,\ \textcolor{stringliteral}{"{}\%Y-\/\%m-\/\%d\ \%H:\%M:\%S"{}});}
+\DoxyCodeLine{00376\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ ss.str();}
+\DoxyCodeLine{00377\ \ \ \ \ \}}
+\DoxyCodeLine{00378\ }
+\DoxyCodeLine{00401\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{struct_packet_stats_ab14cee4bd710c2c5b99381e36aac5773}{out\_5min\_file}}(\textcolor{keyword}{const}\ std::string\&\ filename\ =\ \textcolor{stringliteral}{"{}/home/njust/program/pcapplusplus-\/23.09-\/ubuntu-\/20.04-\/gcc-\/9.4.0-\/x86\_64/backend-\/demo/stats/trafficDetails.csv"{}})}
+\DoxyCodeLine{00402\ \ \ \ \ \{}
+\DoxyCodeLine{00403\ \ \ \ \ \ \ \ \ std::lock\_guard<std::mutex>\ guard(\mbox{\hyperlink{struct_packet_stats_a276bb03271c62713285e9934fc945b44}{mutex}});}
+\DoxyCodeLine{00404\ }
+\DoxyCodeLine{00405\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 1.\ 读取现有文件内容到内存}}
+\DoxyCodeLine{00406\ \ \ \ \ \ \ \ \ std::map<std::string,\ std::string>\ timePeriodData;}
+\DoxyCodeLine{00407\ \ \ \ \ \ \ \ \ std::ifstream\ in(filename);}
+\DoxyCodeLine{00408\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (in.is\_open())\ \{}
+\DoxyCodeLine{00409\ \ \ \ \ \ \ \ \ \ \ \ \ std::string\ line;}
+\DoxyCodeLine{00410\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (std::getline(in,\ line))\ \{\ \textcolor{comment}{//\ 跳过表头}}
+\DoxyCodeLine{00411\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (std::getline(in,\ line))\ \{}
+\DoxyCodeLine{00412\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ pos\ =\ line.find(\textcolor{charliteral}{','});}
+\DoxyCodeLine{00413\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pos\ !=\ std::string::npos)\ \{}
+\DoxyCodeLine{00414\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::string\ timePeriod\ =\ line.substr(0,\ pos);}
+\DoxyCodeLine{00415\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ timePeriodData[timePeriod]\ =\ line;}
+\DoxyCodeLine{00416\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00417\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00418\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00419\ \ \ \ \ \ \ \ \ \ \ \ \ in.close();}
+\DoxyCodeLine{00420\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00421\ }
+\DoxyCodeLine{00422\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 2.\ 更新内存中的数据}}
+\DoxyCodeLine{00423\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ hasData\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00424\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ 24\ *\ 12;\ i++)\ \{}
+\DoxyCodeLine{00425\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{struct_packet_stats_a6b7c39fd1f1cd42bce66b187368be25d}{packetCount5minute}}[i]\ >\ 0)\ \{}
+\DoxyCodeLine{00426\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ hasData\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00427\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::string\ timePeriod\ =\ \mbox{\hyperlink{struct_packet_stats_adff04f359aa6fcec4d4499f826e2978e}{formatTimestamp}}(\mbox{\hyperlink{struct_packet_stats_a92b449c4ddd0df1d5a2b6a1be1ff4d16}{periodStartTimestamp}}[i]);}
+\DoxyCodeLine{00428\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::stringstream\ ss;}
+\DoxyCodeLine{00429\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ss\ <<\ timePeriod\ <<\ \textcolor{stringliteral}{"{},"{}}}
+\DoxyCodeLine{00430\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ \mbox{\hyperlink{struct_packet_stats_a262a7ab49c8265d585b89f4851dcb2f0}{packetSize5minute}}[i]/1024\ <<\ \textcolor{stringliteral}{"{}KB,"{}}}
+\DoxyCodeLine{00431\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ \mbox{\hyperlink{struct_packet_stats_a6b7c39fd1f1cd42bce66b187368be25d}{packetCount5minute}}[i]\ <<\ \textcolor{stringliteral}{"{},"{}}}
+\DoxyCodeLine{00432\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ \mbox{\hyperlink{struct_packet_stats_aae90702fb2d42f490ae189b68368b01d}{requestCount5minute}}[i]\ <<\ \textcolor{stringliteral}{"{},"{}}}
+\DoxyCodeLine{00433\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ \mbox{\hyperlink{struct_packet_stats_af67d7df0569c4dd1d6a0d6fa68a0f217}{averageRate5minute}}[i]/1024\ <<\ \textcolor{stringliteral}{"{}KB/s"{}};}
+\DoxyCodeLine{00434\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ timePeriodData[timePeriod]\ =\ ss.str();}
+\DoxyCodeLine{00435\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00436\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00437\ }
+\DoxyCodeLine{00438\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 3.\ 写入文件}}
+\DoxyCodeLine{00439\ \ \ \ \ \ \ \ \ std::ofstream\ out(filename,\ std::ios::trunc);}
+\DoxyCodeLine{00440\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!out.is\_open())\ \{}
+\DoxyCodeLine{00441\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ std::runtime\_error(\textcolor{stringliteral}{"{}Unable\ to\ open\ file:\ "{}}\ +\ filename);}
+\DoxyCodeLine{00442\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00443\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00444\ \ \ \ \ \ \ \ \ out\ <<\ \textcolor{stringliteral}{"{}Time\ Period,Data\ Size,Packet\ Count,Request\ Count,Average\ Rate\(\backslash\)n"{}};}
+\DoxyCodeLine{00445\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00446\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (hasData)\ \{}
+\DoxyCodeLine{00447\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ item\ :\ timePeriodData)\ \{}
+\DoxyCodeLine{00448\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ out\ <<\ item.second\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{00449\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00450\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00451\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 如果没有数据，写入全0的一行}}
+\DoxyCodeLine{00452\ \ \ \ \ \ \ \ \ \ \ \ \ std::string\ currentTime\ =\ \mbox{\hyperlink{struct_packet_stats_adff04f359aa6fcec4d4499f826e2978e}{formatTimestamp}}(std::time(\textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00453\ \ \ \ \ \ \ \ \ \ \ \ \ out\ <<\ currentTime\ <<\ \textcolor{stringliteral}{"{},0KB,0,0,0KB/s\(\backslash\)n"{}};}
+\DoxyCodeLine{00454\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00455\ \ \ \ \ \ \ \ \ out.close();}
+\DoxyCodeLine{00456\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 限制最大行数}}
+\DoxyCodeLine{00457\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_packet_stats_a980a1cbf574a017ba291f146b34af874}{limit\_csv\_lines}}(\textcolor{stringliteral}{"{}/home/njust/program/pcapplusplus-\/23.09-\/ubuntu-\/20.04-\/gcc-\/9.4.0-\/x86\_64/backend-\/demo/stats/trafficDetails.csv"{}},\ \mbox{\hyperlink{struct_packet_stats_a07d6f798bd93acad00c48895fe1d48db}{MAX\_LINES}});}
+\DoxyCodeLine{00458\ \ \ \ \ \}}
+\DoxyCodeLine{00459\ }
+\DoxyCodeLine{00476\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{struct_packet_stats_ad82ee8819a10b4150840dc9f6c149d4d}{out\_protocol\_file}}()}
+\DoxyCodeLine{00477\ \ \ \ \ \{}
+\DoxyCodeLine{00478\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ filename\ =\ \textcolor{stringliteral}{"{}/home/njust/program/pcapplusplus-\/23.09-\/ubuntu-\/20.04-\/gcc-\/9.4.0-\/x86\_64/backend-\/demo/stats/protocol\_stats.csv"{}};}
+\DoxyCodeLine{00479\ \ \ \ \ \ \ \ \ std::ifstream\ in(filename);}
+\DoxyCodeLine{00480\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ hasHead\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00481\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (in.is\_open())\ \{}
+\DoxyCodeLine{00482\ \ \ \ \ \ \ \ \ \ \ \ \ std::string\ headerLine;}
+\DoxyCodeLine{00483\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (std::getline(in,\ headerLine)\ \&\&\ !headerLine.empty())\ \{}
+\DoxyCodeLine{00484\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ hasHead\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00485\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00486\ \ \ \ \ \ \ \ \ \ \ \ \ in.close();}
+\DoxyCodeLine{00487\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00488\ }
+\DoxyCodeLine{00489\ \ \ \ \ \ \ \ \ std::ofstream\ out(filename,\ std::ios::app);\ \textcolor{comment}{//\ 追加到文件末尾}}
+\DoxyCodeLine{00490\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (out.is\_open())}
+\DoxyCodeLine{00491\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00492\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 加锁以确保线程安全}}
+\DoxyCodeLine{00493\ \ \ \ \ \ \ \ \ \ \ \ \ std::lock\_guard<std::mutex>\ guard(\mbox{\hyperlink{struct_packet_stats_a276bb03271c62713285e9934fc945b44}{mutex}});}
+\DoxyCodeLine{00494\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!hasHead)\ \{}
+\DoxyCodeLine{00495\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ out\ <<\ \textcolor{stringliteral}{"{}DateTime,IPv4\ packet\ count,IPv6\ packet\ count,TCP\ packet\ count,unknown\ TCP\ packet\ count,UDP\ packet\ count,DNS\ packet\ count,HTTP\ packet\ count,SSL\ packet\ count"{}}<<std::endl;}
+\DoxyCodeLine{00496\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00497\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ now\ =\ std::chrono::system\_clock::now();}
+\DoxyCodeLine{00498\ }
+\DoxyCodeLine{00499\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 转换为\ time\_t}}
+\DoxyCodeLine{00500\ \ \ \ \ \ \ \ \ \ \ \ \ std::time\_t\ now\_time\_t\ =\ std::chrono::system\_clock::to\_time\_t(now);}
+\DoxyCodeLine{00501\ }
+\DoxyCodeLine{00502\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 转换为\ UTC\ 时间}}
+\DoxyCodeLine{00503\ \ \ \ \ \ \ \ \ \ \ \ \ std::tm*\ utc\_time\ =\ std::gmtime(\&now\_time\_t);\ \textcolor{comment}{//\ 获取\ UTC\ 时间}}
+\DoxyCodeLine{00504\ }
+\DoxyCodeLine{00505\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 手动调整为东八区\ (UTC+8)}}
+\DoxyCodeLine{00506\ \ \ \ \ \ \ \ \ \ \ \ \ utc\_time-\/>tm\_hour\ +=\ 8;}
+\DoxyCodeLine{00507\ }
+\DoxyCodeLine{00508\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 修正时间溢出（例如加\ 8\ 小时超过一天）}}
+\DoxyCodeLine{00509\ \ \ \ \ \ \ \ \ \ \ \ \ std::mktime(utc\_time);\ \textcolor{comment}{//\ 自动调整溢出部分，比如日期、月份}}
+\DoxyCodeLine{00510\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ buffer[100];}
+\DoxyCodeLine{00511\ \ \ \ \ \ \ \ \ \ \ \ \ std::strftime(buffer,\ \textcolor{keyword}{sizeof}(buffer),\ \textcolor{stringliteral}{"{}\%Y-\/\%m-\/\%d\ \%H:\%M:\%S"{}},\ utc\_time);}
+\DoxyCodeLine{00512\ \ \ \ \ \ \ \ \ \ \ \ \ out<<buffer<<\textcolor{stringliteral}{"{},"{}}}
+\DoxyCodeLine{00513\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\mbox{\hyperlink{struct_packet_stats_a24fe8f67652ba6ee3acf36a2d5ed4bdd}{ipv4PacketCount}}<<\ \textcolor{stringliteral}{"{},"{}}}
+\DoxyCodeLine{00514\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\mbox{\hyperlink{struct_packet_stats_ae0bc057431d5aa0f3ffd8393c50e06c9}{ipv6PacketCount}}<<\ \textcolor{stringliteral}{"{},"{}}}
+\DoxyCodeLine{00515\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\mbox{\hyperlink{struct_packet_stats_a96fbd8c5b05c74f38ca4410417891f2e}{tcpPacketCount}}\ <<\ \textcolor{stringliteral}{"{},"{}}}
+\DoxyCodeLine{00516\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\mbox{\hyperlink{struct_packet_stats_a1edc0e086cc993eecee522f633c53c96}{unknownTcpPacketCount}}\ <<\ \textcolor{stringliteral}{"{},"{}}}
+\DoxyCodeLine{00517\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\mbox{\hyperlink{struct_packet_stats_a472e11c2d2e97ed36bc7e5329990fc40}{udpPacketCount}}\ <<\ \textcolor{stringliteral}{"{},"{}}}
+\DoxyCodeLine{00518\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\mbox{\hyperlink{struct_packet_stats_af3efd235b58becc928319f277eded5c9}{dnsPacketCount}}\ <<\ \textcolor{stringliteral}{"{},"{}}}
+\DoxyCodeLine{00519\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\mbox{\hyperlink{struct_packet_stats_acd5d449cb26baaf748cbe2bfeb51ae48}{httpPacketCount}}<<\ \textcolor{stringliteral}{"{},"{}}}
+\DoxyCodeLine{00520\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\mbox{\hyperlink{struct_packet_stats_a8cb42d95a404c1fc15fca4e60382bc00}{sslPacketCount}}\ ;}
+\DoxyCodeLine{00521\ \ \ \ \ \ \ \ \ \ \ \ \ out\ <<\ std::endl;}
+\DoxyCodeLine{00522\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00523\ \ \ \ \ \ \ \ \ \ \ \ \ out.close();}
+\DoxyCodeLine{00524\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 限制最大行数}}
+\DoxyCodeLine{00525\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_packet_stats_a980a1cbf574a017ba291f146b34af874}{limit\_csv\_lines}}(\textcolor{stringliteral}{"{}/home/njust/program/pcapplusplus-\/23.09-\/ubuntu-\/20.04-\/gcc-\/9.4.0-\/x86\_64/backend-\/demo/stats/protocol\_stats.csv"{}},\ \mbox{\hyperlink{struct_packet_stats_a07d6f798bd93acad00c48895fe1d48db}{MAX\_LINES}});}
+\DoxyCodeLine{00526\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00527\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00528\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00529\ \ \ \ \ \ \ \ \ \ \ \ \ std::cerr\ <<\ \textcolor{stringliteral}{"{}无法打开文件:\ /home/njust/program/pcapplusplus-\/23.09-\/ubuntu-\/20.04-\/gcc-\/9.4.0-\/x86\_64/backend-\/demo/stats/protocol\_stats.csv"{}}\ <<std::endl;}
+\DoxyCodeLine{00530\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00531\ \ \ \ \ \}}
+\DoxyCodeLine{00532\ }
+\DoxyCodeLine{00533\ \ \ \ \ }
+\DoxyCodeLine{00534\ \ \ \ \ }
+\DoxyCodeLine{00535\ \ \ \ \ \textcolor{comment}{//\ 改成每两个小时去请求数据库统计\ 包数和比特量（行数和packet\_len列和）写入到CSV文件}}
+\DoxyCodeLine{00536\ \ \ \ \ \textcolor{comment}{//\ 平均速率同上，有没有求和的免重复计算}}
+\DoxyCodeLine{00537\ \ \ \ \ \textcolor{comment}{//\ void\ consumePacket(pcpp::Packet\&\ packet)}}
+\DoxyCodeLine{00538\ \ \ \ \ \textcolor{comment}{//\ \{}}
+\DoxyCodeLine{00539\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ auto\ now\ =\ std::chrono::system\_clock::now();}}
+\DoxyCodeLine{00540\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ auto\ seconds\ =\ std::chrono::duration\_cast<std::chrono::seconds>(now.time\_since\_epoch()).count();}}
+\DoxyCodeLine{00541\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ seconds\ +=\ 28800;\ //\ CST\ =\ UTC\ +\ 8\ hours}}
+\DoxyCodeLine{00542\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ int\ index\ =\ (seconds\ /\ 3600)\ \%\ 24\ /\ 2;\ //\ 每两个小时一个时间段}}
+\DoxyCodeLine{00543\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00544\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \{}}
+\DoxyCodeLine{00545\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ std::lock\_guard<std::mutex>\ guard(mutex);}}
+\DoxyCodeLine{00546\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ packetCounts[index]++;}}
+\DoxyCodeLine{00547\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ totalPacketCounts++;}}
+\DoxyCodeLine{00548\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ //\ 获取数据包的字节大小}}
+\DoxyCodeLine{00549\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ size\_t\ packetSizeBytes\ =\ packet.getRawPacket()-\/>getRawDataLen();}}
+\DoxyCodeLine{00550\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ //std::cout\ <<\ packetSizeBytes\ <<\ std::endl;}}
+\DoxyCodeLine{00551\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ packetCountsBits[index]\ +=\ packetSizeBytes*8;}}
+\DoxyCodeLine{00552\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ //\ 更新总比特数}}
+\DoxyCodeLine{00553\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ totalBits\ +=\ packetSizeBytes*8;\ //\ 转换为bit}}
+\DoxyCodeLine{00554\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \}}}
+\DoxyCodeLine{00555\ }
+\DoxyCodeLine{00556\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ //\ 计算时间差并更新总时间}}
+\DoxyCodeLine{00557\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ if\ (firstPacket)\ }}
+\DoxyCodeLine{00558\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \{}}
+\DoxyCodeLine{00559\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ firstPacket\ =\ false;\ //\ 第一个数据包处理,在处理第一个数据包时不更新\ totalTime，确保只有在有数据包被处理后才计算速率。}}
+\DoxyCodeLine{00560\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ lastPacketTime\ =\ now;\ //\ 记录第一个数据包时间}}
+\DoxyCodeLine{00561\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \}\ }}
+\DoxyCodeLine{00562\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ else\ }}
+\DoxyCodeLine{00563\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \{}}
+\DoxyCodeLine{00564\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ double\ timeDiff\ =\ std::chrono::duration<double>(now\ -\/\ lastPacketTime).count();\ //\ 计算时间差（秒）}}
+\DoxyCodeLine{00565\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ totalTime\ +=\ timeDiff;}}
+\DoxyCodeLine{00566\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \}}}
+\DoxyCodeLine{00567\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ lastPacketTime\ =\ now;\ //\ 更新最后一个数据包时间}}
+\DoxyCodeLine{00568\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00569\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ //\ 更新平均速率}}
+\DoxyCodeLine{00570\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ if\ (totalTime\ >\ 0)\ }}
+\DoxyCodeLine{00571\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \{}}
+\DoxyCodeLine{00572\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ averageRate\ =\ totalBits\ /\ totalTime;\ //\ 比特每秒}}
+\DoxyCodeLine{00573\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \}}}
+\DoxyCodeLine{00574\ \ \ \ \ \textcolor{comment}{//\ \}}}
+\DoxyCodeLine{00575\ }
+\DoxyCodeLine{00576\ \ \ \ }
+\DoxyCodeLine{00577\ \ \ \ \ \textcolor{comment}{//\ //\ 获取当前日期字符串并且输出传输速率}}
+\DoxyCodeLine{00578\ \ \ \ \ \textcolor{comment}{//\ std::string\ getCurrentDate()}}
+\DoxyCodeLine{00579\ \ \ \ \ \textcolor{comment}{//\ \{}}
+\DoxyCodeLine{00580\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ auto\ now\ =\ std::chrono::system\_clock::now();}}
+\DoxyCodeLine{00581\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ auto\ time\_t\_now\ =\ std::chrono::system\_clock::to\_time\_t(now);}}
+\DoxyCodeLine{00582\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ std::tm\ local\_tm\ =\ *std::localtime(\&time\_t\_now);}}
+\DoxyCodeLine{00583\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00584\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ //\ 格式化日期字符串}}
+\DoxyCodeLine{00585\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ std::ostringstream\ dateStream;}}
+\DoxyCodeLine{00586\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ dateStream\ <<\ std::put\_time(\&local\_tm,\ "{}\%Y-\/\%m-\/\%d\ \%H:\%M:\%S"{});\ //\ 格式化为\ "{}YYYY-\/MM-\/DD\ HH:MM:SS"{}}}
+\DoxyCodeLine{00587\ }
+\DoxyCodeLine{00588\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ //\ 输出平均传输速率}}
+\DoxyCodeLine{00589\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00590\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ //\ if\ (totalTime\ >\ 0)}}
+\DoxyCodeLine{00591\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ //\ \{}}
+\DoxyCodeLine{00592\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ //\ \ \ \ \ averageRate\ =\ totalBits\ /\ totalTime;\ //\ 比特每秒}}
+\DoxyCodeLine{00593\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ //\ \ \ \ \ //\ std::cout\ <<\ "{}totalBits:\ "{}\ <<\ totalBits/1024/1024\ <<\ "{}mb"{}\ <<\ std::endl;}}
+\DoxyCodeLine{00594\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ //\ \ \ \ \ //\ std::cout\ <<\ "{}totalTime:\ "{}\ <<\ totalTime\ <<\ "{}second"{}\ <<\ std::endl;}}
+\DoxyCodeLine{00595\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ //\ \ \ \ \ //\ std::cout\ <<\ "{}Average\ transmission\ rate:\ "{}\ <<\ averageRate/1024/1024\ <<\ "{}\ mb/second"{}\ <<\ std::endl;}}
+\DoxyCodeLine{00596\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ //\ \}}}
+\DoxyCodeLine{00597\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ //\ else\ }}
+\DoxyCodeLine{00598\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ //\ \{}}
+\DoxyCodeLine{00599\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ //\ \ \ \ \ std::cout\ <<\ "{}No\ data\ processed\ yet."{}\ <<\ std::endl;}}
+\DoxyCodeLine{00600\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ //\ \}}}
+\DoxyCodeLine{00601\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ return\ dateStream.str();}}
+\DoxyCodeLine{00602\ \ \ \ \ \textcolor{comment}{//\ \}}}
+\DoxyCodeLine{00603\ }
+\DoxyCodeLine{00604\ \};}
+
+\end{DoxyCode}

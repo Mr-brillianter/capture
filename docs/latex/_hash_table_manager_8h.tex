@@ -1,0 +1,69 @@
+\doxysection{headers/\+Hash\+Table\+Manager.h File Reference}
+\hypertarget{_hash_table_manager_8h}{}\label{_hash_table_manager_8h}\index{headers/HashTableManager.h@{headers/HashTableManager.h}}
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$unordered\+\_\+map$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$queue$>$}\newline
+{\ttfamily \#include $<$chrono$>$}\newline
+{\ttfamily \#include $<$sstream$>$}\newline
+{\ttfamily \#include $<$headers/\+Socket\+Server.\+h$>$}\newline
+Include dependency graph for Hash\+Table\+Manager.\+h\+:
+% FIG 0
+This graph shows which files directly or indirectly include this file\+:
+% FIG 1
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{struct_hash_entry}{Hash\+Entry}}
+\item 
+class \mbox{\hyperlink{class_hash_table_manager}{Hash\+Table\+Manager}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{_hash_table_manager_8h_aac718c1bccb58c02a34875c8442fbcce}{MAX\+\_\+\+SEND\+\_\+\+ONCE}}~2000
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum class \mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9}{Log\+Level}} \{ \mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9a551b723eafd6a31d444fcb2f5920fbd3}{INFO}}
+, \mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9a059e9861e0400dfbe05c98a841f3f96b}{WARNING}}
+, \mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9abb1ca97ec761fc37101737ba0aa2e7c5}{ERROR}}
+ \}
+\end{DoxyCompactItemize}
+
+
+\label{doc-define-members}
+\Hypertarget{_hash_table_manager_8h_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{_hash_table_manager_8h_aac718c1bccb58c02a34875c8442fbcce}\index{HashTableManager.h@{HashTableManager.h}!MAX\_SEND\_ONCE@{MAX\_SEND\_ONCE}}
+\index{MAX\_SEND\_ONCE@{MAX\_SEND\_ONCE}!HashTableManager.h@{HashTableManager.h}}
+\doxysubsubsection{\texorpdfstring{MAX\_SEND\_ONCE}{MAX\_SEND\_ONCE}}
+{\footnotesize\ttfamily \label{_hash_table_manager_8h_aac718c1bccb58c02a34875c8442fbcce} 
+\#define MAX\+\_\+\+SEND\+\_\+\+ONCE~2000}
+
+
+
+\label{doc-enum-members}
+\Hypertarget{_hash_table_manager_8h_doc-enum-members}
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9}\index{HashTableManager.h@{HashTableManager.h}!LogLevel@{LogLevel}}
+\index{LogLevel@{LogLevel}!HashTableManager.h@{HashTableManager.h}}
+\doxysubsubsection{\texorpdfstring{LogLevel}{LogLevel}}
+{\footnotesize\ttfamily \label{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9} 
+enum class \mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9}{Log\+Level}}\hspace{0.3cm}{\ttfamily [strong]}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{INFO@{INFO}!HashTableManager.h@{HashTableManager.h}}\index{HashTableManager.h@{HashTableManager.h}!INFO@{INFO}}}\Hypertarget{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9a551b723eafd6a31d444fcb2f5920fbd3}\label{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9a551b723eafd6a31d444fcb2f5920fbd3} 
+INFO&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{WARNING@{WARNING}!HashTableManager.h@{HashTableManager.h}}\index{HashTableManager.h@{HashTableManager.h}!WARNING@{WARNING}}}\Hypertarget{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9a059e9861e0400dfbe05c98a841f3f96b}\label{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9a059e9861e0400dfbe05c98a841f3f96b} 
+WARNING&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ERROR@{ERROR}!HashTableManager.h@{HashTableManager.h}}\index{HashTableManager.h@{HashTableManager.h}!ERROR@{ERROR}}}\Hypertarget{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9abb1ca97ec761fc37101737ba0aa2e7c5}\label{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9abb1ca97ec761fc37101737ba0aa2e7c5} 
+ERROR&\\
+\hline
+
+\end{DoxyEnumFields}

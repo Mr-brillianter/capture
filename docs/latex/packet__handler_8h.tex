@@ -1,0 +1,79 @@
+\doxysection{headers/packet\+\_\+handler.h File Reference}
+\hypertarget{packet__handler_8h}{}\label{packet__handler_8h}\index{headers/packet\_handler.h@{headers/packet\_handler.h}}
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$queue$>$}\newline
+{\ttfamily \#include $<$unordered\+\_\+map$>$}\newline
+{\ttfamily \#include $<$functional$>$}\newline
+{\ttfamily \#include $<$sstream$>$}\newline
+{\ttfamily \#include "{}Tcp\+Layer.\+h"{}}\newline
+{\ttfamily \#include $<$Udp\+Layer.\+h$>$}\newline
+{\ttfamily \#include $<$Icmp\+Layer.\+h$>$}\newline
+{\ttfamily \#include "{}IPv4\+Layer.\+h"{}}\newline
+{\ttfamily \#include "{}Payload\+Layer.\+h"{}}\newline
+{\ttfamily \#include "{}Packet\+Utils.\+h"{}}\newline
+{\ttfamily \#include "{}System\+Utils.\+h"{}}\newline
+{\ttfamily \#include $<$ctime$>$}\newline
+{\ttfamily \#include $<$fstream$>$}\newline
+{\ttfamily \#include $<$curl/curl.\+h$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$clickhouse/client.\+h$>$}\newline
+{\ttfamily \#include $<$headers/unified\+Packet\+Attr.\+h$>$}\newline
+{\ttfamily \#include $<$headers/\+Http\+Stats\+Collector.\+h$>$}\newline
+Include dependency graph for packet\+\_\+handler.\+h\+:
+% FIG 0
+This graph shows which files directly or indirectly include this file\+:
+% FIG 1
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classpacket__handler}{packet\+\_\+handler}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{packet__handler_8h_a984a1fb71ddc8e691fb1255072d2ec46}{MAX\+\_\+\+QUEUE\+\_\+\+LENGTH}}~20000
+\item 
+\#define \mbox{\hyperlink{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}{WRITE\+\_\+\+STAT\+\_\+\+LINE}}(description,  counter,  measurement)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{packet__handler_8h_a4205cb338c61c46202707d688ddc5cd3}{Stats\+Summary2\+File}} (\mbox{\hyperlink{class_http_stats_collector}{Http\+Stats\+Collector}} \&collector, std\+::string filename)
+\end{DoxyCompactItemize}
+
+
+\label{doc-define-members}
+\Hypertarget{packet__handler_8h_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{packet__handler_8h_a984a1fb71ddc8e691fb1255072d2ec46}\index{packet\_handler.h@{packet\_handler.h}!MAX\_QUEUE\_LENGTH@{MAX\_QUEUE\_LENGTH}}
+\index{MAX\_QUEUE\_LENGTH@{MAX\_QUEUE\_LENGTH}!packet\_handler.h@{packet\_handler.h}}
+\doxysubsubsection{\texorpdfstring{MAX\_QUEUE\_LENGTH}{MAX\_QUEUE\_LENGTH}}
+{\footnotesize\ttfamily \label{packet__handler_8h_a984a1fb71ddc8e691fb1255072d2ec46} 
+\#define MAX\+\_\+\+QUEUE\+\_\+\+LENGTH~20000}
+
+\Hypertarget{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9}\index{packet\_handler.h@{packet\_handler.h}!WRITE\_STAT\_LINE@{WRITE\_STAT\_LINE}}
+\index{WRITE\_STAT\_LINE@{WRITE\_STAT\_LINE}!packet\_handler.h@{packet\_handler.h}}
+\doxysubsubsection{\texorpdfstring{WRITE\_STAT\_LINE}{WRITE\_STAT\_LINE}}
+{\footnotesize\ttfamily \label{packet__handler_8h_ae25ca0d493074f5e706eeb328cac4ed9} 
+\#define WRITE\+\_\+\+STAT\+\_\+\+LINE(\begin{DoxyParamCaption}\item[{}]{description}{, }\item[{}]{counter}{, }\item[{}]{measurement}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ file<<\ description\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ <<\ \textcolor{charliteral}{','}\(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ <<\ counter\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ <<\ \textcolor{charliteral}{','}\(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ <<measurement<<\ std::endl;}
+
+\end{DoxyCode}
+
+
+\label{doc-func-members}
+\Hypertarget{packet__handler_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{packet__handler_8h_a4205cb338c61c46202707d688ddc5cd3}\index{packet\_handler.h@{packet\_handler.h}!StatsSummary2File@{StatsSummary2File}}
+\index{StatsSummary2File@{StatsSummary2File}!packet\_handler.h@{packet\_handler.h}}
+\doxysubsubsection{\texorpdfstring{StatsSummary2File()}{StatsSummary2File()}}
+{\footnotesize\ttfamily \label{packet__handler_8h_a4205cb338c61c46202707d688ddc5cd3} 
+void Stats\+Summary2\+File (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_http_stats_collector}{Http\+Stats\+Collector}} \&}]{collector}{, }\item[{std\+::string}]{filename}{}\end{DoxyParamCaption})}
+

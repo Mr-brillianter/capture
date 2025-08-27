@@ -1,0 +1,142 @@
+\doxysection{src/live\+\_\+uni\+\_\+pac\+\_\+attr.cpp File Reference}
+\hypertarget{live__uni__pac__attr_8cpp}{}\label{live__uni__pac__attr_8cpp}\index{src/live\_uni\_pac\_attr.cpp@{src/live\_uni\_pac\_attr.cpp}}
+{\ttfamily \#include $<$Pf\+Ring\+Device\+List.\+h$>$}\newline
+{\ttfamily \#include $<$Packet.\+h$>$}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$getopt.\+h$>$}\newline
+{\ttfamily \#include "{}headers/packet\+\_\+handler.\+h"{}}\newline
+{\ttfamily \#include "{}headers/\+Packet\+Stats.\+h"{}}\newline
+{\ttfamily \#include $<$IPv4\+Layer.\+h$>$}\newline
+{\ttfamily \#include $<$Pcap\+File\+Device.\+h$>$}\newline
+{\ttfamily \#include $<$chrono$>$}\newline
+{\ttfamily \#include $<$signal.\+h$>$}\newline
+{\ttfamily \#include $<$atomic$>$}\newline
+{\ttfamily \#include $<$thread$>$}\newline
+{\ttfamily \#include $<$clickhouse/client.\+h$>$}\newline
+{\ttfamily \#include $<$csignal$>$}\newline
+{\ttfamily \#include $<$pcap.\+h$>$}\newline
+Include dependency graph for live\+\_\+uni\+\_\+pac\+\_\+attr.\+cpp\+:
+% FIG 0
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{live__uni__pac__attr_8cpp_aa5d13d8d5d7292bce3cb140d5ced5ac1}{EXIT\+\_\+\+WITH\+\_\+\+ERROR}}(reason)
+\item 
+\#define \mbox{\hyperlink{live__uni__pac__attr_8cpp_ae74df70cc9bdc1899e96c9d1af2f3e0d}{num\+Of\+Capture\+Threads}}~12
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{live__uni__pac__attr_8cpp_a94bef6e11243486185ffabad4b1fa0fe}{on\+Packet\+Arrives}} (pcpp\+::\+Raw\+Packet \texorpdfstring{$\ast$}{*}packet, uint32\+\_\+t num\+Of\+Packets, uint8\+\_\+t thread\+Id, pcpp\+::\+Pf\+Ring\+Device \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{live__uni__pac__attr_8cpp_a9e7905beca3a189e7e4a59c95959fb90}{dev}}, void \texorpdfstring{$\ast$}{*}cookie)
+\item 
+pcpp\+::\+Pf\+Ring\+Device \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{live__uni__pac__attr_8cpp_a25f9e82dcf8e3fe5b2e9fa03ed5fcc4c}{init}} (std\+::string interface\+Name\+Or\+IP="{}enp7s0"{})
+\item 
+void \mbox{\hyperlink{live__uni__pac__attr_8cpp_aec2ff497e062b9ce3dbf867fa686f96d}{start\+Capture}} (pcpp\+::\+Pf\+Ring\+Device \texorpdfstring{$\ast$}{*}device, \mbox{\hyperlink{struct_packet_stats}{Packet\+Stats}} \texorpdfstring{$\ast$}{*}stats)
+\item 
+void \mbox{\hyperlink{live__uni__pac__attr_8cpp_a3f0b03b0114855e0b0a36de81d819007}{stop\+Capture}} (pcpp\+::\+Pf\+Ring\+Device \texorpdfstring{$\ast$}{*}device)
+\item 
+void \mbox{\hyperlink{live__uni__pac__attr_8cpp_af675374954cdabdf63d036fe3c12d348}{signal\+\_\+handler}} (int signum)
+\item 
+int \mbox{\hyperlink{live__uni__pac__attr_8cpp_a0ddf1224851353fc92bfbff6f499fa97}{main}} (int argc, char \texorpdfstring{$\ast$}{*}argv\mbox{[}$\,$\mbox{]})
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+std\+::atomic$<$ long long $>$ \mbox{\hyperlink{live__uni__pac__attr_8cpp_ae3db3efc44b85442a128c05127faae81}{packet\+\_\+count}}
+\item 
+pcpp\+::\+Pf\+Ring\+Device \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{live__uni__pac__attr_8cpp_a9e7905beca3a189e7e4a59c95959fb90}{dev}}
+\item 
+volatile sig\+\_\+atomic\+\_\+t \mbox{\hyperlink{live__uni__pac__attr_8cpp_abb2540a6da4218a541292daaa994ab77}{is\+\_\+stop}} = 0
+\end{DoxyCompactItemize}
+
+
+\label{doc-define-members}
+\Hypertarget{live__uni__pac__attr_8cpp_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{live__uni__pac__attr_8cpp_aa5d13d8d5d7292bce3cb140d5ced5ac1}\index{live\_uni\_pac\_attr.cpp@{live\_uni\_pac\_attr.cpp}!EXIT\_WITH\_ERROR@{EXIT\_WITH\_ERROR}}
+\index{EXIT\_WITH\_ERROR@{EXIT\_WITH\_ERROR}!live\_uni\_pac\_attr.cpp@{live\_uni\_pac\_attr.cpp}}
+\doxysubsubsection{\texorpdfstring{EXIT\_WITH\_ERROR}{EXIT\_WITH\_ERROR}}
+{\footnotesize\ttfamily \label{live__uni__pac__attr_8cpp_aa5d13d8d5d7292bce3cb140d5ced5ac1} 
+\#define EXIT\+\_\+\+WITH\+\_\+\+ERROR(\begin{DoxyParamCaption}\item[{}]{reason}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{do}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ std::cout\ <<\ std::endl\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}ERROR:\ "{}}\ <<\ reason\ <<\ std::endl\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ std::endl;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ exit(1);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \}\ \textcolor{keywordflow}{while}\ (0)}
+
+\end{DoxyCode}
+\Hypertarget{live__uni__pac__attr_8cpp_ae74df70cc9bdc1899e96c9d1af2f3e0d}\index{live\_uni\_pac\_attr.cpp@{live\_uni\_pac\_attr.cpp}!numOfCaptureThreads@{numOfCaptureThreads}}
+\index{numOfCaptureThreads@{numOfCaptureThreads}!live\_uni\_pac\_attr.cpp@{live\_uni\_pac\_attr.cpp}}
+\doxysubsubsection{\texorpdfstring{numOfCaptureThreads}{numOfCaptureThreads}}
+{\footnotesize\ttfamily \label{live__uni__pac__attr_8cpp_ae74df70cc9bdc1899e96c9d1af2f3e0d} 
+\#define num\+Of\+Capture\+Threads~12}
+
+
+
+\label{doc-func-members}
+\Hypertarget{live__uni__pac__attr_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{live__uni__pac__attr_8cpp_a25f9e82dcf8e3fe5b2e9fa03ed5fcc4c}\index{live\_uni\_pac\_attr.cpp@{live\_uni\_pac\_attr.cpp}!init@{init}}
+\index{init@{init}!live\_uni\_pac\_attr.cpp@{live\_uni\_pac\_attr.cpp}}
+\doxysubsubsection{\texorpdfstring{init()}{init()}}
+{\footnotesize\ttfamily \label{live__uni__pac__attr_8cpp_a25f9e82dcf8e3fe5b2e9fa03ed5fcc4c} 
+pcpp\+::\+Pf\+Ring\+Device \texorpdfstring{$\ast$}{*} init (\begin{DoxyParamCaption}\item[{std\+::string}]{interface\+Name\+Or\+IP}{ = {\ttfamily "{}enp7s0"{}}}\end{DoxyParamCaption})}
+
+如果不存在表,就创建表\Hypertarget{live__uni__pac__attr_8cpp_a0ddf1224851353fc92bfbff6f499fa97}\index{live\_uni\_pac\_attr.cpp@{live\_uni\_pac\_attr.cpp}!main@{main}}
+\index{main@{main}!live\_uni\_pac\_attr.cpp@{live\_uni\_pac\_attr.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{live__uni__pac__attr_8cpp_a0ddf1224851353fc92bfbff6f499fa97} 
+int main (\begin{DoxyParamCaption}\item[{int}]{argc}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{argv}{\mbox{[}$\,$\mbox{]}}\end{DoxyParamCaption})}
+
+\Hypertarget{live__uni__pac__attr_8cpp_a94bef6e11243486185ffabad4b1fa0fe}\index{live\_uni\_pac\_attr.cpp@{live\_uni\_pac\_attr.cpp}!onPacketArrives@{onPacketArrives}}
+\index{onPacketArrives@{onPacketArrives}!live\_uni\_pac\_attr.cpp@{live\_uni\_pac\_attr.cpp}}
+\doxysubsubsection{\texorpdfstring{onPacketArrives()}{onPacketArrives()}}
+{\footnotesize\ttfamily \label{live__uni__pac__attr_8cpp_a94bef6e11243486185ffabad4b1fa0fe} 
+void on\+Packet\+Arrives (\begin{DoxyParamCaption}\item[{pcpp\+::\+Raw\+Packet \texorpdfstring{$\ast$}{*}}]{packet}{, }\item[{uint32\+\_\+t}]{num\+Of\+Packets}{, }\item[{uint8\+\_\+t}]{thread\+Id}{, }\item[{pcpp\+::\+Pf\+Ring\+Device \texorpdfstring{$\ast$}{*}}]{dev}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{cookie}{}\end{DoxyParamCaption})}
+
+\Hypertarget{live__uni__pac__attr_8cpp_af675374954cdabdf63d036fe3c12d348}\index{live\_uni\_pac\_attr.cpp@{live\_uni\_pac\_attr.cpp}!signal\_handler@{signal\_handler}}
+\index{signal\_handler@{signal\_handler}!live\_uni\_pac\_attr.cpp@{live\_uni\_pac\_attr.cpp}}
+\doxysubsubsection{\texorpdfstring{signal\_handler()}{signal\_handler()}}
+{\footnotesize\ttfamily \label{live__uni__pac__attr_8cpp_af675374954cdabdf63d036fe3c12d348} 
+void signal\+\_\+handler (\begin{DoxyParamCaption}\item[{int}]{signum}{}\end{DoxyParamCaption})}
+
+\Hypertarget{live__uni__pac__attr_8cpp_aec2ff497e062b9ce3dbf867fa686f96d}\index{live\_uni\_pac\_attr.cpp@{live\_uni\_pac\_attr.cpp}!startCapture@{startCapture}}
+\index{startCapture@{startCapture}!live\_uni\_pac\_attr.cpp@{live\_uni\_pac\_attr.cpp}}
+\doxysubsubsection{\texorpdfstring{startCapture()}{startCapture()}}
+{\footnotesize\ttfamily \label{live__uni__pac__attr_8cpp_aec2ff497e062b9ce3dbf867fa686f96d} 
+void start\+Capture (\begin{DoxyParamCaption}\item[{pcpp\+::\+Pf\+Ring\+Device \texorpdfstring{$\ast$}{*}}]{device}{, }\item[{\mbox{\hyperlink{struct_packet_stats}{Packet\+Stats}} \texorpdfstring{$\ast$}{*}}]{stats}{}\end{DoxyParamCaption})}
+
+\Hypertarget{live__uni__pac__attr_8cpp_a3f0b03b0114855e0b0a36de81d819007}\index{live\_uni\_pac\_attr.cpp@{live\_uni\_pac\_attr.cpp}!stopCapture@{stopCapture}}
+\index{stopCapture@{stopCapture}!live\_uni\_pac\_attr.cpp@{live\_uni\_pac\_attr.cpp}}
+\doxysubsubsection{\texorpdfstring{stopCapture()}{stopCapture()}}
+{\footnotesize\ttfamily \label{live__uni__pac__attr_8cpp_a3f0b03b0114855e0b0a36de81d819007} 
+void stop\+Capture (\begin{DoxyParamCaption}\item[{pcpp\+::\+Pf\+Ring\+Device \texorpdfstring{$\ast$}{*}}]{device}{}\end{DoxyParamCaption})}
+
+
+
+\label{doc-var-members}
+\Hypertarget{live__uni__pac__attr_8cpp_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{live__uni__pac__attr_8cpp_a9e7905beca3a189e7e4a59c95959fb90}\index{live\_uni\_pac\_attr.cpp@{live\_uni\_pac\_attr.cpp}!dev@{dev}}
+\index{dev@{dev}!live\_uni\_pac\_attr.cpp@{live\_uni\_pac\_attr.cpp}}
+\doxysubsubsection{\texorpdfstring{dev}{dev}}
+{\footnotesize\ttfamily \label{live__uni__pac__attr_8cpp_a9e7905beca3a189e7e4a59c95959fb90} 
+pcpp\+::\+Pf\+Ring\+Device\texorpdfstring{$\ast$}{*} dev}
+
+\Hypertarget{live__uni__pac__attr_8cpp_abb2540a6da4218a541292daaa994ab77}\index{live\_uni\_pac\_attr.cpp@{live\_uni\_pac\_attr.cpp}!is\_stop@{is\_stop}}
+\index{is\_stop@{is\_stop}!live\_uni\_pac\_attr.cpp@{live\_uni\_pac\_attr.cpp}}
+\doxysubsubsection{\texorpdfstring{is\_stop}{is\_stop}}
+{\footnotesize\ttfamily \label{live__uni__pac__attr_8cpp_abb2540a6da4218a541292daaa994ab77} 
+volatile sig\+\_\+atomic\+\_\+t is\+\_\+stop = 0}
+
+\Hypertarget{live__uni__pac__attr_8cpp_ae3db3efc44b85442a128c05127faae81}\index{live\_uni\_pac\_attr.cpp@{live\_uni\_pac\_attr.cpp}!packet\_count@{packet\_count}}
+\index{packet\_count@{packet\_count}!live\_uni\_pac\_attr.cpp@{live\_uni\_pac\_attr.cpp}}
+\doxysubsubsection{\texorpdfstring{packet\_count}{packet\_count}}
+{\footnotesize\ttfamily \label{live__uni__pac__attr_8cpp_ae3db3efc44b85442a128c05127faae81} 
+std\+::atomic$<$long long$>$ packet\+\_\+count}
+

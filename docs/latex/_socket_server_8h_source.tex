@@ -1,0 +1,237 @@
+\doxysection{Socket\+Server.\+h}
+\hypertarget{_socket_server_8h_source}{}\label{_socket_server_8h_source}\index{headers/SocketServer.h@{headers/SocketServer.h}}
+\mbox{\hyperlink{_socket_server_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <cstring>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <sys/socket.h>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <arpa/inet.h>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <unistd.h>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <sys/ioctl.h>}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#define\ PORT\ 8888}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ BUFFER\_SIZE\ 1024}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#define\ MAX\_RETRY\_ATTEMPTS\ 3}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#define\ RETRY\_DELAY\_MS\ 1000}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_socket_server_a262ba93dc8ad71b260fb75124b3453ee}{SocketServer}}\ \{}
+\DoxyCodeLine{00014\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_socket_server_ae0d0d2c5217ac4fb45e39e35b943b432}{server\_fd}};}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_socket_server_a5dfc995d7265718e7de7da7eeca08c16}{new\_socket}};}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keyword}{struct\ }sockaddr\_in\ \mbox{\hyperlink{class_socket_server_a69c0b81a1eb96e0262a836efb89288e9}{address}};}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_socket_server_aad6d88f038cb1bda18155d2aa99fe49a}{addrlen}};}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_socket_server_a33d1291bea153a655340c0b2690c8435}{is\_connect}};}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00022\ \ \ \ \ \mbox{\hyperlink{class_socket_server_a262ba93dc8ad71b260fb75124b3453ee}{SocketServer}}()\ :\ \mbox{\hyperlink{class_socket_server_ae0d0d2c5217ac4fb45e39e35b943b432}{server\_fd}}(-\/1),\ \mbox{\hyperlink{class_socket_server_a5dfc995d7265718e7de7da7eeca08c16}{new\_socket}}(-\/1),\ \mbox{\hyperlink{class_socket_server_aad6d88f038cb1bda18155d2aa99fe49a}{addrlen}}(sizeof(\mbox{\hyperlink{class_socket_server_a69c0b81a1eb96e0262a836efb89288e9}{address}})),\mbox{\hyperlink{class_socket_server_a33d1291bea153a655340c0b2690c8435}{is\_connect}}(0)\ \{}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ memset(\&\mbox{\hyperlink{class_socket_server_a69c0b81a1eb96e0262a836efb89288e9}{address}},\ 0,\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{class_socket_server_a69c0b81a1eb96e0262a836efb89288e9}{address}}));}
+\DoxyCodeLine{00024\ \ \ \ \ \}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{comment}{//\ 初始化服务器}}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_socket_server_ab3e815f59093106a05807859810968bc}{init}}()\ \{}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ opt\ =\ 1;}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}开始初始化服务器..."{}}\ <<\ std::endl;}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 创建套接字文件描述符}}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((\mbox{\hyperlink{class_socket_server_ae0d0d2c5217ac4fb45e39e35b943b432}{server\_fd}}\ =\ socket(AF\_INET,\ SOCK\_STREAM,\ 0))\ ==\ 0)\ \{}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \ \ \ \ std::cerr\ <<\ \textcolor{stringliteral}{"{}创建套接字失败:\ "{}}\ <<\ strerror(errno)\ <<\ std::endl;}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}套接字创建成功\ (fd="{}}\ <<\ \mbox{\hyperlink{class_socket_server_ae0d0d2c5217ac4fb45e39e35b943b432}{server\_fd}}\ <<\ \textcolor{stringliteral}{"{})"{}}\ <<\ std::endl;}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 设置套接字选项}}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (setsockopt(\mbox{\hyperlink{class_socket_server_ae0d0d2c5217ac4fb45e39e35b943b432}{server\_fd}},\ SOL\_SOCKET,\ SO\_REUSEADDR\ |\ SO\_REUSEPORT,\ \&opt,\ \textcolor{keyword}{sizeof}(opt)))\ \{}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \ \ \ \ std::cerr\ <<\ \textcolor{stringliteral}{"{}设置套接字选项失败:\ "{}}\ <<\ strerror(errno)\ <<\ std::endl;}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}套接字选项设置成功"{}}\ <<\ std::endl;}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_socket_server_a69c0b81a1eb96e0262a836efb89288e9}{address}}.sin\_family\ =\ AF\_INET;}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_socket_server_a69c0b81a1eb96e0262a836efb89288e9}{address}}.sin\_addr.s\_addr\ =\ INADDR\_ANY;}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_socket_server_a69c0b81a1eb96e0262a836efb89288e9}{address}}.sin\_port\ =\ htons(\mbox{\hyperlink{_socket_server_8h_a614217d263be1fb1a5f76e2ff7be19a2}{PORT}});}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 绑定套接字到指定地址和端口}}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (bind(\mbox{\hyperlink{class_socket_server_ae0d0d2c5217ac4fb45e39e35b943b432}{server\_fd}},\ (\textcolor{keyword}{struct}\ sockaddr\ *)\&\mbox{\hyperlink{class_socket_server_a69c0b81a1eb96e0262a836efb89288e9}{address}},\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{class_socket_server_a69c0b81a1eb96e0262a836efb89288e9}{address}}))\ <\ 0)\ \{}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \ \ \ \ std::cerr\ <<\ \textcolor{stringliteral}{"{}绑定地址和端口失败:\ "{}}\ <<\ strerror(errno)\ <<\ std::endl;}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}成功绑定到端口\ "{}}\ <<\ \mbox{\hyperlink{_socket_server_8h_a614217d263be1fb1a5f76e2ff7be19a2}{PORT}}\ <<\ std::endl;}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 监听连接}}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (listen(\mbox{\hyperlink{class_socket_server_ae0d0d2c5217ac4fb45e39e35b943b432}{server\_fd}},\ 3)\ <\ 0)\ \{}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \ \ \ \ std::cerr\ <<\ \textcolor{stringliteral}{"{}监听失败:\ "{}}\ <<\ strerror(errno)\ <<\ std::endl;}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}服务器初始化完成，正在监听端口\ "{}}\ <<\ \mbox{\hyperlink{_socket_server_8h_a614217d263be1fb1a5f76e2ff7be19a2}{PORT}}\ <<\ \textcolor{stringliteral}{"{}\ (最大等待队列:\ 3)"{}}\ <<\ std::endl;}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00063\ \ \ \ \ \}}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{comment}{//\ 接受连接（阻塞等待）}}
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_socket_server_a9e8d4fbc6e05208988cf59fe8a02e332}{accept\_connection}}()\ \{}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((\mbox{\hyperlink{class_socket_server_a5dfc995d7265718e7de7da7eeca08c16}{new\_socket}}\ =\ accept(\mbox{\hyperlink{class_socket_server_ae0d0d2c5217ac4fb45e39e35b943b432}{server\_fd}},\ (\textcolor{keyword}{struct}\ sockaddr\ *)\&\mbox{\hyperlink{class_socket_server_a69c0b81a1eb96e0262a836efb89288e9}{address}},\ (socklen\_t*)\&\mbox{\hyperlink{class_socket_server_aad6d88f038cb1bda18155d2aa99fe49a}{addrlen}}))\ <\ 0)\ \{}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \ \ \ \ std::cerr\ <<\ \textcolor{stringliteral}{"{}接受连接失败:\ "{}}\ <<\ strerror(errno)\ <<\ std::endl;}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_socket_server_a33d1291bea153a655340c0b2690c8435}{is\_connect}}\ =\ 0;}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_socket_server_a33d1291bea153a655340c0b2690c8435}{is\_connect}}\ =\ 1;}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00074\ \ \ \ \ \}}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{comment}{//\ 接收消息}}
+\DoxyCodeLine{00077\ \ \ \ \ ssize\_t\ \mbox{\hyperlink{class_socket_server_a9eae3debfdaeba42b114d4a1eb5f7c45}{receive}}(\textcolor{keywordtype}{char}\ *buffer,\ \textcolor{keywordtype}{size\_t}\ buffer\_size)\ \{}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ recv(\mbox{\hyperlink{class_socket_server_a5dfc995d7265718e7de7da7eeca08c16}{new\_socket}},\ buffer,\ buffer\_size,\ 0);}
+\DoxyCodeLine{00079\ \ \ \ \ \}}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{comment}{//\ 重新连接}}
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_socket_server_a4df37abe200d3fafd1723ac07970c6ca}{reconnect}}()\ \{}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 关闭现有连接}}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_socket_server_a5dfc995d7265718e7de7da7eeca08c16}{new\_socket}}\ !=\ -\/1)\ \{}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_socket_server_a1e673e526a459bdb3ca92e103ec212ae}{::close}}(\mbox{\hyperlink{class_socket_server_a5dfc995d7265718e7de7da7eeca08c16}{new\_socket}});}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_socket_server_a5dfc995d7265718e7de7da7eeca08c16}{new\_socket}}\ =\ -\/1;}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_socket_server_a33d1291bea153a655340c0b2690c8435}{is\_connect}}\ =\ 0;}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 重新接受连接}}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}尝试重新连接..."{}}\ <<\ std::endl;}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_socket_server_a9e8d4fbc6e05208988cf59fe8a02e332}{accept\_connection}}();}
+\DoxyCodeLine{00093\ \ \ \ \ \}}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{comment}{//\ 发送消息（带重试）}}
+\DoxyCodeLine{00096\ \ \ \ \ ssize\_t\ \mbox{\hyperlink{class_socket_server_a84bb13537dbfbb983cde8693175bc3b6}{send}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *message)\ \{}
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ len\ =\ strlen(message);}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ retry\_count\ =\ 0;}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (retry\_count\ <\ \mbox{\hyperlink{_socket_server_8h_a916d8294e955ac2924e0f2635942785f}{MAX\_RETRY\_ATTEMPTS}})\ \{}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \ \ \ \ ssize\_t\ sent\ =\ \mbox{\hyperlink{class_socket_server_a84bb13537dbfbb983cde8693175bc3b6}{::send}}(\mbox{\hyperlink{class_socket_server_a5dfc995d7265718e7de7da7eeca08c16}{new\_socket}},\ message,\ len,\ 0);}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (sent\ ==\ \textcolor{keyword}{static\_cast<}ssize\_t\textcolor{keyword}{>}(len))\ \{}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ sent;\ \textcolor{comment}{//\ 发送成功}}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (sent\ ==\ -\/1)\ \{}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::cerr\ <<\ \textcolor{stringliteral}{"{}发送失败，错误:\ "{}}\ <<\ strerror(errno)\ <<\ std::endl;}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (errno\ ==\ ECONNRESET\ ||\ errno\ ==\ EPIPE)\ \{}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}连接断开，尝试重连\ (尝试\ "{}}\ <<\ retry\_count\ +\ 1\ <<\ \textcolor{stringliteral}{"{}/"{}}\ <<\ \mbox{\hyperlink{_socket_server_8h_a916d8294e955ac2924e0f2635942785f}{MAX\_RETRY\_ATTEMPTS}}\ <<\ \textcolor{stringliteral}{"{})"{}}\ <<\ std::endl;}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_socket_server_a4df37abe200d3fafd1723ac07970c6ca}{reconnect}}())\ \{}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ retry\_count++;}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ usleep(\mbox{\hyperlink{_socket_server_8h_ab5aa8e705170d968a0b82a8e498b0afa}{RETRY\_DELAY\_MS}}\ *\ 1000);\ \textcolor{comment}{//\ 等待一段时间再重试}}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \ \ \ \ retry\_count++;}
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \ \ \ \ usleep(\mbox{\hyperlink{_socket_server_8h_ab5aa8e705170d968a0b82a8e498b0afa}{RETRY\_DELAY\_MS}}\ *\ 1000);}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ std::cerr\ <<\ \textcolor{stringliteral}{"{}达到最大重试次数，发送失败"{}}\ <<\ std::endl;}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ -\/1;}
+\DoxyCodeLine{00123\ \ \ \ \ \}}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00125\ \ \ \ \ \textcolor{comment}{//\ 发送\ std::vector<uint32\_t>\ 数据（带重试）}}
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_socket_server_a598a4d53b94ce641c9fd7fb840b7d645}{send\_vector}}(\textcolor{keyword}{const}\ std::vector<uint32\_t>\&\ data)\ \{}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ size\ =\ data.size();}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ retry\_count\ =\ 0;}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (retry\_count\ <\ \mbox{\hyperlink{_socket_server_8h_a916d8294e955ac2924e0f2635942785f}{MAX\_RETRY\_ATTEMPTS}})\ \{}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}\ \{}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 先发送数据大小}}
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ssize\_t\ size\_sent\ =\ \mbox{\hyperlink{class_socket_server_a84bb13537dbfbb983cde8693175bc3b6}{::send}}(\mbox{\hyperlink{class_socket_server_a5dfc995d7265718e7de7da7eeca08c16}{new\_socket}},\ \&size,\ \textcolor{keyword}{sizeof}(size),\ 0);}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (size\_sent\ !=\ \textcolor{keyword}{static\_cast<}ssize\_t\textcolor{keyword}{>}(\textcolor{keyword}{sizeof}(size)))\ \{}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (size\_sent\ ==\ -\/1\ \&\&\ (errno\ ==\ ECONNRESET\ ||\ errno\ ==\ EPIPE))\ \{}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}发送大小信息时连接断开，尝试重连\ (尝试\ "{}}\ <<\ retry\_count\ +\ 1\ <<\ \textcolor{stringliteral}{"{}/"{}}\ <<\ \mbox{\hyperlink{_socket_server_8h_a916d8294e955ac2924e0f2635942785f}{MAX\_RETRY\_ATTEMPTS}}\ <<\ \textcolor{stringliteral}{"{})"{}}\ <<\ std::endl;}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_socket_server_a4df37abe200d3fafd1723ac07970c6ca}{reconnect}}())\ \{}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ retry\_count++;}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ usleep(\mbox{\hyperlink{_socket_server_8h_ab5aa8e705170d968a0b82a8e498b0afa}{RETRY\_DELAY\_MS}}\ *\ 1000);}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00142\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::cerr\ <<\ \textcolor{stringliteral}{"{}发送向量大小失败:\ "{}}\ <<\ strerror(errno)\ <<\ std::endl;}
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ retry\_count++;}
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ usleep(\mbox{\hyperlink{_socket_server_8h_ab5aa8e705170d968a0b82a8e498b0afa}{RETRY\_DELAY\_MS}}\ *\ 1000);}
+\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 再发送数据内容}}
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ssize\_t\ data\_sent\ =\ \mbox{\hyperlink{class_socket_server_a84bb13537dbfbb983cde8693175bc3b6}{::send}}(\mbox{\hyperlink{class_socket_server_a5dfc995d7265718e7de7da7eeca08c16}{new\_socket}},\ data.data(),\ size\ *\ \textcolor{keyword}{sizeof}(uint32\_t),\ 0);}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (data\_sent\ !=\ \textcolor{keyword}{static\_cast<}ssize\_t\textcolor{keyword}{>}(size\ *\ \textcolor{keyword}{sizeof}(uint32\_t)))\ \{}
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (data\_sent\ ==\ -\/1\ \&\&\ (errno\ ==\ ECONNRESET\ ||\ errno\ ==\ EPIPE))\ \{}
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}发送数据时连接断开，尝试重连\ (尝试\ "{}}\ <<\ retry\_count\ +\ 1\ <<\ \textcolor{stringliteral}{"{}/"{}}\ <<\ \mbox{\hyperlink{_socket_server_8h_a916d8294e955ac2924e0f2635942785f}{MAX\_RETRY\_ATTEMPTS}}\ <<\ \textcolor{stringliteral}{"{})"{}}\ <<\ std::endl;}
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_socket_server_a4df37abe200d3fafd1723ac07970c6ca}{reconnect}}())\ \{}
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ retry\_count++;}
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ usleep(\mbox{\hyperlink{_socket_server_8h_ab5aa8e705170d968a0b82a8e498b0afa}{RETRY\_DELAY\_MS}}\ *\ 1000);}
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::cerr\ <<\ \textcolor{stringliteral}{"{}发送向量数据失败:\ "{}}\ <<\ strerror(errno)\ <<\ std::endl;}
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ retry\_count++;}
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ usleep(\mbox{\hyperlink{_socket_server_8h_ab5aa8e705170d968a0b82a8e498b0afa}{RETRY\_DELAY\_MS}}\ *\ 1000);}
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00165\ }
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};\ \textcolor{comment}{//\ 发送成功}}
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}(\textcolor{keyword}{const}\ std::exception\&\ e)\ \{}
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::cerr\ <<\ \textcolor{stringliteral}{"{}发送异常:\ "{}}\ <<\ e.what()\ <<\ std::endl;}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ retry\_count++;}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (retry\_count\ <\ \mbox{\hyperlink{_socket_server_8h_a916d8294e955ac2924e0f2635942785f}{MAX\_RETRY\_ATTEMPTS}})\ \{}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}将在"{}}\ <<\ \mbox{\hyperlink{_socket_server_8h_ab5aa8e705170d968a0b82a8e498b0afa}{RETRY\_DELAY\_MS}}\ <<\ \textcolor{stringliteral}{"{}ms后重试"{}}\ <<\ std::endl;}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ usleep(\mbox{\hyperlink{_socket_server_8h_ab5aa8e705170d968a0b82a8e498b0afa}{RETRY\_DELAY\_MS}}\ *\ 1000);}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00177\ }
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ std::cerr\ <<\ \textcolor{stringliteral}{"{}达到最大重试次数，发送失败"{}}\ <<\ std::endl;}
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00180\ \ \ \ \ \}}
+\DoxyCodeLine{00181\ }
+\DoxyCodeLine{00182\ \ \ \ \ \textcolor{comment}{//\ 关闭连接}}
+\DoxyCodeLine{00183\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_socket_server_a1e673e526a459bdb3ca92e103ec212ae}{close}}()\ \{}
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_socket_server_a5dfc995d7265718e7de7da7eeca08c16}{new\_socket}}\ !=\ -\/1)\ \{}
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 等待所有数据发送完成}}
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ pending\ =\ 0;}
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{do}\ \{}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ioctl(\mbox{\hyperlink{class_socket_server_a5dfc995d7265718e7de7da7eeca08c16}{new\_socket}},\ TIOCOUTQ,\ \&pending);}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pending\ >\ 0)\ \{}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ usleep(1000);\ \textcolor{comment}{//\ 等待1ms}}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{while}\ (pending\ >\ 0);}
+\DoxyCodeLine{00193\ }
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_socket_server_a1e673e526a459bdb3ca92e103ec212ae}{::close}}(\mbox{\hyperlink{class_socket_server_a5dfc995d7265718e7de7da7eeca08c16}{new\_socket}});}
+\DoxyCodeLine{00195\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_socket_server_a5dfc995d7265718e7de7da7eeca08c16}{new\_socket}}\ =\ -\/1;}
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00197\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_socket_server_ae0d0d2c5217ac4fb45e39e35b943b432}{server\_fd}}\ !=\ -\/1)\ \{}
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_socket_server_a1e673e526a459bdb3ca92e103ec212ae}{::close}}(\mbox{\hyperlink{class_socket_server_ae0d0d2c5217ac4fb45e39e35b943b432}{server\_fd}});}
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_socket_server_ae0d0d2c5217ac4fb45e39e35b943b432}{server\_fd}}\ =\ -\/1;}
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}Connection\ closed"{}}\ <<\ std::endl;}
+\DoxyCodeLine{00202\ \ \ \ \ \}}
+\DoxyCodeLine{00203\ }
+\DoxyCodeLine{00204\ \ \ \ \ \mbox{\hyperlink{class_socket_server_af0e595690e453ef4b8e8da174069aba9}{\string~SocketServer}}()\ \{}
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 自动关闭连接}}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_socket_server_a1e673e526a459bdb3ca92e103ec212ae}{close}}();}
+\DoxyCodeLine{00207\ \ \ \ \ \}}
+\DoxyCodeLine{00208\ \};}
+\DoxyCodeLine{00209\ }
+\DoxyCodeLine{00210\ }
+\DoxyCodeLine{00211\ }
+\DoxyCodeLine{00212\ \textcolor{comment}{//\ int\ main()\ \{}}
+\DoxyCodeLine{00213\ \textcolor{comment}{//\ \ \ \ \ SocketServer\ server;}}
+\DoxyCodeLine{00214\ \textcolor{comment}{//\ \ \ \ \ if\ (!server.init())\ \{}}
+\DoxyCodeLine{00215\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ return\ 1;}}
+\DoxyCodeLine{00216\ \textcolor{comment}{//\ \ \ \ \ \}}}
+\DoxyCodeLine{00217\ \textcolor{comment}{//\ \ \ \ \ if\ (!server.accept\_connection())\ \{}}
+\DoxyCodeLine{00218\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ return\ 1;}}
+\DoxyCodeLine{00219\ \textcolor{comment}{//\ \ \ \ \ \}}}
+\DoxyCodeLine{00220\ \textcolor{comment}{//\ \ \ \ \ char\ buffer[BUFFER\_SIZE]\ =\ \{0\};}}
+\DoxyCodeLine{00221\ \textcolor{comment}{//\ \ \ \ \ //\ 接收消息}}
+\DoxyCodeLine{00222\ \textcolor{comment}{//\ \ \ \ \ ssize\_t\ bytes\_received\ =\ server.receive(buffer,\ BUFFER\_SIZE);}}
+\DoxyCodeLine{00223\ \textcolor{comment}{//\ \ \ \ \ if\ (bytes\_received\ >\ 0)\ \{}}
+\DoxyCodeLine{00224\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ std::cout\ <<\ "{}Received\ from\ client:\ "{}\ <<\ buffer\ <<\ std::endl;}}
+\DoxyCodeLine{00225\ \textcolor{comment}{//\ \ \ \ \ \}}}
+\DoxyCodeLine{00226\ \textcolor{comment}{//\ \ \ \ \ //\ 发送消息}}
+\DoxyCodeLine{00227\ \textcolor{comment}{//\ \ \ \ \ const\ char\ *response\ =\ "{}Hello\ from\ C++\ server!"{};}}
+\DoxyCodeLine{00228\ \textcolor{comment}{//\ \ \ \ \ server.send(response);}}
+\DoxyCodeLine{00229\ \textcolor{comment}{//\ \ \ \ \ return\ 0;}}
+\DoxyCodeLine{00230\ \textcolor{comment}{//\ \}}}
+\DoxyCodeLine{00231\ \ \ \ \ }
+
+\end{DoxyCode}

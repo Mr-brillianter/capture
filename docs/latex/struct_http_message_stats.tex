@@ -1,0 +1,95 @@
+\doxysection{Http\+Message\+Stats Struct Reference}
+\hypertarget{struct_http_message_stats}{}\label{struct_http_message_stats}\index{HttpMessageStats@{HttpMessageStats}}
+
+
+{\ttfamily \#include $<$Http\+Stats\+Collector.\+h$>$}
+
+
+
+Inheritance diagram for Http\+Message\+Stats\+:
+% FIG 0
+
+
+Collaboration diagram for Http\+Message\+Stats\+:
+% FIG 1
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+virtual \mbox{\hyperlink{struct_http_message_stats_a08655ddc1d06dfb8bb235564520a2a4a}{\texorpdfstring{$\sim$}{\string~}\+Http\+Message\+Stats}} ()
+\item 
+virtual void \mbox{\hyperlink{struct_http_message_stats_a0bf277a1bec75c8a949703fe24ba9e77}{clear}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{struct_http_message_stats_a62189a252deb81148091759cacdae8bc}{num\+Of\+Messages}}
+\item 
+\mbox{\hyperlink{struct_rate}{Rate}} \mbox{\hyperlink{struct_http_message_stats_a2f7b4d6a97a3ea83f50cfc5fe72a3c83}{message\+Rate}}
+\item 
+int \mbox{\hyperlink{struct_http_message_stats_a911b95ea79a393f88a4861247fb3403c}{total\+Message\+Header\+Size}}
+\item 
+double \mbox{\hyperlink{struct_http_message_stats_a8b75f68b6888a4f9f1de99d3f53412ac}{average\+Message\+Header\+Size}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A base struct for collecting stats on HTTP messages 
+
+\label{doc-constructors}
+\Hypertarget{struct_http_message_stats_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{struct_http_message_stats_a08655ddc1d06dfb8bb235564520a2a4a}\index{HttpMessageStats@{HttpMessageStats}!````~HttpMessageStats@{\texorpdfstring{$\sim$}{\string~}HttpMessageStats}}
+\index{````~HttpMessageStats@{\texorpdfstring{$\sim$}{\string~}HttpMessageStats}!HttpMessageStats@{HttpMessageStats}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}HttpMessageStats()}{\string~HttpMessageStats()}}
+{\footnotesize\ttfamily \label{struct_http_message_stats_a08655ddc1d06dfb8bb235564520a2a4a} 
+virtual Http\+Message\+Stats\+::\texorpdfstring{$\sim$}{\string~}\+Http\+Message\+Stats (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+\label{doc-func-members}
+\Hypertarget{struct_http_message_stats_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{struct_http_message_stats_a0bf277a1bec75c8a949703fe24ba9e77}\index{HttpMessageStats@{HttpMessageStats}!clear@{clear}}
+\index{clear@{clear}!HttpMessageStats@{HttpMessageStats}}
+\doxysubsubsection{\texorpdfstring{clear()}{clear()}}
+{\footnotesize\ttfamily \label{struct_http_message_stats_a0bf277a1bec75c8a949703fe24ba9e77} 
+virtual void Http\+Message\+Stats\+::clear (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented in \mbox{\hyperlink{struct_http_request_stats_afd48b2cf61fca43b458d8a56186b7840}{Http\+Request\+Stats}}, and \mbox{\hyperlink{struct_http_response_stats_a981fe9819e7c4f00b5fe2ba3594c4820}{Http\+Response\+Stats}}.
+
+
+
+\label{doc-variable-members}
+\Hypertarget{struct_http_message_stats_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_http_message_stats_a8b75f68b6888a4f9f1de99d3f53412ac}\index{HttpMessageStats@{HttpMessageStats}!averageMessageHeaderSize@{averageMessageHeaderSize}}
+\index{averageMessageHeaderSize@{averageMessageHeaderSize}!HttpMessageStats@{HttpMessageStats}}
+\doxysubsubsection{\texorpdfstring{averageMessageHeaderSize}{averageMessageHeaderSize}}
+{\footnotesize\ttfamily \label{struct_http_message_stats_a8b75f68b6888a4f9f1de99d3f53412ac} 
+double Http\+Message\+Stats\+::average\+Message\+Header\+Size}
+
+\Hypertarget{struct_http_message_stats_a2f7b4d6a97a3ea83f50cfc5fe72a3c83}\index{HttpMessageStats@{HttpMessageStats}!messageRate@{messageRate}}
+\index{messageRate@{messageRate}!HttpMessageStats@{HttpMessageStats}}
+\doxysubsubsection{\texorpdfstring{messageRate}{messageRate}}
+{\footnotesize\ttfamily \label{struct_http_message_stats_a2f7b4d6a97a3ea83f50cfc5fe72a3c83} 
+\mbox{\hyperlink{struct_rate}{Rate}} Http\+Message\+Stats\+::message\+Rate}
+
+\Hypertarget{struct_http_message_stats_a62189a252deb81148091759cacdae8bc}\index{HttpMessageStats@{HttpMessageStats}!numOfMessages@{numOfMessages}}
+\index{numOfMessages@{numOfMessages}!HttpMessageStats@{HttpMessageStats}}
+\doxysubsubsection{\texorpdfstring{numOfMessages}{numOfMessages}}
+{\footnotesize\ttfamily \label{struct_http_message_stats_a62189a252deb81148091759cacdae8bc} 
+int Http\+Message\+Stats\+::num\+Of\+Messages}
+
+\Hypertarget{struct_http_message_stats_a911b95ea79a393f88a4861247fb3403c}\index{HttpMessageStats@{HttpMessageStats}!totalMessageHeaderSize@{totalMessageHeaderSize}}
+\index{totalMessageHeaderSize@{totalMessageHeaderSize}!HttpMessageStats@{HttpMessageStats}}
+\doxysubsubsection{\texorpdfstring{totalMessageHeaderSize}{totalMessageHeaderSize}}
+{\footnotesize\ttfamily \label{struct_http_message_stats_a911b95ea79a393f88a4861247fb3403c} 
+int Http\+Message\+Stats\+::total\+Message\+Header\+Size}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+headers/\mbox{\hyperlink{_http_stats_collector_8h}{Http\+Stats\+Collector.\+h}}\end{DoxyCompactItemize}

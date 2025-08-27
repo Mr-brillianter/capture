@@ -1,0 +1,203 @@
+\doxysection{Hash\+Table\+Manager.\+h}
+\hypertarget{_hash_table_manager_8h_source}{}\label{_hash_table_manager_8h_source}\index{headers/HashTableManager.h@{headers/HashTableManager.h}}
+\mbox{\hyperlink{_hash_table_manager_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ 维护哪些流hash已经被推理，哪些应该被推理}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <queue>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <chrono>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <sstream>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_socket_server_8h}{headers/SocketServer.h}}>}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#define\ MAX\_SEND\_ONCE\ 2000}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ 定义日志级别}}
+\DoxyCodeLine{00013\ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9}{LogLevel}}\ \{}
+\DoxyCodeLine{00014\ \ \ \ \ \mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9a551b723eafd6a31d444fcb2f5920fbd3}{INFO}},}
+\DoxyCodeLine{00015\ \ \ \ \ \mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9a059e9861e0400dfbe05c98a841f3f96b}{WARNING}},}
+\DoxyCodeLine{00016\ \ \ \ \ \mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9abb1ca97ec761fc37101737ba0aa2e7c5}{ERROR}}}
+\DoxyCodeLine{00017\ \};}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ 定义表中的每个条目的结构体}}
+\DoxyCodeLine{00020\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_hash_entry_aee083a123acfd49a2aca31c6fb708425}{HashEntry}}\ \{}
+\DoxyCodeLine{00021\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_hash_entry_a417aff1b154e133adb910168de2f4417}{packetCount}}\ :\ 7;\ \ \textcolor{comment}{//\ 包数，最大127，足够记录到100}}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{struct_hash_entry_a35cc4436315b64632e192b746bb08be0}{isInferred}}\ :\ 1;\ \ \ \ \ \ \textcolor{comment}{//\ 是否已经被推理}}
+\DoxyCodeLine{00023\ \ \ \ \ }
+\DoxyCodeLine{00024\ \ \ \ \ \mbox{\hyperlink{struct_hash_entry_aee083a123acfd49a2aca31c6fb708425}{HashEntry}}()\ :\ \mbox{\hyperlink{struct_hash_entry_a417aff1b154e133adb910168de2f4417}{packetCount}}(0),\ \mbox{\hyperlink{struct_hash_entry_a35cc4436315b64632e192b746bb08be0}{isInferred}}(false)\ \{\}}
+\DoxyCodeLine{00025\ \};}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{comment}{//\ 维护哈希表的类}}
+\DoxyCodeLine{00028\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_hash_table_manager_a9c324854dce8cfabf6f34cb5d2401db2}{HashTableManager}}\ \{}
+\DoxyCodeLine{00029\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{class_hash_table_manager_adbb9439b82b434537ae72a0d8f8c6322}{MAX\_HASH\_TABLE\_SIZE}}\ =\ 1000000;\ \ \textcolor{comment}{//\ 哈希表最大容量}}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_hash_table_manager_a9e4dd90e8d94c5c1e6c38b64edac7f0e}{RECONNECT\_DELAY\_MS}}\ =\ 5000;\ \ \ \ \ \ \textcolor{comment}{//\ 重连延迟（毫秒）}}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_hash_table_manager_a84803818e42f68c3b56b52900f095414}{PACKET\_THRESHOLD}}\ =\ 100;\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 包数阈值}}
+\DoxyCodeLine{00033\ \ \ \ \ }
+\DoxyCodeLine{00034\ \ \ \ \ std::unordered\_map<uint32\_t,\ HashEntry>\ \mbox{\hyperlink{class_hash_table_manager_a42203b2adc0564d37aa2d3663e7724ad}{hashTable}};\ \ \ \ \ \ \textcolor{comment}{//\ 存储哈希表数据}}
+\DoxyCodeLine{00035\ \ \ \ \ std::queue<uint32\_t>\ \mbox{\hyperlink{class_hash_table_manager_a6787c7939a146446c0ac445b14fe27ae}{inferenceQueue}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 待推理队列}}
+\DoxyCodeLine{00036\ \ \ \ \ \mbox{\hyperlink{class_socket_server}{SocketServer}}\ \mbox{\hyperlink{class_hash_table_manager_a65fab0f3d0a96ea7fd9c8fcc8c63ac8b}{server}};}
+\DoxyCodeLine{00037\ \ \ \ \ std::thread\ \mbox{\hyperlink{class_hash_table_manager_afd4794438e81f15d534ca27933afa3af}{server\_thread}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 服务器线程}}
+\DoxyCodeLine{00038\ \ \ \ \ std::atomic<bool>\ \mbox{\hyperlink{class_hash_table_manager_a0e63d432b09aa66a96a2438d4500a898}{running}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 控制服务器线程运行}}
+\DoxyCodeLine{00039\ \ \ \ \ std::mutex\ \mbox{\hyperlink{class_hash_table_manager_ae9617aaed01aec1a75b8b898dfc80ec0}{hashTable\_mutex}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 保护哈希表的互斥锁}}
+\DoxyCodeLine{00040\ \ \ \ \ std::mutex\ \mbox{\hyperlink{class_hash_table_manager_af8456f27f7a28127ab5d71ca060927f6}{queue\_mutex}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 保护待推理队列的互斥锁}}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{comment}{//\ 记录日志}}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_hash_table_manager_ad9faa58bef14cc6559a254bf956eecac}{log}}(\mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9}{LogLevel}}\ level,\ \textcolor{keyword}{const}\ std::string\&\ message)\ \{}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ level\_strings[]\ =\ \{\textcolor{stringliteral}{"{}INFO"{}},\ \textcolor{stringliteral}{"{}WARNING"{}},\ \textcolor{stringliteral}{"{}ERROR"{}}\};}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ std::stringstream\ ss;}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ now\ =\ std::chrono::system\_clock::now();}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ now\_c\ =\ std::chrono::system\_clock::to\_time\_t(now);}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ ss\ <<\ std::put\_time(std::localtime(\&now\_c),\ \textcolor{stringliteral}{"{}\%Y-\/\%m-\/\%d\ \%H:\%M:\%S"{}})}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}\ ["{}}\ <<\ level\_strings[\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(level)]\ <<\ \textcolor{stringliteral}{"{}]\ "{}}}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \ \ \ <<\ message\ <<\ std::endl;}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ std::cout\ <<\ ss.str();}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ std::cout.flush();}
+\DoxyCodeLine{00053\ \ \ \ \ \}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{comment}{//\ 服务器线程函数}}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_hash_table_manager_ab3db2e38172a622b14e1ae07820a25bc}{server\_routine}}()\ \{}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ std::cerr\ <<\ \textcolor{stringliteral}{"{}server\_routine线程启动"{}}\ <<\ std::endl;}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_hash_table_manager_ad9faa58bef14cc6559a254bf956eecac}{log}}(\mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9a551b723eafd6a31d444fcb2f5920fbd3}{LogLevel::INFO}},\ \textcolor{stringliteral}{"{}开始初始化服务器..."{}});}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 初始化服务器}}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{class_hash_table_manager_a65fab0f3d0a96ea7fd9c8fcc8c63ac8b}{server}}.init())\ \{}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_hash_table_manager_ad9faa58bef14cc6559a254bf956eecac}{log}}(\mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9abb1ca97ec761fc37101737ba0aa2e7c5}{LogLevel::ERROR}},\ \textcolor{stringliteral}{"{}服务器初始化失败"{}});}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ std::runtime\_error(\textcolor{stringliteral}{"{}服务器初始化失败"{}});}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 等待客户端连接}}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_hash_table_manager_ad9faa58bef14cc6559a254bf956eecac}{log}}(\mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9a551b723eafd6a31d444fcb2f5920fbd3}{LogLevel::INFO}},\ \textcolor{stringliteral}{"{}等待Python客户端连接..."{}});}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 阻塞，等待连接}}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_hash_table_manager_a65fab0f3d0a96ea7fd9c8fcc8c63ac8b}{server}}.accept\_connection();}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_hash_table_manager_ad9faa58bef14cc6559a254bf956eecac}{log}}(\mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9a551b723eafd6a31d444fcb2f5920fbd3}{LogLevel::INFO}},\ \textcolor{stringliteral}{"{}Python客户端连接成功"{}});}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 连接成功后，每12秒发送一次数据}}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (\mbox{\hyperlink{class_hash_table_manager_a0e63d432b09aa66a96a2438d4500a898}{running}})\ \{}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}\ \{}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_hash_table_manager_aef216a59389e0c6c9217b1e3d8c8dc2c}{talk\_to\_python}}();}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::this\_thread::sleep\_for(std::chrono::seconds(12));}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{catch}\ (\textcolor{keyword}{const}\ std::exception\&\ e)\ \{}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_hash_table_manager_ad9faa58bef14cc6559a254bf956eecac}{log}}(\mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9abb1ca97ec761fc37101737ba0aa2e7c5}{LogLevel::ERROR}},\ std::string(\textcolor{stringliteral}{"{}与Python客户端通信异常:\ "{}})\ +\ e.what());}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};\ \ \textcolor{comment}{//\ 跳出内层循环，重新连接}}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_hash_table_manager_ad9faa58bef14cc6559a254bf956eecac}{log}}(\mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9a551b723eafd6a31d444fcb2f5920fbd3}{LogLevel::INFO}},\ \textcolor{stringliteral}{"{}客户端连接断开，等待重新连接..."{}});}
+\DoxyCodeLine{00083\ \ \ \ \ \}}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{comment}{//\ 构造函数}}
+\DoxyCodeLine{00087\ \ \ \ \ \mbox{\hyperlink{class_hash_table_manager_a9c324854dce8cfabf6f34cb5d2401db2}{HashTableManager}}()\ :\ \mbox{\hyperlink{class_hash_table_manager_a0e63d432b09aa66a96a2438d4500a898}{running}}(true)\ \{}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 启动服务器线程}}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_hash_table_manager_afd4794438e81f15d534ca27933afa3af}{server\_thread}}\ =\ std::thread(\&\mbox{\hyperlink{class_hash_table_manager_ab3db2e38172a622b14e1ae07820a25bc}{HashTableManager::server\_routine}},\ \textcolor{keyword}{this});}
+\DoxyCodeLine{00090\ \ \ \ \ \}}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{comment}{//\ 析构函数}}
+\DoxyCodeLine{00093\ \ \ \ \ \mbox{\hyperlink{class_hash_table_manager_af3a2995fca94774297bbdb92ff254e98}{\string~HashTableManager}}()\ \{}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 停止服务器线程并关闭\ socket，使\ accept\ 能被中断}}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_hash_table_manager_a0e63d432b09aa66a96a2438d4500a898}{running}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_hash_table_manager_afd4794438e81f15d534ca27933afa3af}{server\_thread}}.joinable())\ \{}
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_hash_table_manager_afd4794438e81f15d534ca27933afa3af}{server\_thread}}.join();}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00099\ \ \ \ \ \}}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{comment}{//\ 更新指定哈希值的包数,返回会话数}}
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{class_hash_table_manager_a43838c0e01799b6ebc1ac59395f3ae48}{updatePacketCount}}(uint32\_t\ hashVal)\ \{}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ std::lock\_guard<std::mutex>\ table\_lock(\mbox{\hyperlink{class_hash_table_manager_ae9617aaed01aec1a75b8b898dfc80ec0}{hashTable\_mutex}});}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 检查哈希表大小是否超过限制}}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_hash_table_manager_a42203b2adc0564d37aa2d3663e7724ad}{hashTable}}.size()\ >=\ \mbox{\hyperlink{class_hash_table_manager_adbb9439b82b434537ae72a0d8f8c6322}{MAX\_HASH\_TABLE\_SIZE}}\ \&\&\ \mbox{\hyperlink{class_hash_table_manager_a42203b2adc0564d37aa2d3663e7724ad}{hashTable}}.find(hashVal)\ ==\ \mbox{\hyperlink{class_hash_table_manager_a42203b2adc0564d37aa2d3663e7724ad}{hashTable}}.end())\ \{}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_hash_table_manager_ad9faa58bef14cc6559a254bf956eecac}{log}}(\mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9a059e9861e0400dfbe05c98a841f3f96b}{LogLevel::WARNING}},\ \textcolor{stringliteral}{"{}哈希表已达到最大容量限制"{}});}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\textcolor{keyword}{>}(\mbox{\hyperlink{class_hash_table_manager_adbb9439b82b434537ae72a0d8f8c6322}{MAX\_HASH\_TABLE\_SIZE}});}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ std::cout<<"{}called"{}<<std::endl;}}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ it\ =\ \mbox{\hyperlink{class_hash_table_manager_a42203b2adc0564d37aa2d3663e7724ad}{hashTable}}.find(hashVal);}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (it\ ==\ \mbox{\hyperlink{class_hash_table_manager_a42203b2adc0564d37aa2d3663e7724ad}{hashTable}}.end())\ \{}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ std::cout<<"{}not\ found"{}<<std::endl;}}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_hash_table_manager_a42203b2adc0564d37aa2d3663e7724ad}{hashTable}}[hashVal]\ =\ \mbox{\hyperlink{struct_hash_entry}{HashEntry}}();}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_hash_table_manager_a42203b2adc0564d37aa2d3663e7724ad}{hashTable}}[hashVal].packetCount\ =\ 1;}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \}\ }
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (it-\/>second.packetCount\ <\ \mbox{\hyperlink{class_hash_table_manager_a84803818e42f68c3b56b52900f095414}{PACKET\_THRESHOLD}}\ \&\&\ !it-\/>second.isInferred)\ \{}
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ std::cout<<"{}hashVal:"{}<<hashVal<<"{},\ packetCount:"{}<<it-\/>second.packetCount<<std::endl;}}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \ \ \ \ ++(it-\/>second.packetCount);}
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ std::cout<<"{}added"{}<<std::endl;}}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 如果达到阈值，加入待推理队列}}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (it-\/>second.packetCount\ >=\ \mbox{\hyperlink{class_hash_table_manager_a84803818e42f68c3b56b52900f095414}{PACKET\_THRESHOLD}})\ \{}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::lock\_guard<std::mutex>\ queue\_lock(\mbox{\hyperlink{class_hash_table_manager_af8456f27f7a28127ab5d71ca060927f6}{queue\_mutex}});}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_hash_table_manager_a6787c7939a146446c0ac445b14fe27ae}{inferenceQueue}}.push(hashVal);}
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ log(LogLevel::INFO,\ "{}Hash\ "{}\ +\ std::to\_string(hashVal)\ +\ "{}\ 达到推理阈值"{});}}
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\textcolor{keyword}{>}(\mbox{\hyperlink{class_hash_table_manager_a42203b2adc0564d37aa2d3663e7724ad}{hashTable}}.size());}
+\DoxyCodeLine{00129\ \ \ \ \ \}}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00131\ \ \ \ \ \textcolor{comment}{//\ 获取待推理的哈希值，最多1000个}}
+\DoxyCodeLine{00132\ \ \ \ \ std::vector<uint32\_t>\ \mbox{\hyperlink{class_hash_table_manager_a37b534e0433967feb3e0dda7d3b93f99}{getHashesToInfer}}()\ \{}
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ std::vector<uint32\_t>\ result;}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ std::lock\_guard<std::mutex>\ queue\_lock(\mbox{\hyperlink{class_hash_table_manager_af8456f27f7a28127ab5d71ca060927f6}{queue\_mutex}});}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 计算要取出的元素数量}}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ count\ =\ std::min(\mbox{\hyperlink{class_hash_table_manager_a6787c7939a146446c0ac445b14fe27ae}{inferenceQueue}}.size(),\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{size\_t}\textcolor{keyword}{>}(\mbox{\hyperlink{_hash_table_manager_8h_aac718c1bccb58c02a34875c8442fbcce}{MAX\_SEND\_ONCE}}));}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ result.reserve(count);\ \ \textcolor{comment}{//\ 预分配空间}}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 一次性取出指定数量的元素}}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ i\ <\ count;\ ++i)\ \{}
+\DoxyCodeLine{00142\ \ \ \ \ \ \ \ \ \ \ \ \ result.push\_back(\mbox{\hyperlink{class_hash_table_manager_a6787c7939a146446c0ac445b14fe27ae}{inferenceQueue}}.front());}
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_hash_table_manager_a6787c7939a146446c0ac445b14fe27ae}{inferenceQueue}}.pop();}
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00147\ \ \ \ \ \}}
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00149\ \ \ \ \ \textcolor{comment}{//\ 标记某个哈希值为已推理}}
+\DoxyCodeLine{00150\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_hash_table_manager_a5bac21d8f7aff4403d46ed18b7a3efdc}{markAsInferred}}(uint32\_t\ hashVal)\ \{}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ std::lock\_guard<std::mutex>\ lock(\mbox{\hyperlink{class_hash_table_manager_ae9617aaed01aec1a75b8b898dfc80ec0}{hashTable\_mutex}});}
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ it\ =\ \mbox{\hyperlink{class_hash_table_manager_a42203b2adc0564d37aa2d3663e7724ad}{hashTable}}.find(hashVal);}
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (it\ !=\ \mbox{\hyperlink{class_hash_table_manager_a42203b2adc0564d37aa2d3663e7724ad}{hashTable}}.end())\ \{}
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ \ \ \ \ it-\/>second.isInferred\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00156\ \ \ \ \ \}}
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00158\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_hash_table_manager_aef216a59389e0c6c9217b1e3d8c8dc2c}{talk\_to\_python}}()\ \{}
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ hashesToBeInferred\ =\ \mbox{\hyperlink{class_hash_table_manager_a37b534e0433967feb3e0dda7d3b93f99}{getHashesToInfer}}();}
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (hashesToBeInferred.empty())\ \{}
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ log(LogLevel::INFO,\ "{}没有需要推理的数据"{});}}
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};\ \textcolor{comment}{//\ 如果没有需要推理的数据，直接返回}}
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00164\ }
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ isSendSuccess\ =\ \mbox{\hyperlink{class_hash_table_manager_a65fab0f3d0a96ea7fd9c8fcc8c63ac8b}{server}}.send\_vector(hashesToBeInferred);}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(isSendSuccess)\ \{}
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keyword}{auto}\ hash\ :\ hashesToBeInferred)\ \{}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_hash_table_manager_a5bac21d8f7aff4403d46ed18b7a3efdc}{markAsInferred}}(hash);}
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_hash_table_manager_ad9faa58bef14cc6559a254bf956eecac}{log}}(\mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9a551b723eafd6a31d444fcb2f5920fbd3}{LogLevel::INFO}},\ \textcolor{stringliteral}{"{}成功发送\ "{}}\ +\ std::to\_string(hashesToBeInferred.size())\ +\ \textcolor{stringliteral}{"{}\ 个哈希值到Python客户端"{}});}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_hash_table_manager_ad9faa58bef14cc6559a254bf956eecac}{log}}(\mbox{\hyperlink{_hash_table_manager_8h_aca1fd1d8935433e6ba2e3918214e07f9abb1ca97ec761fc37101737ba0aa2e7c5}{LogLevel::ERROR}},\ \textcolor{stringliteral}{"{}发送失败"{}});}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ std::runtime\_error(\textcolor{stringliteral}{"{}与Python客户端通信失败"{}});}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00175\ \ \ \ \ \}}
+\DoxyCodeLine{00176\ }
+\DoxyCodeLine{00177\ \ \ \ \ \textcolor{comment}{//\ //\ 计算哈希表中元素的数量（hash\ 数）}}
+\DoxyCodeLine{00178\ \ \ \ \ \textcolor{comment}{//\ size\_t\ getHashCount()\ const\ \{}}
+\DoxyCodeLine{00179\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ std::lock\_guard<std::mutex>\ lock(hashTable\_mutex);}}
+\DoxyCodeLine{00180\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ return\ hashTable.size();}}
+\DoxyCodeLine{00181\ \ \ \ \ \textcolor{comment}{//\ \}}}
+\DoxyCodeLine{00182\ }
+\DoxyCodeLine{00183\ \ \ \ \ }
+\DoxyCodeLine{00184\ \ \ \ \ \textcolor{comment}{//\ //\ 估算整体内存占用}}
+\DoxyCodeLine{00185\ \ \ \ \ \textcolor{comment}{//\ size\_t\ getEstimatedMemoryUsage()\ const\ \{}}
+\DoxyCodeLine{00186\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ //\ 一个键（uint32\_t）的大小}}
+\DoxyCodeLine{00187\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ size\_t\ keySize\ =\ sizeof(uint32\_t);}}
+\DoxyCodeLine{00188\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ //\ 一个值（HashEntry）的大小}}
+\DoxyCodeLine{00189\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ size\_t\ valueSize\ =\ sizeof(HashEntry);}}
+\DoxyCodeLine{00190\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ //\ 每个元素的大小}}
+\DoxyCodeLine{00191\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ size\_t\ elementSize\ =\ keySize\ +\ valueSize;}}
+\DoxyCodeLine{00192\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ //\ 哈希表中元素的数量}}
+\DoxyCodeLine{00193\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ size\_t\ elementCount\ =\ hashTable.size();}}
+\DoxyCodeLine{00194\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ //\ 整体内存占用}}
+\DoxyCodeLine{00195\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ return\ elementCount\ *\ elementSize;}}
+\DoxyCodeLine{00196\ \ \ \ \ \textcolor{comment}{//\ \}}}
+\DoxyCodeLine{00197\ \};}
+
+\end{DoxyCode}

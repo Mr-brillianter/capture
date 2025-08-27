@@ -1,0 +1,419 @@
+\doxysection{Http\+Stats\+Collector.\+h}
+\hypertarget{_http_stats_collector_8h_source}{}\label{_http_stats_collector_8h_source}\index{headers/HttpStatsCollector.h@{headers/HttpStatsCollector.h}}
+\mbox{\hyperlink{_http_stats_collector_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ modified\ from\ HttpStatsCollector.h}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <map>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <sstream>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}HttpLayer.h"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}TcpLayer.h"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}IPv4Layer.h"{}}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}PayloadLayer.h"{}}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}PacketUtils.h"{}}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}SystemUtils.h"{}}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00016\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_rate}{Rate}}}
+\DoxyCodeLine{00017\ \{}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{struct_rate_a4057e9077f4e2eca14ccc600ec54d8d4}{currentRate}};\ \textcolor{comment}{//\ periodic\ rate}}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{struct_rate_abeac9c4b22c4f2f6616af0700ace723a}{totalRate}};\ \ \ \textcolor{comment}{//\ overlal\ rate}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{struct_rate_aec3a22faf22764f4c73a5e0f7faf57cf}{clear}}()}
+\DoxyCodeLine{00022\ \ \ \ \ \{}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_rate_a4057e9077f4e2eca14ccc600ec54d8d4}{currentRate}}\ =\ 0;}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_rate_abeac9c4b22c4f2f6616af0700ace723a}{totalRate}}\ =\ 0;}
+\DoxyCodeLine{00025\ \ \ \ \ \}}
+\DoxyCodeLine{00026\ \};}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00031\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_http_general_stats}{HttpGeneralStats}}}
+\DoxyCodeLine{00032\ \{}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_http_general_stats_a85c11adfe4410a3a6ec0f654db27e788}{numOfHttpFlows}};\ \textcolor{comment}{//\ total\ number\ of\ HTTP\ flows}}
+\DoxyCodeLine{00034\ \ \ \ \ \mbox{\hyperlink{struct_rate}{Rate}}\ \mbox{\hyperlink{struct_http_general_stats_a5ed17841985d721e32b6548592f84340}{httpFlowRate}};\ \textcolor{comment}{//\ rate\ of\ HTTP\ flows}}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_http_general_stats_a8757d644e495aa974de04612b869727e}{numOfHttpPipeliningFlows}};\ \textcolor{comment}{//\ total\ number\ of\ HTTP\ flows\ that\ contains\ at\ least\ on\ HTTP\ pipelining\ transaction}}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_http_general_stats_a79ace6e33e68f0ac196660a69a6bcd38}{numOfHttpTransactions}};\ \textcolor{comment}{//\ total\ number\ of\ HTTP\ transactions}}
+\DoxyCodeLine{00037\ \ \ \ \ \mbox{\hyperlink{struct_rate}{Rate}}\ \mbox{\hyperlink{struct_http_general_stats_aab6182aeae78923eb0db28126f733a45}{httpTransactionsRate}};\ \textcolor{comment}{//\ rate\ of\ HTTP\ transactions}}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{struct_http_general_stats_a33ceb9e6a3a95a5db59d488671442284}{averageNumOfHttpTransactionsPerFlow}};\ \textcolor{comment}{//\ average\ number\ of\ HTTP\ transactions\ per\ flow}}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_http_general_stats_a176ec30b3f0abd733c6f48aa8889448b}{numOfHttpPackets}};\ \textcolor{comment}{//\ total\ number\ of\ HTTP\ packets}}
+\DoxyCodeLine{00040\ \ \ \ \ \mbox{\hyperlink{struct_rate}{Rate}}\ \mbox{\hyperlink{struct_http_general_stats_ac516ff1be5c60bf6d39a86342e7f7c6e}{httpPacketRate}};\ \textcolor{comment}{//\ rate\ of\ HTTP\ packets}}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{struct_http_general_stats_af49ee1bc1e2595f52e5225c359bd7594}{averageNumOfPacketsPerFlow}};\ \textcolor{comment}{//\ average\ number\ of\ HTTP\ packets\ per\ flow}}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_http_general_stats_a6abb50fc3ca51d8b1a8b74d1a9912f35}{amountOfHttpTraffic}};\ \textcolor{comment}{//\ total\ HTTP\ traffic\ in\ bytes}}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{struct_http_general_stats_a27fb898edf3ab87b375895f4a52be42e}{averageAmountOfDataPerFlow}};\ \textcolor{comment}{//\ average\ number\ of\ HTTP\ traffic\ per\ flow}}
+\DoxyCodeLine{00044\ \ \ \ \ \mbox{\hyperlink{struct_rate}{Rate}}\ \mbox{\hyperlink{struct_http_general_stats_ab1f970085cdf4a65e9ce3f6da77e3f40}{httpTrafficRate}};\ \textcolor{comment}{//\ rate\ of\ HTTP\ traffic}}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{struct_http_general_stats_a494d7947c60ed4d865678bde09dd7d4f}{sampleTime}};\ \textcolor{comment}{//\ total\ stats\ collection\ time}}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{struct_http_general_stats_aff3bd78bfe3a53ac2e883b5cc456731d}{clear}}()}
+\DoxyCodeLine{00048\ \ \ \ \ \{}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_general_stats_a85c11adfe4410a3a6ec0f654db27e788}{numOfHttpFlows}}\ =\ 0;}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_general_stats_a5ed17841985d721e32b6548592f84340}{httpFlowRate}}.clear();}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_general_stats_a8757d644e495aa974de04612b869727e}{numOfHttpPipeliningFlows}}\ =\ 0;}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_general_stats_a79ace6e33e68f0ac196660a69a6bcd38}{numOfHttpTransactions}}\ =\ 0;}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_general_stats_aab6182aeae78923eb0db28126f733a45}{httpTransactionsRate}}.clear();}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_general_stats_a33ceb9e6a3a95a5db59d488671442284}{averageNumOfHttpTransactionsPerFlow}}\ =\ 0;}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_general_stats_a176ec30b3f0abd733c6f48aa8889448b}{numOfHttpPackets}}\ =\ 0;}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_general_stats_ac516ff1be5c60bf6d39a86342e7f7c6e}{httpPacketRate}}.clear();}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_general_stats_af49ee1bc1e2595f52e5225c359bd7594}{averageNumOfPacketsPerFlow}}\ =\ 0;}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_general_stats_a6abb50fc3ca51d8b1a8b74d1a9912f35}{amountOfHttpTraffic}}\ =\ 0;}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_general_stats_a27fb898edf3ab87b375895f4a52be42e}{averageAmountOfDataPerFlow}}\ =\ 0;}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_general_stats_ab1f970085cdf4a65e9ce3f6da77e3f40}{httpTrafficRate}}.clear();}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_general_stats_a494d7947c60ed4d865678bde09dd7d4f}{sampleTime}}\ =\ 0;}
+\DoxyCodeLine{00062\ \ \ \ \ \}}
+\DoxyCodeLine{00063\ \};}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00069\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_http_message_stats}{HttpMessageStats}}}
+\DoxyCodeLine{00070\ \{}
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_http_message_stats_a62189a252deb81148091759cacdae8bc}{numOfMessages}};\ \textcolor{comment}{//\ total\ number\ of\ HTTP\ messages\ of\ that\ type\ (request/response)}}
+\DoxyCodeLine{00072\ \ \ \ \ \mbox{\hyperlink{struct_rate}{Rate}}\ \mbox{\hyperlink{struct_http_message_stats_a2f7b4d6a97a3ea83f50cfc5fe72a3c83}{messageRate}};\ \textcolor{comment}{//\ rate\ of\ HTTP\ messages\ of\ that\ type}}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_http_message_stats_a911b95ea79a393f88a4861247fb3403c}{totalMessageHeaderSize}};\ \textcolor{comment}{//\ total\ size\ (in\ bytes)\ of\ data\ in\ headers}}
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{struct_http_message_stats_a8b75f68b6888a4f9f1de99d3f53412ac}{averageMessageHeaderSize}};\ \textcolor{comment}{//\ average\ header\ size}}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{struct_http_message_stats_a08655ddc1d06dfb8bb235564520a2a4a}{\string~HttpMessageStats}}()\ \{\}}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{struct_http_message_stats_a0bf277a1bec75c8a949703fe24ba9e77}{clear}}()}
+\DoxyCodeLine{00079\ \ \ \ \ \{}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_message_stats_a62189a252deb81148091759cacdae8bc}{numOfMessages}}\ =\ 0;}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_message_stats_a2f7b4d6a97a3ea83f50cfc5fe72a3c83}{messageRate}}.clear();}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_message_stats_a911b95ea79a393f88a4861247fb3403c}{totalMessageHeaderSize}}\ =\ 0;}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_message_stats_a8b75f68b6888a4f9f1de99d3f53412ac}{averageMessageHeaderSize}}\ =\ 0;}
+\DoxyCodeLine{00084\ \ \ \ \ \}}
+\DoxyCodeLine{00085\ \};}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00091\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_http_request_stats}{HttpRequestStats}}\ :\ \mbox{\hyperlink{struct_http_message_stats}{HttpMessageStats}}}
+\DoxyCodeLine{00092\ \{}
+\DoxyCodeLine{00093\ \ \ \ \ std::map<pcpp::HttpRequestLayer::HttpMethod,\ int>\ \mbox{\hyperlink{struct_http_request_stats_adce02c8297759f698cfcf5cfed44e958}{methodCount}};\ \textcolor{comment}{//\ a\ map\ for\ counting\ the\ different\ HTTP\ methods\ seen\ in\ traffic}}
+\DoxyCodeLine{00094\ \ \ \ \ std::map<std::string,\ int>\ \mbox{\hyperlink{struct_http_request_stats_a293b49d0ce24ed8b90bdf7a2e9382b18}{hostnameCount}};\ \textcolor{comment}{//\ a\ map\ for\ counting\ the\ hostnames\ seen\ in\ traffic}}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{struct_http_request_stats_afd48b2cf61fca43b458d8a56186b7840}{clear}}()}
+\DoxyCodeLine{00097\ \ \ \ \ \{}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_message_stats_a0bf277a1bec75c8a949703fe24ba9e77}{HttpMessageStats::clear}}();}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_request_stats_adce02c8297759f698cfcf5cfed44e958}{methodCount}}.clear();}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_request_stats_a293b49d0ce24ed8b90bdf7a2e9382b18}{hostnameCount}}.clear();}
+\DoxyCodeLine{00101\ \ \ \ \ \}}
+\DoxyCodeLine{00102\ \};}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00108\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_http_response_stats}{HttpResponseStats}}\ :\ \mbox{\hyperlink{struct_http_message_stats}{HttpMessageStats}}}
+\DoxyCodeLine{00109\ \{}
+\DoxyCodeLine{00110\ \ \ \ \ std::map<std::string,\ int>\ \mbox{\hyperlink{struct_http_response_stats_a7b3bb8d54e51832daf88c849befe6d80}{statusCodeCount}};\ \textcolor{comment}{//\ a\ map\ for\ counting\ the\ different\ status\ codes\ seen\ in\ traffic}}
+\DoxyCodeLine{00111\ \ \ \ \ std::map<std::string,\ int>\ \mbox{\hyperlink{struct_http_response_stats_ad48a5d1bf0f8ec5c4168416da86354bb}{contentTypeCount}};\ \textcolor{comment}{//\ a\ map\ for\ counting\ the\ content-\/types\ seen\ in\ traffic}}
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_http_response_stats_a07889f60176150ea20f443e8bd6f1a3a}{numOfMessagesWithContentLength}};\ \textcolor{comment}{//\ total\ number\ of\ responses\ containing\ the\ "{}content-\/length"{}\ field}}
+\DoxyCodeLine{00113\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_http_response_stats_abc3c71ed22c543ab80b46ee43db5e45c}{totalContentLengthSize}};\ \textcolor{comment}{//\ total\ body\ size\ extracted\ by\ responses\ containing\ "{}content-\/length"{}\ field}}
+\DoxyCodeLine{00114\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{struct_http_response_stats_a38d73ad2bfaaeafbc8d7e5cd8df0ebc2}{averageContentLengthSize}};\ \textcolor{comment}{//\ average\ body\ size}}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00116\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{struct_http_response_stats_a981fe9819e7c4f00b5fe2ba3594c4820}{clear}}()}
+\DoxyCodeLine{00117\ \ \ \ \ \{}
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_message_stats_a0bf277a1bec75c8a949703fe24ba9e77}{HttpMessageStats::clear}}();}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_response_stats_a07889f60176150ea20f443e8bd6f1a3a}{numOfMessagesWithContentLength}}\ =\ 0;}
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_response_stats_abc3c71ed22c543ab80b46ee43db5e45c}{totalContentLengthSize}}\ =\ 0;}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_response_stats_a38d73ad2bfaaeafbc8d7e5cd8df0ebc2}{averageContentLengthSize}}\ =\ 0;}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_response_stats_a7b3bb8d54e51832daf88c849befe6d80}{statusCodeCount}}.clear();}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_response_stats_ad48a5d1bf0f8ec5c4168416da86354bb}{contentTypeCount}}.clear();}
+\DoxyCodeLine{00124\ \ \ \ \ \}}
+\DoxyCodeLine{00125\ \};}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00131\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_http_stats_collector_acd691979504a87b48aefac801de6e5ce}{HttpStatsCollector}}}
+\DoxyCodeLine{00132\ \{}
+\DoxyCodeLine{00133\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00134\ }
+\DoxyCodeLine{00138\ \ \ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{class_http_stats_collector_acd691979504a87b48aefac801de6e5ce}{HttpStatsCollector}}()}
+\DoxyCodeLine{00139\ \ \ \ \ \{}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_ae0da47ca18b39c6c97cfa8ffcc077e99}{clear}}();}
+\DoxyCodeLine{00141\ \ \ \ \ \}}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00146\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_http_stats_collector_aeee010ed37d2c728b1f9999e43ccd82a}{collectStats}}(pcpp::Packet*\ httpPacket)}
+\DoxyCodeLine{00147\ \ \ \ \ \{}
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ verify\ packet\ is\ TCP}}
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!httpPacket-\/>isPacketOfType(pcpp::TCP))}
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ verify\ packet\ is\ port\ 80}}
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ pcpp::TcpLayer*\ tcpLayer\ =\ httpPacket-\/>getLayerOfType<pcpp::TcpLayer>();}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00155\ }
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ collect\ general\ HTTP\ traffic\ stats\ on\ this\ packet}}
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ uint32\_t\ hashVal\ =\ \mbox{\hyperlink{class_http_stats_collector_a174bec7b81674dd50bb7db73562381fa}{collectHttpTrafficStats}}(httpPacket);}
+\DoxyCodeLine{00158\ }
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ if\ packet\ is\ an\ HTTP\ request\ -\/\ collect\ HTTP\ request\ stats\ on\ this\ packet}}
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (httpPacket-\/>isPacketOfType(pcpp::HTTPRequest))}
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ \ \ \ \ pcpp::HttpRequestLayer*\ req\ =\ httpPacket-\/>getLayerOfType<pcpp::HttpRequestLayer>();}
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \ \ \ \ pcpp::TcpLayer*\ tcpLayer1\ =\ httpPacket-\/>getLayerOfType<pcpp::TcpLayer>();}
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a09ed71e625c5aafa4400972a246d294e}{collectHttpGeneralStats}}(tcpLayer1,\ req,\ hashVal);}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_aceca379e1ddced9508ffa41294e1796f}{collectRequestStats}}(req);}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ if\ packet\ is\ an\ HTTP\ response\ -\/\ collect\ HTTP\ response\ stats\ on\ this\ packet}}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (httpPacket-\/>isPacketOfType(pcpp::HTTPResponse))}
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \ \ \ \ pcpp::HttpResponseLayer*\ res\ =\ httpPacket-\/>getLayerOfType<pcpp::HttpResponseLayer>();}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \ \ \ \ pcpp::TcpLayer*\ tcpLayer1\ =\ httpPacket-\/>getLayerOfType<pcpp::TcpLayer>();}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a09ed71e625c5aafa4400972a246d294e}{collectHttpGeneralStats}}(tcpLayer1,\ res,\ hashVal);}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a16b0ba72b4276e14a989a0c58e1afdb3}{collectResponseStats}}(res);}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00175\ }
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ calculate\ current\ sample\ time\ which\ is\ the\ time-\/span\ from\ start\ time\ until\ current\ time}}
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.sampleTime\ =\ \mbox{\hyperlink{class_http_stats_collector_a05a2710c8f1a8214a6caa6fbda7c87ca}{getCurTime}}()\ -\/\ \mbox{\hyperlink{class_http_stats_collector_a843286416d19f35339faf7ac7a85c691}{m\_StartTime}};}
+\DoxyCodeLine{00178\ \ \ \ \ \}}
+\DoxyCodeLine{00179\ \ \ \ \ }
+\DoxyCodeLine{00180\ }
+\DoxyCodeLine{00184\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_http_stats_collector_a570705be106afdc8938d74251b29cdf5}{calcRates}}()}
+\DoxyCodeLine{00185\ \ \ \ \ \{}
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ getting\ current\ machine\ time}}
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ curTime\ =\ \mbox{\hyperlink{class_http_stats_collector_a05a2710c8f1a8214a6caa6fbda7c87ca}{getCurTime}}();}
+\DoxyCodeLine{00188\ }
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ getting\ time\ from\ last\ rate\ calculation\ until\ now}}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ diffSec\ =\ curTime\ -\/\ \mbox{\hyperlink{class_http_stats_collector_adddf5ec6a85954aaa1c9d919b89b9f5b}{m\_LastCalcRateTime}};}
+\DoxyCodeLine{00191\ }
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ calculating\ current\ rates\ which\ are\ the\ changes\ from\ last\ rate\ calculation\ until\ now\ divided\ by\ the\ time\ passed\ from}}
+\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ last\ rate\ calculation\ until\ now}}
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (diffSec\ !=\ 0)}
+\DoxyCodeLine{00195\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.httpTrafficRate.currentRate\ =\ (\mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.amountOfHttpTraffic\ -\/\ \mbox{\hyperlink{class_http_stats_collector_a6cd8efab34aa2b941693ed28d3050ae9}{m\_PrevGeneralStats}}.amountOfHttpTraffic)\ /\ diffSec;}
+\DoxyCodeLine{00197\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.httpPacketRate.currentRate\ =\ (\mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.numOfHttpPackets\ -\/\ \mbox{\hyperlink{class_http_stats_collector_a6cd8efab34aa2b941693ed28d3050ae9}{m\_PrevGeneralStats}}.numOfHttpPackets)\ /\ diffSec;}
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.httpFlowRate.currentRate\ =\ (\mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.numOfHttpFlows\ -\/\ \mbox{\hyperlink{class_http_stats_collector_a6cd8efab34aa2b941693ed28d3050ae9}{m\_PrevGeneralStats}}.numOfHttpFlows)\ /\ diffSec;}
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.httpTransactionsRate.currentRate\ =\ (\mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.numOfHttpTransactions\ -\/\ \mbox{\hyperlink{class_http_stats_collector_a6cd8efab34aa2b941693ed28d3050ae9}{m\_PrevGeneralStats}}.numOfHttpTransactions)\ /\ diffSec;}
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a11a185775ffb6fc4fbfe0b40b3a007ba}{m\_RequestStats}}.messageRate.currentRate\ =\ (\mbox{\hyperlink{class_http_stats_collector_a11a185775ffb6fc4fbfe0b40b3a007ba}{m\_RequestStats}}.numOfMessages\ -\/\ \mbox{\hyperlink{class_http_stats_collector_a6523f9be0d65670e3b393ceb8d578e8a}{m\_PrevRequestStats}}.numOfMessages)\ /\ diffSec;}
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a9c36cdb57c746f2e4d37d0f59d70be51}{m\_ResponseStats}}.messageRate.currentRate\ =\ (\mbox{\hyperlink{class_http_stats_collector_a9c36cdb57c746f2e4d37d0f59d70be51}{m\_ResponseStats}}.numOfMessages\ -\/\ \mbox{\hyperlink{class_http_stats_collector_aa82259024ac6c473d9f144e06e210aba}{m\_PrevResponseStats}}.numOfMessages)\ /\ diffSec;}
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00203\ }
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ getting\ the\ time\ from\ the\ beginning\ of\ stats\ collection\ until\ now}}
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ diffSecTotal\ =\ curTime\ -\/\ \mbox{\hyperlink{class_http_stats_collector_a843286416d19f35339faf7ac7a85c691}{m\_StartTime}};}
+\DoxyCodeLine{00206\ }
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ calculating\ total\ rate\ which\ is\ the\ change\ from\ beginning\ of\ stats\ collection\ until\ now\ divided\ by\ time\ passed\ from}}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ beginning\ of\ stats\ collection\ until\ now}}
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (diffSecTotal\ !=\ 0)}
+\DoxyCodeLine{00210\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.httpTrafficRate.totalRate\ =\ \mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.amountOfHttpTraffic\ /\ diffSecTotal;}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.httpPacketRate.totalRate\ =\ \mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.numOfHttpPackets\ /\ diffSecTotal;}
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.httpFlowRate.totalRate\ =\ \mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.numOfHttpFlows\ /\ diffSecTotal;}
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.httpTransactionsRate.totalRate\ =\ \mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.numOfHttpTransactions\ /\ diffSecTotal;}
+\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a11a185775ffb6fc4fbfe0b40b3a007ba}{m\_RequestStats}}.messageRate.totalRate\ =\ \mbox{\hyperlink{class_http_stats_collector_a11a185775ffb6fc4fbfe0b40b3a007ba}{m\_RequestStats}}.numOfMessages\ /\ diffSecTotal;}
+\DoxyCodeLine{00216\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a9c36cdb57c746f2e4d37d0f59d70be51}{m\_ResponseStats}}.messageRate.totalRate\ =\ \mbox{\hyperlink{class_http_stats_collector_a9c36cdb57c746f2e4d37d0f59d70be51}{m\_ResponseStats}}.numOfMessages\ /\ diffSecTotal;}
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00218\ }
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ saving\ current\ numbers\ for\ using\ them\ in\ the\ next\ rate\ calculation}}
+\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a6cd8efab34aa2b941693ed28d3050ae9}{m\_PrevGeneralStats}}\ =\ \mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}};}
+\DoxyCodeLine{00221\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a6523f9be0d65670e3b393ceb8d578e8a}{m\_PrevRequestStats}}\ =\ \mbox{\hyperlink{class_http_stats_collector_a11a185775ffb6fc4fbfe0b40b3a007ba}{m\_RequestStats}};}
+\DoxyCodeLine{00222\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_aa82259024ac6c473d9f144e06e210aba}{m\_PrevResponseStats}}\ =\ \mbox{\hyperlink{class_http_stats_collector_a9c36cdb57c746f2e4d37d0f59d70be51}{m\_ResponseStats}};}
+\DoxyCodeLine{00223\ }
+\DoxyCodeLine{00224\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ saving\ the\ current\ time\ for\ using\ in\ the\ next\ rate\ calculation}}
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_adddf5ec6a85954aaa1c9d919b89b9f5b}{m\_LastCalcRateTime}}\ =\ curTime;}
+\DoxyCodeLine{00226\ \ \ \ \ \}}
+\DoxyCodeLine{00227\ }
+\DoxyCodeLine{00231\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_http_stats_collector_ae0da47ca18b39c6c97cfa8ffcc077e99}{clear}}()}
+\DoxyCodeLine{00232\ \ \ \ \ \{}
+\DoxyCodeLine{00233\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.clear();}
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a6cd8efab34aa2b941693ed28d3050ae9}{m\_PrevGeneralStats}}.clear();}
+\DoxyCodeLine{00235\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a11a185775ffb6fc4fbfe0b40b3a007ba}{m\_RequestStats}}.clear();}
+\DoxyCodeLine{00236\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a6523f9be0d65670e3b393ceb8d578e8a}{m\_PrevRequestStats}}.clear();}
+\DoxyCodeLine{00237\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a9c36cdb57c746f2e4d37d0f59d70be51}{m\_ResponseStats}}.clear();}
+\DoxyCodeLine{00238\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_aa82259024ac6c473d9f144e06e210aba}{m\_PrevResponseStats}}.clear();}
+\DoxyCodeLine{00239\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_adddf5ec6a85954aaa1c9d919b89b9f5b}{m\_LastCalcRateTime}}\ =\ \mbox{\hyperlink{class_http_stats_collector_a05a2710c8f1a8214a6caa6fbda7c87ca}{getCurTime}}();}
+\DoxyCodeLine{00240\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a843286416d19f35339faf7ac7a85c691}{m\_StartTime}}\ =\ \mbox{\hyperlink{class_http_stats_collector_adddf5ec6a85954aaa1c9d919b89b9f5b}{m\_LastCalcRateTime}};}
+\DoxyCodeLine{00241\ \ \ \ \ \}}
+\DoxyCodeLine{00242\ }
+\DoxyCodeLine{00246\ \ \ \ \ \mbox{\hyperlink{struct_http_general_stats}{HttpGeneralStats}}\&\ \mbox{\hyperlink{class_http_stats_collector_a9d065c37502bef6a32142af92d218794}{getGeneralStats}}()\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}};\ \}}
+\DoxyCodeLine{00247\ }
+\DoxyCodeLine{00251\ \ \ \ \ \mbox{\hyperlink{struct_http_request_stats}{HttpRequestStats}}\&\ \mbox{\hyperlink{class_http_stats_collector_ae76955316e5ea8e23fbcc3448ac51f85}{getRequestStats}}()\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_http_stats_collector_a11a185775ffb6fc4fbfe0b40b3a007ba}{m\_RequestStats}};\ \}}
+\DoxyCodeLine{00252\ }
+\DoxyCodeLine{00256\ \ \ \ \ \mbox{\hyperlink{struct_http_response_stats}{HttpResponseStats}}\&\ \mbox{\hyperlink{class_http_stats_collector_ab3e083ec040471d6df45279f25c444b5}{getResponseStats}}()\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_http_stats_collector_a9c36cdb57c746f2e4d37d0f59d70be51}{m\_ResponseStats}};\ \}}
+\DoxyCodeLine{00257\ }
+\DoxyCodeLine{00258\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00259\ }
+\DoxyCodeLine{00263\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_http_stats_collector_1_1_http_flow_data}{HttpFlowData}}}
+\DoxyCodeLine{00264\ \ \ \ \ \{}
+\DoxyCodeLine{00265\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_http_stats_collector_1_1_http_flow_data_a81f05109a88820bf18537c2166c71905}{numOfOpenTransactions}};\ \textcolor{comment}{//\ number\ of\ transactions\ that\ were\ started\ (request\ has\ arrived)\ but\ weren't\ closed\ yet\ (response\ hasn't\ arrived\ yet)}}
+\DoxyCodeLine{00266\ \ \ \ \ \ \ \ \ pcpp::ProtocolType\ \mbox{\hyperlink{struct_http_stats_collector_1_1_http_flow_data_a674a3068a47bb2b460c105ba8453224c}{lastSeenMessage}};\ \textcolor{comment}{//\ the\ last\ HTTP\ message\ seen\ on\ this\ flow\ (request,\ response\ or\ neither).\ Used\ to\ identify\ HTTP\ pipelining}}
+\DoxyCodeLine{00267\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{struct_http_stats_collector_1_1_http_flow_data_a612ddf09735cb66751a518efa4332337}{httpPipeliningFlow}};\ \textcolor{comment}{//\ was\ HTTP\ pipelining\ identified\ on\ this\ flow}}
+\DoxyCodeLine{00268\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{struct_http_stats_collector_1_1_http_flow_data_abf595fcd9585a74736d4636f7b644a6d}{curSeqNumberRequests}};\ \textcolor{comment}{//\ the\ current\ TCP\ sequence\ number\ from\ client\ to\ server.\ Used\ to\ identify\ TCP\ re-\/transmission}}
+\DoxyCodeLine{00269\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{struct_http_stats_collector_1_1_http_flow_data_ac59f9859b50509594e0b035e83f8254c}{curSeqNumberResponses}};\ \textcolor{comment}{//\ the\ current\ TCP\ sequence\ number\ from\ server\ to\ client.\ Used\ to\ identify\ TCP\ re-\/transmission}}
+\DoxyCodeLine{00270\ }
+\DoxyCodeLine{00271\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{struct_http_stats_collector_1_1_http_flow_data_a901aec742955a6b5c8f13830ca954e06}{clear}}()}
+\DoxyCodeLine{00272\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00273\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_stats_collector_1_1_http_flow_data_a81f05109a88820bf18537c2166c71905}{numOfOpenTransactions}}\ =\ 0;}
+\DoxyCodeLine{00274\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_stats_collector_1_1_http_flow_data_a674a3068a47bb2b460c105ba8453224c}{lastSeenMessage}}\ =\ pcpp::UnknownProtocol;}
+\DoxyCodeLine{00275\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_http_stats_collector_1_1_http_flow_data_a612ddf09735cb66751a518efa4332337}{httpPipeliningFlow}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00276\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00277\ \ \ \ \ \};}
+\DoxyCodeLine{00278\ }
+\DoxyCodeLine{00279\ }
+\DoxyCodeLine{00284\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_http_stats_collector_a174bec7b81674dd50bb7db73562381fa}{collectHttpTrafficStats}}(pcpp::Packet*\ httpPacket)}
+\DoxyCodeLine{00285\ \ \ \ \ \{}
+\DoxyCodeLine{00286\ \ \ \ \ \ \ \ \ pcpp::TcpLayer*\ tcpLayer\ =\ httpPacket-\/>getLayerOfType<pcpp::TcpLayer>();}
+\DoxyCodeLine{00287\ }
+\DoxyCodeLine{00288\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ count\ traffic}}
+\DoxyCodeLine{00289\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.amountOfHttpTraffic\ +=\ tcpLayer-\/>getLayerPayloadSize();}
+\DoxyCodeLine{00290\ }
+\DoxyCodeLine{00291\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ count\ packet\ num}}
+\DoxyCodeLine{00292\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.numOfHttpPackets++;}
+\DoxyCodeLine{00293\ }
+\DoxyCodeLine{00294\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ calculate\ a\ hash\ key\ for\ this\ flow\ to\ be\ used\ in\ the\ flow\ table}}
+\DoxyCodeLine{00295\ \ \ \ \ \ \ \ \ uint32\_t\ hashVal\ =\ pcpp::hash5Tuple(httpPacket);}
+\DoxyCodeLine{00296\ }
+\DoxyCodeLine{00297\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ if\ flow\ is\ a\ new\ flow\ (meaning\ it's\ not\ already\ in\ the\ flow\ table)}}
+\DoxyCodeLine{00298\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_http_stats_collector_ac8da60308cfce643de0f715ad6fd17c0}{m\_FlowTable}}.find(hashVal)\ ==\ \mbox{\hyperlink{class_http_stats_collector_ac8da60308cfce643de0f715ad6fd17c0}{m\_FlowTable}}.end())}
+\DoxyCodeLine{00299\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00300\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ count\ this\ new\ flow}}
+\DoxyCodeLine{00301\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.numOfHttpFlows++;}
+\DoxyCodeLine{00302\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_ac8da60308cfce643de0f715ad6fd17c0}{m\_FlowTable}}[hashVal].clear();}
+\DoxyCodeLine{00303\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00304\ }
+\DoxyCodeLine{00305\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ calculate\ averages}}
+\DoxyCodeLine{00306\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_http_stats_collector_ac8da60308cfce643de0f715ad6fd17c0}{m\_FlowTable}}.size()\ !=\ 0)}
+\DoxyCodeLine{00307\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00308\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.averageAmountOfDataPerFlow\ =\ (double)\mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.amountOfHttpTraffic\ /\ (\textcolor{keywordtype}{double})\mbox{\hyperlink{class_http_stats_collector_ac8da60308cfce643de0f715ad6fd17c0}{m\_FlowTable}}.size();}
+\DoxyCodeLine{00309\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.averageNumOfPacketsPerFlow\ =\ (double)\mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.numOfHttpPackets\ /\ (\textcolor{keywordtype}{double})\mbox{\hyperlink{class_http_stats_collector_ac8da60308cfce643de0f715ad6fd17c0}{m\_FlowTable}}.size();}
+\DoxyCodeLine{00310\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00311\ }
+\DoxyCodeLine{00312\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ hashVal;}
+\DoxyCodeLine{00313\ \ \ \ \ \}}
+\DoxyCodeLine{00314\ }
+\DoxyCodeLine{00315\ }
+\DoxyCodeLine{00319\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_http_stats_collector_a09ed71e625c5aafa4400972a246d294e}{collectHttpGeneralStats}}(pcpp::TcpLayer*\ tcpLayer,\ pcpp::HttpMessage*\ message,\ uint32\_t\ flowKey)}
+\DoxyCodeLine{00320\ \ \ \ \ \{}
+\DoxyCodeLine{00321\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ if\ num\ of\ current\ opened\ transaction\ is\ negative\ it\ means\ something\ went\ completely\ wrong}}
+\DoxyCodeLine{00322\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_http_stats_collector_ac8da60308cfce643de0f715ad6fd17c0}{m\_FlowTable}}[flowKey].numOfOpenTransactions\ <\ 0)}
+\DoxyCodeLine{00323\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00324\ }
+\DoxyCodeLine{00325\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (message-\/>getProtocol()\ ==\ pcpp::HTTPRequest)}
+\DoxyCodeLine{00326\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00327\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ if\ new\ packet\ seq\ number\ is\ smaller\ than\ previous\ seen\ seq\ number\ current\ it\ means\ this\ packet\ is}}
+\DoxyCodeLine{00328\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ a\ re-\/transmitted\ packet\ and\ should\ be\ ignored}}
+\DoxyCodeLine{00329\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_http_stats_collector_ac8da60308cfce643de0f715ad6fd17c0}{m\_FlowTable}}[flowKey].curSeqNumberRequests\ >=\ pcpp::netToHost32(tcpLayer-\/>getTcpHeader()-\/>sequenceNumber))}
+\DoxyCodeLine{00330\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00331\ }
+\DoxyCodeLine{00332\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ a\ new\ request\ -\/\ increase\ num\ of\ open\ transactions}}
+\DoxyCodeLine{00333\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_ac8da60308cfce643de0f715ad6fd17c0}{m\_FlowTable}}[flowKey].numOfOpenTransactions++;}
+\DoxyCodeLine{00334\ }
+\DoxyCodeLine{00335\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ if\ the\ previous\ message\ seen\ on\ this\ flow\ is\ HTTP\ request\ and\ if\ flow\ is\ not\ already\ marked\ as\ HTTP\ pipelining\ -\/}}
+\DoxyCodeLine{00336\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ mark\ it\ as\ so\ and\ increase\ number\ of\ HTTP\ pipelining\ flows}}
+\DoxyCodeLine{00337\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{class_http_stats_collector_ac8da60308cfce643de0f715ad6fd17c0}{m\_FlowTable}}[flowKey].httpPipeliningFlow\ \&\&\ \mbox{\hyperlink{class_http_stats_collector_ac8da60308cfce643de0f715ad6fd17c0}{m\_FlowTable}}[flowKey].lastSeenMessage\ ==\ pcpp::HTTPRequest)}
+\DoxyCodeLine{00338\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00339\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_ac8da60308cfce643de0f715ad6fd17c0}{m\_FlowTable}}[flowKey].httpPipeliningFlow\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00340\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.numOfHttpPipeliningFlows++;}
+\DoxyCodeLine{00341\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00342\ }
+\DoxyCodeLine{00343\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ set\ last\ seen\ message\ on\ flow\ as\ HTTP\ request}}
+\DoxyCodeLine{00344\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_ac8da60308cfce643de0f715ad6fd17c0}{m\_FlowTable}}[flowKey].lastSeenMessage\ =\ pcpp::HTTPRequest;}
+\DoxyCodeLine{00345\ }
+\DoxyCodeLine{00346\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ set\ last\ seen\ sequence\ number}}
+\DoxyCodeLine{00347\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_ac8da60308cfce643de0f715ad6fd17c0}{m\_FlowTable}}[flowKey].curSeqNumberRequests\ =\ pcpp::netToHost32(tcpLayer-\/>getTcpHeader()-\/>sequenceNumber);}
+\DoxyCodeLine{00348\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00349\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (message-\/>getProtocol()\ ==\ pcpp::HTTPResponse)}
+\DoxyCodeLine{00350\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00351\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ if\ new\ packet\ seq\ number\ is\ smaller\ than\ previous\ seen\ seq\ number\ current\ it\ means\ this\ packet\ is}}
+\DoxyCodeLine{00352\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ a\ re-\/transmitted\ packet\ and\ should\ be\ ignored}}
+\DoxyCodeLine{00353\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_http_stats_collector_ac8da60308cfce643de0f715ad6fd17c0}{m\_FlowTable}}[flowKey].curSeqNumberResponses\ >=\ pcpp::netToHost32(tcpLayer-\/>getTcpHeader()-\/>sequenceNumber))}
+\DoxyCodeLine{00354\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00355\ }
+\DoxyCodeLine{00356\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ a\ response\ -\/\ decrease\ num\ of\ open\ transactions}}
+\DoxyCodeLine{00357\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_ac8da60308cfce643de0f715ad6fd17c0}{m\_FlowTable}}[flowKey].numOfOpenTransactions-\/-\/;}
+\DoxyCodeLine{00358\ }
+\DoxyCodeLine{00359\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ if\ the\ previous\ message\ seen\ on\ this\ flow\ is\ HTTP\ response\ and\ if\ flow\ is\ not\ already\ marked\ as\ HTTP\ pipelining\ -\/}}
+\DoxyCodeLine{00360\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ mark\ it\ as\ so\ and\ increase\ number\ of\ HTTP\ pipelining\ flows}}
+\DoxyCodeLine{00361\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{class_http_stats_collector_ac8da60308cfce643de0f715ad6fd17c0}{m\_FlowTable}}[flowKey].httpPipeliningFlow\ \&\&\ \mbox{\hyperlink{class_http_stats_collector_ac8da60308cfce643de0f715ad6fd17c0}{m\_FlowTable}}[flowKey].lastSeenMessage\ ==\ pcpp::HTTPResponse)}
+\DoxyCodeLine{00362\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00363\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_ac8da60308cfce643de0f715ad6fd17c0}{m\_FlowTable}}[flowKey].httpPipeliningFlow\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00364\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.numOfHttpPipeliningFlows++;}
+\DoxyCodeLine{00365\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00366\ }
+\DoxyCodeLine{00367\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ set\ last\ seen\ message\ on\ flow\ as\ HTTP\ response}}
+\DoxyCodeLine{00368\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_ac8da60308cfce643de0f715ad6fd17c0}{m\_FlowTable}}[flowKey].lastSeenMessage\ =\ pcpp::HTTPResponse;}
+\DoxyCodeLine{00369\ }
+\DoxyCodeLine{00370\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_http_stats_collector_ac8da60308cfce643de0f715ad6fd17c0}{m\_FlowTable}}[flowKey].numOfOpenTransactions\ >=\ 0)}
+\DoxyCodeLine{00371\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00372\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ a\ transaction\ was\ closed\ -\/\ increase\ number\ of\ complete\ transactions}}
+\DoxyCodeLine{00373\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.numOfHttpTransactions++;}
+\DoxyCodeLine{00374\ }
+\DoxyCodeLine{00375\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ calc\ average\ transactions\ per\ flow}}
+\DoxyCodeLine{00376\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_http_stats_collector_ac8da60308cfce643de0f715ad6fd17c0}{m\_FlowTable}}.size()\ !=\ 0)}
+\DoxyCodeLine{00377\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.averageNumOfHttpTransactionsPerFlow\ =\ (double)\mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}}.numOfHttpTransactions\ /\ (\textcolor{keywordtype}{double})\mbox{\hyperlink{class_http_stats_collector_ac8da60308cfce643de0f715ad6fd17c0}{m\_FlowTable}}.size();}
+\DoxyCodeLine{00378\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00379\ }
+\DoxyCodeLine{00380\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ set\ last\ seen\ sequence\ number}}
+\DoxyCodeLine{00381\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_ac8da60308cfce643de0f715ad6fd17c0}{m\_FlowTable}}[flowKey].curSeqNumberResponses\ =\ pcpp::netToHost32(tcpLayer-\/>getTcpHeader()-\/>sequenceNumber);}
+\DoxyCodeLine{00382\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00383\ \ \ \ \ \}}
+\DoxyCodeLine{00384\ }
+\DoxyCodeLine{00385\ }
+\DoxyCodeLine{00389\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_http_stats_collector_aceca379e1ddced9508ffa41294e1796f}{collectRequestStats}}(pcpp::HttpRequestLayer*\ req)}
+\DoxyCodeLine{00390\ \ \ \ \ \{}
+\DoxyCodeLine{00391\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a11a185775ffb6fc4fbfe0b40b3a007ba}{m\_RequestStats}}.numOfMessages++;}
+\DoxyCodeLine{00392\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a11a185775ffb6fc4fbfe0b40b3a007ba}{m\_RequestStats}}.totalMessageHeaderSize\ +=\ req-\/>getHeaderLen();}
+\DoxyCodeLine{00393\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_http_stats_collector_a11a185775ffb6fc4fbfe0b40b3a007ba}{m\_RequestStats}}.numOfMessages\ !=\ 0)}
+\DoxyCodeLine{00394\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a11a185775ffb6fc4fbfe0b40b3a007ba}{m\_RequestStats}}.averageMessageHeaderSize\ =\ (double)\mbox{\hyperlink{class_http_stats_collector_a11a185775ffb6fc4fbfe0b40b3a007ba}{m\_RequestStats}}.totalMessageHeaderSize\ /\ (\textcolor{keywordtype}{double})\mbox{\hyperlink{class_http_stats_collector_a11a185775ffb6fc4fbfe0b40b3a007ba}{m\_RequestStats}}.numOfMessages;}
+\DoxyCodeLine{00395\ }
+\DoxyCodeLine{00396\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ extract\ hostname\ and\ add\ to\ hostname\ count\ map}}
+\DoxyCodeLine{00397\ \ \ \ \ \ \ \ \ pcpp::HeaderField*\ hostField\ =\ req-\/>getFieldByName(PCPP\_HTTP\_HOST\_FIELD);}
+\DoxyCodeLine{00398\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (hostField\ !=\ NULL)}
+\DoxyCodeLine{00399\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a11a185775ffb6fc4fbfe0b40b3a007ba}{m\_RequestStats}}.hostnameCount[hostField-\/>getFieldValue()]++;}
+\DoxyCodeLine{00400\ }
+\DoxyCodeLine{00401\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a11a185775ffb6fc4fbfe0b40b3a007ba}{m\_RequestStats}}.methodCount[req-\/>getFirstLine()-\/>getMethod()]++;}
+\DoxyCodeLine{00402\ \ \ \ \ \}}
+\DoxyCodeLine{00403\ }
+\DoxyCodeLine{00404\ }
+\DoxyCodeLine{00408\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_http_stats_collector_a16b0ba72b4276e14a989a0c58e1afdb3}{collectResponseStats}}(pcpp::HttpResponseLayer*\ res)}
+\DoxyCodeLine{00409\ \ \ \ \ \{}
+\DoxyCodeLine{00410\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a9c36cdb57c746f2e4d37d0f59d70be51}{m\_ResponseStats}}.numOfMessages++;}
+\DoxyCodeLine{00411\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a9c36cdb57c746f2e4d37d0f59d70be51}{m\_ResponseStats}}.totalMessageHeaderSize\ +=\ res-\/>getHeaderLen();}
+\DoxyCodeLine{00412\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_http_stats_collector_a9c36cdb57c746f2e4d37d0f59d70be51}{m\_ResponseStats}}.numOfMessages\ !=\ 0)}
+\DoxyCodeLine{00413\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a9c36cdb57c746f2e4d37d0f59d70be51}{m\_ResponseStats}}.averageMessageHeaderSize\ =\ (double)\mbox{\hyperlink{class_http_stats_collector_a9c36cdb57c746f2e4d37d0f59d70be51}{m\_ResponseStats}}.totalMessageHeaderSize\ /\ (\textcolor{keywordtype}{double})\mbox{\hyperlink{class_http_stats_collector_a9c36cdb57c746f2e4d37d0f59d70be51}{m\_ResponseStats}}.numOfMessages;}
+\DoxyCodeLine{00414\ }
+\DoxyCodeLine{00415\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ extract\ content-\/length\ (if\ exists)}}
+\DoxyCodeLine{00416\ \ \ \ \ \ \ \ \ pcpp::HeaderField*\ contentLengthField\ =\ res-\/>getFieldByName(PCPP\_HTTP\_CONTENT\_LENGTH\_FIELD);}
+\DoxyCodeLine{00417\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (contentLengthField\ !=\ NULL)}
+\DoxyCodeLine{00418\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00419\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a9c36cdb57c746f2e4d37d0f59d70be51}{m\_ResponseStats}}.numOfMessagesWithContentLength++;}
+\DoxyCodeLine{00420\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a9c36cdb57c746f2e4d37d0f59d70be51}{m\_ResponseStats}}.totalContentLengthSize\ +=\ atoi(contentLengthField-\/>getFieldValue().c\_str());}
+\DoxyCodeLine{00421\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_http_stats_collector_a9c36cdb57c746f2e4d37d0f59d70be51}{m\_ResponseStats}}.numOfMessagesWithContentLength\ !=\ 0)}
+\DoxyCodeLine{00422\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a9c36cdb57c746f2e4d37d0f59d70be51}{m\_ResponseStats}}.averageContentLengthSize\ =\ (double)\mbox{\hyperlink{class_http_stats_collector_a9c36cdb57c746f2e4d37d0f59d70be51}{m\_ResponseStats}}.totalContentLengthSize\ /\ (\textcolor{keywordtype}{double})\mbox{\hyperlink{class_http_stats_collector_a9c36cdb57c746f2e4d37d0f59d70be51}{m\_ResponseStats}}.numOfMessagesWithContentLength;}
+\DoxyCodeLine{00423\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00424\ }
+\DoxyCodeLine{00425\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ extract\ content-\/type\ and\ add\ to\ content-\/type\ map}}
+\DoxyCodeLine{00426\ \ \ \ \ \ \ \ \ pcpp::HeaderField*\ contentTypeField\ =\ res-\/>getFieldByName(PCPP\_HTTP\_CONTENT\_TYPE\_FIELD);}
+\DoxyCodeLine{00427\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (contentTypeField\ !=\ NULL)}
+\DoxyCodeLine{00428\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00429\ \ \ \ \ \ \ \ \ \ \ \ \ std::string\ contentType\ =\ contentTypeField-\/>getFieldValue();}
+\DoxyCodeLine{00430\ }
+\DoxyCodeLine{00431\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ sometimes\ content-\/type\ contains\ also\ the\ charset\ it\ uses.}}
+\DoxyCodeLine{00432\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ for\ example:\ "{}application/javascript;\ charset=UTF-\/8"{}}}
+\DoxyCodeLine{00433\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ remove\ charset\ as\ it's\ not\ relevant\ for\ these\ stats}}
+\DoxyCodeLine{00434\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ charsetPos\ =\ contentType.find(\textcolor{stringliteral}{"{};"{}});}
+\DoxyCodeLine{00435\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (charsetPos\ !=\ std::string::npos)}
+\DoxyCodeLine{00436\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ contentType.resize(charsetPos);}
+\DoxyCodeLine{00437\ }
+\DoxyCodeLine{00438\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a9c36cdb57c746f2e4d37d0f59d70be51}{m\_ResponseStats}}.contentTypeCount[contentType]++;}
+\DoxyCodeLine{00439\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00440\ }
+\DoxyCodeLine{00441\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ collect\ status\ code\ -\/\ create\ one\ string\ from\ status\ code\ and\ status\ description\ (for\ example:\ 200\ OK)}}
+\DoxyCodeLine{00442\ \ \ \ \ \ \ \ \ std::ostringstream\ stream;}
+\DoxyCodeLine{00443\ \ \ \ \ \ \ \ \ stream\ <<\ res-\/>getFirstLine()-\/>getStatusCodeAsInt();}
+\DoxyCodeLine{00444\ \ \ \ \ \ \ \ \ std::string\ statusCode\ =\ stream.str()\ +\ \textcolor{stringliteral}{"{}\ "{}}\ +\ res-\/>getFirstLine()-\/>getStatusCodeString();}
+\DoxyCodeLine{00445\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_http_stats_collector_a9c36cdb57c746f2e4d37d0f59d70be51}{m\_ResponseStats}}.statusCodeCount[statusCode]++;}
+\DoxyCodeLine{00446\ \ \ \ \ \}}
+\DoxyCodeLine{00447\ }
+\DoxyCodeLine{00448\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_http_stats_collector_a05a2710c8f1a8214a6caa6fbda7c87ca}{getCurTime}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{00449\ \ \ \ \ \{}
+\DoxyCodeLine{00450\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }timeval\ tv;}
+\DoxyCodeLine{00451\ }
+\DoxyCodeLine{00452\ \ \ \ \ \ \ \ \ gettimeofday(\&tv,\ NULL);}
+\DoxyCodeLine{00453\ }
+\DoxyCodeLine{00454\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (((\textcolor{keywordtype}{double})\ tv.tv\_sec)\ +\ (\textcolor{keywordtype}{double})\ (tv.tv\_usec\ /\ 1000000.0));}
+\DoxyCodeLine{00455\ \ \ \ \ \}}
+\DoxyCodeLine{00456\ }
+\DoxyCodeLine{00457\ \ \ \ \ \mbox{\hyperlink{struct_http_general_stats}{HttpGeneralStats}}\ \mbox{\hyperlink{class_http_stats_collector_a6f07162432519288598bc3e536791657}{m\_GeneralStats}};}
+\DoxyCodeLine{00458\ \ \ \ \ \mbox{\hyperlink{struct_http_general_stats}{HttpGeneralStats}}\ \mbox{\hyperlink{class_http_stats_collector_a6cd8efab34aa2b941693ed28d3050ae9}{m\_PrevGeneralStats}};}
+\DoxyCodeLine{00459\ \ \ \ \ \mbox{\hyperlink{struct_http_request_stats}{HttpRequestStats}}\ \mbox{\hyperlink{class_http_stats_collector_a11a185775ffb6fc4fbfe0b40b3a007ba}{m\_RequestStats}};}
+\DoxyCodeLine{00460\ \ \ \ \ \mbox{\hyperlink{struct_http_request_stats}{HttpRequestStats}}\ \mbox{\hyperlink{class_http_stats_collector_a6523f9be0d65670e3b393ceb8d578e8a}{m\_PrevRequestStats}};}
+\DoxyCodeLine{00461\ \ \ \ \ \mbox{\hyperlink{struct_http_response_stats}{HttpResponseStats}}\ \mbox{\hyperlink{class_http_stats_collector_a9c36cdb57c746f2e4d37d0f59d70be51}{m\_ResponseStats}};}
+\DoxyCodeLine{00462\ \ \ \ \ \mbox{\hyperlink{struct_http_response_stats}{HttpResponseStats}}\ \mbox{\hyperlink{class_http_stats_collector_aa82259024ac6c473d9f144e06e210aba}{m\_PrevResponseStats}};}
+\DoxyCodeLine{00463\ }
+\DoxyCodeLine{00464\ \ \ \ \ std::map<uint32\_t,\ HttpFlowData>\ \mbox{\hyperlink{class_http_stats_collector_ac8da60308cfce643de0f715ad6fd17c0}{m\_FlowTable}};}
+\DoxyCodeLine{00465\ }
+\DoxyCodeLine{00466\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_http_stats_collector_adddf5ec6a85954aaa1c9d919b89b9f5b}{m\_LastCalcRateTime}};}
+\DoxyCodeLine{00467\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_http_stats_collector_a843286416d19f35339faf7ac7a85c691}{m\_StartTime}};}
+\DoxyCodeLine{00468\ \};}
+
+\end{DoxyCode}
