@@ -1,3 +1,0 @@
-1.My build system is CMake.
-2.This is a network traffic process system, link to Clickhouse datawarehouse,
-use Pcap++ to capture network traffic.
